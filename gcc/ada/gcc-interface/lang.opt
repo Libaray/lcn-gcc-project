@@ -54,7 +54,7 @@ Ada AdaWhy AdaSCIL Joined Separate
 
 Wall
 Ada AdaWhy AdaSCIL
-Enable most warning messages.
+启用大部分警告信息。
 
 fdump-scos
 Ada RejectNegative Var(flag_dump_scos) Init(0)
@@ -62,7 +62,7 @@ Dump Source Coverage Obligations.
 
 k8
 Driver
-Synonym of -gnatk8.
+-gnatk8 的同义词。
 
 nostdinc
 Ada AdaWhy AdaSCIL RejectNegative
@@ -74,7 +74,7 @@ Do not look for object files in standard path.
 
 fRTS=
 Ada AdaWhy AdaSCIL Joined RejectNegative
-Select the runtime.
+选择运行时。
 
 fshort-enums
 Ada AdaWhy AdaSCIL
@@ -82,15 +82,15 @@ Use the narrowest integer type possible for enumeration types.
 
 fsigned-char
 Ada AdaWhy AdaSCIL
-Make \"char\" signed by default.
+使“char”类型默认为有符号。
 
 funsigned-char
 Ada AdaWhy AdaSCIL
-Make \"char\" unsigned by default.
+使“char”类型默认为无符号。
 
 gant
 Ada AdaWhy AdaSCIL Driver Joined Undocumented RejectNegative
-Catch typos.
+捕获打字错误。
 
 gnatO
 Ada AdaWhy AdaSCIL Driver Separate RejectNegative
@@ -102,6 +102,6 @@ Ada AdaWhy AdaSCIL Driver Joined RejectNegative
 
 fbuiltin-printf
 Ada Undocumented
-Ignored.
+已忽略。
 
 ; This comment is to ensure we retain the blank line above.

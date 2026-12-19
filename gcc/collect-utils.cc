@@ -103,7 +103,7 @@ collect_wait (const char *prog, struct pex_obj *pex)
   int status;
 
   if (!pex_get_status (pex, 1, &status))
-    fatal_error (input_location, "cannot get program status: %m");
+    fatal_error (input_location,"无法获取程序状态：%m");
   pex_free (pex);
 
   if (response_file && !save_temps)
@@ -117,7 +117,7 @@ collect_wait (const char *prog, struct pex_obj *pex)
       if (WIFSIGNALED (status))
 	{
 	  int sig = WTERMSIG (status);
-	  fatal_error (input_location, "%s terminated with signal %d [%s]%s",
+	  fatal_error (input_location,"%s 以信号 %d [%s]%s 退出",
 		       prog, sig, strsignal (sig),
 		       WCOREDUMP (status) ? ", core dumped" : "");
 	}
@@ -133,7 +133,7 @@ do_wait (const char *prog, struct pex_obj *pex)
 {
   int ret = collect_wait (prog, pex);
   if (ret != 0)
-    fatal_error (input_location, "%s returned %d exit status", prog, ret);
+    fatal_error (input_location,"%s 以返回值 %d 退出", prog, ret);
 }
 
 
@@ -172,19 +172,19 @@ collect_execute (const char *prog, char **argv, const char *outname,
       f = fopen (response_file, "w");
 
       if (f == NULL)
-        fatal_error (input_location, "could not open response file %s",
+        fatal_error (input_location,"无法打开响应文件 %s",
 		     response_file);
 
       status = writeargv (current_argv, f);
 
       if (status)
-        fatal_error (input_location, "could not write to response file %s",
+        fatal_error (input_location,"无法写入响应文件 %s",
 		     response_file);
 
       status = fclose (f);
 
       if (EOF == status)
-        fatal_error (input_location, "could not close response file %s",
+        fatal_error (input_location,"无法关闭响应文件 %s",
 		     response_file);
 
       response_arg = concat ("@", response_file, NULL);
@@ -203,7 +203,7 @@ collect_execute (const char *prog, char **argv, const char *outname,
       if (argv[0])
 	fprintf (stderr, "%s", argv[0]);
       else
-	notice ("[cannot find %s]", prog);
+	notice ("[找不到 %s]", prog);
 
       for (p_argv = &argv[1]; (str = *p_argv) != (char *) 0; p_argv++)
 	fprintf (stderr, " %s", str);

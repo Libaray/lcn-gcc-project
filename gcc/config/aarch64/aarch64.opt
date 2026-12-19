@@ -151,7 +151,7 @@ Omit the frame pointer in leaf functions.
 
 mtls-dialect=
 Target RejectNegative Joined Enum(tls_type) Var(aarch64_tls_dialect) Init(TLS_DESCRIPTORS) Save
-Specify TLS dialect.
+指定 TLS 方言。
 
 mtls-size=
 Target RejectNegative Joined Var(aarch64_tls_size) Enum(aarch64_tls_size)
@@ -182,7 +182,7 @@ Use features of and optimize for CPU.
 
 mtune=
 Target RejectNegative Negative(mtune=) ToLower Joined Var(aarch64_tune_string)
-Optimize for CPU.
+为 CPU 优化。
 
 mabi=
 Target RejectNegative Joined Enum(aarch64_abi) Var(aarch64_abi) Init(AARCH64_ABI_DEFAULT)
@@ -194,7 +194,7 @@ Target RejectNegative ToLower Joined Var(aarch64_override_tune_string) Save
 
 Enum
 Name(aarch64_abi) Type(int)
-Known AArch64 ABIs (for use with the -mabi= option):
+已知 AArch64 ABI (用于 -mabi= 选项)：
 
 EnumValue
 Enum(aarch64_abi) String(ilp32) Value(AARCH64_ABI_ILP32)

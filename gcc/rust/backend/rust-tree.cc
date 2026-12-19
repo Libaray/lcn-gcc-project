@@ -335,50 +335,31 @@ convert_to_void (tree expr, impl_conv_void implicit)
 	    switch (implicit)
 	      {
 	      case ICV_CAST:
-		warning_at (loc, 0,
-			    "conversion to void will not access "
-			    "object of incomplete type %qT",
+		warning_at (loc, 0,"向 void 的类型转换不会访问具有不完全类型%qT的对象",
 			    type);
 		break;
 	      case ICV_SECOND_OF_COND:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "incomplete type %qT in second operand "
-			    "of conditional expression",
+		warning_at (loc, 0,"提领不会访问作为条件表达式第二个操作数的具有不完全类型%qT的对象",
 			    type);
 		break;
 	      case ICV_THIRD_OF_COND:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "incomplete type %qT in third operand "
-			    "of conditional expression",
+		warning_at (loc, 0,"提领不会访问作为条件表达式第三个操作数的具有不完全类型%qT的对象",
 			    type);
 		break;
 	      case ICV_RIGHT_OF_COMMA:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "incomplete type %qT in right operand of "
-			    "comma operator",
+		warning_at (loc, 0,"提领不会访问作为逗号操作符右操作数的具有不完全类型%qT的对象",
 			    type);
 		break;
 	      case ICV_LEFT_OF_COMMA:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "incomplete type %qT in left operand of "
-			    "comma operator",
+		warning_at (loc, 0,"提领不会访问作为逗号操作符左操作数的具有不完全类型%qT的对象",
 			    type);
 		break;
 	      case ICV_STATEMENT:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "incomplete type %qT in statement",
+		warning_at (loc, 0,"提领不会访问语句中具有不完全类型的对象%qT",
 			    type);
 		break;
 	      case ICV_THIRD_IN_FOR:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "incomplete type %qT in for increment "
-			    "expression",
+		warning_at (loc, 0,"提领不会访问 for 循环增量表达式中具有不完全类型%qT的对象",
 			    type);
 		break;
 	      default:
@@ -392,49 +373,31 @@ convert_to_void (tree expr, impl_conv_void implicit)
 	    switch (implicit)
 	      {
 	      case ICV_CAST:
-		warning_at (loc, 0,
-			    "conversion to void will not access "
-			    "object of type %qT",
+		warning_at (loc, 0,"向 void 的转换不会访问具有类型%qT的对象",
 			    type);
 		break;
 	      case ICV_SECOND_OF_COND:
-		warning_at (loc, 0,
-			    "implicit dereference will not access "
-			    "object of type %qT in second operand of "
-			    "conditional expression",
+		warning_at (loc, 0,"隐式提领不会访问作为条件表达式第二个操作数的具有类型%qT的对象",
 			    type);
 		break;
 	      case ICV_THIRD_OF_COND:
-		warning_at (loc, 0,
-			    "implicit dereference will not access "
-			    "object of type %qT in third operand of "
-			    "conditional expression",
+		warning_at (loc, 0,"隐式提领不会访问作为条件表达式第三个操作数的具有类型%qT的对象",
 			    type);
 		break;
 	      case ICV_RIGHT_OF_COMMA:
-		warning_at (loc, 0,
-			    "implicit dereference will not access "
-			    "object of type %qT in right operand of "
-			    "comma operator",
+		warning_at (loc, 0,"隐式提领不会访问作为逗号操作符右操作数的具有类型%qT的对象",
 			    type);
 		break;
 	      case ICV_LEFT_OF_COMMA:
-		warning_at (loc, 0,
-			    "implicit dereference will not access "
-			    "object of type %qT in left operand of comma "
-			    "operator",
+		warning_at (loc, 0,"隐式提领不会访问作为逗号操作符左操作数的具有类型%qT的对象",
 			    type);
 		break;
 	      case ICV_STATEMENT:
-		warning_at (loc, 0,
-			    "implicit dereference will not access "
-			    "object of type %qT in statement",
+		warning_at (loc, 0,"隐式提领不会访问语句中类型为%qT的对象",
 			    type);
 		break;
 	      case ICV_THIRD_IN_FOR:
-		warning_at (loc, 0,
-			    "implicit dereference will not access "
-			    "object of type %qT in for increment expression",
+		warning_at (loc, 0,"隐式提领不会访问 for 循环增量表达式中具有类型%qT的对象",
 			    type);
 		break;
 	      default:
@@ -446,50 +409,31 @@ convert_to_void (tree expr, impl_conv_void implicit)
 	    switch (implicit)
 	      {
 	      case ICV_CAST:
-		warning_at (loc, 0,
-			    "conversion to void will not access "
-			    "object of non-trivially-copyable type %qT",
+		warning_at (loc, 0,"向 void 的转换不会访问具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      case ICV_SECOND_OF_COND:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "non-trivially-copyable type %qT in second "
-			    "operand of conditional expression",
+		warning_at (loc, 0,"提领不会访问作为条件表达式第二个操作数的具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      case ICV_THIRD_OF_COND:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "non-trivially-copyable type %qT in third "
-			    "operand of conditional expression",
+		warning_at (loc, 0,"提领不会访问作为条件表达式第三个操作数的具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      case ICV_RIGHT_OF_COMMA:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "non-trivially-copyable type %qT in right "
-			    "operand of comma operator",
+		warning_at (loc, 0,"提领不会访问作为逗号操作符右操作数的具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      case ICV_LEFT_OF_COMMA:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "non-trivially-copyable type %qT in left "
-			    "operand of comma operator",
+		warning_at (loc, 0,"提领不会访问作为逗号操作符左操作数的具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      case ICV_STATEMENT:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "non-trivially-copyable type %qT in statement",
+		warning_at (loc, 0,"提领不会访问语句中具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      case ICV_THIRD_IN_FOR:
-		warning_at (loc, 0,
-			    "indirection will not access object of "
-			    "non-trivially-copyable type %qT in for "
-			    "increment expression",
+		warning_at (loc, 0,"提领不会访问 for 循环增量表达式中具有不能平凡复制类型%qT的对象",
 			    type);
 		break;
 	      default:
@@ -509,7 +453,7 @@ convert_to_void (tree expr, impl_conv_void implicit)
 	    if (warn_unused_value && implicit != ICV_CAST
 		&& !warning_suppressed_p (expr, OPT_Wunused_value)
 		&& !is_reference)
-	      warning_at (loc, OPT_Wunused_value, "value computed is not used");
+	      warning_at (loc, OPT_Wunused_value,"计算出的值未被使用");
 	    expr = TREE_OPERAND (expr, 0);
 	    if (TREE_CODE (expr) == CALL_EXPR)
 	      maybe_warn_nodiscard (expr, implicit);
@@ -527,47 +471,31 @@ convert_to_void (tree expr, impl_conv_void implicit)
 	  switch (implicit)
 	    {
 	    case ICV_CAST:
-	      warning_at (loc, 0,
-			  "conversion to void will not access "
-			  "object %qE of incomplete type %qT",
+	      warning_at (loc, 0,"向 void 的转换不会访问具有不完全类型%2$qT的对象%1$qE",
 			  expr, type);
 	      break;
 	    case ICV_SECOND_OF_COND:
-	      warning_at (loc, 0,
-			  "variable %qE of incomplete type %qT will "
-			  "not be accessed in second operand of "
-			  "conditional expression",
+	      warning_at (loc, 0,"条件表达式第二个操作数中的对象%qE具有不完全的类型%qT，不会被访问",
 			  expr, type);
 	      break;
 	    case ICV_THIRD_OF_COND:
-	      warning_at (loc, 0,
-			  "variable %qE of incomplete type %qT will "
-			  "not be accessed in third operand of "
-			  "conditional expression",
+	      warning_at (loc, 0,"条件表达式第三个操作数中的对象%qE具有不完全的类型%qT，不会被访问",
 			  expr, type);
 	      break;
 	    case ICV_RIGHT_OF_COMMA:
-	      warning_at (loc, 0,
-			  "variable %qE of incomplete type %qT will "
-			  "not be accessed in right operand of comma operator",
+	      warning_at (loc, 0,"逗号操作符的右操作数中的对象%qE具有不完全的类型%qT，不会被访问",
 			  expr, type);
 	      break;
 	    case ICV_LEFT_OF_COMMA:
-	      warning_at (loc, 0,
-			  "variable %qE of incomplete type %qT will "
-			  "not be accessed in left operand of comma operator",
+	      warning_at (loc, 0,"逗号操作符的左操作数中的对象%qE具有不完全的类型%qT，不会被访问",
 			  expr, type);
 	      break;
 	    case ICV_STATEMENT:
-	      warning_at (loc, 0,
-			  "variable %qE of incomplete type %qT will "
-			  "not be accessed in statement",
+	      warning_at (loc, 0,"语句中的对象%qE具有不完全的类型%qT，不会被访问",
 			  expr, type);
 	      break;
 	    case ICV_THIRD_IN_FOR:
-	      warning_at (loc, 0,
-			  "variable %qE of incomplete type %qT will "
-			  "not be accessed in for increment expression",
+	      warning_at (loc, 0,"for 循环增量表达式中的对象%qE具有不完全的类型%qT，不会被访问",
 			  expr, type);
 	      break;
 	    default:
@@ -618,7 +546,7 @@ maybe_warn_nodiscard (tree expr, impl_conv_void implicit)
       const char *raw_msg = msg ? (const char *) msg : "";
       auto_diagnostic_group d;
       if (warning_at (loc, OPT_Wunused_result, format, fn, raw_msg))
-	inform (DECL_SOURCE_LOCATION (fn), "declared here");
+	inform (DECL_SOURCE_LOCATION (fn),"在此声明");
     }
   else if (implicit != ICV_CAST
 	   && (attr
@@ -639,8 +567,7 @@ maybe_warn_nodiscard (tree expr, impl_conv_void implicit)
 	  if (fn)
 	    inform (DECL_SOURCE_LOCATION (fn), "in call to %qD, declared here",
 		    fn);
-	  inform (DECL_SOURCE_LOCATION (TYPE_NAME (rettype)),
-		  "%qT declared here", rettype);
+	  inform (DECL_SOURCE_LOCATION (TYPE_NAME (rettype)),"%qT在此声明", rettype);
 	}
     }
 }
@@ -2593,7 +2520,7 @@ rs_build_qualified_type_real (tree type, int type_quals,
   else
     {
       tree bad_type = build_qualified_type (ptr_type_node, bad_quals);
-      error ("%qV qualifiers cannot be applied to %qT", bad_type, type);
+      error ("%qV限定符不能应用到%qT上", bad_type, type);
     }
 
   /* Retrieve (or create) the appropriately qualified variant.  */
@@ -3585,19 +3512,19 @@ fold_offsetof (tree expr, tree type, enum tree_code ctx)
       return expr;
 
     case VAR_DECL:
-      error ("cannot apply %<offsetof%> to static data member %qD", expr);
+      error ("不能对静态数据成员%qD取%<offsetof%>", expr);
       return error_mark_node;
 
     case CALL_EXPR:
     case TARGET_EXPR:
-      error ("cannot apply %<offsetof%> when %<operator[]%> is overloaded");
+      error ("%<operator[]%>重载后便不能使用%<offsetof%>");
       return error_mark_node;
 
     case NOP_EXPR:
     case INDIRECT_REF:
       if (!TREE_CONSTANT (TREE_OPERAND (expr, 0)))
 	{
-	  error ("cannot apply %<offsetof%> to a non constant address");
+	  error ("不能为非常量地址应用%<offsetof%>");
 	  return error_mark_node;
 	}
       return convert (type, TREE_OPERAND (expr, 0));
@@ -3610,8 +3537,7 @@ fold_offsetof (tree expr, tree type, enum tree_code ctx)
       t = TREE_OPERAND (expr, 1);
       if (DECL_C_BIT_FIELD (t))
 	{
-	  error ("attempt to take address of bit-field structure "
-		 "member %qD",
+	  error ("试图取位段结构成员%qD的地址",
 		 t);
 	  return error_mark_node;
 	}
@@ -3661,9 +3587,7 @@ fold_offsetof (tree expr, tree type, enum tree_code ctx)
 		     definition thereof.  */
 		  if (TREE_CODE (v) == ARRAY_REF
 		      || TREE_CODE (v) == COMPONENT_REF)
-		    warning (OPT_Warray_bounds_,
-			     "index %E denotes an offset "
-			     "greater than size of %qT",
+		    warning (OPT_Warray_bounds_,"索引 %E 指定了一个大于%qT大小的偏移量",
 			     t, TREE_TYPE (TREE_OPERAND (expr, 0)));
 		}
 	    }
@@ -3795,9 +3719,9 @@ invalid_nonstatic_memfn_p (location_t loc, tree expr, tsubst_flags_t complain)
 	{
 	  if (DECL_P (expr))
 	    {
-	      error_at (loc, "invalid use of non-static member function %qD",
+	      error_at (loc,"对非静态成员函数%qD的使用无效",
 			expr);
-	      inform (DECL_SOURCE_LOCATION (expr), "declared here");
+	      inform (DECL_SOURCE_LOCATION (expr),"在此声明");
 	    }
 	  else
 	    error_at (loc,
@@ -3893,7 +3817,7 @@ retry:
       //   break;
 
     case VOID_TYPE:
-      emit_diagnostic (diag_kind, loc, 0, "invalid use of %qT", type);
+      emit_diagnostic (diag_kind, loc, 0,"对%qT的使用非法", type);
       break;
 
     case ARRAY_TYPE:
@@ -3902,8 +3826,7 @@ retry:
 	  type = TREE_TYPE (type);
 	  goto retry;
 	}
-      emit_diagnostic (diag_kind, loc, 0,
-		       "invalid use of array with unspecified bounds");
+      emit_diagnostic (diag_kind, loc, 0,"对未指定边界的数组的使用无效");
       break;
 
     case OFFSET_TYPE:
@@ -3943,17 +3866,13 @@ retry:
       if (value && TREE_CODE (value) == COMPONENT_REF)
 	goto bad_member;
       else if (value && TREE_CODE (value) == ADDR_EXPR)
-	emit_diagnostic (diag_kind, loc, 0,
-			 "address of overloaded function with no contextual "
-			 "type information");
+	emit_diagnostic (diag_kind, loc, 0,"访问没有上下文类型信息的重载函数的地址");
       else if (value && TREE_CODE (value) == OVERLOAD)
 	emit_diagnostic (
-	  diag_kind, loc, 0,
-	  "overloaded function with no contextual type information");
+	  diag_kind, loc, 0,"被重载的函数缺少上下文信息");
       else
 	emit_diagnostic (
-	  diag_kind, loc, 0,
-	  "insufficient contextual information to determine type");
+	  diag_kind, loc, 0,"上下文信息不足以确定类型");
       break;
 
     default:
@@ -4152,7 +4071,7 @@ is_class_type (tree type, int or_else)
   if (!CLASS_TYPE_P (type))
     {
       if (or_else)
-	error ("%qT is not a class type", type);
+	error ("%qT不是一个类", type);
       return 0;
     }
   return 1;
@@ -4710,8 +4629,7 @@ cxx_mark_addressable (tree exp, bool array_ref_p)
       case PARM_DECL:
 	if (x == current_class_ptr)
 	  {
-	    error ("cannot take the address of %<this%>, which is an rvalue "
-		   "expression");
+	    error ("无法取右值表达式%<this%>的地址");
 	    TREE_ADDRESSABLE (x) = 1; /* so compiler doesn't die later.  */
 	    return true;
 	  }
@@ -4729,14 +4647,13 @@ cxx_mark_addressable (tree exp, bool array_ref_p)
 	  {
 	    if (VAR_P (x) && DECL_HARD_REGISTER (x))
 	      {
-		error ("address of explicit register variable %qD requested",
+		error ("要求显式寄存器变量%qD的地址",
 		       x);
 		return false;
 	      }
 	    else if (extra_warnings)
 	      warning (
-		OPT_Wextra,
-		"address requested for %qD, which is declared %<register%>", x);
+		OPT_Wextra,"请求声明为%<register%>的%qD的地址", x);
 	  }
 	TREE_ADDRESSABLE (x) = 1;
 	return true;
@@ -5967,16 +5884,16 @@ lvalue_error (location_t loc, enum lvalue_use use)
   switch (use)
     {
     case lv_assign:
-      error_at (loc, "lvalue required as left operand of assignment");
+      error_at (loc,"赋值运算的左操作数必须是左值");
       break;
     case lv_increment:
-      error_at (loc, "lvalue required as increment operand");
+      error_at (loc,"自增操作数必须是左值");
       break;
     case lv_decrement:
-      error_at (loc, "lvalue required as decrement operand");
+      error_at (loc,"自减操作数必须是左值");
       break;
     case lv_addressof:
-      error_at (loc, "lvalue required as unary %<&%> operand");
+      error_at (loc,"单目%<&%>的操作数必须是左值");
       break;
     case lv_asm:
       error_at (loc, "lvalue required in %<asm%> statement");
@@ -6068,17 +5985,14 @@ explain_non_literal_class (tree t)
 	    t);
   else if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (t)
 	   && !type_maybe_constexpr_destructor (t))
-    inform (UNKNOWN_LOCATION, "  %q+T does not have %<constexpr%> destructor",
+    inform (UNKNOWN_LOCATION,"  %q+T 没有一个 %<constexpr%> 析构函数",
 	    t);
   else if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (t))
-    inform (UNKNOWN_LOCATION, "  %q+T has a non-trivial destructor", t);
+    inform (UNKNOWN_LOCATION,"  %q+T 有一个非平凡的析构函数", t);
   else if (CLASSTYPE_NON_AGGREGATE (t) && !TYPE_HAS_TRIVIAL_DFLT (t)
 	   && !LAMBDA_TYPE_P (t) && !TYPE_HAS_CONSTEXPR_CTOR (t))
     {
-      inform (UNKNOWN_LOCATION,
-	      "  %q+T is not an aggregate, does not have a trivial "
-	      "default constructor, and has no %<constexpr%> constructor that "
-	      "is not a copy or move constructor",
+      inform (UNKNOWN_LOCATION,"  %q+T 不是一个聚合类型，没有平凡的默认构造函数，并且没有非复制或移动构造的 %<constexpr%> 构造函数",
 	      t);
       if (type_has_non_user_provided_default_constructor (t))
 	/* Note that we can't simply call locate_ctor because when the

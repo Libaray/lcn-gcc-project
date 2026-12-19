@@ -173,7 +173,7 @@ next_char (gfc_instring in_string)
 	gfc_current_locus = old_locus;
 
       if (!(gfc_option.allow_std & GFC_STD_GNU) && !inhibit_warnings)
-	gfc_warning (0, "Extension: backslash character at %C");
+	gfc_warning (0,"扩展：%C处的反斜杠字符");
     }
 
   if (mode == MODE_COPY)
@@ -731,7 +731,7 @@ format_item_1:
 	return false;
       if (t != FMT_RPAREN || level > 0)
 	{
-	  gfc_warning (0, "$ should be the last specifier in format at %L",
+	  gfc_warning (0,"$ 必须是%L处最后一个格式限定符",
 		       &format_locus);
 	  goto optional_comma_1;
 	}
@@ -928,8 +928,7 @@ data_desc:
 		}
 	      else
 		{
-		  gfc_error ("Positive width required in format "
-			     "specifier %s at %L", token_to_string (t),
+		  gfc_error ("%2$L处的格式指定 %1$s 需要正的宽度", token_to_string (t),
 			     &format_locus);
 		  saved_token = u;
 		  goto fail;
@@ -961,15 +960,13 @@ data_desc:
 	  format_locus.nextc += format_string_pos;
 	  if (gfc_option.warn_std != 0)
 	    {
-	      gfc_error ("Period required in format "
-			     "specifier %s at %L", token_to_string (t),
+	      gfc_error ("%2$L处的格式限定符%1$s中需要句号", token_to_string (t),
 			     &format_locus);
 	      saved_token = u;
               goto fail;
 	    }
 	  else
-	    gfc_warning (0, "Period required in format "
-			 "specifier %s at %L", token_to_string (t),
+	    gfc_warning (0,"%2$L处的格式限定符%1$s中需要句号", token_to_string (t),
 			  &format_locus);
 	  /* If we go to finished, we need to unwind this
 	     before the next round.  */
@@ -1111,7 +1108,7 @@ data_desc:
 	    }
 	  if (mode != MODE_FORMAT)
 	    format_locus.nextc += format_string_pos;
-	  gfc_warning (0, "Period required in format specifier at %L",
+	  gfc_warning (0,"%L处的格式限定符需要句号",
 		       &format_locus);
 	  saved_token = t;
 	  break;
@@ -1133,8 +1130,7 @@ data_desc:
 	{
 	  if (mode != MODE_FORMAT)
 	    format_locus.nextc += format_string_pos;
-	  gfc_warning (0, "The H format specifier at %L is"
-		       " a Fortran 95 deleted feature", &format_locus);
+	  gfc_warning (0,"%L处的 H 格式限定符已在 Fortran 95 中被删除", &format_locus);
 	}
       if (mode == MODE_STRING)
 	{
@@ -1370,7 +1366,7 @@ gfc_match_format (void)
   if (gfc_current_ns->proc_name
       && gfc_current_ns->proc_name->attr.flavor == FL_MODULE)
     {
-      gfc_error ("Format statement in module main block at %C");
+      gfc_error ("%C处模块主块中的格式语句");
       return MATCH_ERROR;
     }
 
@@ -1385,7 +1381,7 @@ gfc_match_format (void)
 
   if (gfc_statement_label == NULL)
     {
-      gfc_error ("Missing format label at %C");
+      gfc_error ("%C处缺少格式标号");
       return MATCH_ERROR;
     }
   gfc_gobble_whitespace ();
@@ -1440,13 +1436,13 @@ match_etag (const io_tag *tag, gfc_expr **v)
   m = gfc_match (tag->value, &result);
   if (m != MATCH_YES)
     {
-      gfc_error ("Invalid value for %s specification at %C", tag->name);
+      gfc_error ("%2$C处‘%1$s’规格无效", tag->name);
       return MATCH_ERROR;
     }
 
   if (*v != NULL)
     {
-      gfc_error ("Duplicate %s specification at %C", tag->name);
+      gfc_error ("%2$C处重复的 %1$s 规格", tag->name);
       gfc_free_expr (result);
       return MATCH_ERROR;
     }
@@ -1471,13 +1467,13 @@ match_vtag (const io_tag *tag, gfc_expr **v)
   m = gfc_match (tag->value, &result);
   if (m != MATCH_YES)
     {
-      gfc_error ("Invalid value for %s specification at %C", tag->name);
+      gfc_error ("%2$C处‘%1$s’规格无效", tag->name);
       return MATCH_ERROR;
     }
 
   if (*v != NULL)
     {
-      gfc_error ("Duplicate %s specification at %C", tag->name);
+      gfc_error ("%2$C处重复的 %1$s 规格", tag->name);
       gfc_free_expr (result);
       return MATCH_ERROR;
     }
@@ -1488,7 +1484,7 @@ match_vtag (const io_tag *tag, gfc_expr **v)
 
       if (result->symtree->n.sym->attr.intent == INTENT_IN)
 	{
-	  gfc_error ("Variable %s cannot be INTENT(IN) at %C", tag->name);
+	  gfc_error ("%2$C处的变量 %1$s 不能是 INTENT(IN)", tag->name);
 	  gfc_free_expr (result);
 	  return MATCH_ERROR;
 	}
@@ -1496,7 +1492,7 @@ match_vtag (const io_tag *tag, gfc_expr **v)
       impure = gfc_impure_variable (result->symtree->n.sym);
       if (impure && gfc_pure (NULL))
 	{
-	  gfc_error ("Variable %s cannot be assigned in PURE procedure at %C",
+	  gfc_error ("变量 %s 在%C处的 PURE 过程中不能被赋值",
 		     tag->name);
 	  gfc_free_expr (result);
 	  return MATCH_ERROR;
@@ -1551,13 +1547,13 @@ match_ltag (const io_tag *tag, gfc_st_label ** label)
   m = gfc_match (tag->value, label);
   if (m != MATCH_YES)
     {
-      gfc_error ("Invalid value for %s specification at %C", tag->name);
+      gfc_error ("%2$C处‘%1$s’规格无效", tag->name);
       return MATCH_ERROR;
     }
 
   if (old)
     {
-      gfc_error ("Duplicate %s label specification at %C", tag->name);
+      gfc_error ("%2$C处重复的 %1$s 标号规格", tag->name);
       return MATCH_ERROR;
     }
 
@@ -1633,7 +1629,7 @@ match_dec_ftag (const io_tag *tag, gfc_open *o)
     {
       if (o->share != NULL)
 	{
-	  gfc_error ("Duplicate %s specification at %C", tag->name);
+	  gfc_error ("%2$C处重复的 %1$s 规格", tag->name);
 	  return MATCH_ERROR;
 	}
       o->share = gfc_get_character_expr (gfc_default_character_kind,
@@ -1646,7 +1642,7 @@ match_dec_ftag (const io_tag *tag, gfc_open *o)
     {
       if (o->share != NULL)
 	{
-	  gfc_error ("Duplicate %s specification at %C", tag->name);
+	  gfc_error ("%2$C处重复的 %1$s 规格", tag->name);
 	  return MATCH_ERROR;
 	}
       o->share = gfc_get_character_expr (gfc_default_character_kind,
@@ -1668,8 +1664,7 @@ resolve_tag_format (gfc_expr *e)
       && (e->ts.type != BT_CHARACTER
 	  || e->ts.kind != gfc_default_character_kind))
     {
-      gfc_error ("Constant expression in FORMAT tag at %L must be "
-		 "of type default CHARACTER", &e->where);
+      gfc_error ("%L处 FORMAT 标记中的常量表达式默认类型必须为 CHARACTER", &e->where);
       return false;
     }
 
@@ -1777,21 +1772,19 @@ resolve_tag_format (gfc_expr *e)
 
       if (e->rank == 0 && e->symtree->n.sym->as->type == AS_ASSUMED_SHAPE)
 	{
-	  gfc_error ("Non-character assumed shape array element in FORMAT"
-		     " tag at %L", &e->where);
+	  gfc_error ("%L处的 FORMAT 标记中假定外形数组中有非字符元素", &e->where);
 	  return false;
 	}
 
       if (e->rank == 0 && e->symtree->n.sym->as->type == AS_ASSUMED_SIZE)
 	{
-	  gfc_error ("Non-character assumed size array element in FORMAT"
-		     " tag at %L", &e->where);
+	  gfc_error ("%L处的 FORMAT 标记中假定大小数组中有非字符元素", &e->where);
 	  return false;
 	}
 
       if (e->rank == 0 && e->symtree->n.sym->attr.pointer)
 	{
-	  gfc_error ("Non-character pointer array element in FORMAT tag at %L",
+	  gfc_error ("%L处的 FORMAT 标记中有非字符指针数组元素",
 		     &e->where);
 	  return false;
 	}
@@ -1817,7 +1810,7 @@ resolve_tag (const io_tag *tag, gfc_expr *e)
 
   if (e->ts.type != tag->type)
     {
-      gfc_error ("%s tag at %L must be of type %s", tag->name,
+      gfc_error ("%s 标记在%L处必须具有类型 %s", tag->name,
 		 &e->where, gfc_basic_typename (tag->type));
       return false;
     }
@@ -1831,7 +1824,7 @@ resolve_tag (const io_tag *tag, gfc_expr *e)
 
   if (e->rank != 0)
     {
-      gfc_error ("%s tag at %L must be scalar", tag->name, &e->where);
+      gfc_error ("%s 标记在%L处必须是标量", tag->name, &e->where);
       return false;
     }
 
@@ -1845,8 +1838,7 @@ resolve_tag (const io_tag *tag, gfc_expr *e)
        || tag == &tag_number || tag == &tag_nextrec || tag == &tag_s_recl)
       && e->ts.kind != gfc_default_integer_kind)
     {
-      if (!gfc_notify_std (GFC_STD_F2003, "Fortran 95 requires default "
-			   "INTEGER in %s tag at %L", tag->name, &e->where))
+      if (!gfc_notify_std (GFC_STD_F2003,"Fortran 95 在%2$L处的 %1$s 标记中需要默认的 INTEGER", tag->name, &e->where))
 	return false;
     }
 
@@ -1872,7 +1864,7 @@ resolve_tag (const io_tag *tag, gfc_expr *e)
     {
       char context[64];
 
-      sprintf (context, _("%s tag"), tag->name);
+      sprintf (context, _("%s 标记"), tag->name);
       if (!gfc_check_vardef_context (e, false, false, false, context))
 	return false;
     }
@@ -2580,7 +2572,7 @@ gfc_match_open (void)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("OPEN statement not allowed in PURE procedure at %C");
+      gfc_error ("OPEN 语句不允许出现在%C处的 PURE 过程中");
       goto cleanup;
     }
 
@@ -2688,7 +2680,7 @@ gfc_match_close (void)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("CLOSE statement not allowed in PURE procedure at %C");
+      gfc_error ("CLOSE 语句不允许出现在%C处的 PURE 过程中");
       goto cleanup;
     }
 
@@ -2714,7 +2706,7 @@ check_close_constraints (gfc_close *close, locus *where)
 
   if (close->unit == NULL)
     {
-      gfc_error ("CLOSE statement at %L requires a UNIT number", where);
+      gfc_error ("%L处的 CLOSE 语句需要一个 UNIT 数", where);
       return false;
     }
 
@@ -2722,7 +2714,7 @@ check_close_constraints (gfc_close *close, locus *where)
       && close->unit->ts.type == BT_INTEGER
       && mpz_sgn (close->unit->value.integer) < 0)
     {
-      gfc_error ("UNIT number in CLOSE statement at %L must be non-negative",
+      gfc_error ("%L处 CLOSE 语句中的 UNIT 数必须是非负的",
 		 &close->unit->where);
     }
 
@@ -2845,7 +2837,7 @@ done:
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("%s statement not allowed in PURE procedure at %C",
+      gfc_error ("%s 语句不允许出现在%C处的 PURE 程序中",
 		 gfc_ascii_statement (st));
 
       goto cleanup;
@@ -2886,7 +2878,7 @@ gfc_resolve_filepos (gfc_filepos *fp, locus *where)
       && fp->unit->ts.type == BT_INTEGER
       && mpz_sgn (fp->unit->value.integer) < 0)
     {
-      gfc_error ("UNIT number in statement at %L must be non-negative",
+      gfc_error ("%L处的语句中 UNIT 数必须为非负的数",
 		 &fp->unit->where);
       return false;
     }
@@ -2919,7 +2911,7 @@ gfc_match_rewind (void)
 match
 gfc_match_flush (void)
 {
-  if (!gfc_notify_std (GFC_STD_F2003, "FLUSH statement at %C"))
+  if (!gfc_notify_std (GFC_STD_F2003,"%C处 FLUSH 语句"))
     return MATCH_ERROR;
 
   return match_filepos (ST_FLUSH, EXEC_FLUSH);
@@ -2980,7 +2972,7 @@ match_dt_unit (io_kind k, gfc_dt *dt)
   return MATCH_NO;
 
 conflict:
-  gfc_error ("Duplicate UNIT specification at %C");
+  gfc_error ("%C处重复的 UNIT 规格");
   return MATCH_ERROR;
 }
 
@@ -3054,7 +3046,7 @@ match_dt_format (gfc_dt *dt)
   return MATCH_NO;
 
 conflict:
-  gfc_error ("Duplicate format specification at %C");
+  gfc_error ("%C处重复的格式规格");
   return MATCH_ERROR;
 }
 
@@ -3131,7 +3123,7 @@ match_dt_element (io_kind k, gfc_dt *dt)
     {
       if (dt->namelist != NULL)
 	{
-	  gfc_error ("Duplicate NML specification at %C");
+	  gfc_error ("%C处重复的 NML 规格");
 	  return MATCH_ERROR;
 	}
 
@@ -3206,7 +3198,7 @@ match_dt_element (io_kind k, gfc_dt *dt)
     {
       if (k == M_WRITE)
        {
-	 gfc_error ("END tag at %C not allowed in output statement");
+	 gfc_error ("%C处的 END 标记不允许出现在输出语句中");
 	 return MATCH_ERROR;
        }
       dt->end_where = gfc_current_locus;
@@ -3302,7 +3294,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
   e = dt->io_unit;
   if (e == NULL)
     {
-      gfc_error ("UNIT not specified at %L", loc);
+      gfc_error ("%L没有指定 UNIT", loc);
       return false;
     }
 
@@ -3322,8 +3314,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
 	 statement, then this must be an error.  */
       if (!dt->extra_comma)
 	{
-	  gfc_error ("UNIT specification at %L must be an INTEGER expression "
-		     "or a CHARACTER variable", &e->where);
+	  gfc_error ("%L处的 UNIT 规格必须是 INTEGER 表达式或一个 CHARACTER 变量", &e->where);
 	  return false;
 	}
       else
@@ -3344,7 +3335,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
 
 	  if (k == M_WRITE)
 	    {
-	      gfc_error ("Invalid form of WRITE statement at %L, UNIT required",
+	      gfc_error ("%L处 WRITE 语句形式无效，需要 UNIT",
 			 &dt->extra_comma->where);
 	      return false;
 	    }
@@ -3355,7 +3346,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
     {
       if (gfc_has_vector_index (e))
 	{
-	  gfc_error ("Internal unit with vector subscript at %L", &e->where);
+	  gfc_error ("%L处内部单位带向量下标", &e->where);
 	  return false;
 	}
 
@@ -3369,14 +3360,14 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
 
   if (e->rank && e->ts.type != BT_CHARACTER)
     {
-      gfc_error ("External IO UNIT cannot be an array at %L", &e->where);
+      gfc_error ("%L处的外部 IO UNIT 不能是数组", &e->where);
       return false;
     }
 
   if (e->expr_type == EXPR_CONSTANT && e->ts.type == BT_INTEGER
       && mpz_sgn (e->value.integer) < 0)
     {
-      gfc_error ("UNIT number in statement at %L must be non-negative",
+      gfc_error ("%L处的语句中 UNIT 数必须为非负的数",
 		 &e->where);
       return false;
     }
@@ -3450,7 +3441,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
 	return false;
       if (dt->err->defined == ST_LABEL_UNKNOWN)
 	{
-	  gfc_error ("ERR tag label %d at %L not defined",
+	  gfc_error ("ERR 标号 %d 在%L处未定义",
 		      dt->err->value, &dt->err_where);
 	  return false;
 	}
@@ -3462,7 +3453,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
 	return false;
       if (dt->end->defined == ST_LABEL_UNKNOWN)
 	{
-	  gfc_error ("END tag label %d at %L not defined",
+	  gfc_error ("END 标号 %d 在%L处未定义",
 		      dt->end->value, &dt->end_where);
 	  return false;
 	}
@@ -3474,7 +3465,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
 	return false;
       if (dt->eor->defined == ST_LABEL_UNKNOWN)
 	{
-	  gfc_error ("EOR tag label %d at %L not defined",
+	  gfc_error ("EOR 标号 %d 在%L处未定义",
 		      dt->eor->value, &dt->eor_where);
 	  return false;
 	}
@@ -3484,7 +3475,7 @@ gfc_resolve_dt (gfc_code *dt_code, gfc_dt *dt, locus *loc)
   if (dt->format_label && dt->format_label != &format_asterisk
       && dt->format_label->defined == ST_LABEL_UNKNOWN)
     {
-      gfc_error ("FORMAT label %d at %L not defined", dt->format_label->value,
+      gfc_error ("FORMAT 标号 %d 在%L处未定义", dt->format_label->value,
 		 loc);
       return false;
     }
@@ -3604,7 +3595,7 @@ match_io_iterator (io_kind k, gfc_code **result)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in I/O iterator at %C");
+  gfc_error ("%C处 I/O 游标语法错误");
   m = MATCH_ERROR;
 
 cleanup:
@@ -3660,7 +3651,7 @@ match_io_element (io_kind k, gfc_code **cpp)
     {
       m = gfc_match_expr (&expr);
       if (m == MATCH_NO)
-	gfc_error ("Expected expression in %s statement at %C",
+	gfc_error ("%2$C处需要 %1$s 语句",
 		   io_kind_name (k));
 
       if (m == MATCH_YES && expr->ts.type == BT_BOZ)
@@ -3726,7 +3717,7 @@ match_io_list (io_kind k, gfc_code **head_p)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in %s statement at %C", io_kind_name (k));
+  gfc_error ("%s 语句在%C处语法错误", io_kind_name (k));
 
 cleanup:
   gfc_free_statements (head);
@@ -4184,8 +4175,7 @@ match_io (io_kind k)
 	      gfc_find_symbol (name, NULL, 1, &sym);
 	      if (sym && sym->attr.flavor == FL_NAMELIST)
 		{
-		  if (!gfc_notify_std (GFC_STD_GNU, "PRINT namelist at "
-				       "%C is an extension"))
+		  if (!gfc_notify_std (GFC_STD_GNU,"%C处的 PRINT 名字列表是一个扩展"))
 		    {
 		      m = MATCH_ERROR;
 		      goto cleanup;
@@ -4379,7 +4369,7 @@ get_io_list:
     {
       if (comma_flag && gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expected comma in I/O list at %C");
+	  gfc_error ("%C处 I/O 列表中需要逗号");
 	  m = MATCH_ERROR;
 	  goto cleanup;
 	}
@@ -4446,7 +4436,7 @@ gfc_match_print (void)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("PRINT statement at %C not allowed within PURE procedure");
+      gfc_error ("PRINT 语句不允许出现在%C处的 PURE 过程中");
       return MATCH_ERROR;
     }
 
@@ -4620,7 +4610,7 @@ gfc_match_inquire (void)
       if (gfc_pure (NULL))
 	{
 	  gfc_free_statements (code);
-	  gfc_error ("INQUIRE statement not allowed in PURE procedure at %C");
+	  gfc_error ("INQUIRE 语句不允许出现在%C处的 PURE 过程中");
 	  return MATCH_ERROR;
 	}
 
@@ -4648,7 +4638,7 @@ gfc_match_inquire (void)
 
       if (inquire->iolength != NULL)
 	{
-	  gfc_error ("IOLENGTH tag invalid in INQUIRE statement at %C");
+	  gfc_error ("%C处的 INQUIRE 语句中 IOLENGTH 标记无效");
 	  goto cleanup;
 	}
     }
@@ -4658,15 +4648,13 @@ gfc_match_inquire (void)
 
   if (inquire->unit != NULL && inquire->file != NULL)
     {
-      gfc_error ("INQUIRE statement at %L cannot contain both FILE and "
-		 "UNIT specifiers", &loc);
+      gfc_error ("%L处的 INQUIRE 语句不能包含 FILE 和 UNIT 限定符", &loc);
       goto cleanup;
     }
 
   if (inquire->unit == NULL && inquire->file == NULL)
     {
-      gfc_error ("INQUIRE statement at %L requires either FILE or "
-		 "UNIT specifier", &loc);
+      gfc_error ("%L处的 INQUIRE 语句需要 FILE 或 UNIT 限定符", &loc);
       goto cleanup;
     }
 
@@ -4682,7 +4670,7 @@ gfc_match_inquire (void)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("INQUIRE statement not allowed in PURE procedure at %C");
+      gfc_error ("INQUIRE 语句不允许出现在%C处的 PURE 过程中");
       goto cleanup;
     }
 
@@ -4690,8 +4678,7 @@ gfc_match_inquire (void)
 
   if (inquire->id != NULL && inquire->pending == NULL)
     {
-      gfc_error ("INQUIRE statement at %L requires a PENDING= specifier with "
-		 "the ID= specifier", &loc);
+      gfc_error ("%L处的 INQUIRE 语句需要带有 ID= 指定的 PENDING=", &loc);
       goto cleanup;
     }
 
@@ -4872,7 +4859,7 @@ gfc_match_wait (void)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("WAIT statement not allowed in PURE procedure at %C");
+      gfc_error ("%C处的 PURE 过程中不允许 WAIT 语句");
       goto cleanup;
     }
 

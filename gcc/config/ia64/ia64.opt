@@ -25,19 +25,19 @@ enum processor_type ia64_tune = PROCESSOR_ITANIUM2
 
 mbig-endian
 Target RejectNegative Mask(BIG_ENDIAN)
-Generate big endian code.
+生成大端在前的代码。
 
 mlittle-endian
 Target RejectNegative InverseMask(BIG_ENDIAN)
-Generate little endian code.
+生成小端在前的代码。
 
 mgnu-as
 Target Mask(GNU_AS)
-Generate code for GNU as.
+为 GNU as 生成代码。
 
 mgnu-ld
 Target Mask(GNU_LD)
-Generate code for GNU ld.
+为 GNU ld 生成代码。
 
 mvolatile-asm-stop
 Target Mask(VOL_ASM_STOP)
@@ -87,19 +87,19 @@ Generate inline integer division, optimize for throughput.
 
 mno-inline-int-divide
 Target RejectNegative Var(TARGET_INLINE_INT_DIV, 0)
-Do not inline integer division.
+不内联整数除法。
 
 minline-sqrt-min-latency
 Target RejectNegative Var(TARGET_INLINE_SQRT, 1)
-Generate inline square root, optimize for latency.
+生成内联的平方根，为最小延迟优化。
 
 minline-sqrt-max-throughput
 Target RejectNegative Var(TARGET_INLINE_SQRT, 2)
-Generate inline square root, optimize for throughput.
+生成内联的平方根，为最大吞吐量优化。
 
 mno-inline-sqrt
 Target RejectNegative Var(TARGET_INLINE_SQRT, 0)
-Do not inline square root.
+不内联平方根函数。
 
 mdwarf2-asm
 Target Mask(DWARF2_ASM)
@@ -123,7 +123,7 @@ Schedule code for given CPU.
 
 Enum
 Name(ia64_tune) Type(enum processor_type)
-Known Itanium CPUs (for use with the -mtune= option):
+已知 Itanium 处理器 (用于 -mtune= 选项)：
 
 EnumValue
 Enum(ia64_tune) String(itanium2) Value(PROCESSOR_ITANIUM2)

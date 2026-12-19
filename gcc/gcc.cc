@@ -856,13 +856,13 @@ proper position among the other output files.  */
 #if HAVE_LD_COMPRESS_DEBUG == 0
 /* No linker support.  */
 #define LINK_COMPRESS_DEBUG_SPEC \
-	" %{gz*:%e-gz is not supported in this configuration} "
+	" %{gz*:%e-gz 在此配置下不受支持} "
 #elif HAVE_LD_COMPRESS_DEBUG == 1
 /* ELF gABI style.  */
 #define LINK_COMPRESS_DEBUG_SPEC \
 	" %{gz|gz=zlib:"  LD_COMPRESS_DEBUG_OPTION "=zlib}" \
 	" %{gz=none:"	  LD_COMPRESS_DEBUG_OPTION "=none}" \
-	" %{gz=zstd:%e-gz=zstd is not supported in this configuration} " \
+	" %{gz=zstd:%e-gz=zstd 在此配置下不受支持} " \
 	" %{gz=zlib-gnu:}" /* Ignore silently zlib-gnu option value.  */
 #elif HAVE_LD_COMPRESS_DEBUG == 2
 /* ELF gABI style and ZSTD.  */
@@ -913,7 +913,7 @@ proper position among the other output files.  */
 #if HAVE_LD_COMPRESS_DEBUG == 0
 /* Reject if the linker cannot write compressed debug sections.  */
 #define ASM_COMPRESS_DEBUG_SPEC \
-	" %{gz*:%e-gz is not supported in this configuration} "
+	" %{gz*:%e-gz 在此配置下不受支持} "
 #else /* HAVE_LD_COMPRESS_DEBUG >= 1 */
 #if HAVE_AS_COMPRESS_DEBUG == 0
 /* No assembler support.  Ignore silently.  */
@@ -1096,7 +1096,7 @@ proper position among the other output files.  */
 #else
 /* The linker used doesn't support -plugin, reject -fuse-linker-plugin.  */
 #define LINK_PLUGIN_SPEC "%{fuse-linker-plugin:\
-    %e-fuse-linker-plugin is not supported in this configuration}"
+    %e-fuse-linker-plugin 在此配置下不受支持}"
 #endif
 
 /* Linker command line options for -fsanitize= early on the command line.  */
@@ -1112,11 +1112,11 @@ proper position among the other output files.  */
 #ifndef SANITIZER_SPEC
 #define SANITIZER_SPEC "\
 %{!nostdlib:%{!r:%{!nodefaultlibs:%{%:sanitize(address):" LIBASAN_SPEC "\
-    %{static:%ecannot specify -static with -fsanitize=address}}\
+    %{static:%e不能同时指定 -static 和 -fsanitize=address}}\
     %{%:sanitize(hwaddress):" LIBHWASAN_SPEC "\
-	%{static:%ecannot specify -static with -fsanitize=hwaddress}}\
+	%{static:%e不能同时指定 -static 和 -fsanitize=hwaddress}}\
     %{%:sanitize(thread):" LIBTSAN_SPEC "\
-    %{static:%ecannot specify -static with -fsanitize=thread}}\
+    %{static:%e不能同时指定 -static 及 -fsanitize=thread}}\
     %{%:sanitize(undefined):" LIBUBSAN_SPEC "}\
     %{%:sanitize(leak):" LIBLSAN_SPEC "}}}}"
 #endif
@@ -1138,9 +1138,9 @@ proper position among the other output files.  */
 #define VTABLE_VERIFICATION_SPEC "\
 %{fvtable-verify=none:} \
 %{fvtable-verify=std: \
-  %e-fvtable-verify=std is not supported in this configuration} \
+  %e-fvtable-verify=std 在此配置下不受支持} \
 %{fvtable-verify=preinit: \
-  %e-fvtable-verify=preinit is not supported in this configuration}"
+  %e-fvtable-verify=preinit 在此配置下不受支持}"
 #endif
 #endif
 
@@ -1283,7 +1283,7 @@ static const char *cpp_debug_options = DUMPS_OPTIONS ("");
 
 /* NB: This is shared amongst all front-ends, except for Ada.  */
 static const char *cc1_options =
-"%{pg:%{fomit-frame-pointer:%e-pg and -fomit-frame-pointer are incompatible}}\
+"%{pg:%{fomit-frame-pointer:%e-pg 和 -fomit-frame-pointer 互不兼容}}\
  %{!iplugindir*:%{fplugin*:%:find-plugindir()}}\
  %1 %{!Q:-quiet} %(cpp_debug_options) %{m*} %{aux-info*}\
  %{g*} %{O*} %{W*&pedantic*} %{w} %{std*&ansi&trigraphs}\
@@ -1458,7 +1458,7 @@ static const struct compiler default_compilers[] =
      "%{E|M|MM:%(trad_capable_cpp) %(cpp_options) %(cpp_debug_options)}\
       %{!E:%{!M:%{!MM:\
           %{traditional:\
-%eGNU C no longer supports -traditional without -E}\
+%eGNU C 不再支持不带 -E 的 -traditional}\
       %{save-temps*|traditional-cpp|no-integrated-cpp:%(trad_capable_cpp) \
 	  %(cpp_options) -o %{save-temps*:%b.i} %{!save-temps*:%g.i} \n\
 	    cc1 -fpreprocessed %{save-temps*:%b.i} %{!save-temps*:%g.i} \
@@ -1467,7 +1467,7 @@ static const struct compiler default_compilers[] =
 	  cc1 %(cpp_unique_options) %(cc1_options)}}}\
       %{!fsyntax-only:%(invoke_as)}}}}", 0, 0, 1},
   {"-",
-   "%{!E:%e-E or -x required when input is from standard input}\
+   "%{!E:%e当输入来自标准输入设备时，需要 -E 或 -x}\
     %(trad_capable_cpp) %(cpp_options) %(cpp_debug_options)", 0, 0, 0},
   {".h", "@c-header", 0, 0, 0},
   {"@c-header",
@@ -1864,7 +1864,7 @@ init_spec (void)
     return;			/* Already initialized.  */
 
   if (verbose_flag)
-    fnotice (stderr, "Using built-in specs.\n");
+    fnotice (stderr, "使用内建 specs。\n");
 
 #ifdef EXTRA_SPECS
   extra_specs = XCNEWVEC (struct spec_list, ARRAY_SIZE (extra_specs_1));
@@ -2109,7 +2109,7 @@ set_spec (const char *name, const char *spec, bool user_p)
 
 #ifdef DEBUG_SPECS
   if (verbose_flag)
-    fnotice (stderr, "Setting spec %s to '%s'\n\n", name, *(sl->ptr_spec));
+    fnotice (stderr, "将 spec %s 设为‘%s’\n\n", name, *(sl->ptr_spec));
 #endif
 
   /* Free the old spec.  */
@@ -2281,20 +2281,20 @@ close_at_file (void)
   at_file_argbuf.truncate (0);
 
   if (f == NULL)
-    fatal_error (input_location, "could not open temporary response file %s",
+    fatal_error (input_location, "无法打开临时响应文件 %s",
 		 temp_file);
 
   status = writeargv (argv, f);
 
   if (status)
     fatal_error (input_location,
-		 "could not write to temporary response file %s",
+		 "无法写入临时响应文件 %s",
 		 temp_file);
 
   status = fclose (f);
 
   if (status == EOF)
-    fatal_error (input_location, "could not close temporary response file %s",
+    fatal_error (input_location, "无法关闭临时响应文件 %s",
 		 temp_file);
 
   store_arg (at_argument, 0, 0);
@@ -2318,7 +2318,7 @@ load_specs (const char *filename)
   char *specs_p;
 
   if (verbose_flag)
-    fnotice (stderr, "Reading specs from %s\n", filename);
+    fnotice (stderr, "从 %s 读取 specs\n", filename);
 
   /* Open and stat the file.  */
   desc = open (filename, O_RDONLY, 0);
@@ -2448,7 +2448,7 @@ read_specs (const char *filename, bool main_p, bool user_p)
 	      if (new_filename)
 		read_specs (new_filename, false, user_p);
 	      else if (verbose_flag)
-		fnotice (stderr, "could not find specs file %s\n", p1);
+		fnotice (stderr, "找不到 specs 文件 %s\n", p1);
 	      continue;
 	    }
 	  else if (startswith (p1, "%rename")
@@ -2505,7 +2505,7 @@ read_specs (const char *filename, bool main_p, bool user_p)
 
 	      if (!sl)
 		fatal_error (input_location,
-			     "specs %s spec was not found to be renamed", p1);
+			     "specs 找不到 %s spec 或已被重命名", p1);
 
 	      if (strcmp (p1, p2) == 0)
 		continue;
@@ -2519,9 +2519,9 @@ read_specs (const char *filename, bool main_p, bool user_p)
 
 	      if (verbose_flag)
 		{
-		  fnotice (stderr, "rename spec %s to %s\n", p1, p2);
+		  fnotice (stderr, "将 spec %s 重命名为 %s\n", p1, p2);
 #ifdef DEBUG_SPECS
-		  fnotice (stderr, "spec is '%s'\n\n", *(sl->ptr_spec));
+		  fnotice (stderr, "spec 是‘%s’\n\n", *(sl->ptr_spec));
 #endif
 		}
 
@@ -2616,7 +2616,7 @@ read_specs (const char *filename, bool main_p, bool user_p)
     }
 
   if (link_command_spec == 0)
-    fatal_error (input_location, "spec file has no spec for linking");
+    fatal_error (input_location, "spec 文件没有对链接的设定");
 
   XDELETEVEC (buffer);
 }
@@ -3180,7 +3180,7 @@ add_sysrooted_prefix (struct path_prefix *pprefix, const char *prefix,
 		      int require_machine_suffix, int os_multilib)
 {
   if (!IS_ABSOLUTE_PATH (prefix))
-    fatal_error (input_location, "system path %qs is not absolute", prefix);
+    fatal_error (input_location, "系统路径 %qs 不是绝对路径", prefix);
 
   if (target_system_root)
     {
@@ -3217,7 +3217,7 @@ add_sysrooted_hdrs_prefix (struct path_prefix *pprefix, const char *prefix,
 			   int require_machine_suffix, int os_multilib)
 {
   if (!IS_ABSOLUTE_PATH (prefix))
-    fatal_error (input_location, "system path %qs is not absolute", prefix);
+    fatal_error (input_location, "系统路径 %qs 不是绝对路径", prefix);
 
   if (target_system_root)
     {
@@ -3382,7 +3382,7 @@ execute (void)
 	  return 0;
         }
 #ifdef DEBUG
-      fnotice (stderr, "\nGo ahead? (y or n) ");
+      fnotice (stderr,"\n继续？(y 或 n) ");
       fflush (stderr);
       i = getchar ();
       if (i != '\n')
@@ -3734,76 +3734,58 @@ convert_filename (const char *name, int do_exe ATTRIBUTE_UNUSED,
 static void
 display_help (void)
 {
-  printf (_("Usage: %s [options] file...\n"), progname);
-  fputs (_("Options:\n"), stdout);
+  printf (_("用法：%s [选项] 文件...\n"), progname);
+  fputs (_("选项：\n"), stdout);
 
-  fputs (_("  -pass-exit-codes         Exit with highest error code from a phase.\n"), stdout);
-  fputs (_("  --help                   Display this information.\n"), stdout);
+  fputs (_("  -pass-exit-codes         在某一阶段退出时返回其中最高的错误码。\n"), stdout);
+  fputs (_("  --help                   显示此帮助说明。\n"), stdout);
   fputs (_("  --target-help            Display target specific command line options "
 	   "(including assembler and linker options).\n"), stdout);
   fputs (_("  --help={common|optimizers|params|target|warnings|[^]{joined|separate|undocumented}}[,...].\n"), stdout);
-  fputs (_("                           Display specific types of command line options.\n"), stdout);
+  fputs (_("                           显示特定类型的命令行选项。\n"), stdout);
   if (! verbose_flag)
-    fputs (_("  (Use '-v --help' to display command line options of sub-processes).\n"), stdout);
-  fputs (_("  --version                Display compiler version information.\n"), stdout);
-  fputs (_("  -dumpspecs               Display all of the built in spec strings.\n"), stdout);
-  fputs (_("  -dumpversion             Display the version of the compiler.\n"), stdout);
-  fputs (_("  -dumpmachine             Display the compiler's target processor.\n"), stdout);
+    fputs (_(" （使用‘-v --help’显示子进程的命令行参数）。\n"), stdout);
+  fputs (_("  --version                显示编译器版本信息。\n"), stdout);
+  fputs (_("  -dumpspecs               显示所有内建 spec 字符串。\n"), stdout);
+  fputs (_("  -dumpversion             显示编译器的版本号。\n"), stdout);
+  fputs (_("  -dumpmachine             显示编译器的目标处理器。\n"), stdout);
   fputs (_("  -foffload=<targets>      Specify offloading targets.\n"), stdout);
-  fputs (_("  -print-search-dirs       Display the directories in the compiler's search path.\n"), stdout);
-  fputs (_("  -print-libgcc-file-name  Display the name of the compiler's companion library.\n"), stdout);
-  fputs (_("  -print-file-name=<lib>   Display the full path to library <lib>.\n"), stdout);
-  fputs (_("  -print-prog-name=<prog>  Display the full path to compiler component <prog>.\n"), stdout);
-  fputs (_("\
-  -print-multiarch         Display the target's normalized GNU triplet, used as\n\
-                           a component in the library path.\n"), stdout);
-  fputs (_("  -print-multi-directory   Display the root directory for versions of libgcc.\n"), stdout);
-  fputs (_("\
-  -print-multi-lib         Display the mapping between command line options and\n\
-                           multiple library search directories.\n"), stdout);
-  fputs (_("  -print-multi-os-directory Display the relative path to OS libraries.\n"), stdout);
-  fputs (_("  -print-sysroot           Display the target libraries directory.\n"), stdout);
-  fputs (_("  -print-sysroot-headers-suffix Display the sysroot suffix used to find headers.\n"), stdout);
-  fputs (_("  -Wa,<options>            Pass comma-separated <options> on to the assembler.\n"), stdout);
-  fputs (_("  -Wp,<options>            Pass comma-separated <options> on to the preprocessor.\n"), stdout);
-  fputs (_("  -Wl,<options>            Pass comma-separated <options> on to the linker.\n"), stdout);
-  fputs (_("  -Xassembler <arg>        Pass <arg> on to the assembler.\n"), stdout);
-  fputs (_("  -Xpreprocessor <arg>     Pass <arg> on to the preprocessor.\n"), stdout);
-  fputs (_("  -Xlinker <arg>           Pass <arg> on to the linker.\n"), stdout);
-  fputs (_("  -save-temps              Do not delete intermediate files.\n"), stdout);
-  fputs (_("  -save-temps=<arg>        Do not delete intermediate files.\n"), stdout);
-  fputs (_("\
-  -no-canonical-prefixes   Do not canonicalize paths when building relative\n\
-                           prefixes to other gcc components.\n"), stdout);
-  fputs (_("  -pipe                    Use pipes rather than intermediate files.\n"), stdout);
-  fputs (_("  -time                    Time the execution of each subprocess.\n"), stdout);
-  fputs (_("  -specs=<file>            Override built-in specs with the contents of <file>.\n"), stdout);
-  fputs (_("  -std=<standard>          Assume that the input sources are for <standard>.\n"), stdout);
-  fputs (_("\
-  --sysroot=<directory>    Use <directory> as the root directory for headers\n\
-                           and libraries.\n"), stdout);
-  fputs (_("  -B <directory>           Add <directory> to the compiler's search paths.\n"), stdout);
-  fputs (_("  -v                       Display the programs invoked by the compiler.\n"), stdout);
-  fputs (_("  -###                     Like -v but options quoted and commands not executed.\n"), stdout);
-  fputs (_("  -E                       Preprocess only; do not compile, assemble or link.\n"), stdout);
-  fputs (_("  -S                       Compile only; do not assemble or link.\n"), stdout);
-  fputs (_("  -c                       Compile and assemble, but do not link.\n"), stdout);
-  fputs (_("  -o <file>                Place the output into <file>.\n"), stdout);
-  fputs (_("  -pie                     Create a dynamically linked position independent\n\
-                           executable.\n"), stdout);
-  fputs (_("  -shared                  Create a shared library.\n"), stdout);
-  fputs (_("\
-  -x <language>            Specify the language of the following input files.\n\
-                           Permissible languages include: c c++ assembler none\n\
-                           'none' means revert to the default behavior of\n\
-                           guessing the language based on the file's extension.\n\
-"), stdout);
+  fputs (_("  -print-search-dirs       显示编译器的搜索路径。\n"), stdout);
+  fputs (_("  -print-libgcc-file-name  显示编译器伴随库的名称。\n"), stdout);
+  fputs (_("  -print-file-name=<库>    显示 <库> 的完整路径。\n"), stdout);
+  fputs (_("  -print-prog-name=<程序>  显示编译器组件 <程序> 的完整路径。\n"), stdout);
+  fputs (_("  -print-multiarch         显示目标的标准 GNU 三元组（被用于库路径的一部分）。\n"), stdout);
+  fputs (_("  -print-multi-directory   显示不同版本 libgcc 的根目录。\n"), stdout);
+  fputs (_("  -print-multi-lib         显示命令行选项和多个版本库搜索路径间的映射。\n"), stdout);
+  fputs (_("  -print-multi-os-directory 显示操作系统库的相对路径。\n"), stdout);
+  fputs (_("  -print-sysroot           显示目标库目录。\n"), stdout);
+  fputs (_("  -print-sysroot-headers-suffix 显示用于寻找头文件的 sysroot 后缀。\n"), stdout);
+  fputs (_("  -Wa,<选项>               将逗号分隔的 <选项> 传递给汇编器。\n"), stdout);
+  fputs (_("  -Wp,<选项>               将逗号分隔的 <选项> 传递给预处理器。\n"), stdout);
+  fputs (_("  -Wl,<选项>               将逗号分隔的 <选项> 传递给链接器。\n"), stdout);
+  fputs (_("  -Xassembler <参数>       将 <参数> 传递给汇编器。\n"), stdout);
+  fputs (_("  -Xpreprocessor <参数>    将 <参数> 传递给预处理器。\n"), stdout);
+  fputs (_("  -Xlinker <参数>          将 <参数> 传递给链接器。\n"), stdout);
+  fputs (_("  -save-temps              不删除中间文件。\n"), stdout);
+  fputs (_("  -save-temps=<参数>       不删除中间文件。\n"), stdout);
+  fputs (_("  -no-canonical-prefixes   生成其他 gcc 组件的相对路径时不生成规范化的\n                           前缀。\n"), stdout);
+  fputs (_("  -pipe                    使用管道代替临时文件。\n"), stdout);
+  fputs (_("  -time                    为每个子进程计时。\n"), stdout);
+  fputs (_("  -specs=<文件>            用 <文件> 的内容覆盖内建的 specs 文件。\n"), stdout);
+  fputs (_("  -std=<标准>              假定输入源文件遵循给定的标准。\n"), stdout);
+  fputs (_("  --sysroot=<目录>         将 <目录> 作为头文件和库文件的根目录。\n"), stdout);
+  fputs (_("  -B <目录>                将 <目录> 添加到编译器的搜索路径中。\n"), stdout);
+  fputs (_("  -v                       显示编译器调用的程序。\n"), stdout);
+  fputs (_("  -###                     与 -v 类似，但选项被引号括住，并且不执行命令。\n"), stdout);
+  fputs (_("  -E                       仅作预处理，不进行编译、汇编或链接。\n"), stdout);
+  fputs (_("  -S                       编译到汇编语言，不进行汇编和链接，\n"), stdout);
+  fputs (_("  -c                       编译、汇编到目标代码，不进行链接。\n"), stdout);
+  fputs (_("  -o <文件>                输出到 <文件>。\n"), stdout);
+  fputs (_("  -pie                     生成动态链接的位置无关可执行文件。\n"), stdout);
+  fputs (_("  -shared                  生成一个共享库。\n"), stdout);
+  fputs (_("  -x <语言>                指定其后输入文件的语言。\n                           允许的语言包括：c、c++、assembler、none\n                           ‘none’意味着恢复默认行为，即根据文件的扩展名猜测\n                           源文件的语言。\n"), stdout);
 
-  printf (_("\
-\nOptions starting with -g, -f, -m, -O, -W, or --param are automatically\n\
- passed on to the various sub-processes invoked by %s.  In order to pass\n\
- other options on to these processes the -W<letter> options must be used.\n\
-"), progname);
+  printf (_("\n以 -g、-f、-m、-O、-W 或 --param 开头的选项将由 %s 自动传递给其调用的\n 不同子进程。若要向这些进程传递其他选项，必须使用 -W<字母> 选项。\n"), progname);
 
   /* The rest of the options are displayed by invocations of the various
      sub-processes.  */
@@ -6945,7 +6927,7 @@ do_spec_1 (const char *spec, int inswitch, const char *soft_matched_part)
 		  {
 		    name = *(sl->ptr_spec);
 #ifdef DEBUG_SPECS
-		    fnotice (stderr, "Processing spec (%s), which is '%s'\n",
+		    fnotice (stderr,"处理 spec (%s)，即‘%s’\n",
 			     sl->name, name);
 #endif
 		    break;
@@ -7128,10 +7110,10 @@ handle_spec_function (const char *p, bool *retval_nonnull,
         break;
       /* Only allow [A-Za-z0-9], -, and _ in function names.  */
       if (!ISALNUM (*endp) && !(*endp == '-' || *endp == '_'))
-	fatal_error (input_location, "malformed spec function name");
+	fatal_error (input_location, "spec 函数名格式错误");
     }
   if (*endp != '(')		/* ) */
-    fatal_error (input_location, "no arguments for spec function");
+    fatal_error (input_location, "spec 函数没有参数");
   func = save_string (p, endp - p);
   p = ++endp;
 
@@ -7150,7 +7132,7 @@ handle_spec_function (const char *p, bool *retval_nonnull,
     }
   /* ( */
   if (*endp != ')')
-    fatal_error (input_location, "malformed spec function arguments");
+    fatal_error (input_location, "spec 函数参数格式错误");
   args = save_string (p, endp - p);
   p = ++endp;
 
@@ -7706,8 +7688,8 @@ print_configuration (FILE *file)
   int n;
   const char *thrmod;
 
-  fnotice (file, "Target: %s\n", spec_machine);
-  fnotice (file, "Configured with: %s\n", configuration_arguments);
+  fnotice (file, "目标：%s\n", spec_machine);
+  fnotice (file, "配置为：%s\n", configuration_arguments);
 
 #ifdef THREAD_MODEL_SPEC
   /* We could have defined THREAD_MODEL_SPEC to "%*" by default,
@@ -7721,8 +7703,8 @@ print_configuration (FILE *file)
   thrmod = thread_model;
 #endif
 
-  fnotice (file, "Thread model: %s\n", thrmod);
-  fnotice (file, "Supported LTO compression algorithms: zlib");
+  fnotice (file, "线程模型：%s\n", thrmod);
+  fnotice (file, "支持的 LTO 压缩算法：zlib");
 #ifdef HAVE_ZSTD_H
   fnotice (file, " zstd");
 #endif
@@ -7737,10 +7719,10 @@ print_configuration (FILE *file)
 
   if (! strncmp (version_string, compiler_version, n)
       && compiler_version[n] == 0)
-    fnotice (file, "gcc version %s %s\n", version_string,
+    fnotice (file, "gcc 版本 %s %s\n", version_string,
 	     pkgversion_string);
   else
-    fnotice (file, "gcc driver version %s %sexecuting gcc version %s\n",
+    fnotice (file, "版本为 %s %s的 gcc 驱动程序，执行版本为 %s 的 gcc\n",
 	     version_string, pkgversion_string, compiler_version);
 
 }
@@ -7816,8 +7798,7 @@ check_repro (char **temp_stdout_files, char **temp_stderr_files)
      if (!files_equal_p (temp_stdout_files[i], temp_stdout_files[i + 1])
 	 || !files_equal_p (temp_stderr_files[i], temp_stderr_files[i + 1]))
        {
-	 fnotice (stderr, "The bug is not reproducible, so it is"
-		  " likely a hardware or OS problem.\n");
+	 fnotice (stderr, "此 bug 不可重现，可能是硬件或操作系统问题。\n\n");
 	 break;
        }
     }
@@ -7950,8 +7931,7 @@ do_report_bug (const char **new_argv, const int nargs,
 
   if (status == ATTEMPT_STATUS_SUCCESS)
     {
-      fnotice (stderr, "Preprocessed source stored into %s file,"
-	       " please attach this to your bugreport.\n", *out_file);
+      fnotice (stderr, "预处理后的源码储存于文件 %s，请将其附在错误报告内。\n\n", *out_file);
       /* Make sure it is not deleted.  */
       free (*out_file);
       *out_file = NULL;
@@ -8030,8 +8010,7 @@ try_generate_repro (const char **argv)
 
       if (status != ATTEMPT_STATUS_ICE)
 	{
-	  fnotice (stderr, "The bug is not reproducible, so it is"
-		   " likely a hardware or OS problem.\n");
+	  fnotice (stderr, "此 bug 不可重现，可能是硬件或操作系统问题。\n\n");
 	  goto out;
 	}
     }
@@ -8163,7 +8142,7 @@ compare_files (char *cmpfile[])
 
 	if (stat (cmpfile[i], &st) < 0 || !S_ISREG (st.st_mode))
 	  {
-	    error ("%s: could not determine length of compare-debug file %s",
+	    error ("%s：无法确定比较调试文件 %s 的长度",
 		   gcc_input_filename, cmpfile[i]);
 	    ret = 1;
 	    break;
@@ -8184,7 +8163,7 @@ compare_files (char *cmpfile[])
 	  int fd = open (cmpfile[i], O_RDONLY);
 	  if (fd < 0)
 	    {
-	      error ("%s: could not open compare-debug file %s",
+	      error ("%s：无法打开比较调试文件 %s",
 		     gcc_input_filename, cmpfile[i]);
 	      ret = 1;
 	      break;
@@ -8225,7 +8204,7 @@ compare_files (char *cmpfile[])
       temp[i] = fopen (cmpfile[i], "r");
       if (!temp[i])
 	{
-	  error ("%s: could not open compare-debug file %s",
+	  error ("%s：无法打开比较调试文件 %s",
 		 gcc_input_filename, cmpfile[i]);
 	  ret = 1;
 	  break;
@@ -8375,7 +8354,7 @@ driver::global_initializations ()
 #endif
 
   if (atexit (delete_temp_files) != 0)
-    fatal_error (input_location, "atexit failed");
+    fatal_error (input_location, "atexit 失败");
 
   if (signal (SIGINT, SIG_IGN) != SIG_IGN)
     signal (SIGINT, fatal_signal);
@@ -8794,12 +8773,12 @@ driver::maybe_print_and_exit () const
 {
   if (print_search_dirs)
     {
-      printf (_("install: %s%s\n"),
+      printf (_("安装：%s%s\n"),
 	      gcc_exec_prefix ? gcc_exec_prefix : standard_exec_prefix,
 	      gcc_exec_prefix ? "" : machine_suffix);
-      printf (_("programs: %s\n"),
+      printf (_("程序：%s\n"),
 	      build_search_list (&exec_prefixes, "", false, false));
-      printf (_("libraries: %s\n"),
+      printf (_("库：%s\n"),
 	      build_search_list (&startfile_prefixes, "", false, true));
       return (0);
     }
@@ -8907,7 +8886,7 @@ driver::maybe_print_and_exit () const
 	/* The error status indicates that only one set of fixed
 	   headers should be built.  */
 	fatal_error (input_location,
-		     "not configured with sysroot headers suffix");
+		     "没有配置 sysroot 头文件后缀");
     }
 
   if (print_help_list)
@@ -8936,8 +8915,7 @@ driver::maybe_print_and_exit () const
 	      version_string);
       printf ("Copyright %s 2025 Free Software Foundation, Inc.\n",
 	      _("(C)"));
-      fputs (_("This is free software; see the source for copying conditions.  There is NO\n\
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"),
+      fputs (_("本程序是自由软件；请参看源代码的版权声明。本软件没有任何担保；\n包括没有适销性和某一专用目的下的适用性担保。\n"),
 	     stdout);
       if (! verbose_flag)
 	return 0;
@@ -8968,7 +8946,7 @@ driver::prepare_infiles ()
   int lang_n_infiles = 0;
 
   if (n_infiles == added_libraries)
-    fatal_error (input_location, "no input files");
+    fatal_error (input_location, "没有输入文件");
 
   if (seen_error ())
     /* Early exit needed from main.  */
@@ -9061,7 +9039,7 @@ driver::do_spec_on_infiles () const
 
 	  if (input_file_compiler->spec[0] == '#')
 	    {
-	      error ("%s: %s compiler not installed on this system",
+	      error ("%s：此系统未安装 %s 编译器",
 		     gcc_input_filename, &input_file_compiler->spec[1]);
 	      this_file_error = 1;
 	    }
@@ -9279,9 +9257,8 @@ driver::maybe_run_linker (const char *argv0) const
 
       if (print_subprocess_help == 1)
 	{
-	  printf (_("\nLinker options\n==============\n\n"));
-	  printf (_("Use \"-Wl,OPTION\" to pass \"OPTION\""
-		    " to the linker.\n\n"));
+	  printf (_("\n链接器选项\n=========\n\n"));
+	  printf (_("使用“-Wl,选项”将“选项”传递给链接器。\n\n\n\n"));
 	  fflush (stdout);
 	}
       int value = do_spec (link_command_spec);
@@ -9298,7 +9275,7 @@ driver::maybe_run_linker (const char *argv0) const
       if (explicit_link_files[i]
 	  && !(infiles[i].language && infiles[i].language[0] == '*'))
 	{
-	  warning (0, "%s: linker input file unused because linking not done",
+	  warning (0,"%s：未使用链接器输入文件，因为链接尚未完成",
 		   outfiles[i]);
 	  if (access (outfiles[i], F_OK) < 0)
 	    /* This is can be an indication the user specifed an errorneous
@@ -9326,7 +9303,7 @@ driver::final_actions () const
 
   if (print_help_list)
     {
-      printf (("\nFor bug reporting instructions, please see:\n"));
+      printf (("\n报告程序缺陷的步骤请参见：\n"));
       printf ("%s\n", bug_report_url);
     }
 }
@@ -9382,7 +9359,7 @@ lookup_compiler (const char *name, size_t length, const char *language)
 	    return cp;
 	  }
 
-      error ("language %s not recognized", language);
+      error ("语言 %s 未能被识别", language);
       return 0;
     }
 
@@ -10355,8 +10332,7 @@ getenv_spec_function (int argc, const char **argv)
     }
 
   if (!value)
-    fatal_error (input_location,
-		 "environment variable %qs not defined", varname);
+    fatal_error (input_location,"环境变量%qs未定义", varname);
 
   /* We have to escape every character of the environment variable so
      they are not interpreted as active spec characters.  A
@@ -10524,12 +10500,12 @@ compare_version_strings (const char *v1, const char *v2)
     abort ();
   rresult = regexec (&r, v1, 0, NULL, 0);
   if (rresult == REG_NOMATCH)
-    fatal_error (input_location, "invalid version number %qs", v1);
+    fatal_error (input_location,"无效的版本号%qs", v1);
   else if (rresult != 0)
     abort ();
   rresult = regexec (&r, v2, 0, NULL, 0);
   if (rresult == REG_NOMATCH)
-    fatal_error (input_location, "invalid version number %qs", v2);
+    fatal_error (input_location,"无效的版本号%qs", v2);
   else if (rresult != 0)
     abort ();
 
@@ -10572,13 +10548,13 @@ version_compare_spec_function (int argc, const char **argv)
   bool result;
 
   if (argc < 3)
-    fatal_error (input_location, "too few arguments to %%:version-compare");
+    fatal_error (input_location,"%%：version-compare 的参数太少");
   if (argv[0][0] == '\0')
     abort ();
   if ((argv[0][1] == '<' || argv[0][1] == '>') && argv[0][0] != '!')
     nargs = 2;
   if (argc != nargs + 3)
-    fatal_error (input_location, "too many arguments to %%:version-compare");
+    fatal_error (input_location,"%%：version-compare 的参数太多");
 
   switch_len = strlen (argv[nargs + 1]);
   for (i = 0; i < n_switches; i++)
@@ -10686,8 +10662,8 @@ static const char *
 print_asm_header_spec_function (int arg ATTRIBUTE_UNUSED,
 				const char **argv ATTRIBUTE_UNUSED)
 {
-  printf (_("Assembler options\n=================\n\n"));
-  printf (_("Use \"-Wa,OPTION\" to pass \"OPTION\" to the assembler.\n\n"));
+  printf (_("汇编器选项\n=========\n\n"));
+  printf (_("使用“-Wa,选项”将“选项”传递给汇编器。\n\n"));
   fflush (stdout);
   return NULL;
 }
@@ -10743,8 +10719,7 @@ compare_debug_dump_opt_spec_function (int arg,
   static char random_seed[HOST_BITS_PER_WIDE_INT / 4 + 3];
 
   if (arg != 0)
-    fatal_error (input_location,
-		 "too many arguments to %%:compare-debug-dump-opt");
+    fatal_error (input_location,"%%:compare-debug-dump-opt 的参数太多");
 
   do_spec_2 ("%{fdump-final-insns=*:%*}", NULL);
   do_spec_1 (" ", 0, NULL);
@@ -10811,8 +10786,7 @@ compare_debug_self_opt_spec_function (int arg,
 				      const char **argv ATTRIBUTE_UNUSED)
 {
   if (arg != 0)
-    fatal_error (input_location,
-		 "too many arguments to %%:compare-debug-self-opt");
+    fatal_error (input_location,"%%:compare-debug-self-opt 的参数太多");
 
   if (compare_debug >= 0)
     return NULL;

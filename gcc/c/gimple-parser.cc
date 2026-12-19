@@ -220,7 +220,7 @@ c_parser_gimple_parse_bb_spec_edge_probability (tree val,
 	    }
 
 	  c_parser_consume_token (parser);
-	  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	    return false;
 
 	  if (!c_parser_next_token_is (parser, CPP_NUMBER)
@@ -235,10 +235,10 @@ c_parser_gimple_parse_bb_spec_edge_probability (tree val,
 	  *probability = profile_probability (value, quality);
 
 	  c_parser_consume_token (parser);
-	  if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+	  if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	    return false;
 
-	  if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+	  if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	    return false;
 	}
 
@@ -444,14 +444,14 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 {
   bool return_p = false;
 
-  if (! c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+  if (! c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
     return false;
 
   /* A compund statement starts with optional declarations.  */
   while (c_parser_next_tokens_start_declaration (parser))
     {
       c_parser_gimple_declaration (parser);
-      if (! c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+      if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	return false;
     }
 
@@ -464,7 +464,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 	}
       else if (c_parser_next_token_is (parser, CPP_EOF))
 	{
-	  c_parser_error (parser, "expected declaration or statement");
+	  c_parser_error (parser,"需要声明或语句");
 	  return return_p;
 	}
 
@@ -491,8 +491,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 		    tree label = c_parser_peek_token (parser)->value;
 		    c_parser_consume_token (parser);
 		    c_parser_gimple_goto_stmt (parser, loc, label, seq);
-		    if (! c_parser_require (parser, CPP_SEMICOLON,
-					    "expected %<;%>"))
+		    if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 		      return return_p;
 		  }
 		}
@@ -500,8 +499,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 	    case RID_RETURN:
 	      return_p = true;
 	      c_parser_gimple_return_stmt (parser, seq);
-	      if (! c_parser_require (parser, CPP_SEMICOLON,
-				      "expected %<;%>"))
+	      if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 		return return_p;
 	      if (cfun->curr_properties & PROP_cfg)
 		parser.push_edge (parser.current_bb->index, EXIT_BLOCK, 0,
@@ -532,8 +530,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 			    (c_parser_peek_token (parser)->value), "__BB"))
 	    {
 	      c_parser_consume_token (parser);
-	      if (! c_parser_require (parser, CPP_OPEN_PAREN,
-				      "expected %<(%>"))
+	      if (! c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		return return_p;
 	      if (c_parser_next_token_is_not (parser, CPP_NUMBER))
 		{
@@ -571,8 +568,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 			       "loop_header"))
 		    {
 		      c_parser_consume_token (parser);
-		      if (! c_parser_require (parser, CPP_OPEN_PAREN,
-					      "expected %<(%>"))
+		      if (! c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 			return return_p;
 		      tree loop_num;
 		      if (! c_parser_next_token_is (parser, CPP_NUMBER)
@@ -585,8 +581,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 			}
 		      c_parser_consume_token (parser);
 		      is_loop_header_of = TREE_INT_CST_LOW (loop_num);
-		      if (! c_parser_require (parser, CPP_CLOSE_PAREN,
-					      "expected %<)%>"))
+		      if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 			return return_p;
 		    }
 		  /* Parse profile: quality(value) */
@@ -603,8 +598,7 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 			}
 
 		      c_parser_consume_token (parser);
-		      if (!c_parser_require (parser, CPP_OPEN_PAREN,
-					     "expected %<(%>"))
+		      if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 			return false;
 
 		      if (!c_parser_next_token_is (parser, CPP_NUMBER)
@@ -619,15 +613,12 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 			= profile_count::from_gcov_type (TREE_INT_CST_LOW (q),
 							 quality);
 		      c_parser_consume_token (parser);
-		      if (! c_parser_require (parser, CPP_CLOSE_PAREN,
-					      "expected %<)%>"))
+		      if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 			return return_p;
 		    }
 		}
-	      if (! c_parser_require (parser, CPP_CLOSE_PAREN,
-				      "expected %<)%>")
-		  || ! c_parser_require (parser, CPP_COLON,
-					 "expected %<:%>"))
+	      if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>")
+		  || ! c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 		return return_p;
 
 	      /* Put stmts parsed in the current block.  */
@@ -713,14 +704,14 @@ c_parser_gimple_compound_statement (gimple_parser &parser, gimple_seq *seq)
 	     c_parser_skip_until_found stops at a closing nesting
 	     delimiter without consuming it, but here we need to consume
 	     it to proceed further.  */
-	  c_parser_error (parser, "expected statement");
+	  c_parser_error (parser,"需要语句");
 	  c_parser_consume_token (parser);
 	break;
 
 	default:
 expr_stmt:
 	  c_parser_gimple_statement (parser, seq);
-	  if (! c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+	  if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	    c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
 	}
     }
@@ -795,7 +786,7 @@ c_parser_gimple_statement (gimple_parser &parser, gimple_seq *seq)
     }
 
   /* All following cases are statements with LHS.  */
-  if (! c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+  if (! c_parser_require (parser, CPP_EQ,"需要%<=%>"))
     return;
 
   /* Cast expression.  */
@@ -804,7 +795,7 @@ c_parser_gimple_statement (gimple_parser &parser, gimple_seq *seq)
     {
       c_parser_consume_token (parser);
       struct c_type_name *type_name = c_parser_type_name (parser);
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       if (type_name == NULL)
 	return;
       /* ???  The actual type used in the cast expression is ignored as
@@ -871,7 +862,7 @@ c_parser_gimple_statement (gimple_parser &parser, gimple_seq *seq)
     {
       c_parser_consume_token (parser);
 
-      if (! c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+      if (! c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	return;
 
       if (c_parser_next_token_is (parser, CPP_OPEN_PAREN))
@@ -900,8 +891,7 @@ c_parser_gimple_statement (gimple_parser &parser, gimple_seq *seq)
 	    }
 	}
 
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				 "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 
       /* Build internal function for PHI.  */
       gcall *call_stmt = gimple_build_call_internal_vec (IFN_PHI, vargs);
@@ -940,7 +930,7 @@ c_parser_gimple_statement (gimple_parser &parser, gimple_seq *seq)
 	  c_parser_consume_token (parser);
 	  trueval = c_parser_gimple_postfix_expression (parser);
 	  falseval.set_error ();
-	  if (c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+	  if (c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	    falseval = c_parser_gimple_postfix_expression (parser);
 	  if (trueval.value == error_mark_node
 	      || falseval.value == error_mark_node)
@@ -1166,13 +1156,13 @@ c_parser_gimple_parentized_binary_expression (gimple_parser &parser,
   ret.set_error ();
 
   c_parser_consume_token (parser);
-  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     return ret;
   c_expr op1 = c_parser_gimple_postfix_expression (parser);
-  if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+  if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
     return ret;
   c_expr op2 = c_parser_gimple_postfix_expression (parser);
-  if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+  if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
     return ret;
 
   if (op1.value != error_mark_node && op2.value != error_mark_node)
@@ -1192,16 +1182,16 @@ c_parser_gimple_parentized_ternary_expression (gimple_parser &parser,
   ret.set_error ();
 
   c_parser_consume_token (parser);
-  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     return ret;
   c_expr op1 = c_parser_gimple_postfix_expression (parser);
-  if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+  if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
     return ret;
   c_expr op2 = c_parser_gimple_postfix_expression (parser);
-  if (!c_parser_require (parser, CPP_COMMA, "expected %<)%>"))
+  if (!c_parser_require (parser, CPP_COMMA,"需要%<)%>"))
     return ret;
   c_expr op3 = c_parser_gimple_postfix_expression (parser);
-  if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+  if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
     return ret;
 
   if (op1.value != error_mark_node
@@ -1319,20 +1309,17 @@ c_parser_gimple_unary_expression (gimple_parser &parser)
 			          integer ')'  */
 	      location_t loc = c_parser_peek_token (parser)->location;
 	      c_parser_consume_token (parser);
-	      if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	      if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		{
 		  c_expr op0 = c_parser_gimple_postfix_expression (parser);
-		  c_parser_skip_until_found (parser, CPP_COMMA,
-					     "expected %<,%>");
+		  c_parser_skip_until_found (parser, CPP_COMMA,"需要 %<,%>");
 		  c_expr op1 = c_parser_gimple_postfix_expression (parser);
-		  c_parser_skip_until_found (parser, CPP_COMMA,
-					     "expected %<,%>");
+		  c_parser_skip_until_found (parser, CPP_COMMA,"需要 %<,%>");
 		  c_expr op2 = c_parser_gimple_postfix_expression (parser);
 		  if (TREE_CODE (op2.value) != INTEGER_CST
 		      || !int_fits_type_p (op2.value, bitsizetype))
 		    c_parser_error (parser, "expected constant offset");
-		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					     "expected %<)%>");
+		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		  if (op0.value != error_mark_node
 		      && op1.value != error_mark_node
 		      && TREE_CODE (op2.value) == INTEGER_CST)
@@ -1454,12 +1441,12 @@ c_parser_gimple_call_internal (gimple_parser &parser)
   tree id = c_parser_peek_token (parser)->value;
   internal_fn ifn = lookup_internal_fn (IDENTIFIER_POINTER (id));
   c_parser_consume_token (parser);
-  if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     {
       auto_vec<tree> exprlist;
       if (!c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
 	c_parser_gimple_expr_list (parser, &exprlist);
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       if (ifn == IFN_LAST)
 	error_at (loc, "unknown internal function %qE", id);
       else
@@ -1483,7 +1470,7 @@ c_parser_gimple_typespec (gimple_parser &parser)
 {
   struct c_type_name *type_name = NULL;
   tree alignment = NULL_TREE;
-  if (c_parser_require (parser, CPP_LESS, "expected %<<%>"))
+  if (c_parser_require (parser, CPP_LESS,"需要%<<%>"))
     {
       type_name = c_parser_type_name (parser);
       /* Optional alignment.  */
@@ -1494,7 +1481,7 @@ c_parser_gimple_typespec (gimple_parser &parser)
 	      = c_parser_gimple_postfix_expression (parser).value;
 	}
       c_parser_skip_until_found (parser,
-				 CPP_GREATER, "expected %<>%>");
+				 CPP_GREATER,"需要 %<>%>");
     }
   if (!type_name)
     return NULL_TREE;
@@ -1579,7 +1566,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 	      step.value = NULL_TREE;
 	      index.value = NULL_TREE;
 	      index2.value = NULL_TREE;
-	      if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	      if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		{
 		  tree alias_type = NULL_TREE;
 		  /* Optional alias-type cast.  */
@@ -1588,8 +1575,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 		      c_parser_consume_token (parser);
 		      struct c_type_name *alias_type_name
 			= c_parser_type_name (parser);
-		      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-						 "expected %<)%>");
+		      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		      if (alias_type_name)
 			{
 			  tree tem;
@@ -1604,8 +1590,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 		      if (ptr.value != error_mark_node)
 			error_at (ptr.get_start (),
 				  "invalid type of %<__MEM%> operand");
-		      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-						 "expected %<)%>");
+		      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		      return expr;
 		    }
 		  if (! alias_type)
@@ -1660,8 +1645,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 				  "expected constant step for %<__MEM%> "
 				  "operand");
 		    }
-		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					     "expected %<)%>");
+		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		}
 	      if (! type || c_parser_error (parser))
 		{
@@ -1684,11 +1668,10 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 	      location_t loc = c_parser_peek_token (parser)->location;
 	      c_parser_consume_token (parser);
 	      tree type = c_parser_gimple_typespec (parser);
-	      if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	      if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		{
 		  c_expr op = c_parser_gimple_postfix_expression (parser);
-		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					     "expected %<)%>");
+		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		  if (type && op.value != error_mark_node)
 		    expr.value = build1_loc (loc, VIEW_CONVERT_EXPR,
 					     type, op.value);
@@ -1702,23 +1685,20 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 	      location_t loc = c_parser_peek_token (parser)->location;
 	      c_parser_consume_token (parser);
 	      tree type = c_parser_gimple_typespec (parser);
-	      if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	      if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		{
 		  c_expr op0 = c_parser_gimple_postfix_expression (parser);
-		  c_parser_skip_until_found (parser, CPP_COMMA,
-					     "expected %<,%>");
+		  c_parser_skip_until_found (parser, CPP_COMMA,"需要 %<,%>");
 		  c_expr op1 = c_parser_gimple_postfix_expression (parser);
 		  if (TREE_CODE (op1.value) != INTEGER_CST
 		      || !int_fits_type_p (op1.value, bitsizetype))
 		    c_parser_error (parser, "expected constant size");
-		  c_parser_skip_until_found (parser, CPP_COMMA,
-					     "expected %<,%>");
+		  c_parser_skip_until_found (parser, CPP_COMMA,"需要 %<,%>");
 		  c_expr op2 = c_parser_gimple_postfix_expression (parser);
 		  if (TREE_CODE (op2.value) != INTEGER_CST
 		      || !int_fits_type_p (op2.value, bitsizetype))
 		    c_parser_error (parser, "expected constant offset");
-		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					     "expected %<)%>");
+		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		  if (type
 		      && op0.value != error_mark_node
 		      && TREE_CODE (op1.value) == INTEGER_CST
@@ -1737,14 +1717,13 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 	      /* _Literal '(' type-name ')' ( [ '-' ] constant | constructor ) */
 	      c_parser_consume_token (parser);
 	      tree type = NULL_TREE;
-	      if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	      if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		{
 		  struct c_type_name *type_name = c_parser_type_name (parser);
 		  tree tem;
 		  if (type_name)
 		    type = groktypename (type_name, &tem, NULL);
-		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					     "expected %<)%>");
+		  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 		}
 	      if (! type)
 		{
@@ -1759,8 +1738,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 		    {
 		      c_parser_error (parser, "invalid type for _Literal with "
 				      "constructor");
-		      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,
-						 "expected %<}%>");
+		      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,"需要 %<}%>");
 		      return expr;
 		    }
 		  vec<constructor_elt, va_gc> *v = NULL;
@@ -1791,8 +1769,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 			}
 		      while (1);
 		    }
-		  if (c_parser_require (parser, CPP_CLOSE_BRACE,
-					"expected %<}%>"))
+		  if (c_parser_require (parser, CPP_CLOSE_BRACE,"需要 %<}%>"))
 		    {
 		      if (v && constant_p)
 			expr.value = build_vector_from_ctor (type, v);
@@ -1801,8 +1778,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 		    }
 		  else
 		    {
-		      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,
-						 "expected %<}%>");
+		      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,"需要 %<}%>");
 		      return expr;
 		    }
 		}
@@ -1894,7 +1870,7 @@ c_parser_gimple_postfix_expression (gimple_parser &parser)
 	}
       /* Fallthru.  */
     default:
-      c_parser_error (parser, "expected expression");
+      c_parser_error (parser,"需要表达式");
       expr.set_error ();
       break;
     }
@@ -1927,7 +1903,7 @@ c_parser_gimple_postfix_expression_after_primary (gimple_parser &parser,
 	    c_parser_consume_token (parser);
 	    tree idx = c_parser_gimple_unary_expression (parser).value;
 
-	    if (! c_parser_require (parser, CPP_CLOSE_SQUARE, "expected %<]%>"))
+	    if (! c_parser_require (parser, CPP_CLOSE_SQUARE,"需要%<]%>"))
 	      {
 		c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE, NULL);
 		break;
@@ -1950,8 +1926,7 @@ c_parser_gimple_postfix_expression_after_primary (gimple_parser &parser,
 	    auto_vec<tree> exprlist;
 	    if (! c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
 	      c_parser_gimple_expr_list (parser, &exprlist);
-	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				       "expected %<)%>");
+	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	    if (!FUNC_OR_METHOD_TYPE_P (TREE_TYPE (expr.value)))
 	      {
 		c_parser_error (parser, "invalid call to non-function");
@@ -1978,7 +1953,7 @@ c_parser_gimple_postfix_expression_after_primary (gimple_parser &parser,
 	      }
 	    else
 	      {
-		c_parser_error (parser, "expected identifier");
+		c_parser_error (parser,"需要标识符");
 		expr.set_error ();
 		expr.original_code = ERROR_MARK;
 		expr.original_type = NULL;
@@ -2025,7 +2000,7 @@ c_parser_gimple_postfix_expression_after_primary (gimple_parser &parser,
 	      }
 	    else
 	      {
-		c_parser_error (parser, "expected identifier");
+		c_parser_error (parser,"需要标识符");
 		expr.set_error ();
 		expr.original_code = ERROR_MARK;
 		expr.original_type = NULL;
@@ -2132,7 +2107,7 @@ c_parser_gimple_or_rtl_pass_list (c_parser *parser, c_declspecs *specs)
       c_parser_consume_token (parser);
       if (! strcmp (op, "startwith"))
 	{
-	  if (! c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	  if (! c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	    return;
 	  if (c_parser_next_token_is_not (parser, CPP_STRING))
 	    {
@@ -2143,13 +2118,13 @@ c_parser_gimple_or_rtl_pass_list (c_parser *parser, c_declspecs *specs)
 	  pass = xstrdup (TREE_STRING_POINTER
 			  (c_parser_string_literal (parser, false,
 						    false).value));
-	  if (! c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<(%>"))
+	  if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<(%>"))
 	    return;
 	}
       else if (parse_profile_quality (op, &quality))
 	{
 	  tree q;
-	  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	    return;
 
 	  if (!c_parser_next_token_is (parser, CPP_NUMBER)
@@ -2163,7 +2138,7 @@ c_parser_gimple_or_rtl_pass_list (c_parser *parser, c_declspecs *specs)
 	  specs->entry_bb_count
 	    = profile_count::from_gcov_type (TREE_INT_CST_LOW (q), quality);
 	  c_parser_consume_token (parser);
-	  if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+	  if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	    return;
 	}
       else if (specs->declspec_il != cdil_gimple)
@@ -2183,7 +2158,7 @@ c_parser_gimple_or_rtl_pass_list (c_parser *parser, c_declspecs *specs)
        c_parser_consume_token (parser);
     }
 
-  if (! c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+  if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
     return;
 
   specs->gimple_or_rtl_pass = pass;
@@ -2241,7 +2216,7 @@ c_parser_gimple_declaration (gimple_parser &parser)
   if (c_parser_next_token_starts_declspecs (parser)
       && ! c_parser_next_token_is (parser, CPP_NAME))
     {
-      c_parser_error (parser, "expected %<;%>");
+      c_parser_error (parser,"需要%<;%>");
       c_parser_set_error (parser, false);
       return;
     }
@@ -2253,7 +2228,7 @@ c_parser_gimple_declaration (gimple_parser &parser)
 
   if (!c_parser_next_token_is (parser, CPP_SEMICOLON))
     {
-      c_parser_error (parser, "expected %<;%>");
+      c_parser_error (parser,"需要%<;%>");
       return;
     }
   if (declarator)
@@ -2332,7 +2307,7 @@ c_parser_gimple_goto_stmt (gimple_parser &parser,
 static tree
 c_parser_gimple_paren_condition (gimple_parser &parser)
 {
-  if (! c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (! c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     return error_mark_node;
   tree cond
     = c_parser_gimple_binary_expression (parser, boolean_type_node).value;
@@ -2344,7 +2319,7 @@ c_parser_gimple_paren_condition (gimple_parser &parser)
       c_parser_error (parser, "comparison required");
       cond = error_mark_node;
     }
-  if (! c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+  if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
     return error_mark_node;
   return cond;
 }
@@ -2434,7 +2409,7 @@ c_parser_gimple_if_stmt (gimple_parser &parser, gimple_seq *seq)
 			  EDGE_TRUE_VALUE, prob);
       else
 	t_label = lookup_label_for_goto (loc, label);
-      if (! c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+      if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	return;
     }
   else
@@ -2471,7 +2446,7 @@ c_parser_gimple_if_stmt (gimple_parser &parser, gimple_seq *seq)
 			  EDGE_FALSE_VALUE, prob);
       else
 	f_label = lookup_label_for_goto (loc, label);
-      if (! c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+      if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	return;
     }
   else
@@ -2504,20 +2479,20 @@ c_parser_gimple_switch_stmt (gimple_parser &parser, gimple_seq *seq)
   tree default_label = NULL_TREE;
   c_parser_consume_token (parser);
 
-  if (! c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (! c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     return;
   cond_expr = c_parser_gimple_postfix_expression (parser);
-  if (! c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+  if (! c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
     return;
 
-  if (! c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+  if (! c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
     return;
 
   while (c_parser_next_token_is_not (parser, CPP_CLOSE_BRACE))
     {
       if (c_parser_next_token_is (parser, CPP_EOF))
 	{
-	  c_parser_error (parser, "expected statement");
+	  c_parser_error (parser,"需要语句");
 	  return;
 	}
 
@@ -2534,7 +2509,7 @@ c_parser_gimple_switch_stmt (gimple_parser &parser, gimple_seq *seq)
 	      exp1 = c_parser_gimple_postfix_expression (parser);
 	    else
 	      {
-		c_parser_error (parser, "expected expression");
+		c_parser_error (parser,"需要表达式");
 		return;
 	      }
 
@@ -2549,16 +2524,14 @@ c_parser_gimple_switch_stmt (gimple_parser &parser, gimple_seq *seq)
 		    case_label = build_case_label (exp1.value, NULL_TREE,
 						   decl);
 		    labels.safe_push (case_label);
-		    if (! c_parser_require (parser, CPP_SEMICOLON,
-					    "expected %<;%>"))
+		    if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 		      return;
 		  }
 		else if (! c_parser_require (parser, CPP_NAME,
 					     "expected label"))
 		  return;
 	      }
-	    else if (! c_parser_require (parser, CPP_SEMICOLON,
-					 "expected %<:%>"))
+	    else if (! c_parser_require (parser, CPP_SEMICOLON,"需要 %<:%>"))
 	      return;
 	    break;
 	  }
@@ -2576,16 +2549,14 @@ c_parser_gimple_switch_stmt (gimple_parser &parser, gimple_seq *seq)
 		    tree decl = lookup_label_for_goto (loc, label);
 		    default_label = build_case_label (NULL_TREE, NULL_TREE,
 						      decl);
-		    if (! c_parser_require (parser, CPP_SEMICOLON,
-					    "expected %<;%>"))
+		    if (! c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 		      return;
 		  }
 		else if (! c_parser_require (parser, CPP_NAME,
 					     "expected label"))
 		  return;
 	      }
-	    else if (! c_parser_require (parser, CPP_SEMICOLON,
-					 "expected %<:%>"))
+	    else if (! c_parser_require (parser, CPP_SEMICOLON,"需要 %<:%>"))
 	      return;
 	    break;
 	  }
@@ -2595,7 +2566,7 @@ c_parser_gimple_switch_stmt (gimple_parser &parser, gimple_seq *seq)
 	}
 
     }
-  if (! c_parser_require (parser, CPP_CLOSE_BRACE, "expected %<}%>"))
+  if (! c_parser_require (parser, CPP_CLOSE_BRACE,"需要 %<}%>"))
     return;
 
   if (cond_expr.value != error_mark_node)
@@ -2644,8 +2615,7 @@ c_finish_gimple_return (location_t loc, tree retval)
   location_t xloc = expansion_point_location_if_in_system_header (loc);
 
   if (TREE_THIS_VOLATILE (current_function_decl))
-    warning_at (xloc, 0,
-		"function declared %<noreturn%> has a %<return%> statement");
+    warning_at (xloc, 0,"被声明为%<noreturn%>的函数却有%<return%>语句");
 
   if (! retval)
     current_function_returns_null = 1;
@@ -2655,17 +2625,15 @@ c_finish_gimple_return (location_t loc, tree retval)
       if (TREE_CODE (TREE_TYPE (retval)) != VOID_TYPE)
 	{
 	  error_at
-	    (xloc, "%<return%> with a value, in function returning void");
-	  inform (DECL_SOURCE_LOCATION (current_function_decl),
-		  "declared here");
+	    (xloc,"在无返回值的函数中，%<return%>带返回值");
+	  inform (DECL_SOURCE_LOCATION (current_function_decl),"在此声明");
 	}
     }
   else if (TREE_CODE (valtype) != TREE_CODE (TREE_TYPE (retval)))
     {
       error_at
-	(xloc, "invalid conversion in return statement");
-      inform (DECL_SOURCE_LOCATION (current_function_decl),
-	      "declared here");
+	(xloc,"返回语句转换无效");
+      inform (DECL_SOURCE_LOCATION (current_function_decl),"在此声明");
     }
   return;
 }

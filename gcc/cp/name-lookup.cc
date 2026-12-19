@@ -2910,7 +2910,7 @@ diagnose_name_conflict (tree decl, tree bval)
         error ("redeclaration of %q#D with different template parameters",
                decl);
       else
-        error ("redeclaration of %q#D", decl);
+        error ("%q#D重声明", decl);
     }
   else
     error ("%q#D conflicts with a previous declaration", decl);
@@ -3234,8 +3234,7 @@ check_extern_c_conflict (tree decl)
 	  inform (DECL_SOURCE_LOCATION (old),
 		  "previous declaration %q#D", old);
 	  if (mismatch < 0)
-	    inform (DECL_SOURCE_LOCATION (decl),
-		    "due to different exception specifications");
+	    inform (DECL_SOURCE_LOCATION (decl),"因为异常规范不一致");
 	}
       else
 	{
@@ -3282,8 +3281,7 @@ c_linkage_bindings (tree name)
 static void
 inform_shadowed (tree shadowed)
 {
-  inform (DECL_SOURCE_LOCATION (shadowed),
-	  "shadowed declaration is here");
+  inform (DECL_SOURCE_LOCATION (shadowed),"被隐藏的声明在这里");
 }
 
 /* DECL is being declared at a local scope.  Emit suitable shadow
@@ -3377,15 +3375,12 @@ check_local_shadow (tree decl)
 	      auto_diagnostic_group d;
 	      bool emit = true;
 	      if (DECL_EXTERNAL (decl))
-		emit = pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,
-				"declaration of %q#D shadows a parameter",
+		emit = pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,"%q#D的声明隐藏了一个形参",
 				decl);
 	      else
-		error_at (DECL_SOURCE_LOCATION (decl),
-			  "declaration of %q#D shadows a parameter", decl);
+		error_at (DECL_SOURCE_LOCATION (decl),"%q#D的声明隐藏了一个形参", decl);
 	      if (emit)
-		inform (DECL_SOURCE_LOCATION (old),
-			"%q#D previously declared here", old);
+		inform (DECL_SOURCE_LOCATION (old),"%q#D已在此定义过", old);
 	      return NULL_TREE;
 	    }
 	}
@@ -3416,14 +3411,11 @@ check_local_shadow (tree decl)
 	  auto_diagnostic_group d;
 	  bool emit = true;
 	  if (DECL_EXTERNAL (decl))
-	    emit = pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,
-			    "redeclaration of %q#D", decl);
+	    emit = pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,"%q#D重声明", decl);
 	  else
-	    error_at (DECL_SOURCE_LOCATION (decl),
-		      "redeclaration of %q#D", decl);
+	    error_at (DECL_SOURCE_LOCATION (decl),"%q#D重声明", decl);
 	  if (emit)
-	    inform (DECL_SOURCE_LOCATION (old),
-		    "%q#D previously declared here", old);
+	    inform (DECL_SOURCE_LOCATION (old),"%q#D已在此定义过", old);
 	  return NULL_TREE;
 	}
       /* C++11:
@@ -3442,14 +3434,11 @@ check_local_shadow (tree decl)
 	  auto_diagnostic_group d;
 	  bool emit;
 	  if (DECL_EXTERNAL (decl))
-	    emit = pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,
-			    "redeclaration of %q#D", decl);
+	    emit = pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,"%q#D重声明", decl);
 	  else
-	    emit = permerror (DECL_SOURCE_LOCATION (decl),
-			      "redeclaration of %q#D", decl);
+	    emit = permerror (DECL_SOURCE_LOCATION (decl),"%q#D重声明", decl);
 	  if (emit)
-	    inform (DECL_SOURCE_LOCATION (old),
-		    "%q#D previously declared here", old);
+	    inform (DECL_SOURCE_LOCATION (old),"%q#D已在此定义过", old);
 	  return NULL_TREE;
 	}
 
@@ -3500,7 +3489,7 @@ check_local_shadow (tree decl)
 
       const char *msg;
       if (TREE_CODE (old) == PARM_DECL)
-	msg = "declaration of %q#D shadows a parameter";
+	msg ="%q#D的声明隐藏了一个形参";
       else if (is_capture_proxy (old))
 	msg = "declaration of %qD shadows a lambda capture";
       else
@@ -3565,8 +3554,7 @@ check_local_shadow (tree decl)
     /* XXX shadow warnings in outer-more namespaces */
     {
       auto_diagnostic_group d;
-      if (warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wshadow,
-		      "declaration of %qD shadows a global declaration",
+      if (warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wshadow,"%qD的声明隐藏了一个全局声明",
 		      decl))
 	{
 	  inform_shadowed (old);
@@ -5922,9 +5910,7 @@ push_class_level_binding (tree name, tree x)
       tree scope = context_for_name_lookup (x);
       if (TYPE_P (scope) && same_type_p (scope, current_class_type))
 	{
-	  error_at (DECL_SOURCE_LOCATION (x),
-		    "%qD has the same name as the class in which it is "
-		    "declared", x);
+	  error_at (DECL_SOURCE_LOCATION (x),"%qD与其声明所在的类重名", x);
 	  return false;
 	}
     }
@@ -6086,7 +6072,7 @@ lookup_using_decl (tree scope, name_lookup &lookup)
 	      || cxx_dialect < cxx20
 	      || TREE_CODE (lookup.value) != CONST_DECL))
 	{
-	  error ("using-declaration for non-member at class scope");
+	  error ("在类作用域使用非成员的 using 声明");
 	  return NULL_TREE;
 	}
     }
@@ -6234,7 +6220,7 @@ lookup_using_decl (tree scope, name_lookup &lookup)
 	   || (lookup.type && TREE_CODE (lookup.type) == TREE_LIST))
     {
       auto_diagnostic_group d;
-      error ("reference to %qD is ambiguous", lookup.name);
+      error ("对%qD的引用有歧义", lookup.name);
       print_candidates (TREE_CODE (lookup.value) == TREE_LIST
 			? lookup.value : lookup.type);
       return NULL_TREE;
@@ -6252,7 +6238,7 @@ lookup_using_decl (tree scope, name_lookup &lookup)
       /* Cannot introduce a constructor name.  */
       if (constructor_name_p (lookup.name, current))
 	{
-	  error ("%<%T::%D%> names constructor in %qT",
+	  error ("%<%T::%D%>在%qT内指定了构造函数",
 		 scope, lookup.name, current);
 	  return NULL_TREE;
 	}
@@ -6345,7 +6331,7 @@ set_decl_namespace (tree decl, tree scope, bool friendp)
 
   /* It is ok for friends to be qualified in parallel space.  */
   if (!friendp && !is_nested_namespace (current_namespace, scope))
-    error ("declaration of %qD not in a namespace surrounding %qD",
+    error ("%qD的声明不在包含%qD的命名空间中",
 	   decl, scope);
   DECL_CONTEXT (decl) = FROB_CONTEXT (scope);
 
@@ -6367,7 +6353,7 @@ set_decl_namespace (tree decl, tree scope, bool friendp)
     ambiguous:
       auto_diagnostic_group d;
       DECL_CONTEXT (decl) = FROB_CONTEXT (scope);
-      error ("reference to %qD is ambiguous", decl);
+      error ("对%qD的引用有歧义", decl);
       print_candidates (old);
       return;
     }
@@ -6386,8 +6372,7 @@ set_decl_namespace (tree decl, tree scope, bool friendp)
       /* Writing "N::i" to declare something directly in "N" is invalid.  */
       if (CP_DECL_CONTEXT (decl) == current_namespace
 	  && at_namespace_scope_p ())
-	error_at (DECL_SOURCE_LOCATION (decl),
-		  "explicit qualification in declaration of %qD", decl);
+	error_at (DECL_SOURCE_LOCATION (decl),"%qD的声明中有显式的限定", decl);
       return;
     }
 
@@ -6397,7 +6382,7 @@ set_decl_namespace (tree decl, tree scope, bool friendp)
     not_found:
       /* It didn't work, go back to the explicit scope.  */
       DECL_CONTEXT (decl) = FROB_CONTEXT (scope);
-      error ("%qD should have been declared inside %qD", decl, scope);
+      error ("%qD应当先在%qD内声明", decl, scope);
 
       return;
     }
@@ -6523,16 +6508,13 @@ handle_namespace_attrs (tree ns, tree attributes)
 	  tree x = args ? TREE_VALUE (args) : NULL_TREE;
 	  if (x == NULL_TREE || TREE_CODE (x) != STRING_CST || TREE_CHAIN (args))
 	    {
-	      warning (OPT_Wattributes,
-		       "%qD attribute requires a single NTBS argument",
+	      warning (OPT_Wattributes,"%qD属性需要一个 NTBS 作为实参",
 		       name);
 	      continue;
 	    }
 
 	  if (!TREE_PUBLIC (ns))
-	    warning (OPT_Wattributes,
-		     "%qD attribute is meaningless since members of the "
-		     "anonymous namespace get local symbols", name);
+	    warning (OPT_Wattributes,"%qD属性无意义，因为匿名命名空间的成员拥有局部符号", name);
 
 	  push_visibility (TREE_STRING_POINTER (x), 1);
 	  saw_vis = true;
@@ -6576,7 +6558,7 @@ handle_namespace_attrs (tree ns, tree attributes)
 	    }
 	  if (args && TREE_CODE (TREE_VALUE (args)) != STRING_CST)
 	    {
-	      error ("deprecated message is not a string");
+	      error ("过时消息不是一个字符串");
 	      continue;
 	    }
 	  TREE_DEPRECATED (ns) = 1;
@@ -6586,7 +6568,7 @@ handle_namespace_attrs (tree ns, tree attributes)
 	}
       else if (!attribute_ignored_p (d))
 	{
-	  warning (OPT_Wattributes, "%qD attribute directive ignored",
+	  warning (OPT_Wattributes,"指定%qD属性被忽略",
 		   name);
 	  continue;
 	}
@@ -6941,7 +6923,7 @@ class show_candidate_location : public deferred_diagnostic
 
   ~show_candidate_location ()
   {
-    inform (location_of (m_candidate), "%qE declared here", m_candidate);
+    inform (location_of (m_candidate),"%qE在此声明", m_candidate);
   }
 
  private:
@@ -9007,7 +8989,7 @@ finish_using_directive (tree target, tree attribs)
 	      }
 	  }
 	else if (!attribute_ignored_p (a))
-	  warning (OPT_Wattributes, "%qD attribute directive ignored", name);
+	  warning (OPT_Wattributes,"指定%qD属性被忽略", name);
       }
 }
 
@@ -9211,8 +9193,7 @@ push_namespace (tree name, bool make_inline)
 	     horribly.  */
 	  if (is_nested_namespace (current_namespace, CP_DECL_CONTEXT (dna)))
 	    {
-	      error ("namespace alias %qD not allowed here, "
-		     "assuming %qD", ns, dna);
+	      error ("这里不允许命名空间别名%qD，假定为%qD", ns, dna);
 	      ns = dna;
 	    }
 	  else
@@ -9314,7 +9295,7 @@ push_namespace (tree name, bool make_inline)
 	  auto_diagnostic_group d;
 	  error_at (input_location,
 		    "inline namespace must be specified at initial definition");
-	  inform (DECL_SOURCE_LOCATION (ns), "%qD defined here", ns);
+	  inform (DECL_SOURCE_LOCATION (ns),"%qD 不是 %<const char *%> 类型", ns);
 	}
       resume_scope (NAMESPACE_LEVEL (ns));
       current_namespace = ns;

@@ -2960,7 +2960,7 @@ mcore_mark_dllimport (tree decl)
       && !DECL_VIRTUAL_P (decl)
       && DECL_INITIAL (decl))
     {
-      error ("initialized variable %q+D is marked dllimport", decl);
+      error ("经初始化的变量%q+D被标记为 dllimport", decl);
       return;
     }
 
@@ -3067,7 +3067,7 @@ mcore_handle_naked_attribute (tree * node, tree name, tree args ATTRIBUTE_UNUSED
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }

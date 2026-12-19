@@ -332,12 +332,12 @@ along with GCC; see the file COPYING3.  If not see
 #if DEFAULT_ARCH32_P
 #define LINK_ARCH_SPEC TARGET_LD_EMULATION " \
 %{m32:%(link_arch32)} \
-%{m64:%edoes not support multilib} \
+%{m64:%e不支持 multilib} \
 %{!m32:%{!m64:%(link_arch_default)}} \
 "
 #else
 #define LINK_ARCH_SPEC TARGET_LD_EMULATION " \
-%{m32:%edoes not support multilib} \
+%{m32:%e不支持 multilib} \
 %{m64:%(link_arch64)} \
 %{!m32:%{!m64:%(link_arch_default)}} \
 "
@@ -430,7 +430,7 @@ along with GCC; see the file COPYING3.  If not see
 #else
 /* Error out if some part of PIE support is missing.  */
 #define LINK_PIE_SPEC \
-  "%{no-pie:} %{pie:%e-pie is not supported in this configuration} "
+  "%{no-pie:} %{pie:%e-pie 在此配置下不受支持} "
 #endif
 
 /* collect2.cc can only parse GNU nm -n output.  Solaris nm needs -png to

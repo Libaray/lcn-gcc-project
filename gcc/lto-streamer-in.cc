@@ -122,7 +122,7 @@ lto_tag_check_set (enum LTO_tags actual, int ntags, ...)
       }
 
   va_end (ap);
-  internal_error ("bytecode stream: unexpected tag %s", lto_tag_name (actual));
+  internal_error ("字节码流：非预期的标记 %s", lto_tag_name (actual));
 }
 
 
@@ -2148,7 +2148,7 @@ lto_input_mode_table (struct lto_file_decl_data *file_data)
 			     "%s - %u-bit integer numbers unsupported (mode "
 			     "%qs)", TARGET_MACHINE, prec.to_constant (), mname);
 	      else
-		fatal_error (UNKNOWN_LOCATION, "%s - unsupported mode %qs",
+		fatal_error (UNKNOWN_LOCATION,"%s - 不支持的模式 %qs",
 			     TARGET_MACHINE, mname);
 	      break;
 	    }

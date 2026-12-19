@@ -1460,7 +1460,7 @@ cmdline_handle_error (location_t loc, const struct cl_option *option,
       if (option->missing_argument_error)
 	error_at (loc, option->missing_argument_error, opt);
       else
-	error_at (loc, "missing argument to %qs", opt);
+	error_at (loc,"%qs缺少参数", opt);
       return true;
     }
 
@@ -1626,7 +1626,7 @@ read_cmdline_option (struct gcc_options *opts,
     {
       /* Warn only about positive ignored options.  */
       if (decoded->value)
-	warning_at (loc, 0, "switch %qs is no longer supported", opt);
+	warning_at (loc, 0,"开关%qs不再被支持", opt);
       return;
     }
 

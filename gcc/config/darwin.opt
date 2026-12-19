@@ -27,7 +27,7 @@
 ; Non-driver options.
 
 dependency-file
-C ObjC C++ ObjC++ Separate Alias(MF) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ Separate Alias(MF) MissingArgError(%qs后缺少文件名)
 
 fapple-kext
 Target C++ Var(flag_apple_kext)
@@ -39,7 +39,7 @@ Generate compile-time CFString objects.
 
 iframework
 Target RejectNegative C ObjC C++ ObjC++ Joined Separate
--iframework <dir>	Add <dir> to the end of the system framework include path.
+-iframework <dir>	将目录添加至系统框架包含路径的末尾。
 
 mconstant-cfstrings
 Target Var(darwin_constant_cfstrings) Init(1)
@@ -72,12 +72,12 @@ Generate code for the kernel or loadable kernel extensions.
 ; Init is never used.
 mmacosx-version-min=
 Target RejectNegative Joined Var(darwin_macosx_version_min) Init(DEF_MIN_OSX_VERSION)
-The earliest macOS version on which this program will run.
+这个程序可能在其上运行的最早的 macOS 版本。
 
 ; Really, only relevant to PowerPC which has a 4 byte bool by default.
 mone-byte-bool
 Target RejectNegative Var(darwin_one_byte_bool)
-Set sizeof(bool) to 1.
+设定 sizeof(bool) 为 1。
 
 msymbol-stubs
 Target Var(darwin_symbol_stubs) Init(0)
@@ -103,7 +103,7 @@ Driver RejectNegative Separate
 
 arch
 Driver RejectNegative Separate
--arch <name>	Generate output for architecture <name>.
+-arch <name>	为指定的 <name> 架构生成输出。
 
 arch_errors_fatal
 Driver RejectNegative
@@ -195,11 +195,11 @@ Used for generating code for some older kernel revisions.
 
 gfull
 Driver RejectNegative
-Abbreviation for \"-g -fno-eliminate-unused-debug-symbols\".
+\"-g -fno-eliminate-unused-debug-symbols\" 的缩写。
 
 gused
 Driver RejectNegative
-Abbreviation for \"-g -feliminate-unused-debug-symbols\".
+\"-g -feliminate-unused-debug-symbols\" 的缩写。
 
 headerpad_max_install_names
 Driver RejectNegative
@@ -239,7 +239,7 @@ Driver RejectNegative
 
 nodefaultexport
 Driver RejectNegative
-Do not add a default symbol exports to modules or dynamic libraries.
+不要向模块或动态库添加默认符号导出。
 
 nodefaultrpaths
 Driver RejectNegative
@@ -255,11 +255,11 @@ Driver RejectNegative
 
 noprebind
 Driver RejectNegative Negative(prebind)
-(Obsolete) LD_PREBIND is no longer supported.
+（已过时）LD_PREBIND 不再受支持。
 
 noseglinkedit
 Driver RejectNegative Negative(seglinkedit)
-(Obsolete) This is the default.
+（已过时）这是默认情况。
 
 ObjC
 Driver RejectNegative
@@ -276,11 +276,11 @@ Driver RejectNegative Separate
 
 prebind
 Driver RejectNegative Negative(noprebind)
-(Obsolete) LD_PREBIND is no longer supported.
+（已过时）LD_PREBIND 不再受支持。
 
 prebind_all_twolevel_modules
 Driver RejectNegative
-(Obsolete) LD_PREBIND is no longer supported.
+（已过时）LD_PREBIND 不再受支持。
 
 preload
 Driver RejectNegative
@@ -328,7 +328,7 @@ Driver RejectNegative Separate
 
 seg1addr
 Driver RejectNegative Separate
-Synonym for \"image_base\".
+“image_base”的同义词。
 
 segaddr
 Driver RejectNegative Separate Args(2)
@@ -357,7 +357,7 @@ Driver RejectNegative Separate
 
 single_module
 Driver RejectNegative
-(Obsolete)	This is the default.
+（已过时）这是默认情况。
 
 sub_library
 Driver RejectNegative Separate
@@ -369,7 +369,7 @@ Driver RejectNegative Separate
 
 twolevel_namespace
 Driver RejectNegative
-This is the default.
+这是默认情况。
 
 twolevel_namespace_hints
 Driver RejectNegative

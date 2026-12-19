@@ -2553,7 +2553,7 @@ verify_hot_cold_block_grouping (void)
 	{
 	  if (switched_sections)
 	    {
-	      error ("multiple hot/cold transitions found (bb %i)",
+	      error ("发现多个热/冷转换(基本块 %i)",
 		     bb->index);
 	      err = true;
 	    }
@@ -2609,7 +2609,7 @@ rtl_verify_edges (void)
 	           != BRANCH_EDGE (bb)->probability.to_reg_br_prob_note ()
 	           && profile_status_for_fn (cfun) != PROFILE_ABSENT)
 	    {
-	      error ("verify_flow_info: REG_BR_PROB does not match cfg %i %i",
+	      error ("verify_flow_info：REG_BR_PROB 不匹配 cfg %i %i",
 		     XINT (note, 0),
 		     BRANCH_EDGE (bb)->probability.to_reg_br_prob_note ());
 	      err = true;
@@ -2705,7 +2705,7 @@ rtl_verify_edges (void)
 	      || (n_branch > 1 && (any_uncondjump_p (BB_END (bb))
 				   || any_condjump_p (BB_END (bb))))))
 	{
-	  error ("too many outgoing branch edges from bb %i", bb->index);
+	  error ("从基本块 %i 分出太多的分支边", bb->index);
 	  err = true;
 	}
       if (n_fallthru && any_uncondjump_p (BB_END (bb)))
@@ -2743,7 +2743,7 @@ rtl_verify_edges (void)
 	      || any_condjump_p (BB_END (bb))
 	      || any_uncondjump_p (BB_END (bb))))
 	{
-	  error ("abnormal edges for no purpose in bb %i", bb->index);
+	  error ("在基本块 %i 中无用途的反常边", bb->index);
 	  err = true;
 	}
 
@@ -2795,7 +2795,7 @@ rtl_verify_bb_insns (void)
 	{
 	  if (BB_END (bb) == x)
 	    {
-	      error ("NOTE_INSN_BASIC_BLOCK is missing for block %d",
+	      error ("块 %d 缺少 NOTE_INSN_BASIC_BLOCK",
 		     bb->index);
 	      err = true;
 	    }
@@ -2805,7 +2805,7 @@ rtl_verify_bb_insns (void)
 
       if (!NOTE_INSN_BASIC_BLOCK_P (x) || NOTE_BASIC_BLOCK (x) != bb)
 	{
-	  error ("NOTE_INSN_BASIC_BLOCK is missing for block %d",
+	  error ("块 %d 缺少 NOTE_INSN_BASIC_BLOCK",
 		 bb->index);
 	  err = true;
 	}
@@ -2818,7 +2818,7 @@ rtl_verify_bb_insns (void)
 	  {
 	    if (NOTE_INSN_BASIC_BLOCK_P (x))
 	      {
-		error ("NOTE_INSN_BASIC_BLOCK %d in middle of basic block %d",
+		error ("NOTE_INSN_BASIC_BLOCK %d 在基本块 %d 中间",
 		       INSN_UID (x), bb->index);
 		err = true;
 	      }
@@ -2828,8 +2828,8 @@ rtl_verify_bb_insns (void)
 
 	    if (control_flow_insn_p (x))
 	      {
-		error ("in basic block %d:", bb->index);
-		fatal_insn ("flow control insn inside a basic block", x);
+		error ("在基本块 %d 中：", bb->index);
+		fatal_insn ("基本块内有流程控制指令", x);
 	      }
 	  }
     }
@@ -2854,14 +2854,14 @@ rtl_verify_bb_pointers (void)
 
       if (!(bb->flags & BB_RTL))
 	{
-	  error ("BB_RTL flag not set for block %d", bb->index);
+	  error ("块 %d 没有设置 BB_RTL 标志", bb->index);
 	  err = true;
 	}
 
       FOR_BB_INSNS (bb, insn)
 	if (BLOCK_FOR_INSN (insn) != bb)
 	  {
-	    error ("insn %d basic block pointer is %d, should be %d",
+	    error ("指令 %d 基本块指针是 %d，应该是 %d",
 		   INSN_UID (insn),
 		   BLOCK_FOR_INSN (insn) ? BLOCK_FOR_INSN (insn)->index : 0,
 		   bb->index);
@@ -2872,7 +2872,7 @@ rtl_verify_bb_pointers (void)
 	if (!BARRIER_P (insn)
 	    && BLOCK_FOR_INSN (insn) != NULL)
 	  {
-	    error ("insn %d in header of bb %d has non-NULL basic block",
+	    error ("基本块 %2$d 头中的指令 %1$d 有非空的基本块",
 		   INSN_UID (insn), bb->index);
 	    err = true;
 	  }
@@ -2880,7 +2880,7 @@ rtl_verify_bb_pointers (void)
 	if (!BARRIER_P (insn)
 	    && BLOCK_FOR_INSN (insn) != NULL)
 	  {
-	    error ("insn %d in footer of bb %d has non-NULL basic block",
+	    error ("基本块 %2$d 尾中的指令 %1$d 有非空的基本块",
 		   INSN_UID (insn), bb->index);
 	    err = true;
 	  }
@@ -2956,7 +2956,7 @@ rtl_verify_bb_insn_chain (void)
           if (!BARRIER_P (x)
               && BLOCK_FOR_INSN (x) != NULL)
             {
-              error ("insn %d outside of basic blocks has non-NULL bb field",
+              error ("基本块外指令 %d 有非 NULL 的 bb 域",
                      INSN_UID (x));
 	      err = true;
             }
@@ -2964,7 +2964,7 @@ rtl_verify_bb_insn_chain (void)
 
       if (!x)
 	{
-	  error ("end insn %d for block %d not found in the insn stream",
+	  error ("块 %2$d 的结束指令 %1$d 在指令流中找不到",
 		 INSN_UID (end), bb->index);
 	  err = true;
 	}
@@ -2977,7 +2977,7 @@ rtl_verify_bb_insn_chain (void)
 	     in only one basic block.  */
 	  if (bb_info[INSN_UID (x)] != NULL)
 	    {
-	      error ("insn %d is in multiple basic blocks (%d and %d)",
+	      error ("指令 %d 在多个基本块内(%d 和 %d)",
 		     INSN_UID (x), bb->index, bb_info[INSN_UID (x)]->index);
 	      err = true;
 	    }
@@ -2989,7 +2989,7 @@ rtl_verify_bb_insn_chain (void)
 	}
       if (!x)
 	{
-	  error ("head insn %d for block %d not found in the insn stream",
+	  error ("块 %2$d 的头指令 %1$d 在指令流中找不到",
 		 INSN_UID (head), bb->index);
 	  err = true;
 	}
@@ -3004,7 +3004,7 @@ rtl_verify_bb_insn_chain (void)
       if (!BARRIER_P (x)
 	  && BLOCK_FOR_INSN (x) != NULL)
 	{
-	  error ("insn %d outside of basic blocks has non-NULL bb field",
+	  error ("基本块外指令 %d 有非 NULL 的 bb 域",
 		 INSN_UID (x));
 	  err = true;
 	}
@@ -3037,7 +3037,7 @@ rtl_verify_fallthru (void)
 	    {
 	      if (!insn || NOTE_INSN_BASIC_BLOCK_P (insn))
 		{
-		  error ("missing barrier after block %i", bb->index);
+		  error ("块 %i 后缺少屏障", bb->index);
 		  err = true;
 		  break;
 		}
@@ -3053,7 +3053,7 @@ rtl_verify_fallthru (void)
 	  if (e->src->next_bb != e->dest)
 	    {
 	      error
-		("verify_flow_info: Incorrect blocks for fallthru %i->%i",
+		("verify_flow_info：直通边 %i->%i 块不正确",
 		 e->src->index, e->dest->index);
 	      err = true;
 	    }
@@ -3062,9 +3062,9 @@ rtl_verify_fallthru (void)
 		 insn = NEXT_INSN (insn))
 	      if (BARRIER_P (insn) || NONDEBUG_INSN_P (insn))
 		{
-		  error ("verify_flow_info: Incorrect fallthru %i->%i",
+		  error ("verify_flow_info：错误的直通边 %i->%i",
 			 e->src->index, e->dest->index);
-		  error ("wrong insn in the fallthru edge");
+		  error ("直通边上的错误指令");
 		  debug_rtx (insn);
 		  err = true;
 		}
@@ -3098,7 +3098,7 @@ rtl_verify_bb_layout (void)
 
 	  num_bb_notes++;
 	  if (bb != last_bb_seen->next_bb)
-	    internal_error ("basic blocks not laid down consecutively");
+	    internal_error ("基本块不连贯");
 
 	  curr_bb = last_bb_seen = bb;
 	}
@@ -3121,7 +3121,7 @@ rtl_verify_bb_layout (void)
 	      break;
 
 	    default:
-	      fatal_insn ("insn outside basic block", x);
+	      fatal_insn ("基本块外出现指令", x);
 	    }
 	}
 
@@ -3129,7 +3129,7 @@ rtl_verify_bb_layout (void)
 	  && returnjump_p (x) && ! condjump_p (x)
 	  && ! ((y = next_nonnote_nondebug_insn (x))
 		&& BARRIER_P (y)))
-	    fatal_insn ("return not followed by barrier", x);
+	    fatal_insn ("return 后没有屏障", x);
 
       if (curr_bb && x == BB_END (curr_bb))
 	curr_bb = NULL;
@@ -3137,7 +3137,7 @@ rtl_verify_bb_layout (void)
 
   if (num_bb_notes != n_basic_blocks_for_fn (cfun) - NUM_FIXED_BLOCKS)
     internal_error
-      ("number of bb notes in insn chain (%d) != n_basic_blocks (%d)",
+      ("指令链中记录的基本块数 (%d) != n_basic_blocks (%d)",
        num_bb_notes, n_basic_blocks_for_fn (cfun));
 
    return err;

@@ -908,8 +908,7 @@ diagnostic_context::check_max_errors (bool flush)
 
   if (count >= m_max_errors)
     {
-      fnotice (stderr,
-	       "compilation terminated due to -fmax-errors=%u.\n",
+      fnotice (stderr,"编译中止因为 -fmax-errors=%u。\n",
 	       m_max_errors);
       if (flush)
 	finish ();
@@ -936,7 +935,7 @@ diagnostic_context::action_after_output (diagnostic_t diag_kind)
 	real_abort ();
       if (m_fatal_errors)
 	{
-	  fnotice (stderr, "compilation terminated due to -Wfatal-errors.\n");
+	  fnotice (stderr,"编译因为 -Wfatal-errors 而中止。\n");
 	  finish ();
 	  exit (FATAL_EXIT_CODE);
 	}
@@ -976,7 +975,7 @@ diagnostic_context::action_after_output (diagnostic_t diag_kind)
 	if (count > 0)
 	  fnotice (stderr, "Please include the complete backtrace "
 		   "with any bug report.\n");
-	fnotice (stderr, "See %s for instructions.\n", bug_report_url);
+	fnotice (stderr,"参阅 %s 以获取指示。\n", bug_report_url);
 
 	exit (ICE_EXIT_CODE);
       }
@@ -984,7 +983,7 @@ diagnostic_context::action_after_output (diagnostic_t diag_kind)
     case DK_FATAL:
       if (m_abort_on_error)
 	real_abort ();
-      fnotice (stderr, "compilation terminated.\n");
+      fnotice (stderr,"编译中断。\n");
       finish ();
       exit (FATAL_EXIT_CODE);
 
@@ -1452,7 +1451,7 @@ diagnostic_context::report_diagnostic (diagnostic_info *diagnostic)
 	{
 	  expanded_location s
 	    = expand_location (diagnostic_location (diagnostic));
-	  fnotice (stderr, "%s:%d: confused by earlier errors, bailing out\n",
+	  fnotice (stderr, "%s:%d：不能从先前的错误中恢复，退出\n",
 		   s.file, s.line);
 	  exit (ICE_EXIT_CODE);
 	}
@@ -1727,7 +1726,7 @@ fancy_abort (const char *file, int line, const char *function)
     {
       /* Print the error message.  */
       fnotice (stderr, diagnostic_kind_text[DK_ICE]);
-      fnotice (stderr, "in %s, at %s:%d", function, trim_filename (file), line);
+      fnotice (stderr, "在 %s 中，于 %s:%d", function, trim_filename (file), line);
       fputc ('\n', stderr);
 
       /* Attempt to print a backtrace.  */
@@ -1746,7 +1745,7 @@ fancy_abort (const char *file, int line, const char *function)
       real_abort ();
     }
 
-  internal_error ("in %s, at %s:%d", function, trim_filename (file), line);
+  internal_error ("在 %s 中，于 %s:%d", function, trim_filename (file), line);
 }
 
 /* class diagnostic_context.  */

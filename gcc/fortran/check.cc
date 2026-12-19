@@ -748,7 +748,7 @@ kind_check (gfc_expr *k, int n, bt type)
   if (gfc_extract_int (k, &kind)
       || gfc_validate_kind (type, kind, true) < 0)
     {
-      gfc_error ("Invalid kind for %s at %L", gfc_basic_typename (type),
+      gfc_error ("%2$L处 %1$s 种别无效", gfc_basic_typename (type),
 		 &k->where);
       return false;
     }
@@ -1348,7 +1348,7 @@ gfc_check_same_strlen (const gfc_expr *a, const gfc_expr *b, const char *name)
      return true;
    else
      {
-       gfc_error ("Unequal character lengths (%ld/%ld) in %s at %L",
+       gfc_error ("%4$L处 %3$s 中字符长度不相等 (%1$ld/%2$ld)",
 		  len_a, len_b, name, &a->where);
        return false;
      }
@@ -1671,8 +1671,7 @@ gfc_check_associated (gfc_expr *pointer, gfc_expr *target)
       for (i = 0; i < target->rank; i++)
 	if (target->ref->u.ar.dimen_type[i] == DIMEN_VECTOR)
 	  {
-	    gfc_error ("Array section with a vector subscript at %L shall not "
-		       "be the target of a pointer",
+	    gfc_error ("%L处由向量下标选择的数组段不应是指针的目标",
 		       &target->where);
 	    t = false;
 	    break;
@@ -3505,7 +3504,7 @@ gfc_check_ichar_iachar (gfc_expr *c, gfc_expr *kind)
 
   if (i != 1)
     {
-      gfc_error ("Argument of %s at %L must be of length one",
+      gfc_error ("%s 的参数(位于 %L)长度必须为 1",
 		 gfc_current_intrinsic, &c->where);
       return false;
     }
@@ -4100,8 +4099,7 @@ check_rest (bt type, int kind, gfc_actual_arglist *arglist)
 
       for (tmp = arglist, m=1; tmp != arg; tmp = tmp->next, m++)
 	if (!gfc_check_conformance (tmp->expr, x,
-				    _("arguments 'a%d' and 'a%d' for "
-				    "intrinsic '%s'"), m, n,
+				    _("‘a%d’和‘a%d’用作内建函数‘%s’的参数"), m, n,
 				    gfc_current_intrinsic))
 	    return false;
     }
@@ -4338,7 +4336,7 @@ gfc_check_minloc_maxloc (gfc_actual_arglist *ap)
 
   if (m != NULL
       && !gfc_check_conformance (a, m,
-				 _("arguments '%s' and '%s' for intrinsic %s"),
+				 _("‘%s’和‘%s’用作内建函数‘%s’的参数"),
 				 gfc_current_intrinsic_arg[0]->name,
 				 gfc_current_intrinsic_arg[2]->name,
 				 gfc_current_intrinsic))
@@ -4423,7 +4421,7 @@ gfc_check_findloc (gfc_actual_arglist *ap)
 
   if (m != NULL
       && !gfc_check_conformance (a, m,
-				 _("arguments '%s' and '%s' for intrinsic %s"),
+				 _("‘%s’和‘%s’用作内建函数‘%s’的参数"),
 				 gfc_current_intrinsic_arg[0]->name,
 				 gfc_current_intrinsic_arg[3]->name,
 				 gfc_current_intrinsic))
@@ -4488,7 +4486,7 @@ check_reduction (gfc_actual_arglist *ap)
 
   if (m != NULL
       && !gfc_check_conformance (a, m,
-				 _("arguments '%s' and '%s' for intrinsic %s"),
+				 _("‘%s’和‘%s’用作内建函数‘%s’的参数"),
 				 gfc_current_intrinsic_arg[0]->name,
 				 gfc_current_intrinsic_arg[2]->name,
 				 gfc_current_intrinsic))
@@ -4932,7 +4930,7 @@ gfc_check_pack (gfc_expr *array, gfc_expr *mask, gfc_expr *vector)
     return false;
 
   if (!gfc_check_conformance (array, mask,
-			      _("arguments '%s' and '%s' for intrinsic '%s'"),
+			      _("‘%s’和‘%s’用作内建函数‘%s’的参数"),
 			      gfc_current_intrinsic_arg[0]->name,
 			      gfc_current_intrinsic_arg[1]->name,
 			      gfc_current_intrinsic))
@@ -5181,7 +5179,7 @@ gfc_check_reduce (gfc_expr *array, gfc_expr *operation, gfc_expr *dim,
 
   if (mask
       && !gfc_check_conformance (array, mask,
-				 _("arguments '%s' and '%s' for intrinsic %s"),
+				 _("‘%s’和‘%s’用作内建函数‘%s’的参数"),
 				 "ARRAY", "MASK", "REDUCE"))
     return false;
 
@@ -5431,9 +5429,7 @@ gfc_check_reshape (gfc_expr *source, gfc_expr *shape,
 
 	  if (test)
 	    {
-	      gfc_error ("Without padding, there are not enough elements "
-			 "in the intrinsic RESHAPE source at %L to match "
-			 "the shape", &source->where);
+	      gfc_error ("若没有填充，%L处内建 ESHAPE 源中没有足够的元素去与外形匹配", &source->where);
 	      return false;
 	    }
 	}
@@ -7426,7 +7422,7 @@ gfc_check_random_seed (gfc_expr *size, gfc_expr *put, gfc_expr *get)
 
   /* RANDOM_SEED may not have more than one non-optional argument.  */
   if (nargs > 1)
-    gfc_error ("Too many arguments to %s at %L", gfc_current_intrinsic, where);
+    gfc_error ("给予函数 %s 的参数太多，于 %L", gfc_current_intrinsic, where);
 
   return true;
 }

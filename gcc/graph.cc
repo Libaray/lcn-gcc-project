@@ -52,7 +52,7 @@ open_graph_file (const char *base, const char *mode)
 
   fp = fopen (buf, mode);
   if (fp == NULL)
-    fatal_error (input_location, "cannot open %s: %m", buf);
+    fatal_error (input_location,"无法打开 %s：%m", buf);
 
   return fp;
 }

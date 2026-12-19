@@ -97,7 +97,7 @@ default_tree_printer (pretty_printer *pp, text_info *text, const char *spec,
     {
       const char *n = DECL_NAME (t)
         ? identifier_to_locale (lang_hooks.decl_printable_name (t, 2))
-        : _("<anonymous>");
+        : _("<匿名>");
       pp_string (pp, n);
     }
   else

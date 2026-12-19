@@ -73,7 +73,7 @@ see the files COPYING3 and COPYING.RUNTIME respectively.  If not, see
    done.  */
 
 #define DFBSD_LINK_SPEC \
- "%{p:%nconsider using '-pg' instead of '-p' with gprof(1)} \
+ "%{p:%n与 gprof(1) 一起使用时请考虑使用‘-pg’以代替‘-p’} \
   %{v:-V} \
   %{assert*} %{R*} %{rpath*} %{defsym*} \
   %{shared:-Bshareable %{h*} %{soname*}} \

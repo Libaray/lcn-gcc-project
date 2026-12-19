@@ -3966,15 +3966,13 @@ copy_forbidden (struct function *fun)
      assume it doesn't happen and don't substitute properly.  */
   if (fun->has_nonlocal_label)
     {
-      reason = G_("function %q+F can never be copied "
-		  "because it receives a non-local goto");
+      reason = G_("函数%q+F无法被复制，因为它接受了非局部的 goto");
       goto fail;
     }
 
   if (fun->has_forced_label_in_static)
     {
-      reason = G_("function %q+F can never be copied because it saves "
-		  "address of local label in a static variable");
+      reason = G_("函数%q+F无法被复制，因为它在一个静态变量中保存了局部标号的地址");
       goto fail;
     }
 
@@ -4013,8 +4011,7 @@ inline_forbidden_p_stmt (gimple_stmt_iterator *gsi, bool *handled_ops_p,
 	  && !lookup_attribute ("always_inline", DECL_ATTRIBUTES (fn)))
 	{
 	  inline_forbidden_reason
-	    = G_("function %q+F can never be inlined because it uses "
-		 "alloca (override using the always_inline attribute)");
+	    = G_("函数%q+F无法被内联，因为它使用了 alloca (使用 always_inline 属性强制内联)");
 	  *handled_ops_p = true;
 	  return fn;
 	}
@@ -4027,7 +4024,7 @@ inline_forbidden_p_stmt (gimple_stmt_iterator *gsi, bool *handled_ops_p,
       if (setjmp_call_p (t))
 	{
 	  inline_forbidden_reason
-	    = G_("function %q+F can never be inlined because it uses setjmp");
+	    = G_("函数%q+F无法被内联，因为它使用了 setjmp");
 	  *handled_ops_p = true;
 	  return t;
 	}
@@ -4041,8 +4038,7 @@ inline_forbidden_p_stmt (gimple_stmt_iterator *gsi, bool *handled_ops_p,
 	  case BUILT_IN_NEXT_ARG:
 	  case BUILT_IN_VA_END:
 	    inline_forbidden_reason
-	      = G_("function %q+F can never be inlined because it "
-		   "uses variable argument lists");
+	      = G_("函数%q+F无法被内联，因为它使用了变长实参表");
 	    *handled_ops_p = true;
 	    return t;
 
@@ -4053,16 +4049,14 @@ inline_forbidden_p_stmt (gimple_stmt_iterator *gsi, bool *handled_ops_p,
 	       function calling __builtin_longjmp to be inlined into the
 	       function calling __builtin_setjmp, Things will Go Awry.  */
 	    inline_forbidden_reason
-	      = G_("function %q+F can never be inlined because "
-		   "it uses setjmp-longjmp exception handling");
+	      = G_("函数%q+F无法被内联，因为它使用了 setjmp-longjmp 异常处理");
 	    *handled_ops_p = true;
 	    return t;
 
 	  case BUILT_IN_NONLOCAL_GOTO:
 	    /* Similarly.  */
 	    inline_forbidden_reason
-	      = G_("function %q+F can never be inlined because "
-		   "it uses non-local goto");
+	      = G_("函数%q+F无法被内联，因为使用了非局部的 goto");
 	    *handled_ops_p = true;
 	    return t;
 
@@ -4093,8 +4087,7 @@ inline_forbidden_p_stmt (gimple_stmt_iterator *gsi, bool *handled_ops_p,
       if (TREE_CODE (t) != LABEL_DECL)
 	{
 	  inline_forbidden_reason
-	    = G_("function %q+F can never be inlined "
-		 "because it contains a computed goto");
+	    = G_("函数%q+F无法被内联，因为包含一个计算转移");
 	  *handled_ops_p = true;
 	  return t;
 	}
@@ -4214,8 +4207,7 @@ tree_inlinable_function_p (tree fn)
   else if (!function_attribute_inlinable_p (fn))
     {
       if (do_warning)
-        warning (OPT_Winline, "function %q+F can never be inlined because it "
-                 "uses attributes conflicting with inlining", fn);
+        warning (OPT_Winline,"函数%q+F无法被内联，因为它使用了与内联冲突的属性", fn);
       inlinable = false;
     }
 
@@ -4900,7 +4892,7 @@ expand_call_inline (basic_block bb, gimple *stmt, copy_body_data *id,
 	  error ("inlining failed in call to %<always_inline%> %q+F: %s", fn,
 		 cgraph_inline_failed_string (reason));
 	  if (gimple_location (stmt) != UNKNOWN_LOCATION)
-	    inform (gimple_location (stmt), "called from here");
+	    inform (gimple_location (stmt),"从此处调用");
 	  else if (DECL_SOURCE_LOCATION (cfun->decl) != UNKNOWN_LOCATION)
 	    inform (DECL_SOURCE_LOCATION (cfun->decl),
                    "called from this function");
@@ -4917,11 +4909,11 @@ expand_call_inline (basic_block bb, gimple *stmt, copy_body_data *id,
 	       && symtab->global_info_ready)
 	{
 	  auto_diagnostic_group d;
-	  if (warning (OPT_Winline, "inlining failed in call to %q+F: %s",
+	  if (warning (OPT_Winline,"调用%q+F时内联失败：%s",
 		       fn, _(cgraph_inline_failed_string (reason))))
 	    {
 	      if (gimple_location (stmt) != UNKNOWN_LOCATION)
-		inform (gimple_location (stmt), "called from here");
+		inform (gimple_location (stmt),"从此处调用");
 	      else if (DECL_SOURCE_LOCATION (cfun->decl) != UNKNOWN_LOCATION)
 		inform (DECL_SOURCE_LOCATION (cfun->decl),
                        "called from this function");

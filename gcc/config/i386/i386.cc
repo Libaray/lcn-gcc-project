@@ -1312,11 +1312,9 @@ ix86_function_sseregparm (const_tree type, const_tree decl, bool warn)
 	  if (warn)
 	    {
 	      if (decl)
-		error ("calling %qD with attribute sseregparm without "
-		       "SSE/SSE2 enabled", decl);
+		error ("带属性 sseregparm 调用%qD却没有启用 SSE/SSE2", decl);
 	      else
-		error ("calling %qT with attribute sseregparm without "
-		       "SSE/SSE2 enabled", type);
+		error ("带属性 sseregparm 调用%qT却没有启用 SSE/SSE2", type);
 	    }
 	  return 0;
 	}
@@ -2025,8 +2023,7 @@ type_natural_mode (const_tree type, const CUMULATIVE_ARGS *cum,
 
 		    if (cum && cum->warn_avx && !warnedavx)
 		      {
-			if (warning (OPT_Wpsabi, "AVX vector argument "
-				     "without AVX enabled changes the ABI"))
+			if (warning (OPT_Wpsabi,"没有启用 AVX，却出现了 AVX 向量实参，这改变了 ABI"))
 			  warnedavx = true;
 		      }
 		    else if (in_return && !warnedavx_ret)
@@ -2047,14 +2044,12 @@ type_natural_mode (const_tree type, const CUMULATIVE_ARGS *cum,
 
 		    if (cum && cum->warn_sse && !warnedsse)
 		      {
-			if (warning (OPT_Wpsabi, "SSE vector argument "
-				     "without SSE enabled changes the ABI"))
+			if (warning (OPT_Wpsabi,"没有启用 SSE，却出现了 SSE 向量实参，这改变了 ABI"))
 			  warnedsse = true;
 		      }
 		    else if (!TARGET_64BIT && in_return && !warnedsse_ret)
 		      {
-			if (warning (OPT_Wpsabi, "SSE vector return "
-				     "without SSE enabled changes the ABI"))
+			if (warning (OPT_Wpsabi,"没有启用 SSE，却有 SSE 向量返回值，这改变了 ABI"))
 			  warnedsse_ret = true;
 		      }
 		  }
@@ -2069,14 +2064,12 @@ type_natural_mode (const_tree type, const CUMULATIVE_ARGS *cum,
 
 		    if (cum && cum->warn_mmx && !warnedmmx)
 		      {
-			if (warning (OPT_Wpsabi, "MMX vector argument "
-				     "without MMX enabled changes the ABI"))
+			if (warning (OPT_Wpsabi,"没有启用 MMX，却出现了 MMX 向量实参，这改变了 ABI"))
 			  warnedmmx = true;
 		      }
 		    else if (in_return && !warnedmmx_ret)
 		      {
-			if (warning (OPT_Wpsabi, "MMX vector return "
-				     "without MMX enabled changes the ABI"))
+			if (warning (OPT_Wpsabi,"没有启用 MMX却返回 MMX 向量，这改变了 ABI"))
 			  warnedmmx_ret = true;
 		      }
 		  }
@@ -2273,10 +2266,7 @@ classify_argument (machine_mode mode, const_tree type,
 			  if (!warned && warn_psabi)
 			    {
 			      warned = true;
-			      inform (input_location,
-				      "the ABI of passing struct with"
-				      " a flexible array member has"
-				      " changed in GCC 4.4");
+			      inform (input_location,"在 GCC 4.4 中传递带有一个可变数组成员的结构的 ABI 有了改变");
 			    }
 			  continue;
 			}
@@ -2758,7 +2748,7 @@ construct_container (machine_mode mode, machine_mode orig_mode,
 	      if (VALID_SSE2_TYPE_MODE (mode))
 		error ("SSE register return with SSE2 disabled");
 	      else
-		error ("SSE register return with SSE disabled");
+		error ("已禁用 SSE 却在 SSE 寄存器中返回");
 	      issued_sse_ret_error = true;
 	    }
 	}
@@ -2767,7 +2757,7 @@ construct_container (machine_mode mode, machine_mode orig_mode,
 	  if (VALID_SSE2_TYPE_MODE (mode))
 	    error ("SSE register argument with SSE2 disabled");
 	  else
-	    error ("SSE register argument with SSE disabled");
+	    error ("已禁用 SSE 却在 SSE 寄存器中传递参数");
 	  issued_sse_arg_error = true;
 	}
       return NULL;
@@ -2787,7 +2777,7 @@ construct_container (machine_mode mode, machine_mode orig_mode,
 	    return NULL;
 	  if (!issued_x87_ret_error)
 	    {
-	      error ("x87 register return with x87 disabled");
+	      error ("已禁用 x87 却在 x87 寄存器中返回");
 	      issued_x87_ret_error = true;
 	    }
 	  return NULL;
@@ -12831,7 +12821,7 @@ output_pic_addr_const (FILE *file, rtx x, int code)
     case CONST_DOUBLE:
       /* We can't handle floating point constants;
 	 TARGET_PRINT_OPERAND must handle them.  */
-      output_operand_lossage ("floating constant misused");
+      output_operand_lossage ("错误地使用了浮点常量");
       break;
 
     case PLUS:
@@ -12916,13 +12906,13 @@ output_pic_addr_const (FILE *file, rtx x, int code)
 	  break;
 #endif
 	default:
-	  output_operand_lossage ("invalid UNSPEC as operand");
+	  output_operand_lossage ("无效的 UNSPEC 用作操作数");
 	  break;
 	}
        break;
 
     default:
-      output_operand_lossage ("invalid expression as operand");
+      output_operand_lossage ("无效的表达式用作操作数");
     }
 }
 
@@ -13526,7 +13516,7 @@ print_reg (rtx x, int code, FILE *file)
       switch (msize)
 	{
 	  case 0:
-	    error ("extended registers have no high halves");
+	    error ("扩展的寄存器没有高半部分");
 	    break;
 	  case 1:
 	    putc ('b', file);
@@ -13541,7 +13531,7 @@ print_reg (rtx x, int code, FILE *file)
 	    /* no suffix */
 	    break;
 	  default:
-	    error ("unsupported operand size for extended register");
+	    error ("扩展的寄存器不支持的操作数大小");
 	    break;
 	}
       return;
@@ -13887,8 +13877,7 @@ ix86_print_operand (FILE *file, rtx x, int code)
 	      fputs ("une", file);
 	      break;
 	    default:
-	      output_operand_lossage ("operand is not a condition code, "
-				      "invalid operand code 'Y'");
+	      output_operand_lossage ("操作数不是一个条件码，无效的操作数代码‘Y’");
 	      return;
 	    }
 	  return;
@@ -13966,8 +13955,7 @@ ix86_print_operand (FILE *file, rtx x, int code)
 	      fputs ("ord", file);
 	      break;
 	    default:
-	      output_operand_lossage ("operand is not a condition code, "
-				      "invalid operand code 'D'");
+	      output_operand_lossage ("操作数不是一个条件码，无效的操作数代码‘D’");
 	      return;
 	    }
 	  return;
@@ -14107,8 +14095,7 @@ ix86_print_operand (FILE *file, rtx x, int code)
 	  {
 	    const char *name = get_some_local_dynamic_name ();
 	    if (name == NULL)
-	      output_operand_lossage ("'%%&' used without any "
-				      "local dynamic TLS references");
+	      output_operand_lossage ("使用‘%%&’ 时没有指定任何动态 TLS 引用");
 	    else
 	      assemble_name (file, name);
 	    return;
@@ -14182,7 +14169,7 @@ ix86_print_operand (FILE *file, rtx x, int code)
 	  return;
 
 	default:
-	  output_operand_lossage ("invalid operand code '%c'", code);
+	  output_operand_lossage ("无效的操作数代码‘%c’", code);
 	}
     }
 
@@ -14244,7 +14231,7 @@ ix86_print_operand (FILE *file, rtx x, int code)
 	}
 
       if (this_is_asm_operands && ! address_operand (addr, VOIDmode))
-	output_operand_lossage ("invalid constraints for operand");
+	output_operand_lossage ("操作数的约束无效");
       else
 	ix86_print_operand_address_as
 	  (file, addr, MEM_ADDR_SPACE (x), code == 'p' || code == 'P');
@@ -14633,7 +14620,7 @@ static void
 ix86_print_operand_address (FILE *file, machine_mode /*mode*/, rtx addr)
 {
   if (this_is_asm_operands && ! address_operand (addr, VOIDmode))
-    output_operand_lossage ("invalid constraints for operand");
+    output_operand_lossage ("操作数的约束无效");
   else
     ix86_print_operand_address_as (file, addr, ADDR_SPACE_GENERIC, false);
 }
@@ -17515,7 +17502,7 @@ ix86_attr_length_immediate_default (rtx_insn *insn, bool shortform)
 	    len = 4;
 	    break;
 	  default:
-	    fatal_insn ("unknown insn mode", insn);
+	    fatal_insn ("未知的指令模式", insn);
 	}
       }
   return len;
@@ -25607,8 +25594,7 @@ ix86_memmodel_check (unsigned HOST_WIDE_INT val)
 				      |MEMMODEL_MASK)
       || ((val & IX86_HLE_ACQUIRE) && (val & IX86_HLE_RELEASE)))
     {
-      warning (OPT_Winvalid_memory_model,
-	       "unknown architecture specific memory model");
+      warning (OPT_Winvalid_memory_model,"未知的架构特定的内存模型");
       return MEMMODEL_SEQ_CST;
     }
   strong = (is_mm_acq_rel (model) || is_mm_seq_cst (model));

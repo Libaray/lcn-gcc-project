@@ -280,8 +280,7 @@ lang_specific_driver (struct cl_decoded_option **in_decoded_options,
 	  printf ("GNU Fortran %s%s\n", pkgversion_string, version_string);
 	  printf ("Copyright %s 2025 Free Software Foundation, Inc.\n",
 		  _("(C)"));
-	  fputs (_("This is free software; see the source for copying conditions.  There is NO\n\
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"),
+	  fputs (_("本程序是自由软件；请参看源代码的版权声明。本软件没有任何担保；\n包括没有适销性和某一专用目的下的适用性担保。\n"),
 		stdout);
 	  exit (0);
 	  break;
@@ -297,8 +296,7 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
     }
 
   if ((n_outfiles != 0) && (n_infiles == 0))
-    fatal_error (input_location,
-		 "no input files; unwilling to write output files");
+    fatal_error (input_location,"没有输入文件；不能写入输出文件");
 
   /* If there are no input files, no need for the library.  */
   if (n_infiles == 0)
@@ -424,7 +422,7 @@ warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"
 
   if (verbose && g77_new_decoded_options != g77_x_decoded_options)
     {
-      fprintf (stderr, _("Driving:"));
+      fprintf (stderr, _("驱动："));
       for (i = 0; i < g77_newargc; i++)
 	fprintf (stderr, " %s",
 		 g77_new_decoded_options[i].orig_option_with_args_text);

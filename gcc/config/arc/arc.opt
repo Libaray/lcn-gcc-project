@@ -39,7 +39,7 @@ Generate ARCompact 32-bit code for ARC600 processor.
 
 mARC600
 Target
-Same as -mA6.
+与 -mA6 相同。
 
 mARC601
 Target
@@ -51,7 +51,7 @@ Generate ARCompact 32-bit code for ARC700 processor.
 
 mARC700
 Target
-Same as -mA7.
+与 -mA7 相同。
 
 mjli-always
 Target Mask(JLI_ALWAYS)
@@ -137,7 +137,7 @@ Enable code density instructions for ARCv2.
 
 mmixed-code
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ; We use an explict definition for the negative form because that is the
 ; actually interesting option, and we want that to have its own comment.
@@ -166,7 +166,7 @@ Target Mask(MUL64_SET)
 Generate mul64 and mulu64 instructions.
 
 mno-mpy
-Target Mask(NOMPY_SET) Warn(%qs is deprecated)
+Target Mask(NOMPY_SET) Warn(%qs 已弃用)
 Do not generate mpy instructions for ARC700.
 
 mea
@@ -231,7 +231,7 @@ Enable generation of ARC SIMD instructions via target-specific builtins.
 
 mcpu=
 Target RejectNegative Joined Var(arc_cpu) Enum(processor_type) Init(PROCESSOR_NONE)
--mcpu=CPU	Compile code for ARC variant CPU.
+-mcpu=CPU	为 ARC 变种 CPU 编译代码。
 
 msize-level=
 Target RejectNegative Joined UInteger Var(arc_size_opt_level) Init(-1)
@@ -293,7 +293,7 @@ Generate 32x16 multiply and mac instructions.
 
 munalign-prob-threshold=
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 mmedium-calls
 Target Var(TARGET_MEDIUM_CALLS) Init(TARGET_MMEDIUM_CALLS_DEFAULT)
@@ -301,20 +301,20 @@ Don't use less than 25 bit addressing range for calls.
 
 mannotate-align
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 malign-call
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 mRcq
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 
 mRcw
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 
 mearly-cbranchsi
@@ -323,47 +323,47 @@ Enable pre-reload use of cbranchsi pattern.
 
 mbbit-peephole
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 mcase-vector-pcrel
 Target Var(TARGET_CASE_VECTOR_PC_RELATIVE)
 Use pc-relative switch case tables - this enables case table shortening.
 
 mcompact-casesi
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Enable compact casesi pattern.
 
 mq-class
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Enable 'q' instruction alternatives.
 
 mexpand-adddi
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Expand adddi3 and subdi3 at rtl generation time into add.f / adc etc.
 
 
 ; Flags used by the assembler, but for which we define preprocessor
 ; macro symbols as well.
 mcrc
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Enable variable polynomial CRC extension.
 
 mdsp-packa
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Enable DSP 3.1 Pack A extensions.
 
 mdvbf
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Enable dual viterbi butterfly extension.
 
 mmac-d16
-Target Undocumented Warn(%qs is deprecated)
+Target Undocumented Warn(%qs 已弃用)
 
 mmac-24
-Target Undocumented Warn(%qs is deprecated)
+Target Undocumented Warn(%qs 已弃用)
 
 mtelephony
-Target RejectNegative Warn(%qs is deprecated)
+Target RejectNegative Warn(%qs 已弃用)
 Enable Dual and Single Operand Instructions for Telephony.
 
 mxy
@@ -380,7 +380,7 @@ Target
 Enable swap byte ordering extension instruction.
 
 mrtsc
-Target Warn(%qs is deprecated)
+Target Warn(%qs 已弃用)
 Enable 64-bit Time-Stamp Counter extension instruction.
 
 EB
@@ -402,7 +402,7 @@ Pass -marclinux_prof option through to linker.
 ;; lra is still unproven for ARC, so allow to fall back to reload with -mno-lra.
 mlra
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 mlra-priority-none
 Target RejectNegative Var(arc_lra_priority_tag, ARC_LRA_PRIORITY_NONE)

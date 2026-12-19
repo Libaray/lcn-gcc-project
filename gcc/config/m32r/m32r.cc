@@ -412,7 +412,7 @@ m32r_handle_model_attribute (tree *node ATTRIBUTE_UNUSED, tree name,
       && arg != large_ident1
       && arg != large_ident2)
     {
-      warning (OPT_Wattributes, "invalid argument of %qs attribute",
+      warning (OPT_Wattributes,"属性%qs的参数无效",
 	       IDENTIFIER_POINTER (name));
       *no_add_attrs = true;
     }
@@ -2081,14 +2081,14 @@ m32r_print_operand (FILE * file, rtx x, int code)
       if (REG_P (x))
 	fprintf (file, "@+%s", reg_names [REGNO (x)]);
       else
-	output_operand_lossage ("invalid operand to %%s code");
+	output_operand_lossage ("%%s 代码的操作数无效");
       return;
 
     case 'p':
       if (REG_P (x))
 	fprintf (file, "@%s+", reg_names [REGNO (x)]);
       else
-	output_operand_lossage ("invalid operand to %%p code");
+	output_operand_lossage ("%%p 代码的操作数无效");
       return;
 
     case 'R' :
@@ -2114,7 +2114,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
 	  fputc (')', file);
 	}
       else
-	output_operand_lossage ("invalid operand to %%R code");
+	output_operand_lossage ("%%R 代码的操作数无效");
       return;
 
     case 'H' : /* High word.  */
@@ -2137,7 +2137,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
 		   code == 'L' ? INTVAL (first) : INTVAL (second));
 	}
       else
-	output_operand_lossage ("invalid operand to %%H/%%L code");
+	output_operand_lossage ("%%H/%%L 代码的操作数无效");
       return;
 
     case 'A' :
@@ -2146,7 +2146,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
 
 	if (GET_CODE (x) != CONST_DOUBLE
 	    || GET_MODE_CLASS (GET_MODE (x)) != MODE_FLOAT)
-	  fatal_insn ("bad insn for 'A'", x);
+	  fatal_insn ("‘A’的指令错误", x);
 
 	real_to_decimal (str, CONST_DOUBLE_REAL_VALUE (x), sizeof (str), 0, 1);
 	fprintf (file, "%s", str);
@@ -2193,7 +2193,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
 	  fputc (')', file);
 	  return;
 	default :
-	  output_operand_lossage ("invalid operand to %%T/%%B code");
+	  output_operand_lossage ("%%T/%%B 代码的操作数无效");
 	  return;
 	}
       break;
@@ -2208,7 +2208,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
 	    fputs (".a", file);
 	}
       else
-	output_operand_lossage ("invalid operand to %%U code");
+	output_operand_lossage ("%%U 代码的操作数无效");
       return;
 
     case 'N' :
@@ -2216,7 +2216,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
       if (CONST_INT_P (x))
 	output_addr_const (file, GEN_INT (- INTVAL (x)));
       else
-	output_operand_lossage ("invalid operand to %%N code");
+	output_operand_lossage ("%%N 代码的操作数无效");
       return;
 
     case 'X' :
@@ -2235,7 +2235,7 @@ m32r_print_operand (FILE * file, rtx x, int code)
 
     default :
       /* Unknown flag.  */
-      output_operand_lossage ("invalid operand output code");
+      output_operand_lossage ("无效的操作数输出代码");
     }
 
   switch (GET_CODE (x))
@@ -2249,21 +2249,21 @@ m32r_print_operand (FILE * file, rtx x, int code)
       if (GET_CODE (addr) == PRE_INC)
 	{
 	  if (!REG_P (XEXP (addr, 0)))
-	    fatal_insn ("pre-increment address is not a register", x);
+	    fatal_insn ("前自增地址不是一个寄存器", x);
 
 	  fprintf (file, "@+%s", reg_names[REGNO (XEXP (addr, 0))]);
 	}
       else if (GET_CODE (addr) == PRE_DEC)
 	{
 	  if (!REG_P (XEXP (addr, 0)))
-	    fatal_insn ("pre-decrement address is not a register", x);
+	    fatal_insn ("前自减地址不是一个寄存器", x);
 
 	  fprintf (file, "@-%s", reg_names[REGNO (XEXP (addr, 0))]);
 	}
       else if (GET_CODE (addr) == POST_INC)
 	{
 	  if (!REG_P (XEXP (addr, 0)))
-	    fatal_insn ("post-increment address is not a register", x);
+	    fatal_insn ("后自增地址不是一个寄存器", x);
 
 	  fprintf (file, "@%s+", reg_names[REGNO (XEXP (addr, 0))]);
 	}
@@ -2338,7 +2338,7 @@ m32r_print_operand_address (FILE * file, machine_mode /*mode*/, rtx addr)
 	      fputs (reg_names[REGNO (base)], file);
 	    }
 	  else
-	    fatal_insn ("bad address", addr);
+	    fatal_insn ("错误地址", addr);
 	}
       else if (GET_CODE (base) == LO_SUM)
 	{
@@ -2353,12 +2353,12 @@ m32r_print_operand_address (FILE * file, machine_mode /*mode*/, rtx addr)
 	  fputs (reg_names[REGNO (XEXP (base, 0))], file);
 	}
       else
-	fatal_insn ("bad address", addr);
+	fatal_insn ("错误地址", addr);
       break;
 
     case LO_SUM :
       if (!REG_P (XEXP (addr, 0)))
-	fatal_insn ("lo_sum not of register", addr);
+	fatal_insn ("lo_sum 不是寄存器", addr);
       if (small_data_operand (XEXP (addr, 1), VOIDmode))
 	fputs ("sda(", file);
       else

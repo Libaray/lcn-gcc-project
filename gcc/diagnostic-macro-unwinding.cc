@@ -195,8 +195,7 @@ maybe_unwind_expanded_macro_loc (diagnostic_text_output_format &text_output,
                                     iter->map->get_expansion_point_location (),
                                     LRK_MACRO_DEFINITION_LOCATION, NULL);
 
-	text_output.append_note (resolved_exp_loc,
-				 "in expansion of macro %qs",
+	text_output.append_note (resolved_exp_loc,"在宏 %qs 展开时",
 				 linemap_map_get_macro_name (iter->map));
       }
 }

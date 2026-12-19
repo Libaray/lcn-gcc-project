@@ -739,45 +739,45 @@ verify_ssa_name (tree ssa_name, bool is_virtual)
 {
   if (TREE_CODE (ssa_name) != SSA_NAME)
     {
-      error ("expected an SSA_NAME object");
+      error ("需要一个 SSA_NAME 对象");
       return true;
     }
 
   if (SSA_NAME_IN_FREE_LIST (ssa_name))
     {
-      error ("found an SSA_NAME that had been released into the free pool");
+      error ("找到一个已经被释放的 SSA_NAME");
       return true;
     }
 
   if (SSA_NAME_VAR (ssa_name) != NULL_TREE
       && TREE_TYPE (ssa_name) != TREE_TYPE (SSA_NAME_VAR (ssa_name)))
     {
-      error ("type mismatch between an SSA_NAME and its symbol");
+      error ("SSA_NAME 和其符号间类型不匹配");
       return true;
     }
 
   if (is_virtual && !virtual_operand_p (ssa_name))
     {
-      error ("found a virtual definition for a GIMPLE register");
+      error ("为一个 GIMPLE 寄存器找到一个虚拟定义");
       return true;
     }
 
   if (is_virtual && SSA_NAME_VAR (ssa_name) != gimple_vop (cfun))
     {
-      error ("virtual SSA name for non-VOP decl");
+      error ("非 VOP 声明有虚拟 SSA 名");
       return true;
     }
 
   if (!is_virtual && virtual_operand_p (ssa_name))
     {
-      error ("found a real definition for a non-register");
+      error ("为一个非寄存器找到一个真实定义");
       return true;
     }
 
   if (SSA_NAME_IS_DEFAULT_DEF (ssa_name)
       && !gimple_nop_p (SSA_NAME_DEF_STMT (ssa_name)))
     {
-      error ("found a default name with a non-empty defining statement");
+      error ("找到一个有非空定义语句的默认名字");
       return true;
     }
 
@@ -813,7 +813,7 @@ verify_def (basic_block bb, basic_block *definition_block, tree ssa_name,
 
   if (definition_block[SSA_NAME_VERSION (ssa_name)])
     {
-      error ("SSA_NAME created in two different blocks %i and %i",
+      error ("SSA_NAME 在基本块 %i 和 %i 中均被创建",
 	     definition_block[SSA_NAME_VERSION (ssa_name)]->index, bb->index);
       goto err;
     }
@@ -822,7 +822,7 @@ verify_def (basic_block bb, basic_block *definition_block, tree ssa_name,
 
   if (SSA_NAME_DEF_STMT (ssa_name) != stmt)
     {
-      error ("SSA_NAME_DEF_STMT is wrong");
+      error ("SSA_NAME_DEF_STMT 不正确");
       fprintf (stderr, "Expected definition statement:\n");
       print_gimple_stmt (stderr, SSA_NAME_DEF_STMT (ssa_name), 4, TDF_VOPS);
       fprintf (stderr, "\nActual definition statement:\n");
@@ -874,13 +874,13 @@ verify_use (basic_block bb, basic_block def_bb, use_operand_p use_p,
     ; /* Default definitions have empty statements.  Nothing to do.  */
   else if (!def_bb)
     {
-      error ("missing definition");
+      error ("定义缺失");
       err = true;
     }
   else if (bb != def_bb
 	   && !dominated_by_p (CDI_DOMINATORS, bb, def_bb))
     {
-      error ("definition in block %i does not dominate use in block %i",
+      error ("块 %i 中的定义不支配块 %i 中的使用",
 	     def_bb->index, bb->index);
       err = true;
     }
@@ -888,14 +888,14 @@ verify_use (basic_block bb, basic_block def_bb, use_operand_p use_p,
 	   && names_defined_in_bb != NULL
 	   && !bitmap_bit_p (names_defined_in_bb, SSA_NAME_VERSION (ssa_name)))
     {
-      error ("definition in block %i follows the use", def_bb->index);
+      error ("块 %i 的定义在使用之后", def_bb->index);
       err = true;
     }
 
   if (check_abnormal
       && !SSA_NAME_OCCURS_IN_ABNORMAL_PHI (ssa_name))
     {
-      error ("SSA_NAME_OCCURS_IN_ABNORMAL_PHI should be set");
+      error ("应该设置 SSA_NAME_OCCURS_IN_ABNORMAL_PHI");
       err = true;
     }
 
@@ -903,7 +903,7 @@ verify_use (basic_block bb, basic_block def_bb, use_operand_p use_p,
      element to make sure it's the same.  */
   if (use_p->prev == NULL)
     {
-      error ("no immediate_use list");
+      error ("没有 immediate_use 列表");
       err = true;
     }
   else
@@ -915,7 +915,7 @@ verify_use (basic_block bb, basic_block def_bb, use_operand_p use_p,
 	listvar = USE_FROM_PTR (use_p->prev);
       if (listvar != ssa_name)
         {
-	  error ("wrong immediate use list");
+	  error ("错误的 immediate use 列表");
 	  err = true;
 	}
     }
@@ -949,7 +949,7 @@ verify_phi_args (gphi *phi, basic_block bb, basic_block *definition_block)
 
   if (EDGE_COUNT (bb->preds) != phi_num_args)
     {
-      error ("incoming edge count does not match number of PHI arguments");
+      error ("引入边计数不匹配 PHI 参数数目");
       err = true;
       goto error;
     }
@@ -963,7 +963,7 @@ verify_phi_args (gphi *phi, basic_block bb, basic_block *definition_block)
 
       if (op == NULL_TREE)
 	{
-	  error ("PHI argument is missing for edge %d->%d",
+	  error ("边 %d->%d 缺少 PHI 参数",
 	         e->src->index,
 		 e->dest->index);
 	  err = true;
@@ -972,7 +972,7 @@ verify_phi_args (gphi *phi, basic_block bb, basic_block *definition_block)
 
       if (TREE_CODE (op) != SSA_NAME && !is_gimple_min_invariant (op))
 	{
-	  error ("PHI argument is not SSA_NAME, or invariant");
+	  error ("PHI 参数不是 SSA_NAME 或不变量");
 	  err = true;
 	}
 
@@ -999,14 +999,14 @@ verify_phi_args (gphi *phi, basic_block bb, basic_block *definition_block)
 	       || TREE_CODE (base) == RESULT_DECL)
 	      && !TREE_ADDRESSABLE (base))
 	    {
-	      error ("address taken, but ADDRESSABLE bit not set");
+	      error ("已取地址，但是 ADDRESSABLE 位未被设置");
 	      err = true;
 	    }
 	}
 
       if (e->dest != bb)
 	{
-	  error ("wrong edge %d->%d for PHI argument",
+	  error ("PHI 参数边 %d->%d 错误",
 	         e->src->index, e->dest->index);
 	  err = true;
 	}
@@ -1108,7 +1108,7 @@ verify_ssa (bool check_modified_stmt, bool check_ssa_operands)
 	{
 	  if (e->aux)
 	    {
-	      error ("AUX pointer initialized for edge %d->%d", e->src->index,
+	      error ("为边 %d->%d 初始化 AUX 指针", e->src->index,
 		      e->dest->index);
 	      goto err;
 	    }
@@ -1134,7 +1134,7 @@ verify_ssa (bool check_modified_stmt, bool check_ssa_operands)
 
 	  if (check_modified_stmt && gimple_modified_p (stmt))
 	    {
-	      error ("stmt (%p) marked modified after optimization pass: ",
+	      error ("stmt (%p) 在优化以后标记为修改的：",
 		     (void *)stmt);
 	      print_gimple_stmt (stderr, stmt, 0, TDF_VOPS);
 	      goto err;
@@ -1162,7 +1162,7 @@ verify_ssa (bool check_modified_stmt, bool check_ssa_operands)
 	    {
 	      if (SSA_NAME_DEF_STMT (op) != stmt)
 		{
-		  error ("SSA_NAME_DEF_STMT is wrong");
+		  error ("SSA_NAME_DEF_STMT 不正确");
 		  fprintf (stderr, "Expected definition statement:\n");
 		  print_gimple_stmt (stderr, stmt, 4, TDF_VOPS);
 		  fprintf (stderr, "\nActual definition statement:\n");
@@ -1200,7 +1200,7 @@ verify_ssa (bool check_modified_stmt, bool check_ssa_operands)
   return;
 
 err:
-  internal_error ("verify_ssa failed");
+  internal_error ("verify_ssa 失败");
 }
 
 #if __GNUC__ >= 10

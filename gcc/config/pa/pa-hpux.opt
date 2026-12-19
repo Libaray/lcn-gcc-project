@@ -24,15 +24,15 @@ int flag_pa_unix = TARGET_HPUX_11_31 ? 2003 : TARGET_HPUX_11_11 ? 1998 : TARGET_
 
 msio
 Target RejectNegative Mask(SIO)
-Generate cpp defines for server IO.
+为服务器 IO 生成 cpp 定义。
 
 munix=93
 Target RejectNegative Var(flag_pa_unix, 1993)
-Specify UNIX standard for predefines and linking.
+指定用于预定义和链接的 UNIX 标准。
 
 mwsio
 Target RejectNegative InverseMask(SIO)
-Generate cpp defines for workstation IO.
+为工作站 IO 生成 cpp 定义。
 
 nolibdld
 Driver

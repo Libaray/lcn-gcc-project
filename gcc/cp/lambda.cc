@@ -614,7 +614,7 @@ add_capture (tree lambda, tree id, tree orig_init, bool by_reference_p,
 	{
 	  if (!lvalue_p (initializer))
 	    {
-	      error ("cannot capture %qE by reference", initializer);
+	      error ("无法通过引用捕获%qE", initializer);
 	      return error_mark_node;
 	    }
 	}
@@ -641,7 +641,7 @@ add_capture (tree lambda, tree id, tree orig_init, bool by_reference_p,
 	  if (DECL_DECOMPOSITION_P (stripped_init)
 	      && pedwarn (input_location, OPT_Wc__20_extensions,
 			  "captured structured bindings are a C++20 extension"))
-	    inform (DECL_SOURCE_LOCATION (stripped_init), "declared here");
+	    inform (DECL_SOURCE_LOCATION (stripped_init),"在此声明");
 	}
     }
 
@@ -913,7 +913,7 @@ lambda_expr_this_capture (tree lambda, int add_capture_p)
     {
       if (add_capture_p == 1)
 	{
-	  error ("%<this%> was not captured for this lambda function");
+	  error ("lambda 函数中无法捕获%<this%>");
 	  result = error_mark_node;
 	}
       else

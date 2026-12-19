@@ -309,13 +309,12 @@ gfc_do_check_include_dir (const char *path, bool warn)
 	gfc_warning_now (0, "Include directory %qs: %s",
 			 path, xstrerror(errno));
       else if (warn)
-	  gfc_warning_now (OPT_Wmissing_include_dirs,
-			   "Nonexistent include directory %qs", path);
+	  gfc_warning_now (OPT_Wmissing_include_dirs,"不存在的 include 目录 %qs", path);
       return false;
     }
   else if (!S_ISDIR (st.st_mode))
     {
-      gfc_fatal_error ("%qs is not a directory", path);
+      gfc_fatal_error ("%qs 不是目录", path);
       return false;
     }
   return true;
@@ -833,10 +832,7 @@ skip_free_omp_sentinel (locus start, locus old_loc)
 	}
       else
 	{
-	  gfc_warning_now (0, "!$OMP at %C starts a commented "
-			   "line as it neither is followed "
-			   "by a space nor is a "
-			   "continuation line");
+	  gfc_warning_now (0,"%C处的 !$OMP 开始了一个注释行，因为它既不是由一个空白符跟随也不是一个续行");
 	  r = false;
 	}
    }
@@ -1323,8 +1319,7 @@ restart:
 
 	  gfc_current_locus.u.lb->truncated = 0;
 	  gfc_current_locus.nextc =  gfc_current_locus.u.lb->line + maxlen;
-	  gfc_warning_now (OPT_Wline_truncation,
-			   "Line truncated at %L", &gfc_current_locus);
+	  gfc_warning_now (OPT_Wline_truncation,"行在%L处被截断", &gfc_current_locus);
 	  gfc_current_locus.nextc = current_nextc;
 	}
 
@@ -1388,8 +1383,7 @@ restart:
 	  if (++continue_count == gfc_option.max_continue_free)
 	    {
 	      if (gfc_notification_std (GFC_STD_GNU) || pedantic)
-		gfc_warning (0, "Limit of %d continuations exceeded in "
-			     "statement at %C", gfc_option.max_continue_free);
+		gfc_warning (0,"%2$C处语句超出 %1$d 个续行的限制", gfc_option.max_continue_free);
 	    }
 	}
 
@@ -1768,7 +1762,7 @@ gfc_gobble_whitespace (void)
 	  if (cur_linenum != linenum)
 	    {
 	      linenum = cur_linenum;
-	      gfc_warning_now (OPT_Wtabs, "Nonconforming tab character at %C");
+	      gfc_warning_now (OPT_Wtabs, "%C处的制表符不相容");
 	    }
 	}
     }
@@ -1960,9 +1954,7 @@ load_line (FILE *input, gfc_char_t **pbuf, int *pbuflen, const int *first_char)
 	  if (warn_tabs && seen_comment == 0 && !warned_tabs)
 	    {
 	      warned_tabs = true;
-	      gfc_warning_now (OPT_Wtabs,
-			       "Nonconforming tab character in column %d "
-			       "of line %d", i + 1, current_file->line);
+	      gfc_warning_now (OPT_Wtabs,"第 %d 列第 %d 行有不相容的制表符", i + 1, current_file->line);
 	    }
 
 	  while (i < 6)
@@ -2567,7 +2559,7 @@ load_file (const char *realfilename, const char *displayedname, bool initial)
 	input = gfc_open_file (realfilename);
 
       if (input == NULL)
-	gfc_fatal_error ("Cannot open file %qs", filename);
+	gfc_fatal_error ("无法打开文件 %qs", filename);
     }
   else
     {

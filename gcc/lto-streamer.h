@@ -1037,7 +1037,7 @@ inline void
 lto_tag_check (enum LTO_tags actual, enum LTO_tags expected)
 {
   if (actual != expected)
-    internal_error ("bytecode stream: expected tag %s instead of %s",
+    internal_error ("字节码流：需要标记 %s 而非 %s",
 		    lto_tag_name (expected), lto_tag_name (actual));
 }
 
@@ -1047,8 +1047,7 @@ lto_tag_check_range (enum LTO_tags actual, enum LTO_tags tag1,
 		     enum LTO_tags tag2)
 {
   if (actual < tag1 || actual > tag2)
-    internal_error ("bytecode stream: tag %s is not in the expected range "
-		    "[%s, %s]",
+    internal_error ("字节码流：标记 %s 不在预期的范围[%s，%s]内",
 		    lto_tag_name (actual),
 		    lto_tag_name (tag1),
 		    lto_tag_name (tag2));

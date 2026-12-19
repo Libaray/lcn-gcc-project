@@ -385,7 +385,7 @@ lhd_print_error_function (diagnostic_text_output_format &text_output,
       pp_set_prefix (pp, new_prefix);
 
       if (current_function_decl == NULL)
-	pp_printf (pp, _("At top level:"));
+	pp_printf (pp, _("在文件作用域："));
       else
 	{
 	  tree fndecl, ao;
@@ -401,11 +401,11 @@ lhd_print_error_function (diagnostic_text_output_format &text_output,
 
 	  if (TREE_CODE (TREE_TYPE (fndecl)) == METHOD_TYPE)
 	    pp_printf
-	      (pp, _("In member function %qs"),
+	      (pp, _("在成员函数%qs中"),
 	       identifier_to_locale (lang_hooks.decl_printable_name (fndecl, 2)));
 	  else
 	    pp_printf
-	      (pp, _("In function %qs"),
+	      (pp, _("在函数%qs中"),
 	       identifier_to_locale (lang_hooks.decl_printable_name (fndecl, 2)));
 
 	  while (abstract_origin)
@@ -450,18 +450,18 @@ lhd_print_error_function (diagnostic_text_output_format &text_output,
 		    {
 		      if (context->m_show_column)
 			pp_printf (pp,
-				   _("    inlined from %qs at %r%s:%d:%d%R"),
+				   _("    内联自%qs于 %r%s:%d:%d%R"),
 				   identifier_to_locale (lang_hooks.decl_printable_name (fndecl, 2)),
 				   "locus", s.file, s.line, s.column);
 		      else
 			pp_printf (pp,
-				   _("    inlined from %qs at %r%s:%d%R"),
+				   _("    内联自%qs于 %r%s:%d%R"),
 				   identifier_to_locale (lang_hooks.decl_printable_name (fndecl, 2)),
 				   "locus", s.file, s.line);
 
 		    }
 		  else
-		    pp_printf (pp, _("    inlined from %qs"),
+		    pp_printf (pp, _("    内联自%qs"),
 			       identifier_to_locale (lang_hooks.decl_printable_name (fndecl, 2)));
 		}
 	    }

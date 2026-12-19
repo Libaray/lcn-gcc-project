@@ -36,64 +36,63 @@ DEFCIFCODE(UNSPECIFIED, CIF_FINAL_ERROR, "")
 /* Function has not be considered for inlining.  This is the code for
    functions that have not been rejected for inlining yet.  */
 DEFCIFCODE(FUNCTION_NOT_CONSIDERED, CIF_FINAL_NORMAL,
-	   N_("function not considered for inlining"))
+	   N_("不考虑内联函数"))
 
 /* Caller is compiled with optimizations disabled.  */
 DEFCIFCODE(FUNCTION_NOT_OPTIMIZED, CIF_FINAL_ERROR,
-	   N_("caller is not optimized"))
+	   N_("调用方未被优化"))
 
 /* Inlining failed owing to unavailable function body.  */
 DEFCIFCODE(BODY_NOT_AVAILABLE, CIF_FINAL_ERROR,
-	   N_("function body not available"))
+	   N_("函数体不可用"))
 
 /* Extern inline function that has been redefined.  */
 DEFCIFCODE(REDEFINED_EXTERN_INLINE, CIF_FINAL_ERROR,
-	   N_("redefined extern inline functions are not considered for "
-	      "inlining"))
+	   N_("不考虑内联重定义的外部内联函数"))
 
 /* Function is not inlinable.  */
 DEFCIFCODE(FUNCTION_NOT_INLINABLE, CIF_FINAL_ERROR,
-	   N_("function not inlinable"))
+	   N_("函数不能内联"))
 
 /* Function is overwritable.  */
 DEFCIFCODE(OVERWRITABLE, CIF_FINAL_ERROR,
-	   N_("function body can be overwritten at link time"))
+	   N_("函数体可能在链接时被改写"))
 
 /* Function is not an inlining candidate.  */
 DEFCIFCODE(FUNCTION_NOT_INLINE_CANDIDATE, CIF_FINAL_NORMAL,
-	   N_("function not inline candidate"))
+	   N_("函数不是内联备选"))
 
 /* Inlining failed because of various limit parameters.  */
 DEFCIFCODE(LARGE_FUNCTION_GROWTH_LIMIT, CIF_FINAL_NORMAL,
-	   N_("--param large-function-growth limit reached"))
+	   N_("到达 --param large-function-growth 给定的极限"))
 DEFCIFCODE(LARGE_STACK_FRAME_GROWTH_LIMIT, CIF_FINAL_NORMAL,
-	   N_("--param large-stack-frame-growth limit reached"))
+	   N_("到达 --param large-stack-frame-growth 给定的极限"))
 DEFCIFCODE(MAX_INLINE_INSNS_SINGLE_LIMIT, CIF_FINAL_NORMAL,
-	   N_("--param max-inline-insns-single limit reached"))
+	   N_("到达 --param max-inline-insns-single 给定的极限"))
 DEFCIFCODE(MAX_INLINE_INSNS_AUTO_LIMIT, CIF_FINAL_NORMAL,
-	   N_("--param max-inline-insns-auto limit reached"))
+	   N_("到达 --param max-inline-insns-single 给定的极限"))
 DEFCIFCODE(INLINE_UNIT_GROWTH_LIMIT, CIF_FINAL_NORMAL,
-	   N_("--param inline-unit-growth limit reached"))
+	   N_("到达 --param inline-unit-growth 给定的极限"))
 
 /* Recursive inlining.  */
 DEFCIFCODE(RECURSIVE_INLINING, CIF_FINAL_NORMAL,
-	   N_("recursive inlining"))
+	   N_("递归内联"))
 
 /* Call is unlikely.  */
 DEFCIFCODE(UNLIKELY_CALL, CIF_FINAL_NORMAL,
-	   N_("call is unlikely and code size would grow"))
+	   N_("调用不太可能且会导致代码膨胀"))
 
 /* Call is considered never executed.  */
 DEFCIFCODE(NEVER_CALL, CIF_FINAL_NORMAL,
-	   N_("call is considered never executed and code size would grow"))
+	   N_("调用将被视为永远不会被执行且会导致代码膨胀"))
 
 /* Function is not declared as inline.  */
 DEFCIFCODE(NOT_DECLARED_INLINED, CIF_FINAL_NORMAL,
-	   N_("function not declared inline and code size would grow"))
+	   N_("函数未被声明成内联且会导致代码膨胀"))
 
 /* Caller and callee disagree on the arguments.  */
 DEFCIFCODE(LTO_MISMATCHED_DECLARATIONS, CIF_FINAL_ERROR,
-	   N_("mismatched declarations during linktime optimization"))
+	   N_("链接时优化中的不匹配的声明"))
 
 /* Caller is variadic thunk.  */
 DEFCIFCODE(VARIADIC_THUNK, CIF_FINAL_ERROR,
@@ -101,11 +100,11 @@ DEFCIFCODE(VARIADIC_THUNK, CIF_FINAL_ERROR,
 
 /* Call was originally indirect.  */
 DEFCIFCODE(ORIGINALLY_INDIRECT_CALL, CIF_FINAL_NORMAL,
-	   N_("originally indirect function call not considered for inlining"))
+	   N_("原本间接的函数调用不被考虑内联"))
 
 /* Ths edge represents an indirect edge with a yet-undetermined callee .  */
 DEFCIFCODE(INDIRECT_UNKNOWN_CALL, CIF_FINAL_NORMAL,
-	   N_("indirect function call with a yet undetermined callee"))
+	   N_("间接函数调用目标未定义"))
 
 /* We can't inline different EH personalities together.  */
 DEFCIFCODE(EH_PERSONALITY, CIF_FINAL_ERROR,
@@ -118,15 +117,15 @@ DEFCIFCODE(NON_CALL_EXCEPTIONS, CIF_FINAL_ERROR,
 
 /* We can't inline because of mismatched target specific options.  */
 DEFCIFCODE(TARGET_OPTION_MISMATCH, CIF_FINAL_ERROR,
-	   N_("target specific option mismatch"))
+	   N_("目标相关的选项不匹配"))
 
 /* We can't inline because of mismatched optimization levels.  */
 DEFCIFCODE(OPTIMIZATION_MISMATCH, CIF_FINAL_ERROR,
-	   N_("optimization level attribute mismatch"))
+	   N_("优化等级属性不匹配"))
 
 /* We can't inline because the callee refers to comdat-local symbols.  */
 DEFCIFCODE(USES_COMDAT_LOCAL, CIF_FINAL_NORMAL,
-	   N_("callee refers to comdat-local symbols"))
+	   N_("被调用者是指 comdat 本地符号"))
 
 /* We can't inline because of mismatched caller/callee
    sanitizer attributes.  */

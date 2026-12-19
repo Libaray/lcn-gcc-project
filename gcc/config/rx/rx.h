@@ -77,9 +77,9 @@
 
 #undef  CC1_SPEC
 #define CC1_SPEC "\
-  %{mas100-syntax:%{gdwarf*:%e-mas100-syntax is incompatible with -gdwarf}} \
-  %{mcpu=rx100:%{fpu:%erx100 cpu does not have FPU hardware}} \
-  %{mcpu=rx200:%{fpu:%erx200 cpu does not have FPU hardware}}"
+  %{mas100-syntax:%{gdwarf*:%e-mas100-syntax 与 -gdwarf 不兼容}} \
+  %{mcpu=rx100:%{fpu:%erx100 cpu 没有 FPU 硬件}} \
+  %{mcpu=rx200:%{fpu:%eRX200 CPU 没有 FPU 硬件}}"
 
 #undef  STARTFILE_SPEC
 #define STARTFILE_SPEC "%{pg:gcrt0.o%s}%{!pg:crt0.o%s} crtbegin.o%s"

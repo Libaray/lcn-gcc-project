@@ -537,7 +537,7 @@ lm32_print_operand (FILE * file, rtx op, int letter)
   else if (GET_CODE (op) == CONST_DOUBLE)
     {
       if ((CONST_DOUBLE_LOW (op) != 0) || (CONST_DOUBLE_HIGH (op) != 0))
-	output_operand_lossage ("only 0.0 can be loaded as an immediate");
+	output_operand_lossage ("只有 0.0 可以作为立即数装载");
       else
 	fprintf (file, "0");
     }
@@ -607,7 +607,7 @@ lm32_print_operand_address (FILE * file, rtx addr)
 	else if (CONSTANT_P (arg0) && CONSTANT_P (arg1))
 	  output_addr_const (file, addr);
 	else
-	  fatal_insn ("bad operand", addr);
+	  fatal_insn ("错误的操作数", addr);
       }
       break;
 
@@ -619,11 +619,11 @@ lm32_print_operand_address (FILE * file, rtx addr)
 	  fprintf (file, ")");
 	}
       else
-	fatal_insn ("can't use non gp relative absolute address", addr);
+	fatal_insn ("不能使用非 GP 相对的绝对地址", addr);
       break;
 
     default:
-      fatal_insn ("invalid addressing mode", addr);
+      fatal_insn ("无效寻址模式", addr);
       break;
     }
 }

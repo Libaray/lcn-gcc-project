@@ -233,7 +233,7 @@ ft32_print_operand (FILE * file, rtx x, int code)
       }
 
     default:
-      LOSE_AND_RETURN ("invalid operand modifier letter", x);
+      LOSE_AND_RETURN ("无效的操作数修饰符字母", x);
     }
 
   /* Print an operand as without a modifier letter.  */
@@ -256,7 +256,7 @@ ft32_print_operand (FILE * file, rtx x, int code)
           return;
         }
 
-      LOSE_AND_RETURN ("unexpected operand", x);
+      LOSE_AND_RETURN ("非预期的操作数", x);
     }
 }
 

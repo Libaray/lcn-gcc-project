@@ -457,8 +457,7 @@ lto_free_function_in_decl_state_for_node (symtab_node *node)
 void
 lto_section_overrun (class lto_input_block *ib)
 {
-  fatal_error (input_location, "bytecode stream: trying to read %d bytes "
-	       "after the end of the input buffer", ib->p - ib->len);
+  fatal_error (input_location,"字节码流：试图在输入缓冲区结束处读取 %d 字节", ib->p - ib->len);
 }
 
 /* Report out of range value.  */

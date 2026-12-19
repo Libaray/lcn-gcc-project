@@ -139,7 +139,7 @@ lto_compression_zstd (struct lto_compression_stream *stream)
 				      lto_normalized_zstd_level ());
 
   if (ZSTD_isError (csize))
-    internal_error ("compressed stream: %s", ZSTD_getErrorName (csize));
+    internal_error ("压缩的流：%s", ZSTD_getErrorName (csize));
 
   lto_stats.num_compressed_il_bytes += csize;
   stream->callback (outbuf, csize, NULL);
@@ -162,13 +162,13 @@ lto_uncompression_zstd (struct lto_compression_stream *stream)
   if (rsize == ZSTD_CONTENTSIZE_ERROR)
     internal_error ("original not compressed with zstd");
   else if (rsize == ZSTD_CONTENTSIZE_UNKNOWN)
-    internal_error ("original size unknown");
+    internal_error ("原始大小未知");
 
   char *outbuf = (char *) xmalloc (rsize);
   size_t const dsize = ZSTD_decompress (outbuf, rsize, cursor, size);
 
   if (ZSTD_isError (dsize))
-    internal_error ("decompressed stream: %s", ZSTD_getErrorName (dsize));
+    internal_error ("de压缩的流：%s", ZSTD_getErrorName (dsize));
 
   lto_stats.num_uncompressed_il_bytes += dsize;
   stream->callback (outbuf, dsize, stream->opaque);
@@ -266,7 +266,7 @@ lto_compression_zlib (struct lto_compression_stream *stream)
 
   status = deflateInit (&out_stream, lto_normalized_zlib_level ());
   if (status != Z_OK)
-    internal_error ("compressed stream: %s", zError (status));
+    internal_error ("压缩的流：%s", zError (status));
 
   do
     {
@@ -274,7 +274,7 @@ lto_compression_zlib (struct lto_compression_stream *stream)
 
       status = deflate (&out_stream, Z_FINISH);
       if (status != Z_OK && status != Z_STREAM_END)
-	internal_error ("compressed stream: %s", zError (status));
+	internal_error ("压缩的流：%s", zError (status));
 
       in_bytes = remaining - out_stream.avail_in;
       out_bytes = outbuf_length - out_stream.avail_out;
@@ -294,7 +294,7 @@ lto_compression_zlib (struct lto_compression_stream *stream)
 
   status = deflateEnd (&out_stream);
   if (status != Z_OK)
-    internal_error ("compressed stream: %s", zError (status));
+    internal_error ("压缩的流：%s", zError (status));
 
   lto_destroy_compression_stream (stream);
   free (outbuf);
@@ -360,7 +360,7 @@ lto_uncompression_zlib (struct lto_compression_stream *stream)
 
       status = inflateInit (&in_stream);
       if (status != Z_OK)
-	internal_error ("compressed stream: %s", zError (status));
+	internal_error ("压缩的流：%s", zError (status));
 
       do
 	{
@@ -368,7 +368,7 @@ lto_uncompression_zlib (struct lto_compression_stream *stream)
 
 	  status = inflate (&in_stream, Z_SYNC_FLUSH);
 	  if (status != Z_OK && status != Z_STREAM_END)
-	    internal_error ("compressed stream: %s", zError (status));
+	    internal_error ("压缩的流：%s", zError (status));
 
 	  in_bytes = remaining - in_stream.avail_in;
 	  out_bytes = outbuf_length - in_stream.avail_out;
@@ -388,7 +388,7 @@ lto_uncompression_zlib (struct lto_compression_stream *stream)
 
       status = inflateEnd (&in_stream);
       if (status != Z_OK)
-	internal_error ("compressed stream: %s", zError (status));
+	internal_error ("压缩的流：%s", zError (status));
     }
 
   lto_destroy_compression_stream (stream);

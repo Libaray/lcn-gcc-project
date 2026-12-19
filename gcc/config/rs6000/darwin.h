@@ -123,7 +123,7 @@
 #define CC1_SPEC "\
   %(cc1_cpu) \
   %{g: %{!fno-eliminate-unused-debug-symbols: -feliminate-unused-debug-symbols }} \
-  %{static: %{Zdynamic: %e conflicting code gen style switches are used}}\
+  %{static: %{Zdynamic: %e使用了相互冲突的代码生成风格}}\
   %{!mkernel:%{!static:%{!mdynamic-no-pic:-fPIC}}} \
   %{faltivec:-maltivec -include altivec.h} %{fno-altivec:-mno-altivec} \
   %<faltivec %<fno-altivec " \

@@ -247,7 +247,7 @@ msp430_option_override (void)
 			 target_mcu);
 	    }
 	  else if (msp430_warn_mcu)
-	    warning (0, "Unrecognized MCU name %qs.", target_mcu);
+	    warning (0,"无法识别的 MCU 名称 %qs。", target_mcu);
 	}
     }
 
@@ -2858,7 +2858,7 @@ msp430_expand_builtin (tree exp,
     case MSP430_BUILTIN_BIC_SR:  emit_insn (gen_bic_SR (arg1)); break;
     case MSP430_BUILTIN_BIS_SR:  emit_insn (gen_bis_SR (arg1)); break;
     default:
-      internal_error ("bad builtin code");
+      internal_error ("错误的内建代码");
       break;
     }
   return NULL_RTX;

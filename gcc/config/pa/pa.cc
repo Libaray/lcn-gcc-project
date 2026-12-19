@@ -474,14 +474,14 @@ fix_range (const char *const_str)
       first = decode_reg_name (str);
       if (first < 0)
 	{
-	  warning (0, "unknown register name: %s", str);
+	  warning (0,"未知的寄存器名：%s", str);
 	  return;
 	}
 
       last = decode_reg_name (dash + 1);
       if (last < 0)
 	{
-	  warning (0, "unknown register name: %s", dash + 1);
+	  warning (0,"未知的寄存器名：%s", dash + 1);
 	  return;
 	}
 
@@ -489,7 +489,7 @@ fix_range (const char *const_str)
 
       if (first > last)
 	{
-	  warning (0, "%s-%s is an empty range", str, dash + 1);
+	  warning (0,"%s-%s 是一个空的范围", str, dash + 1);
 	  return;
 	}
 
@@ -538,18 +538,18 @@ pa_option_override (void)
 
   if (flag_pic && TARGET_PORTABLE_RUNTIME)
     {
-      warning (0, "PIC code generation is not supported in the portable runtime model");
+      warning (0,"PIC 代码生成在可移植运行时模型中不受支持");
     }
 
   if (flag_pic && TARGET_FAST_INDIRECT_CALLS)
    {
-      warning (0, "PIC code generation is not compatible with fast indirect calls");
+      warning (0,"PIC 代码生成与快速间接调用不兼容");
    }
 
   if (! TARGET_GAS && write_symbols != NO_DEBUG)
     {
-      warning (0, "%<-g%> is only supported when using GAS on this processor");
-      warning (0, "%<-g%> option disabled");
+      warning (0,"此处理器只有使用 GAS 时才支持 %<-g%>");
+      warning (0,"%<-g%> 选项已被禁用");
       write_symbols = NO_DEBUG;
     }
 

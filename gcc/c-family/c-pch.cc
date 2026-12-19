@@ -409,13 +409,13 @@ c_common_pch_pragma (cpp_reader *pfile, const char *name)
 
   fd = open (name, O_RDONLY | O_BINARY, 0666);
   if (fd == -1)
-    fatal_error (input_location, "%s: couldn%'t open PCH file: %m", name);
+    fatal_error (input_location,"%s：无法打开 PCH 文件：%m", name);
 
   if (c_common_valid_pch (pfile, name, fd) != 1)
     {
       if (!cpp_get_options (pfile)->warn_invalid_pch)
 	inform (input_location, "use %<-Winvalid-pch%> for more information");
-      fatal_error (input_location, "%s: PCH file was invalid", name);
+      fatal_error (input_location,"%s：PCH 文件无效", name);
     }
 
   c_common_read_pch (pfile, name, fd, name);

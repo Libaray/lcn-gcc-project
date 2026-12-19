@@ -93,7 +93,7 @@ mark_current_function_as_interrupt (void)
 
   if (current_function_decl ==  NULL_TREE)
     {
-      warning (0, "cannot set interrupt attribute: no current function");
+      warning (0,"无法设定中断属性：没有当前函数");
       return;
     }
 
@@ -101,7 +101,7 @@ mark_current_function_as_interrupt (void)
 
   if (name == NULL_TREE || TREE_CODE (name) != IDENTIFIER_NODE)
     {
-      warning (0, "cannot set interrupt attribute: no such identifier");
+      warning (0,"无法设定中断属性：没有这个标识符");
       return;
     }
 
@@ -167,7 +167,7 @@ ghs_pragma_section (cpp_reader * pfile ATTRIBUTE_UNUSED)
       else if (streq (sect, "zbss"))    kind = GHS_SECTION_KIND_ZDATA;
       else
 	{
-	  warning (0, "unrecognized section name %qE", sect_ident);
+	  warning (0,"无法识别的节名%qE", sect_ident);
 	  return;
 	}
 

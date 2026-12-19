@@ -104,7 +104,7 @@ Enable Cobol parser debugging
 
 fyacc-debug
 Cobol Var(yy_debug, 1) Init(0)
-Enable Cobol yacc debugging
+启用 Cobol yacc 调试
 
 preprocess
 Cobol Joined Separate Var(cobol_preprocess)

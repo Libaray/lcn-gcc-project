@@ -3513,7 +3513,7 @@ cgraph_node::verify_node (void)
   for (e = callees; e; e = e->next_callee)
     if (e->aux)
       {
-	error ("aux field set for edge %s->%s",
+	error ("为边 %s->%s 设定辅助域",
 	       identifier_to_locale (e->caller->name ()),
 	       identifier_to_locale (e->callee->name ()));
 	error_found = true;
@@ -3639,19 +3639,19 @@ cgraph_node::verify_node (void)
 	      != (e->caller->inlined_to
 		  ? e->caller->inlined_to : e->caller))
 	    {
-	      error ("inlined_to pointer is wrong");
+	      error ("inlined_to pointer 错误");
 	      error_found = true;
 	    }
 	  if (callers->next_caller)
 	    {
-	      error ("multiple inline callers");
+	      error ("多个内联调用者");
 	      error_found = true;
 	    }
 	}
       else
 	if (inlined_to)
 	  {
-	    error ("inlined_to pointer set for noninline callers");
+	    error ("为非内联的调用者设定了 inlined_to pointer");
 	    error_found = true;
 	  }
     }
@@ -3738,12 +3738,12 @@ cgraph_node::verify_node (void)
 
   if (!callers && inlined_to)
     {
-      error ("inlined_to pointer is set but no predecessors found");
+      error ("设定了 inlined_to 指针却找不到前驱");
       error_found = true;
     }
   if (inlined_to == this)
     {
-      error ("inlined_to pointer refers to itself");
+      error ("inlined_to pointer 指向自身");
       error_found = true;
     }
 
@@ -3783,7 +3783,7 @@ cgraph_node::verify_node (void)
     }
   if (prev_sibling_clone && prev_sibling_clone->next_sibling_clone != this)
     {
-      error ("double linked list of clones corrupted");
+      error ("双向克隆链接列表已损坏");
       error_found = true;
     }
 
@@ -3868,7 +3868,7 @@ cgraph_node::verify_node (void)
 			{
 			  if (e->aux)
 			    {
-			      error ("shared call_stmt:");
+			      error ("共享的 call_stmt：");
 			      cgraph_debug_gimple_stmt (this_cfun, stmt);
 			      error_found = true;
 			    }
@@ -3876,7 +3876,7 @@ cgraph_node::verify_node (void)
 			    {
 			      if (e->verify_corresponds_to_fndecl (decl))
 				{
-				  error ("edge points to wrong declaration:");
+				  error ("边指向错误的声明：");
 				  debug_tree (e->callee->decl);
 				  fprintf (stderr," Instead of:");
 				  debug_tree (decl);
@@ -3895,7 +3895,7 @@ cgraph_node::verify_node (void)
 			}
 		      else if (decl)
 			{
-			  error ("missing callgraph edge for call stmt:");
+			  error ("调用语句缺少 callgraph 边：");
 			  cgraph_debug_gimple_stmt (this_cfun, stmt);
 			  error_found = true;
 			}
@@ -3918,7 +3918,7 @@ cgraph_node::verify_node (void)
 	{
 	  if (!e->aux && !e->speculative)
 	    {
-	      error ("edge %s->%s has no corresponding call_stmt",
+	      error ("边 %s->%s 没有对应的 call_stmt",
 		     identifier_to_locale (e->caller->name ()),
 		     identifier_to_locale (e->callee->name ()));
 	      cgraph_debug_gimple_stmt (this_cfun, e->call_stmt);
@@ -3970,7 +3970,7 @@ cgraph_node::verify_node (void)
   if (error_found)
     {
       dump (stderr);
-      internal_error ("verify_cgraph_node failed");
+      internal_error ("verify_cgraph_node 失败");
     }
   timevar_pop (TV_CGRAPH_VERIFY);
 }

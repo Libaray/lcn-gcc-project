@@ -171,7 +171,7 @@ along with GCC; see the file COPYING3.  If not see
 
 #define LINK_SPEC "%{mwindows:--subsystem windows} \
   %{mconsole:--subsystem console} \
-  %{shared: %{mdll: %eshared and mdll are not compatible}} \
+  %{shared: %{mdll: %eshared 和 mdll 互不兼容}} \
   %{shared: --shared} %{mdll:--dll} \
   %{static:-Bstatic} %{!static:-Bdynamic} \
   %{shared|mdll: " SUB_LINK_ENTRY " --enable-auto-image-base} \

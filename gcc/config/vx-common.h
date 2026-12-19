@@ -120,7 +120,7 @@ along with GCC; see the file COPYING3.  If not see
 /* No profiling.  */
 #define VXWORKS_FUNCTION_PROFILER(FILE, LABELNO) do	\
 {							\
-  sorry ("profiler support for VxWorks");		\
+  sorry ("对 VxWorks 的取样支持");		\
 } while (0)
 
 /* We occasionally need to distinguish between the VxWorks variants.  */

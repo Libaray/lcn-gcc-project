@@ -204,7 +204,7 @@ input_gimple_stmt (class lto_input_block *ib, class data_in *data_in,
       break;
 
     default:
-      internal_error ("bytecode stream: unknown GIMPLE statement tag %s",
+      internal_error ("字节码流：未知的 GIMPLE 语句标记 %s",
 		      lto_tag_name (tag));
     }
 

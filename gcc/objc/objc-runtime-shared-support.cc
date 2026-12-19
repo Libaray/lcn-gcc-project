@@ -420,7 +420,7 @@ diagnose_missing_method (tree meth, location_t here)
      }
 
   if (!found)
-    warning_at (here, 0, "creating selector for nonexistent method %qE",
+    warning_at (here, 0,"为不存在的方法%qE创建选择子",
 			meth);
 }
 

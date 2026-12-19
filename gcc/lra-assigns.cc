@@ -1860,7 +1860,7 @@ lra_split_hard_reg_for (bool fail_p)
 	else if (!asm_p)
 	  {
 	    error ("unable to find a register to spill");
-	    fatal_insn ("this is the insn:", insn);
+	    fatal_insn ("这是指令：", insn);
 	  }
       }
   bitmap_clear (&failed_reload_pseudos);

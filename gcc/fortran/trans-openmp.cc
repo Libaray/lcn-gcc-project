@@ -9330,7 +9330,7 @@ gfc_trans_omp_workshare (gfc_code *code, gfc_omp_clauses *clauses)
 	  break;
 
 	default:
-	  gfc_internal_error ("gfc_trans_omp_workshare(): Bad statement code");
+	  gfc_internal_error ("gfc_trans_omp_workshare()：错误的语句代码");
 	}
 
       input_location = gfc_get_location (&code->loc);

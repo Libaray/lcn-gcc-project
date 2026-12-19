@@ -175,7 +175,7 @@ moxie_print_operand (FILE *file, rtx x, int code)
       break;
 
     default:
-      LOSE_AND_RETURN ("invalid operand modifier letter", x);
+      LOSE_AND_RETURN ("无效的操作数修饰符字母", x);
     }
 
   /* Print an operand as without a modifier letter.  */
@@ -183,7 +183,7 @@ moxie_print_operand (FILE *file, rtx x, int code)
     {
     case REG:
       if (REGNO (operand) > MOXIE_R13)
-	internal_error ("internal error: bad register: %d", REGNO (operand));
+	internal_error ("内部错误：错误的寄存器：%dt", REGNO (operand));
       fprintf (file, "%s", reg_names[REGNO (operand)]);
       return;
 
@@ -200,7 +200,7 @@ moxie_print_operand (FILE *file, rtx x, int code)
 	  return;
 	}
 
-      LOSE_AND_RETURN ("unexpected operand", x);
+      LOSE_AND_RETURN ("非预期的操作数", x);
     }
 }
 

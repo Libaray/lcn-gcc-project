@@ -1275,7 +1275,7 @@ default_static_chain (const_tree ARG_UNUSED (fndecl_or_type), bool incoming_p)
     if (!issued_error)
       {
 	issued_error = true;
-	sorry ("nested functions not supported on this target");
+	sorry ("嵌套函数在此目标机上不受支持");
       }
 
     /* It really doesn't matter what we return here, so long at it
@@ -1288,7 +1288,7 @@ void
 default_trampoline_init (rtx ARG_UNUSED (m_tramp), tree ARG_UNUSED (t_func),
 			 rtx ARG_UNUSED (r_chain))
 {
-  sorry ("nested function trampolines not supported on this target");
+  sorry ("嵌套函数蹦床在此目标机上不受支持");
 }
 
 poly_int64
@@ -1459,7 +1459,7 @@ void
 default_asm_out_constructor (rtx symbol ATTRIBUTE_UNUSED,
 			     int priority ATTRIBUTE_UNUSED)
 {
-  sorry ("global constructors not supported on this target");
+  sorry ("全局构造函数在此目标机上不受支持");
 }
 
 /* Likewise for global destructors.  */
@@ -1468,7 +1468,7 @@ void
 default_asm_out_destructor (rtx symbol ATTRIBUTE_UNUSED,
 			    int priority ATTRIBUTE_UNUSED)
 {
-  sorry ("global destructors not supported on this target");
+  sorry ("全局析构函数在此目标机上不受支持");
 }
 
 /* By default, do no modification. */
@@ -2467,7 +2467,7 @@ default_get_pch_validity (size_t *sz)
 static const char *
 pch_option_mismatch (const char *option)
 {
-  return xasprintf (_("created and used with differing settings of '%s'"),
+  return xasprintf (_("创建和使用时使用了不同的‘%s’设定"),
 		    option);
 }
 

@@ -1205,7 +1205,7 @@ warn_types_mismatch (tree t1, tree t2, location_t loc1, location_t loc2)
 
 	      if (type_mismatch_p (TREE_TYPE (t1), TREE_TYPE (t2)))
 		{
-		  inform (loc, "return value type mismatch");
+		  inform (loc,"返回值类型不匹配");
 		  warn_types_mismatch (TREE_TYPE (t1), TREE_TYPE (t2), loc_t1,
 				       loc_t2);
 		  return;
@@ -4391,8 +4391,7 @@ ipa_odr_read_section (struct lto_file_decl_data *file_data, const char *data,
 			    "in another translation unit",
 			    warn_name);
 
-		  inform (id_locus,
-			  "mismatching definition");
+		  inform (id_locus,"不匹配的定义");
 		}
 	      else
 	        data_in->location_cache.revert_location_cache ();

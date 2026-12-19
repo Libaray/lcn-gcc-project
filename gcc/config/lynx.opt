@@ -20,12 +20,12 @@
 
 mlegacy-threads
 Target RejectNegative
-Support legacy multi-threading.
+支持传统多线程。
 
 mshared
 Target RejectNegative
-Use shared libraries.
+使用共享库。
 
 mthreads
 Target RejectNegative
-Support multi-threading.
+支持多线程。

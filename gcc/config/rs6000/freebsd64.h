@@ -110,9 +110,7 @@ extern int dot_symbols;
   { "link_os_freebsd_spec32",	LINK_OS_FREEBSD_SPEC32 },     		\
   { "link_os_freebsd_spec64",	LINK_OS_FREEBSD_SPEC64 },
 
-#define LINK_OS_FREEBSD_SPEC_DEF "\
-  %{p:%nconsider using `-pg' instead of `-p' with gprof(1)} \
-  " FBSD_LINK_PG_NOTE " \
+#define LINK_OS_FREEBSD_SPEC_DEF"  %{p:%n与 gprof(1) 一起使用时请考虑使用‘-pg’而非‘-p’}   "FBSD_LINK_PG_NOTE " \
   %{v:-V} \
   %{assert*} %{R*} %{rpath*} %{defsym*} \
   %{shared:-Bshareable %{h*} %{soname*}} \

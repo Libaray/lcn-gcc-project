@@ -42,7 +42,7 @@ along with GCC; see the file COPYING3.  If not see
 
    gfc_get_*	get a backend tree representation of a decl or type  */
 
-const char gfc_msg_fault[] = N_("Array reference out of bounds");
+const char gfc_msg_fault[] = N_("对数组的引用超出范围");
 
 
 /* Advance along TREE_CHAIN n times.  */
@@ -771,8 +771,7 @@ gfc_call_malloc (stmtblock_t * block, tree type, tree size)
 				     build_int_cst (pvoid_type_node, 0));
       tmp = fold_build3_loc (input_location, COND_EXPR, void_type_node,
 			     null_result,
-			     trans_os_error_at (NULL,
-						"Error allocating %lu bytes",
+			     trans_os_error_at (NULL,"分配 %lu 字节出错",
 						fold_convert
 						(long_unsigned_type_node,
 						 size)),
@@ -856,7 +855,7 @@ gfc_allocate_using_malloc (stmtblock_t * block, tree pointer,
     {
       /* Here, os_error_at already implies PRED_NORETURN.  */
       tree lusize = fold_convert (long_unsigned_type_node, size);
-      tmp = trans_os_error_at (NULL, "Error allocating %lu bytes", lusize);
+      tmp = trans_os_error_at (NULL,"分配 %lu 字节出错", lusize);
       gfc_add_expr_to_block (&on_error, tmp);
     }
 
@@ -1875,7 +1874,7 @@ gfc_deallocate_with_status (tree pointer, tree status, tree errmsg,
       varname = gfc_build_addr_expr (pchar_type_node, varname);
 
       error = gfc_trans_runtime_error (true, &expr->where,
-				       "Attempt to DEALLOCATE unallocated '%s'",
+				       "试图 DEALLOCATE 未分配的‘%s’",
 				       varname);
     }
   else
@@ -2053,7 +2052,7 @@ gfc_deallocate_scalar_with_status (tree pointer, tree status, tree label_finish,
       varname = gfc_build_addr_expr (pchar_type_node, varname);
 
       error = gfc_trans_runtime_error (true, &expr->where,
-				       "Attempt to DEALLOCATE unallocated '%s'",
+				       "试图 DEALLOCATE 未分配的‘%s’",
 				       varname);
     }
   else
@@ -2660,7 +2659,7 @@ trans_code (gfc_code * code, tree cond)
 	  break;
 
 	default:
-	  gfc_internal_error ("gfc_trans_code(): Bad statement code");
+	  gfc_internal_error ("gfc_trans_code()：错误的语句代码");
 	}
 
       input_location = gfc_get_location (&code->loc);

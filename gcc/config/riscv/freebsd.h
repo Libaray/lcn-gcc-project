@@ -41,7 +41,7 @@ along with GCC; see the file COPYING3.  If not see
 #undef LINK_SPEC
 #define LINK_SPEC "						\
   -melf" XLEN_SPEC DEFAULT_ENDIAN_SPEC "riscv			\
-  %{p:%nconsider using `-pg' instead of `-p' with gprof (1)}	\
+  %{p:%n与 gprof (1) 一起使用时请考虑使用‘-pg’以代替‘-p’}	\
   " FBSD_LINK_PG_NOTE "						\
   %{v:-V}							\
   %{assert*} %{R*} %{rpath*} %{defsym*}				\

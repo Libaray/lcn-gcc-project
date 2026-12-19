@@ -4984,7 +4984,7 @@ verify_eh_edges (gimple *stmt)
 	{
 	  if (eh_edge)
 	    {
-	      error ("BB %i has multiple EH edges", bb->index);
+	      error ("基本块 %i 有多个 EH 边", bb->index);
 	      return true;
 	    }
 	  else
@@ -5004,19 +5004,19 @@ verify_eh_edges (gimple *stmt)
 
   if (!stmt_could_throw_p (cfun, stmt))
     {
-      error ("BB %i last statement has incorrectly set lp", bb->index);
+      error ("基本块 %i 最后一条语句设置了不正确的 lp", bb->index);
       return true;
     }
 
   if (eh_edge == NULL)
     {
-      error ("BB %i is missing an EH edge", bb->index);
+      error ("基本块 %i 缺少一条 EH 边", bb->index);
       return true;
     }
 
   if (eh_edge->dest != label_to_block (cfun, lp->post_landing_pad))
     {
-      error ("Incorrect EH edge %i->%i", bb->index, eh_edge->dest->index);
+      error ("不正确的 EH 边 %i->%i", bb->index, eh_edge->dest->index);
       return true;
     }
 
@@ -5050,7 +5050,7 @@ verify_eh_dispatch_edge (geh_dispatch *stmt)
 	  e = find_edge (src, dst);
 	  if (e == NULL)
 	    {
-	      error ("BB %i is missing an edge", src->index);
+	      error ("基本块 %i 缺少一条边", src->index);
 	      return true;
 	    }
 	  e->aux = (void *)e;
@@ -5069,7 +5069,7 @@ verify_eh_dispatch_edge (geh_dispatch *stmt)
       e = find_edge (src, dst);
       if (e == NULL)
 	{
-	  error ("BB %i is missing an edge", src->index);
+	  error ("基本块 %i 缺少一条边", src->index);
 	  return true;
 	}
       e->aux = (void *)e;
@@ -5086,7 +5086,7 @@ verify_eh_dispatch_edge (geh_dispatch *stmt)
 	{
 	  if (fall_edge != NULL)
 	    {
-	      error ("BB %i too many fallthru edges", src->index);
+	      error ("基本块 %i 下落边太多", src->index);
 	      return true;
 	    }
 	  fall_edge = e;
@@ -5095,13 +5095,13 @@ verify_eh_dispatch_edge (geh_dispatch *stmt)
 	e->aux = NULL;
       else
 	{
-	  error ("BB %i has incorrect edge", src->index);
+	  error ("基本块 %i 有不正确的边", src->index);
 	  return true;
 	}
     }
   if ((fall_edge != NULL) ^ want_fallthru)
     {
-      error ("BB %i has incorrect fallthru edge", src->index);
+      error ("基本块 %i 有不正确的下落边", src->index);
       return true;
     }
 

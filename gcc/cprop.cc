@@ -1756,7 +1756,7 @@ one_cprop_pass (void)
 
   /* Return if there's nothing to do, or it is too expensive.  */
   if (n_basic_blocks_for_fn (cfun) <= NUM_FIXED_BLOCKS + 1
-      || gcse_or_cprop_is_too_expensive (_ ("const/copy propagation disabled")))
+      || gcse_or_cprop_is_too_expensive (_ ("常量/复制传递被禁用")))
     return false;
 
   global_const_prop_count = local_const_prop_count = 0;

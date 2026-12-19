@@ -25,7 +25,7 @@ config/bpf/bpf-opts.h
 
 mxbpf
 Target Mask(XBPF)
-Generate xBPF.
+生成 xBPF。
 
 ; Selecting big endian or little endian targets.
 
@@ -53,7 +53,7 @@ Enable extra conditional-branch instructions j(s)lt and j(s)le.
 
 malu32
 Target Var(bpf_has_alu32) Init(-1)
-Enable 32-bit ALU instructions.
+启用 32 位 ALU 指令。
 
 mjmp32
 Target Var(bpf_has_jmp32) Init(-1)
@@ -97,7 +97,7 @@ Enum(bpf_isa) String(v4) Value(ISA_V4)
 
 masm=
 Target RejectNegative Joined Var(asm_dialect) Enum(asm_dialect) Init(ASM_PSEUDOC)
-Use given assembler dialect.
+使用给定的汇编风格。
 
 Enum
 Name(asm_dialect) Type(enum bpf_asm_dialect)

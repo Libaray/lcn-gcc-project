@@ -52,7 +52,7 @@ string_for_index (class data_in *data_in, unsigned int loc, unsigned int *rlen)
   *rlen = len;
 
   if (str_tab.p + len > data_in->strings_len)
-    internal_error ("bytecode stream: string too long for the string table");
+    internal_error ("字节码流：字符串对字符串表而言太长");
 
   result = (const char *)(data_in->strings + str_tab.p);
 
@@ -83,7 +83,7 @@ streamer_read_string (class data_in *data_in, class lto_input_block *ib)
   if (!ptr)
     return NULL;
   if (ptr[len - 1] != '\0')
-    internal_error ("bytecode stream: found non-null terminated string");
+    internal_error ("字节码流：找到非 NULL 结尾的字符串");
 
   return ptr;
 }
@@ -112,7 +112,7 @@ bp_unpack_string (class data_in *data_in, struct bitpack_d *bp)
   if (!ptr)
     return NULL;
   if (ptr[len - 1] != '\0')
-    internal_error ("bytecode stream: found non-null terminated string");
+    internal_error ("字节码流：找到非 NULL 结尾的字符串");
 
   return ptr;
 }

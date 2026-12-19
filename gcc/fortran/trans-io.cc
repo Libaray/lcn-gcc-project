@@ -593,8 +593,7 @@ set_parameter_value_chk (stmtblock_t *block, bool has_iostat, tree var,
       cond = fold_build2_loc (input_location, LT_EXPR, logical_type_node,
 			      se.expr,
 			      fold_convert (TREE_TYPE (se.expr), val));
-      gfc_trans_io_runtime_check (has_iostat, cond, var, LIBERROR_BAD_UNIT,
-				  "Unit number in I/O statement too small",
+      gfc_trans_io_runtime_check (has_iostat, cond, var, LIBERROR_BAD_UNIT,"I/O 语句中单位数太小",
 				  &se.pre);
 
       /* UNIT numbers should be less than the max.  */
@@ -602,8 +601,7 @@ set_parameter_value_chk (stmtblock_t *block, bool has_iostat, tree var,
       cond = fold_build2_loc (input_location, GT_EXPR, logical_type_node,
 			      se.expr,
 			      fold_convert (TREE_TYPE (se.expr), val));
-      gfc_trans_io_runtime_check (has_iostat, cond, var, LIBERROR_BAD_UNIT,
-				  "Unit number in I/O statement too large",
+      gfc_trans_io_runtime_check (has_iostat, cond, var, LIBERROR_BAD_UNIT,"I/O 语句中单位数太大",
 				  &se.pre);
     }
 
@@ -1361,7 +1359,7 @@ gfc_trans_inquire (gfc_code * code)
 
   /* Sanity check.  */
   if (p->unit && p->file)
-    gfc_error ("INQUIRE statement at %L cannot contain both FILE and UNIT specifiers", &code->loc);
+    gfc_error ("%L处的 INQUIRE 语句不能包含 FILE 和 UNIT 限定符", &code->loc);
 
   if (p->file)
     mask |= set_string (&block, &post_block, var, IOPARM_inquire_file,
@@ -2549,7 +2547,7 @@ transfer_expr (gfc_se * se, gfc_typespec * ts, tree addr_expr,
 	}
       gcc_fallthrough ();
     default:
-      gfc_internal_error ("Bad IO basetype (%d)", ts->type);
+      gfc_internal_error ("错误的 IO 基类型(%d)", ts->type);
     }
 
   tmp = gfc_build_addr_expr (NULL_TREE, dt_parm);

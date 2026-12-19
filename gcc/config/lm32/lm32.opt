@@ -37,4 +37,4 @@ Enable sign extend instructions.
 
 muser-enabled
 Target Mask(USER_ENABLED)
-Enable user-defined instructions.
+启用用户自定义指令。

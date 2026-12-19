@@ -80,15 +80,15 @@ Warn about code paths in which a pointer is checked for NULL after it has alread
 
 Wanalyzer-double-fclose
 Common Var(warn_analyzer_double_fclose) Init(1) Warning
-Warn about code paths in which a stdio FILE can be closed more than once.
+对标准输入输出文件（stdio FILE）可以被多次关闭的代码路径进行警告。
 
 Wanalyzer-double-free
 Common Var(warn_analyzer_double_free) Init(1) Warning
-Warn about code paths in which a pointer can be freed more than once.
+对指针可以被释放多次的代码路径给出警告。
 
 Wanalyzer-exposure-through-output-file
 Common Var(warn_analyzer_exposure_through_output_file) Init(1) Warning
-Warn about code paths in which sensitive data is written to a file.
+对将敏感数据写入文件的代码路径给出警告。
 
 Wanalyzer-exposure-through-uninit-copy
 Common Var(warn_analyzer_exposure_through_uninit_copy) Init(1) Warning

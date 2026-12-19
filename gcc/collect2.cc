@@ -610,8 +610,7 @@ maybe_run_lto_and_relink (char **lto_ld_argv, char **object_lst,
       size_t num_files;
 
       if (!lto_wrapper)
-	fatal_error (input_location, "environment variable "
-		     "%<COLLECT_LTO_WRAPPER%> must be set");
+	fatal_error (input_location,"环境变量 %<COLLECT_LTO_WRAPPER%> 必须被设置");
 
       num_lto_c_args++;
 
@@ -753,7 +752,7 @@ do_link (char **ld_argv, const char *atsuffix)
   int ret = collect_wait (prog, pex);
   if (ret)
     {
-      error ("ld returned %d exit status", ret);
+      error ("ld 返回 %d", ret);
       exit (ret);
     }
   else
@@ -913,7 +912,7 @@ main (int argc, char **argv)
   diagnostic_initialize (global_dc, 0);
 
   if (atexit (collect_atexit) != 0)
-    fatal_error (input_location, "atexit failed");
+    fatal_error (input_location,"atexit 失败");
 
   /* Do not invoke xcalloc before this point, since locale needs to be
      set first, in case a diagnostic is issued.  */
@@ -1044,7 +1043,7 @@ main (int argc, char **argv)
   c_ptr = CONST_CAST2 (const char **, char **, c_argv);
 
   if (argc < 2)
-    fatal_error (input_location, "no arguments");
+    fatal_error (input_location,"没有参数");
 
   /* Extract COMPILER_PATH and PATH into our prefix list.  */
   prefix_from_env ("COMPILER_PATH", &cpath);
@@ -1286,8 +1285,7 @@ main (int argc, char **argv)
 		  ld1--;
 		  ld2--;
 #else
-		  error ("LTO support has not been enabled in this "
-			 "configuration");
+		  error ("LTO 支持在此配置下未被启用");
 #endif
 		}
 	      else if (!use_collect_ld
@@ -1327,7 +1325,7 @@ main (int argc, char **argv)
 
 		  stream = fopen (list_filename, "r");
 		  if (stream == NULL)
-		    fatal_error (input_location, "cannot open %s: %m",
+		    fatal_error (input_location,"无法打开 %s：%m",
 				 list_filename);
 
 		  while (fgets (buf, sizeof buf, stream) != NULL)
@@ -1560,7 +1558,7 @@ main (int argc, char **argv)
   *c_ptr = *ld1 = *object = (char *) 0;
 
   if (verbose)
-    notice ("collect2 version %s\n", version_string);
+    notice ("collect2 版本 %s\n", version_string);
 
   if (helpflag)
     {
@@ -1828,7 +1826,7 @@ maybe_unlink (const char *file)
   if (save_temps && file_exists (file))
     {
       if (verbose)
-	notice ("[Leaving %s]\n", file);
+	notice ("[离开 %s]\n", file);
       return;
     }
 
@@ -2058,7 +2056,7 @@ write_c_file_stat (FILE *stream, const char *name ATTRIBUTE_UNUSED)
     if (!ISALNUM ((unsigned char)*r))
       *r = '_';
   if (debug)
-    notice ("\nwrite_c_file - output name is %s, prefix is %s\n",
+    notice ("\nwrite_c_file - 输出名为 %s，前缀为 %s\n",
 	    output_file, prefix);
 
   initname = concat ("_GLOBAL__FI_", prefix, NULL);
@@ -2362,7 +2360,7 @@ scan_prog_file (const char *prog_name, scanpass which_pass,
 
   /* If we do not have an `nm', complain.  */
   if (nm_file_name == 0)
-    fatal_error (input_location, "cannot find %<nm%>");
+    fatal_error (input_location,"找不到 %<nm%>");
 
   nm_argv[argc++] = nm_file_name;
   if (NM_FLAGS[0] != '\0')
@@ -2410,7 +2408,7 @@ scan_prog_file (const char *prog_name, scanpass which_pass,
 
   inf = pex_read_output (pex, 0);
   if (inf == NULL)
-    fatal_error (input_location, "cannot open nm output: %m");
+    fatal_error (input_location,"无法打开 nm 输出：%m");
 
   if (debug)
     fprintf (stderr, "\nnm output with constructors/destructors.\n");
@@ -2465,7 +2463,7 @@ scan_prog_file (const char *prog_name, scanpass which_pass,
 	  if (! (filter & SCAN_INIT))
 	    break;
 	  if (which_pass != PASS_LIB)
-	    fatal_error (input_location, "init function found in object %s",
+	    fatal_error (input_location,"在对象 %s 中发现 init 函数",
 			 prog_name);
 #ifndef LD_INIT_SWITCH
 	  add_to_list (&constructors, name);
@@ -2476,7 +2474,7 @@ scan_prog_file (const char *prog_name, scanpass which_pass,
 	  if (! (filter & SCAN_FINI))
 	    break;
 	  if (which_pass != PASS_LIB)
-	    fatal_error (input_location, "fini function found in object %s",
+	    fatal_error (input_location,"在对象 %s 中发现 fini 函数",
 			 prog_name);
 #ifndef LD_FINI_SWITCH
 	  add_to_list (&destructors, name);
@@ -2533,7 +2531,7 @@ scan_libraries (const char *prog_name)
   /* If we do not have an `ldd', complain.  */
   if (ldd_file_name == 0)
     {
-      error ("cannot find %<ldd%>");
+      error ("找不到 %<ldd%>");
       return;
     }
 
@@ -2582,7 +2580,7 @@ scan_libraries (const char *prog_name)
     fatal_error (input_location, "cannot open ldd output: %m");
 
   if (debug)
-    notice ("\nldd output with constructors/destructors.\n");
+    notice ("\nldd 输出带有构造/析构函数。\n");
 
   /* Read each line of ldd output.  */
   while (fgets (buf, sizeof buf, inf) != (char *) 0)
@@ -2597,7 +2595,7 @@ scan_libraries (const char *prog_name)
 
       name = p;
       if (startswith (name, "not found"))
-	fatal_error (input_location, "dynamic dependency %s not found", buf);
+	fatal_error (input_location,"找不到动态依赖项 %s", buf);
 
       /* Find the end of the symbol name.  */
       for (end = p;
@@ -2761,7 +2759,7 @@ scan_prog_file (const char *prog_name, scanpass which_pass,
 	{
 	  if (! MY_ISCOFF (HEADER (ldptr).f_magic))
 	    {
-	      warning (0, "%s: not a COFF file", prog_name);
+	      warning (0,"%s：不是一个 COFF 文件", prog_name);
 	      continue;
 	    }
 
@@ -2920,7 +2918,7 @@ scan_prog_file (const char *prog_name, scanpass which_pass,
 	}
       else
 	{
-	  fatal_error (input_location, "%s: cannot open as COFF file",
+	  fatal_error (input_location,"%s：不能打开 COFF 文件",
 		       prog_name);
 	}
 #ifdef COLLECT_EXPORT_LIST
@@ -2979,7 +2977,7 @@ resolve_lib_name (const char *name)
   if (debug)
     fprintf (stderr, "not found\n");
   else
-    fatal_error (input_location, "library lib%s not found", name);
+    fatal_error (input_location,"找不到库 lib%s", name);
   return (NULL);
 }
 #endif /* COLLECT_EXPORT_LIST */

@@ -60,7 +60,7 @@
 {".fi",  "@f77", 0, 0, 0},
 {"@f77",
     "f951 %i " F951_SOURCE_FORM " \
-          %{E:%{!cpp:%egfortran does not support -E without -cpp}} \
+          %{E:%{!cpp:%egfortran 不支持单独使用 -E 而不带 -cpp}} \
           %{cpp:" F951_CPP_OPTIONS ";: " CPP_FORWARD_OPTIONS  "} \
 	  %{!E:" F951_OPTIONS "}", 0, 0, 0},
 
@@ -78,7 +78,7 @@
 {".f08", "@f95", 0, 0, 0},
 {".fii", "@f95", 0, 0, 0},
 {"@f95",
-    "f951 %i %{E:%{!cpp:%egfortran does not support -E without -cpp}}\
+    "f951 %i %{E:%{!cpp:%egfortran 不支持单独使用 -E 而不带 -cpp}}\
 	  %{cpp:" F951_CPP_OPTIONS ";:  " CPP_FORWARD_OPTIONS  "} \
 	  %{!E:" F951_OPTIONS "}", 0, 0, 0},
 

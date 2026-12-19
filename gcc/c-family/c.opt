@@ -40,10 +40,10 @@ C ObjC C++ ObjC++ Warning Alias(Wall)
 C ObjC C++ ObjC++ Alias(ansi)
 
 -assert
-C ObjC C++ ObjC++ Separate Alias(A) MissingArgError(assertion missing after %qs)
+C ObjC C++ ObjC++ Separate Alias(A) MissingArgError(%qs后断言)
 
 -assert=
-C ObjC C++ ObjC++ Joined Alias(A) MissingArgError(assertion missing after %qs)
+C ObjC C++ ObjC++ Joined Alias(A) MissingArgError(%qs后断言)
 
 -comments
 C ObjC C++ ObjC++ Alias(C)
@@ -52,10 +52,10 @@ C ObjC C++ ObjC++ Alias(C)
 C ObjC C++ ObjC++ Alias(CC)
 
 -define-macro
-C ObjC C++ ObjC++ Separate Alias(D) MissingArgError(macro name missing after %qs)
+C ObjC C++ ObjC++ Separate Alias(D) MissingArgError(%qs后缺少宏名)
 
 -define-macro=
-C ObjC C++ ObjC++ Joined Alias(D) MissingArgError(macro name missing after %qs)
+C ObjC C++ ObjC++ Joined Alias(D) MissingArgError(%qs后缺少宏名)
 
 -dependencies
 C ObjC C++ ObjC++ Alias(M)
@@ -67,41 +67,41 @@ C ObjC C++ ObjC++ Separate Alias(d)
 C ObjC C++ ObjC++ Joined Alias(d)
 
 -embed-dir=
-C ObjC C++ ObjC++ Joined MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ Joined MissingArgError(%qs后缺少文件名)
 --embed-dir=<dir>	Add <dir> to the #embed path.
 
 -embed-directory
-C ObjC C++ ObjC++ Separate Alias(-embed-dir=) MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ Separate Alias(-embed-dir=) MissingArgError(%qs后缺少路径)
 
 -embed-directory=
-C ObjC C++ ObjC++ Joined Alias(-embed-dir=) MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ Joined Alias(-embed-dir=) MissingArgError(%qs后缺少路径)
 
 -imacros
-C ObjC C++ ObjC++ Separate Alias(imacros) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ Separate Alias(imacros) MissingArgError(%qs后缺少文件名)
 
 -imacros=
-C ObjC C++ ObjC++ Joined Alias(imacros) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ Joined Alias(imacros) MissingArgError(%qs后缺少文件名)
 
 -include
-C ObjC C++ ObjC++ Separate Alias(include) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ Separate Alias(include) MissingArgError(%qs后缺少文件名)
 
 -include=
-C ObjC C++ ObjC++ Joined Alias(include) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ Joined Alias(include) MissingArgError(%qs后缺少文件名)
 
 -include-barrier
 C ObjC C++ ObjC++ Alias(I, -)
 
 -include-directory
-C ObjC C++ ObjC++ Separate Alias(I) MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ Separate Alias(I) MissingArgError(%qs后缺少路径)
 
 -include-directory=
-C ObjC C++ ObjC++ Joined Alias(I) MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ Joined Alias(I) MissingArgError(%qs后缺少路径)
 
 -include-directory-after
-C ObjC C++ ObjC++ Separate Alias(idirafter) MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ Separate Alias(idirafter) MissingArgError(%qs后缺少路径)
 
 -include-directory-after=
-C ObjC C++ ObjC++ Joined Alias(idirafter) MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ Joined Alias(idirafter) MissingArgError(%qs后缺少路径)
 
 -include-prefix
 C ObjC C++ ObjC++ Separate Alias(iprefix)
@@ -170,10 +170,10 @@ C ObjC C++ ObjC++ Alias(traditional-cpp)
 C ObjC C++ ObjC++ Alias(trigraphs)
 
 -undefine-macro
-C ObjC C++ ObjC++ Separate Alias(U) MissingArgError(macro name missing after %qs)
+C ObjC C++ ObjC++ Separate Alias(U) MissingArgError(%qs后缺少宏名)
 
 -undefine-macro=
-C ObjC C++ ObjC++ Joined Alias(U) MissingArgError(macro name missing after %qs)
+C ObjC C++ ObjC++ Joined Alias(U) MissingArgError(%qs后缺少宏名)
 
 -user-dependencies
 C ObjC C++ ObjC++ Alias(MM)
@@ -182,33 +182,33 @@ C ObjC C++ ObjC++ Alias(MM)
 Common C ObjC C++ ObjC++ Alias(v)
 
 -write-dependencies
-C ObjC C++ ObjC++ NoDriverArg Separate Alias(MD) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ NoDriverArg Separate Alias(MD) MissingArgError(%qs后缺少文件名)
 
 -write-user-dependencies
-C ObjC C++ ObjC++ NoDriverArg Separate Alias(MMD) MissingArgError(missing filename after %qs)
+C ObjC C++ ObjC++ NoDriverArg Separate Alias(MMD) MissingArgError(%qs后缺少文件名)
 
 A
-C ObjC C++ ObjC++ Joined Separate MissingArgError(assertion missing after %qs)
--A<question>=<answer>	Assert the <answer> to <question>.  Putting '-' before <question> disables the <answer> to <question>.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后断言)
+-A<question>=<answer>	给出问题的答案。在问题前加一个‘-’将禁用其答案。
 
 C
 C ObjC C++ ObjC++
-Do not discard comments.
+不丢弃注释。
 
 CC
 C ObjC C++ ObjC++
-Do not discard comments in macro expansions.
+展开宏时不丢弃注释。
 
 D
-C ObjC C++ ObjC++ Joined Separate MissingArgError(macro name missing after %qs)
--D<macro>[=<val>]	Define a <macro> with <val> as its value.  If just <macro> is given, <val> is taken to be 1.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少宏名)
+-D<macro>[=<val>]	将宏定义为值。如果只给出了宏，值将被定为 1。
 
 E
 C ObjC C++ ObjC++ Undocumented Var(flag_preprocess_only)
 
 F
-Driver C ObjC C++ ObjC++ Joined Separate MissingArgError(missing path after %qs)
--F <dir>	Add <dir> to the end of the main framework include path.
+Driver C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少路径)
+-F <dir>	将目录添加至主框架包含路径的末尾。
 
 fgimple
 C Var(flag_gimple) Init(0)
@@ -219,36 +219,36 @@ C ObjC C++ ObjC++
 Print the name of header files as they are used.
 
 I
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing path after %qs)
--I <dir>	Add <dir> to the end of the main include path.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少路径)
+-I <dir>	将目录添加至主包含路径末尾。
 
 M
 C ObjC C++ ObjC++
-Generate make dependencies.
+生成 make 依赖项。
 
 MD
-C ObjC C++ ObjC++ NoDriverArg Separate MissingArgError(missing filename after %qs)
-Generate make dependencies and compile.
+C ObjC C++ ObjC++ NoDriverArg Separate MissingArgError(%qs后缺少文件名)
+生成 make 依赖规则并编译。
 
 MF
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing filename after %qs)
--MF <file>	Write dependency output to the given file.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少文件名)
+-MF <file>	将依赖项输出到给定文件。
 
 MG
 C ObjC C++ ObjC++
-Treat missing header files as generated files.
+将缺失的头文件视为生成的文件。
 
 MM
 C ObjC C++ ObjC++
-Like -M but ignore system header files.
+与 -M 类似，但是忽略系统头文件。
 
 MMD
-C ObjC C++ ObjC++ NoDriverArg Separate MissingArgError(missing filename after %qs)
-Like -MD but ignore system header files.
+C ObjC C++ ObjC++ NoDriverArg Separate MissingArgError(%qs后缺少文件名)
+与 -MD 类似，但是忽略系统头文件。
 
 Mmodules
 C++
-Generate C++ Module dependency information.
+生成 C++ 模块依赖信息。
 
 Mno-modules
 C++
@@ -256,14 +256,14 @@ C++
 
 MP
 C ObjC C++ ObjC++
-Generate phony targets for all headers.
+为所有头文件生成伪目标。
 
 MQ
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing makefile target after %qs)
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少 makefile 目标)
 -MQ <target>	Add a target that may require quoting.
 
 MT
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing makefile target after %qs)
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少 makefile 目标)
 -MT <target>	Add a target that does not require quoting.
 
 fdeps-format=
@@ -275,7 +275,7 @@ C ObjC C++ ObjC++ NoDriverArg Joined MissingArgError(missing output path after %
 File for output dependency information.
 
 fdeps-target=
-C ObjC C++ ObjC++ NoDriverArg Joined MissingArgError(missing path after %qs)
+C ObjC C++ ObjC++ NoDriverArg Joined MissingArgError(%qs后缺少路径)
 -fdeps-target=obj.o Output file for the compile step.
 
 P
@@ -283,8 +283,8 @@ C ObjC C++ ObjC++
 Do not generate #line directives.
 
 U
-C ObjC C++ ObjC++ Joined Separate MissingArgError(macro name missing after %qs)
--U<macro>	Undefine <macro>.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少宏名)
+-U<macro>	取消定义<宏>。
 
 WNSObject-attribute
 C ObjC C++ ObjC++ LTO Var(warn_nsobject_attribute) Warning Init(1)
@@ -340,11 +340,11 @@ C++ ObjC++ Var(warn_aligned_new) Enum(warn_aligned_new_level) Joined RejectNegat
 
 Wall
 C ObjC C++ ObjC++ Warning
-Enable most warning messages.
+启用大部分警告信息。
 
 Walloca
 C ObjC C++ ObjC++ Var(warn_alloca) Warning
-Warn on any use of alloca.
+对任何使用 alloca 的情况给出警告。
 
 Walloc-size
 C ObjC C++ ObjC++ Var(warn_alloc_size) Warning LangEnabledBy(C ObjC C++ ObjC++, Wextra)
@@ -407,7 +407,7 @@ C ObjC C++ ObjC++ Warning Alias(Wbidi-chars=,any,none)
 
 Wbidi-chars=
 C ObjC C++ ObjC++ RejectNegative Joined Warning CPP(cpp_warn_bidirectional) CppReason(CPP_W_BIDIRECTIONAL) Var(warn_bidirectional) Init(bidirectional_unpaired) Enum(cpp_bidirectional_level) EnumSet
--Wbidi-chars=[none|unpaired|any|ucn] Warn about UTF-8 bidirectional control characters.
+-Wbidi-chars=[none|unpaired|any|ucn] 对 UTF-8 双向控制字符给出警告。
 
 ; Required for these enum values.
 SourceInclude
@@ -434,88 +434,88 @@ Warn about boolean expression compared with an integer value different from true
 
 Wbool-operation
 C ObjC C++ ObjC++ Var(warn_bool_op) Warning LangEnabledBy(C ObjC C++ ObjC++,Wall)
-Warn about certain operations on boolean expressions.
+对在布尔表达式上的特定操作给出警告。
 
 Wbuiltin-declaration-mismatch
 C ObjC C++ ObjC++ Var(warn_builtin_declaration_mismatch) Init(1) Warning
-Warn when a built-in function is declared with the wrong signature.
+当内建函数使用了错误的签名被声明时给出警告。
 
 Wbuiltin-macro-redefined
 C ObjC C++ ObjC++ CPP(warn_builtin_macro_redefined) CppReason(CPP_W_BUILTIN_MACRO_REDEFINED) Var(cpp_warn_builtin_macro_redefined) Init(1) Warning
-Warn when a built-in preprocessor macro is undefined or redefined.
+当内建预处理宏未定义或重定义时给出警告。
 
 Wc11-c23-compat
 C ObjC CPP(cpp_warn_c11_c23_compat) CppReason(CPP_W_C11_C23_COMPAT) Var(warn_c11_c23_compat) Init(-1) Warning
-Warn about features not present in ISO C11, but present in ISO C23.
+对 ISO C11 中不存在但 ISO C23 中存在的特性给出警告。
 
 Wc11-c2x-compat
 C ObjC Alias(Wc11-c23-compat)
-Deprecated in favor of -Wc11-c23-compat.
+已弃用，请改用 -Wc11-c23-compat。
 
 Wc23-c2y-compat
 C ObjC CPP(cpp_warn_c23_c2y_compat) CppReason(CPP_W_C23_C2Y_COMPAT) Var(warn_c23_c2y_compat) Init(-1) Warning
-Warn about features not present in ISO C23, but present in ISO C2Y.
+对 ISO C23 中不存在但 ISO C2Y 中存在的特性给出警告。
 
 Wc90-c99-compat
 C ObjC CPP(cpp_warn_c90_c99_compat) CppReason(CPP_W_C90_C99_COMPAT) Var(warn_c90_c99_compat) Init(-1) Warning
-Warn about features not present in ISO C90, but present in ISO C99.
+对 ISO C90 中不存在但 ISO C99 中存在的特性给出警告。
 
 Wc99-c11-compat
 C ObjC Var(warn_c99_c11_compat) Init(-1) Warning
-Warn about features not present in ISO C99, but present in ISO C11.
+对 ISO C99 中不存在但 ISO C11 中存在的特性给出警告。
 
 Wc++-compat
 C ObjC Var(warn_cxx_compat) CPP(warn_cxx_operator_names) CppReason(CPP_W_CXX_OPERATOR_NAMES) Init(0) Warning
-Warn about C constructs that are not in the common subset of C and C++.
+对在 C 语言中使用了 C 与 C++ 交集以外的构造时给出警告。
 
 Wc++0x-compat
 C++ ObjC++ Warning Alias(Wc++11-compat) Undocumented
 
 Wc++11-compat
 C++ ObjC++ Var(warn_cxx11_compat) Warning LangEnabledBy(C++ ObjC++,Wall) Init(0) CPP(cpp_warn_cxx11_compat) CppReason(CPP_W_CXX11_COMPAT)
-Warn about C++ constructs whose meaning differs between ISO C++ 1998 and ISO C++ 2011.
+当 C++ 构造的意义在 ISO C++ 1998 和 ISO C++ 2011 中不同时给出警告。
 
 Wc++14-compat
 C++ ObjC++ Var(warn_cxx14_compat) Warning LangEnabledBy(C++ ObjC++,Wall)
-Warn about C++ constructs whose meaning differs between ISO C++ 2011 and ISO C++ 2014.
+当 C++ 构造的意义在 ISO C++ 2011 和 ISO C++ 2014 中不同时给出警告。
 
 Wc++1z-compat
 C++ ObjC++ Warning Alias(Wc++17-compat) Undocumented
 
 Wc++17-compat
 C++ ObjC++ Var(warn_cxx17_compat) Warning LangEnabledBy(C++ ObjC++,Wall)
-Warn about C++ constructs whose meaning differs between ISO C++ 2014 and ISO C++ 2017.
+当 C++ 构造的意义在 ISO C++ 2014 和 ISO C++ 2017 中不同时给出警告。
 
 Wc++2a-compat
 C++ ObjC++ Warning Alias(Wc++20-compat) Undocumented
 
 Wc++20-compat
 C++ ObjC++ Var(warn_cxx20_compat) Warning LangEnabledBy(C++ ObjC++,Wall) Init(0) CPP(cpp_warn_cxx20_compat) CppReason(CPP_W_CXX20_COMPAT)
-Warn about C++ constructs whose meaning differs between ISO C++ 2017 and ISO C++ 2020.
+当 C++ 构造的意义在 ISO C++ 2017 和 ISO C++ 2020 中不同时给出警告。
 
 Wc++11-extensions
 C++ ObjC++ Var(warn_cxx11_extensions) Warning Init(1)
-Warn about C++11 constructs in code compiled with an older standard.
+对使用较旧标准编译的代码给出 C++11 构造的警告。
 
 Wc++14-extensions
 C++ ObjC++ Var(warn_cxx14_extensions) Warning Init(1) CppReason(CPP_W_CXX14_EXTENSIONS)
-Warn about C++14 constructs in code compiled with an older standard.
+对使用较旧标准编译的代码给出 C++14 构造的警告。
 
 Wc++17-extensions
 C++ ObjC++ Var(warn_cxx17_extensions) Warning Init(1) CppReason(CPP_W_CXX17_EXTENSIONS)
-Warn about C++17 constructs in code compiled with an older standard.
+对使用较旧标准编译的代码给出 C++17 构造的警告。
 
 Wc++20-extensions
 C++ ObjC++ Var(warn_cxx20_extensions) Warning Init(1) CppReason(CPP_W_CXX20_EXTENSIONS)
-Warn about C++20 constructs in code compiled with an older standard.
+对使用较旧标准编译的代码给出 C++20 构造的警告。
 
 Wc++23-extensions
 C++ ObjC++ Var(warn_cxx23_extensions) Warning Init(1) CppReason(CPP_W_CXX23_EXTENSIONS)
-Warn about C++23 constructs in code compiled with an older standard.
+对使用较旧标准编译的代码给出 C++23 构造的警告。
 
 Wc++26-extensions
 C++ ObjC++ Var(warn_cxx26_extensions) Warning Init(1) CppReason(CPP_W_CXX26_EXTENSIONS)
-Warn about C++26 constructs in code compiled with an older standard.
+对使用较旧标准编译的代码给出 C++26 构造的警告。
 
 Wcalloc-transposed-args
 C ObjC C++ ObjC++ Var(warn_calloc_transposed_args) Warning LangEnabledBy(C ObjC C++ ObjC++,Wextra)
@@ -523,7 +523,7 @@ Warn about suspicious calls to calloc-like functions where sizeof expression is 
 
 Wcast-function-type
 C ObjC C++ ObjC++ Var(warn_cast_function_type) Warning EnabledBy(Wextra)
-Warn about casts between incompatible function types.
+当把函数转换为不兼容类型时给出警告。
 
 Wcast-qual
 C ObjC C++ ObjC++ Var(warn_cast_qual) Warning
@@ -551,7 +551,7 @@ Warn about subscripts whose type is \"char\".
 
 Wchkp
 C ObjC C++ ObjC++ Warning WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 Wclass-conversion
 C++ ObjC++ Var(warn_class_conversion) Init(1) Warning
@@ -575,7 +575,7 @@ Warn about possibly nested block comments, and C++ comments spanning more than o
 
 Wcomments
 C ObjC C++ ObjC++ Warning Alias(Wcomment)
-Synonym for -Wcomment.
+-Wcomment 的同义词。
 
 Wconditionally-supported
 C++ ObjC++ Var(warn_conditionally_supported) Warning
@@ -587,7 +587,7 @@ Warn for implicit type conversions that may change a value.
 
 Wconversion-null
 C++ ObjC++ Var(warn_conversion_null) Init(1) Warning
-Warn for converting NULL from/to a non-pointer type.
+对 NULL 和非指针类型之间的转换给出警告。
 
 Wcpp
 C ObjC C++ ObjC++ CppReason(CPP_W_WARNING_DIRECTIVE)
@@ -600,19 +600,19 @@ deduction guides.
 
 Wctor-dtor-privacy
 C++ ObjC++ Var(warn_ctor_dtor_privacy) Warning
-Warn when all constructors and destructors are private.
+当所有构造函数和析构函数都是私有时给出警告。
 
 Wdangling-else
 C ObjC C++ ObjC++ Var(warn_dangling_else) Warning LangEnabledBy(C ObjC C++ ObjC++,Wparentheses)
-Warn about dangling else.
+对悬空的 else 给出警告。
 
 Wdangling-pointer
 C ObjC C++ LTO ObjC++ Alias(Wdangling-pointer=, 2, 0) Warning
-Warn for uses of pointers to auto variables whose lifetime has ended.
+对使用了指向生命周期已结束的 auto 变量的指针给出警告。
 
 Wdangling-pointer=
 C ObjC C++ ObjC++ Joined RejectNegative UInteger Var(warn_dangling_pointer) Warning LangEnabledBy(C ObjC C++ ObjC++,Wall, 2, 0) IntegerRange(0, 2)
-Warn for uses of pointers to auto variables whose lifetime has ended.
+对使用了指向生命周期已结束的 auto 变量的指针给出警告。
 
 Wdangling-reference
 C++ ObjC++ Var(warn_dangling_reference) Warning LangEnabledBy(C++ ObjC++, Wextra)
@@ -620,15 +620,15 @@ Warn when a reference is bound to a temporary whose lifetime has ended.
 
 Wdate-time
 C ObjC C++ ObjC++ CPP(warn_date_time) CppReason(CPP_W_DATE_TIME) Var(cpp_warn_date_time) Init(0) Warning
-Warn about __TIME__, __DATE__ and __TIMESTAMP__ usage.
+当 __TIME__、__DATE__ 和 __TIMESTAMP__ 被使用时给出警告。
 
 Wdeclaration-after-statement
 C ObjC Var(warn_declaration_after_statement) Init(-1) Warning
-Warn when a declaration is found after a statement.
+当声明出现在语句后时给出警告。
 
 Wdeclaration-missing-parameter-type
 C ObjC Var(warn_declaration_missing_parameter) Warning Init(1)
-Warn for missing parameter types in function declarations.
+当函数生命中缺失参数类型时给出警告。
 
 Wdefaulted-function-deleted
 C++ ObjC++ Var(warn_defaulted_fn_deleted) Init(1) Warning
@@ -636,7 +636,7 @@ Warn when an explicitly defaulted function is deleted.
 
 Wdelete-incomplete
 C++ ObjC++ Var(warn_delete_incomplete) Init(1) Warning
-Warn when deleting a pointer to incomplete type.
+在删除不兼容类型的指针时给出警告。
 
 Wdelete-non-virtual-dtor
 C++ ObjC++ Var(warn_delnonvdtor) Warning LangEnabledBy(C++ ObjC++,Wall || Weffc++)
@@ -691,19 +691,19 @@ Warn if type qualifiers on pointers are discarded.
 
 Wdiv-by-zero
 C ObjC C++ ObjC++ Var(warn_div_by_zero) Init(1) Warning
-Warn about compile-time integer division by zero.
+对编译时发现的零除给出警告。
 
 Wdouble-promotion
 C ObjC C++ ObjC++ Var(warn_double_promotion) Warning
-Warn about implicit conversions from \"float\" to \"double\".
+对从“float”到“double”的隐式转换给出警告。
 
 Wduplicate-decl-specifier
 C ObjC Var(warn_duplicate_decl_specifier) Warning LangEnabledBy(C ObjC,Wall)
-Warn when a declaration has duplicate const, volatile, restrict or _Atomic specifier.
+当声明中含有重复的 const, volatile, restrict 或 _Atomic 说明符时给出警告。
 
 Wduplicated-branches
 C ObjC C++ ObjC++ Var(warn_duplicated_branches) Init(0) Warning
-Warn about duplicated branches in if-else statements.
+对 if-else 语句中重复的分支给出警告。
 
 Wduplicated-cond
 C ObjC C++ ObjC++ Var(warn_duplicated_cond) Init(0) Warning
@@ -711,7 +711,7 @@ Warn about duplicated conditions in an if-else-if chain.
 
 Weffc++
 C++ ObjC++ Var(warn_ecpp) Warning
-Warn about violations of Effective C++ style rules.
+对不遵循《Effetive C++》的风格给出警告。
 
 Welaborated-enum-base
 C++ ObjC++ Var(warn_elaborated_enum_base) Warning Init(1)
@@ -727,15 +727,15 @@ Warn about stray tokens after #else and #endif.
 
 Wenum-compare
 C ObjC C++ ObjC++ Var(warn_enum_compare) Init(-1) Warning LangEnabledBy(C ObjC,Wall || Wc++-compat)
-Warn about comparison of different enum types.
+对不同枚举类型之间的比较给出警告。
 
 Wenum-conversion
 C ObjC C++ ObjC++ Var(warn_enum_conversion) Init(0) Warning LangEnabledBy(C ObjC,Wextra)
-Warn about implicit conversion of enum types.
+对枚举类型的隐式转换给出警告。
 
 Wenum-int-mismatch
 C ObjC Var(warn_enum_int_mismatch) Warning LangEnabledBy(C ObjC,Wall || Wc++-compat)
-Warn about enum/integer type mismatches.
+对枚举/整型的类型不匹配给出警告。
 
 Werror
 C ObjC C++ ObjC++
@@ -743,7 +743,7 @@ C ObjC C++ ObjC++
 
 Werror-implicit-function-declaration
 C ObjC RejectNegative Warning Alias(Werror=, implicit-function-declaration)
-This switch is deprecated; use -Werror=implicit-function-declaration instead.
+已弃用此开关；请改用 -Werror=implicit-function-declaration。
 
 Wexceptions
 C++ ObjC++ Var(warn_exceptions) Init(1) Warning
@@ -751,7 +751,7 @@ Warn when an exception handler is shadowed by another handler.
 
 Wexpansion-to-defined
 C ObjC C++ ObjC++ CPP(warn_expansion_to_defined) CppReason(CPP_W_EXPANSION_TO_DEFINED) Var(cpp_warn_expansion_to_defined) Init(0) Warning EnabledBy(Wextra || Wpedantic)
-Warn if \"defined\" is used outside #if.
+当 \"defined\" 在 #if 之外使用时给出警告。
 
 Wextra
 C ObjC C++ ObjC++ Warning
@@ -792,7 +792,7 @@ Warn if passing too many arguments to a function for its format string.
 
 Wformat-nonliteral
 C ObjC C++ ObjC++ Var(warn_format_nonliteral) Warning LangEnabledBy(C ObjC C++ ObjC++,Wformat=, warn_format >= 2, 0)
-Warn about format strings that are not literals.
+当格式字符串不是字面量时给出警告。
 
 Wformat-overflow
 C ObjC C++ LTO ObjC++ Warning Alias(Wformat-overflow=, 1, 0) IntegerRange(0, 2)
@@ -827,7 +827,7 @@ Warn about strftime formats yielding 2-digit years.
 
 Wformat-zero-length
 C ObjC C++ ObjC++ Var(warn_format_zero_length) Warning LangEnabledBy(C ObjC C++ ObjC++,Wformat=,warn_format >= 1, 0)
-Warn about zero-length formats.
+对长度为 0 的格式字符串给出警告。
 
 Wformat=
 C ObjC C++ ObjC++ Joined RejectNegative UInteger Var(warn_format) Warning LangEnabledBy(C ObjC C++ ObjC++,Wall, 1, 0) IntegerRange(0, 2)
@@ -835,7 +835,7 @@ Warn about printf/scanf/strftime/strfmon format string anomalies.
 
 Wframe-address
 C ObjC C++ ObjC++ Var(warn_frame_address) Warning LangEnabledBy(C ObjC C++ ObjC++,Wall)
-Warn when __builtin_frame_address or __builtin_return_address is used unsafely.
+当 __builtin_frame_address 或 __builtin_return_address 被不安全地使用时给出警告。
 
 Wfree-labels
 C ObjC Var(warn_free_labels) Init(-1) Warning
@@ -855,7 +855,7 @@ Warn when the field in a struct is not aligned.
 
 Wignored-qualifiers
 C C++ Var(warn_ignored_qualifiers) Warning EnabledBy(Wextra)
-Warn whenever type qualifiers are ignored.
+当类型限定符被忽略时给出警告。
 
 Wignored-attributes
 C C++ Var(warn_ignored_attributes) Init(1) Warning
@@ -863,7 +863,7 @@ Warn whenever attributes are ignored.
 
 Wimplicit
 C ObjC Var(warn_implicit) Warning LangEnabledBy(C ObjC,Wall)
-Warn about implicit declarations.
+对隐式函数声明给出警告。
 
 Wimplicit-fallthrough=
 LangEnabledBy(C ObjC C++ ObjC++,Wextra,3,0)
@@ -871,7 +871,7 @@ LangEnabledBy(C ObjC C++ ObjC++,Wextra,3,0)
 
 Wimplicit-function-declaration
 C ObjC Var(warn_implicit_function_declaration) Init(-1) Warning LangEnabledBy(C ObjC,Wimplicit)
-Warn about implicit function declarations.
+对隐式函数声明给出警告。
 
 Wimplicit-int
 C ObjC Var(warn_implicit_int) Init(-1) Warning LangEnabledBy(C ObjC,Wimplicit)
@@ -890,11 +890,11 @@ Warn when there is a conversion between pointers that have incompatible types.
 
 Winfinite-recursion
 C ObjC C++ LTO ObjC++ Var(warn_infinite_recursion) Warning LangEnabledBy(C ObjC C++ LTO ObjC++, Wall)
-Warn for infinitely recursive calls.
+为无限递归调用给出警告。
 
 Winit-self
 C ObjC C++ ObjC++ Var(warn_init_self) Warning LangEnabledBy(C++ ObjC++,Wall)
-Warn about variables which are initialized to themselves.
+对初始化为自身的变量给出警告。
 
 Winit-list-lifetime
 C++ ObjC++ Var(warn_init_list) Warning Init(1)
@@ -927,7 +927,7 @@ Warn when a function never produces a constant expression.
 
 Winvalid-offsetof
 C++ ObjC++ Var(warn_invalid_offsetof) Init(1) Warning
-Warn about invalid uses of the \"offsetof\" macro.
+对“offsetof”宏无效的使用给出警告。
 
 Winvalid-pch
 C ObjC C++ ObjC++ CPP(warn_invalid_pch) CppReason(CPP_W_INVALID_PCH) Var(cpp_warn_invalid_pch) Init(0) Warning
@@ -935,7 +935,7 @@ Warn about PCH files that are found but not used.
 
 Winvalid-utf8
 C ObjC C++ ObjC++ CPP(cpp_warn_invalid_utf8) CppReason(CPP_W_INVALID_UTF8) Var(warn_invalid_utf8) Init(0) Warning
-Warn about invalid UTF-8 characters.
+对无效 UTF-8 字符给出警告。
 
 Wjump-misses-init
 C ObjC Var(warn_jump_misses_init) Warning LangEnabledby(C ObjC,Wc++-compat)
@@ -978,7 +978,7 @@ Do not warn about using \"long long\" when -pedantic.
 
 Wmain
 C ObjC C++ ObjC++ Var(warn_main) Init(-1) Warning LangEnabledBy(C ObjC,Wall, 2, 0)
-Warn about suspicious declarations of \"main\".
+对可疑的“main”声明给出警告。
 
 Wmain
 LangEnabledBy(C ObjC C++ ObjC++,Wpedantic, 2, 0)
@@ -1080,7 +1080,7 @@ Warn about unsafe macros expanding to multiple statements used as a body of a cl
 
 Wnamespaces
 C++ ObjC++ Var(warn_namespaces) Warning
-Warn on namespace definition.
+对命名空间的定义给出警告。
 
 Wnarrowing
 C ObjC C++ ObjC++ Warning Var(warn_narrowing) Init(-1) LangEnabledBy(C++ ObjC++,Wall || Wc++11-compat)
@@ -1131,7 +1131,7 @@ SourceInclude
 cpplib.h
 
 Enum
-Name(cpp_normalize_level) Type(int) UnknownError(argument %qs to %<-Wnormalized%> not recognized)
+Name(cpp_normalize_level) Type(int) UnknownError(实参%qs(给予%<-Wnormalized%>)无法识别)
 
 EnumValue
 Enum(cpp_normalize_level) String(none) Value(normalized_none)
@@ -1152,7 +1152,7 @@ to suppress this warning.
 
 Wold-style-cast
 C++ ObjC++ Var(warn_old_style_cast) Warning
-Warn if a C-style cast is used in a program.
+程序使用 C 风格的类型转换时给出警告。
 
 Wold-style-declaration
 C ObjC Var(warn_old_style_declaration) Warning EnabledBy(Wextra)
@@ -1168,7 +1168,7 @@ Warn about potentially suboptimal choices related to OpenACC parallelism.
 
 Wopenmp
 C ObjC C++ ObjC++ Warning Var(warn_openmp) Init(1)
-Warn about suspicious OpenMP code.
+对可疑的 OpenMP 代码给出警告。
 
 Wopenmp-simd
 C C++ Var(warn_openmp_simd) Warning LangEnabledBy(C C++,Wall)
@@ -1208,7 +1208,7 @@ Warn when fields in a struct with the packed attribute are misaligned.
 
 Wparentheses
 C ObjC C++ ObjC++ Var(warn_parentheses) Warning LangEnabledBy(C ObjC C++ ObjC++,Wall)
-Warn about possibly missing parentheses.
+在可能缺少括号的情况下给出警告。
 
 Wpedantic
 C ObjC C++ ObjC++ CPP(cpp_pedantic) CppReason(CPP_W_PEDANTIC) Warning
@@ -1232,7 +1232,7 @@ Warn when converting the type of pointers to member functions.
 
 Wpointer-arith
 C ObjC C++ ObjC++ Var(warn_pointer_arith) Warning LangEnabledBy(C ObjC C++ ObjC++,Wpedantic)
-Warn about function pointer arithmetic.
+当在算术表达式中使用函数指针时给出警告。
 
 Wpointer-sign
 C ObjC Var(warn_pointer_sign) Warning LangEnabledBy(C ObjC,Wall || Wpedantic)
@@ -1244,11 +1244,11 @@ Warn when a pointer is compared with a zero character constant.
 
 Wpointer-to-int-cast
 C ObjC Var(warn_pointer_to_int_cast) Init(1) Warning
-Warn when a pointer is cast to an integer of a different size.
+将一个指针转换为大小不同的整数时给出警告。
 
 Wpragmas
 C ObjC C++ ObjC++ Var(warn_pragmas) Init(1) Warning
-Warn about misuses of pragmas.
+对错误使用的 pragma 给出警告。
 
 Wpragma-once-outside-header
 C ObjC C++ ObjC++ Var(warn_pragma_once_outside_header) CppReason(CPP_W_PRAGMA_ONCE_OUTSIDE_HEADER) Init(1) Warning
@@ -1272,11 +1272,11 @@ Warn when a range-based for-loop is creating unnecessary copies.
 
 Wredundant-decls
 C ObjC C++ ObjC++ Var(warn_redundant_decls) Warning
-Warn about multiple declarations of the same object.
+对同一个对象多次声明时给出警告。
 
 Wredundant-move
 C++ ObjC++ Var(warn_redundant_move) Warning LangEnabledBy(C++ ObjC++,Wextra)
-Warn about redundant calls to std::move.
+对多余的 std::move 调用给出警告。
 
 Wredundant-tags
 C++ ObjC++ Var(warn_redundant_tags) Warning
@@ -1468,7 +1468,7 @@ Warn when __sync_fetch_and_nand and __sync_nand_and_fetch built-in functions are
 
 Wsynth
 C++ ObjC++ Var(warn_synth) Warning
-Deprecated.  This switch has no effect.
+已弃用。此开关不起作用。
 
 Wsystem-headers
 C ObjC C++ ObjC++ Warning
@@ -1496,7 +1496,7 @@ Warn if a throw expression will always result in a call to terminate().
 
 Wtraditional
 C ObjC CPP(cpp_warn_traditional) CppReason(CPP_W_TRADITIONAL) Var(warn_traditional) Init(0) Warning
-Warn about features not present in traditional C.
+使用了传统 C 不支持的特性时给出警告。
 
 Wtraditional-conversion
 C ObjC Var(warn_traditional_conversion) Warning
@@ -1544,7 +1544,7 @@ C ObjC C++ ObjC++ LTO LangEnabledBy(C ObjC C++ ObjC++ LTO,Wall)
 
 Wunknown-pragmas
 C ObjC C++ ObjC++ Warning Var(warn_unknown_pragmas) LangEnabledBy(C ObjC C++ ObjC++,Wall, 1, 0)
-Warn about unrecognized pragmas.
+对无法识别的 pragma 加以警告。
 
 Wunsuffixed-float-constants
 C ObjC Var(warn_unsuffixed_float_constants) Warning
@@ -1560,11 +1560,11 @@ C ObjC C++ ObjC++ LangEnabledBy(C ObjC C++ ObjC++,Wall)
 
 Wunused-const-variable
 C ObjC C++ ObjC++ Warning Alias(Wunused-const-variable=, 2, 0)
-Warn when a const variable is unused.
+有未使用的常变量时警告。
 
 Wunused-const-variable=
 C ObjC C++ ObjC++ Joined RejectNegative UInteger Var(warn_unused_const_variable) Warning LangEnabledBy(C ObjC,Wunused-variable, 1, 0) IntegerRange(0, 2)
-Warn when a const variable is unused.
+有未使用的常变量时警告。
 
 Wunused-local-typedefs
 C ObjC C++ ObjC++ Var(warn_unused_local_typedefs) Warning EnabledBy(Wunused)
@@ -1592,11 +1592,11 @@ LangEnabledBy(C ObjC C++ LTO ObjC++, Wall,2,0)
 
 Wuseless-cast
 C ObjC C++ ObjC++ Var(warn_useless_cast) Warning
-Warn about useless casts.
+对无用的类型转换给出警告。
 
 Wvariadic-macros
 C ObjC C++ ObjC++ CPP(warn_variadic_macros) CppReason(CPP_W_VARIADIC_MACROS) Var(cpp_warn_variadic_macros) Init(0) Warning LangEnabledBy(C ObjC C++ ObjC++,Wpedantic || Wtraditional)
-Warn about using variadic macros.
+在使用了变长参数宏时给出警告。
 
 Wvarargs
 C ObjC C++ ObjC++ Warning Var(warn_varargs) Init(1)
@@ -1612,7 +1612,7 @@ Warn if a virtual base has a non-trivial move assignment operator.
 
 Wvla
 C ObjC C++ ObjC++ Var(warn_vla) Init(-1) Warning
-Warn if a variable length array is used.
+使用变长数组时给出警告。
 
 Wvla-larger-than=
 C ObjC C++ LTO ObjC++ Var(warn_vla_limit) Warning Joined Host_Wide_Int ByteSize Init(HOST_WIDE_INT_MAX)
@@ -1642,7 +1642,7 @@ Warn on direct virtual inheritance.
 
 Wwrite-strings
 C ObjC C++ ObjC++ Var(warn_write_strings) Warning
-In C++, nonzero means warn about deprecated conversion from string literals to 'char *'.  In C, similar warning, except that the conversion is of course not deprecated by the ISO C standard.
+在 C++ 中，非零值表示将字面字符串转换为‘char *’时给出警告。在 C 中，给出相似的警告，但这种类型转换是符合 ISO C 标准的。
 
 Wxor-used-as-pow
 C ObjC C++ ObjC++ Var(warn_xor_used_as_pow) Warning Init(1)
@@ -1650,7 +1650,7 @@ Warn about xor operators where it appears the user meant exponentiation.
 
 Wzero-as-null-pointer-constant
 C ObjC C++ ObjC++ Var(warn_zero_as_null_pointer_constant) Warning
-Warn when a literal '0' is used as null pointer.
+在字面“0”被用作空指针时给出警告。
 
 Wzero-length-bounds
 C ObjC C++ ObjC++ Var(warn_zero_length_bounds) Warning LangEnabledBy(C ObjC C++ ObjC++,Wall)
@@ -1666,7 +1666,7 @@ C ObjC C++ ObjC++ Joined
 
 fabi-compat-version=
 C++ ObjC++ Joined RejectNegative UInteger Var(flag_abi_compat_version) Init(-1)
-The version of the C++ ABI used for -Wabi warnings and link compatibility aliases.
+用于 -Wabi 警告和链接兼容性别名的 C++ ABI 版本。
 
 faccess-control
 C++ ObjC++ Var(flag_access_control) Init(1)
@@ -1689,15 +1689,15 @@ C++ ObjC++ WarnRemoved
 
 fallow-parameterless-variadic-functions
 C ObjC Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 falt-external-templates
 C++ ObjC++ WarnRemoved
-No longer supported.
+不再支持。
 
 fasm
 C ObjC C++ ObjC++ Var(flag_no_asm, 0)
-Recognize the \"asm\" keyword.
+识别“asm”关键字。
 
 fassume-sane-operators-new-delete
 C++ ObjC++ Optimization Var(flag_assume_sane_operators_new_delete) Init(1)
@@ -1709,7 +1709,7 @@ C ObjC C++ ObjC++ Undocumented Var(flag_building_libgcc)
 
 fbuiltin
 C ObjC C++ ObjC++ Var(flag_no_builtin, 0)
-Recognize built-in functions.
+识别内建函数。
 
 fbuiltin-
 C ObjC C++ ObjC++ Joined
@@ -1725,98 +1725,98 @@ and character literals.
 
 fcheck-pointer-bounds
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-check-incomplete-type
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-zero-input-bounds-for-main
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-first-field-has-own-bounds
 C ObjC C++ ObjC++ LTO WarnRemoved RejectNegative
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-narrow-bounds
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-narrow-to-innermost-array
 C ObjC C++ ObjC++ LTO WarnRemoved RejectNegative
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-flexible-struct-trailing-arrays
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-optimize
 C ObjC C++ ObjC++ LTO WarnRemoved
 
 fchkp-use-fast-string-functions
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-use-nochk-string-functions
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-use-static-bounds
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-use-static-const-bounds
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-treat-zero-dynamic-size-as-infinite
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-check-read
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-check-write
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-store-bounds
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-instrument-calls
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-instrument-marked-only
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fchkp-use-wrappers
 C ObjC C++ ObjC++ LTO WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 static-libmpx
 Driver WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 static-libmpxwrappers
 Driver WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 fcilkplus
 C ObjC C++ ObjC++ LTO Undocumented Ignore
-Removed in GCC 8.  This switch has no effect.
+已在 GCC 8 中移除。此开关不起作用。
 
 fconcepts
 C++ ObjC++ Var(flag_concepts)
-Enable support for C++ concepts.
+启用对 C++ concepts 的支持。
 
 fconcepts-ts
 C++ ObjC++ WarnRemoved
-Removed in GCC 15.  This switch has no effect.
+已在 GCC 15 中移除。此开关不起作用。
 
 fconcepts-diagnostics-depth=
 C++ ObjC++ Joined RejectNegative UInteger Var(concepts_diagnostics_max_depth) Init(1)
@@ -1828,11 +1828,11 @@ Allow the arguments of the '?' operator to have different types.
 
 fconserve-space
 C++ ObjC++ Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fconstant-string-class=
-ObjC ObjC++ Joined MissingArgError(no class name specified with %qs)
--fconst-string-class=<name>	Use class <name> for constant strings.
+ObjC ObjC++ Joined MissingArgError(%qs没有指定类名)
+-fconst-string-class=<name>	使用<名字>作为常量字符串类的名称。
 
 fconstexpr-depth=
 C++ ObjC++ Joined RejectNegative UInteger Var(max_constexpr_depth) Init(512)
@@ -1897,7 +1897,7 @@ C++ Joined RejectNegative
 
 fcoroutines
 C++ LTO Var(flag_coroutines)
-Enable C++ coroutines (experimental).
+启用 C++ 协程（实验性）。
 
 fdebug-cpp
 C ObjC C++ ObjC++
@@ -1905,7 +1905,7 @@ Emit debug annotations during preprocessing.
 
 fdeduce-init-list
 C++ ObjC++ Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fdeclone-ctor-dtor
 C++ ObjC++ Var(flag_declone_ctor_dtor) Init(-1)
@@ -1913,7 +1913,7 @@ Factor complex constructors and destructors to favor space over speed.
 
 fdefault-inline
 C++ ObjC++ Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fdiagnostics-show-template-tree
 C++ ObjC++ Var(flag_diagnostics_show_template_tree) Init(0)
@@ -1925,7 +1925,7 @@ Note all candidates during overload resolution failure.
 
 fdirectives-only
 C ObjC C++ ObjC++
-Preprocess directives only.
+仅预处理指示。
 
 fdollars-in-identifiers
 C ObjC C++ ObjC++
@@ -1985,19 +1985,19 @@ C++ ObjC++ WarnRemoved
 
 ffreestanding
 C ObjC C++ ObjC++
-Do not assume that standard C libraries and \"main\" exist.
+不假定标准 C 库和“main”存在。
 
 fgnu-keywords
 C++ ObjC++ Var(flag_no_gnu_keywords, 0)
-Recognize GNU-defined keywords.
+识别 GNU 定义的关键字。
 
 fgnu-runtime
 ObjC ObjC++ LTO RejectNegative Var(flag_next_runtime,0) Init(NEXT_OBJC_RUNTIME)
-Generate code for GNU runtime environment.
+为 GNU 运行时环境生成代码。
 
 fgnu89-inline
 C ObjC Var(flag_gnu89_inline) Init(-1)
-Use traditional GNU semantics for inline functions.
+为内联函数使用传统的 GNU 语义。
 
 fguiding-decls
 C++ ObjC++ WarnRemoved
@@ -2010,11 +2010,11 @@ C++ ObjC++ WarnRemoved
 
 fhosted
 C ObjC
-Assume normal C execution environment.
+假定一般的 C 执行环境。
 
 fhuge-objects
 C++ ObjC++ WarnRemoved
-No longer supported.
+不再支持。
 
 fimmediate-escalation
 C++ ObjC++ Var(flag_immediate_escalation) Init(1)
@@ -2052,11 +2052,11 @@ C++ ObjC++ WarnRemoved
 
 flax-vector-conversions
 C ObjC C++ ObjC++ Var(flag_lax_vector_conversions)
-Allow implicit conversions between vectors with differing numbers of subparts and/or differing element types.
+允许具有不同元素数量和/或元素类型的向量间的转换。
 
 fmodules
 C++ ObjC++ Var(flag_modules) Integer
-Enable C++20 Modules (experimental).
+启用 C++20 模块 实验性）。
 
 fmodules-ts
 C++ ObjC++ Alias(fmodules) Undocumented
@@ -2064,7 +2064,7 @@ C++ ObjC++ Alias(fmodules) Undocumented
 
 fmodule-header
 C++ ObjC RejectNegative Var(flag_header_unit,0) Integer
-Enable C++ header module (experimental).
+启用 C++ 头文件模块（实验性）。
 
 fmodule-header=
 C++ ObjC++ Joined RejectNegative Undocumented
@@ -2114,7 +2114,7 @@ C++ Var(note_module_cmi_yes)
 Note Compiled Module Interface pathnames.
 
 flang-info-module-cmi=
-C++ Joined RejectNegative MissingArgError(missing module name)
+C++ Joined RejectNegative MissingArgError(缺少模块名称)
 Note Compiled Module Interface pathname of a specific module or header-unit.
 
 fmax-include-depth=
@@ -2123,7 +2123,7 @@ fmax-include-depth=<number> Set the maximum depth of the nested #include.
 
 fms-extensions
 C ObjC C++ ObjC++ Var(flag_ms_extensions)
-Don't warn about uses of Microsoft extensions.
+使用微软扩展时不给出警告。
 
 fmudflap
 C ObjC C++ ObjC++ WarnRemoved
@@ -2220,11 +2220,11 @@ Enable Objective-C setjmp exception handling runtime.
 
 fobjc-std=objc1
 ObjC ObjC++ Var(flag_objc1_only)
-Conform to the Objective-C 1.0 language as implemented in GCC 4.0.
+遵循于 GCC 4.0 实现的 Ojbective-C 1.0 语言。
 
 fopenacc
 C ObjC C++ ObjC++ LTO Var(flag_openacc)
-Enable OpenACC.
+启用 OpenACC。
 
 fopenacc-dim=
 C ObjC C++ ObjC++ LTO Joined Var(flag_openacc_dims)
@@ -2244,7 +2244,7 @@ Recognize C++ keywords like \"compl\" and \"xor\".
 
 foptional-diags
 C++ ObjC++ Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fpch-deps
 C ObjC C++ ObjC++
@@ -2291,7 +2291,7 @@ Used in Fix-and-Continue mode to indicate that object files may be swapped in at
 
 frepo
 C++ ObjC++ WarnRemoved
-Removed in GCC 10.  This switch has no effect.
+已在 GCC 10 中移除。此开关不起作用。
 
 frtti
 C++ ObjC++ Optimization Var(flag_rtti) Init(1)
@@ -2318,7 +2318,7 @@ When \"signed\" or \"unsigned\" is not given make the bitfield signed.
 
 fsigned-char
 C ObjC C++ ObjC++ LTO Var(flag_signed_char)
-Make \"char\" signed by default.
+使“char”类型默认为有符号。
 
 fsized-deallocation
 C++ ObjC++ Var(flag_sized_deallocation) Init(-1)
@@ -2407,7 +2407,7 @@ When \"signed\" or \"unsigned\" is not given make the bitfield unsigned.
 
 funsigned-char
 C ObjC C++ ObjC++ LTO Var(flag_signed_char, 0)
-Make \"char\" unsigned by default.
+使“char”类型默认为无符号。
 
 fuse-cxa-atexit
 C++ ObjC++ Var(flag_use_cxa_atexit) Init(DEFAULT_USE_CXA_ATEXIT)
@@ -2427,11 +2427,11 @@ Changes visibility to match Microsoft Visual Studio by default.
 
 fvtable-gc
 C++ ObjC++ WarnRemoved
-No longer supported.
+不再支持。
 
 fvtable-thunks
 C++ ObjC++ WarnRemoved 
-No longer supported.
+不再支持。
 
 fweak
 C++ ObjC++ Var(flag_weak) Init(1)
@@ -2447,7 +2447,7 @@ Generate a #line directive pointing at the current working directory.
 
 fxref
 C++ ObjC++ WarnRemoved
-No longer supported.
+不再支持。
 
 fzero-link
 ObjC ObjC++ Var(flag_zero_link)
@@ -2455,7 +2455,7 @@ Generate lazy class lookup (via objc_getClass()) for use in Zero-Link mode.
 
 gen-decls
 ObjC ObjC++ Driver Var(flag_gen_declaration) RejectNegative
-Dump declarations to a .decl file.
+将声明转储到一个 .decl 文件中。
 
 femit-struct-debug-baseonly
 C ObjC C++ ObjC++
@@ -2475,44 +2475,44 @@ Interpret imaginary, fixed-point, or other gnu number suffix as the correspondin
 number literal rather than a user-defined number literal.
 
 idirafter
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing path after %qs)
--idirafter <dir>	Add <dir> to the end of the system include path.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少路径)
+-idirafter <dir>	将目录添加至系统包含路径末尾。
 
 imacros
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing filename after %qs)
--imacros <file>	Accept definition of macros in <file>.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少文件名)
+-imacros <file>	接受文件中定义的宏。
 
 imultilib
 C ObjC C++ ObjC++ Joined Separate
--imultilib <dir>	Set <dir> to be the multilib include subdirectory.
+-imultilib <dir>	将目录设定为 multilib 的包含子目录。
 
 include
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing filename after %qs)
--include <file>	Include the contents of <file> before other files.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少文件名)
+-include <file>	在包含其它文件之前先包含该文件的内容。
 
 iprefix
 C ObjC C++ ObjC++ Joined Separate
--iprefix <path>	Specify <path> as a prefix for next two options.
+-iprefix <path>	将路径指定为下两个选项的前缀。
 
 isysroot
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing path after %qs)
--isysroot <dir>	Set <dir> to be the system root directory.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少路径)
+-isysroot <dir>	将目录设为系统根目录。
 
 isystem
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing path after %qs)
--isystem <dir>	Add <dir> to the start of the system include path.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少路径)
+-isystem <dir>	将目录添加至系统包含路径开头。
 
 iquote
-C ObjC C++ ObjC++ Joined Separate MissingArgError(missing path after %qs)
--iquote <dir>	Add <dir> to the end of the quote include path.
+C ObjC C++ ObjC++ Joined Separate MissingArgError(%qs后缺少路径)
+-iquote <dir>	将目录添加至括起的包含路径末尾。
 
 iwithprefix
 C ObjC C++ ObjC++ Joined Separate
--iwithprefix <dir>	Add <dir> to the end of the system include path.
+-iwithprefix <dir>	将目录添加至系统包含路径末尾。
 
 iwithprefixbefore
 C ObjC C++ ObjC++ Joined Separate
--iwithprefixbefore <dir>	Add <dir> to the end of the main include path.
+-iwithprefixbefore <dir>	将目录添加至主包含路径末尾。
 
 lang-asm
 C Undocumented RejectDriver
@@ -2522,11 +2522,11 @@ Driver
 
 nostdinc
 C ObjC C++ ObjC++
-Do not search standard system include directories (those specified with -isystem will still be used).
+不搜索标准系统头文件目录（但仍将使用由 -isystem 指定的目录）。
 
 nostdinc++
 C++ ObjC++
-Do not search standard system include directories for C++.
+不搜索 C++ 标准系统头文件目录。
 
 o
 C ObjC C++ ObjC++ Joined Separate
@@ -2538,153 +2538,151 @@ C ObjC C++ ObjC++ Alias(Wpedantic)
 
 print-objc-runtime-info
 ObjC ObjC++
-Generate C header of platform-specific features.
+生成有平台相关特性的 C 头文件。
 
 remap
 C ObjC C++ ObjC++
-Remap file names when including files.
+包含文件时重映射文件名。
 
 std=c++98
 C++ ObjC++
-Conform to the ISO 1998 C++ standard revised by the 2003 technical corrigendum.
+遵循 ISO 1998 C++ 标准于 2003 年的技术勘误版本。
 
 std=c++03
 C++ ObjC++ Alias(std=c++98)
-Conform to the ISO 1998 C++ standard revised by the 2003 technical corrigendum.
+遵循 ISO 1998 C++ 标准于 2003 年的技术勘误版本。
 
 std=c++11
 C++ ObjC++
-Conform to the ISO 2011 C++ standard.
+遵循 ISO 2011 C++ 标准。
 
 std=c++0x
 C++ ObjC++ Alias(std=c++11) Undocumented
-Deprecated in favor of -std=c++11.
+已弃用，请改用 -std=c++11。
 
 std=c++1y
 C++ ObjC++ Alias(std=c++14) Undocumented
-Deprecated in favor of -std=c++14.
+已弃用，请改用 -std=c++14。
 
 std=c++14
 C++ ObjC++
-Conform to the ISO 2014 C++ standard.
+遵循 ISO 2014 C++ 标准。
 
 std=c++1z
 C++ ObjC++ Alias(std=c++17) Undocumented
-Deprecated in favor of -std=c++17.
+已弃用，请改用 -std=c++17。
 
 std=c++17
 C++ ObjC++
-Conform to the ISO 2017 C++ standard.
+遵循 ISO 2017 C++ 标准。
 
 std=c++2a
 C++ ObjC++ Alias(std=c++20) Undocumented
-Conform to the ISO 2020 C++ standard (experimental and incomplete support).
+遵循 ISO 2020 C++ 标准（试验性质的不完全支持）。
 
 std=c++20
 C++ ObjC++
-Conform to the ISO 2020 C++ standard (experimental and incomplete support).
+遵循 ISO 2020 C++ 标准（试验性质的不完全支持）。
 
 std=c++2b
 C++ ObjC++ Alias(std=c++23) Undocumented
-Conform to the ISO 2023 C++ standard (published in 2024; experimental and incomplete support).
+遵循 ISO 2023 C++ 标准（于2024年发布；试验性质的不完全支持）。
 
 std=c++23
 C++ ObjC++
-Conform to the ISO 2023 C++ standard (published in 2024; experimental and incomplete support).
+遵循 ISO 2023 C++ 标准（于2024年发布；试验性质的不完全支持）。
 
 std=c++2c
 C++ ObjC++ Alias(std=c++26)
-Conform to the ISO 2026 C++ draft standard (experimental and incomplete support).
+遵循 ISO 2026 C++ 标准草案（试验性质的不完全支持）。
 
 std=c++26
 C++ ObjC++ Undocumented
-Conform to the ISO 2026 C++ draft standard (experimental and incomplete support).
+遵循 ISO 2026 C++ 标准草案（试验性质的不完全支持）。
 
 std=c11
 C ObjC
-Conform to the ISO 2011 C standard.
+遵循 ISO 2011 C 标准。
 
 std=c1x
 C ObjC Alias(std=c11)
-Deprecated in favor of -std=c11.
+已弃用，请改用 -std=c11。
 
 std=c17
 C ObjC
-Conform to the ISO 2017 C standard (published in 2018).
+遵循 ISO 2017 C 标准（于2018年发布）。
 
 std=c18
 C ObjC Alias(std=c17)
-Conform to the ISO 2017 C standard (published in 2018).
+遵循 ISO 2017 C 标准（于2018年发布）。
 
 std=c23
 C ObjC
-Conform to the ISO 2023 C standard (published in 2024).
+遵循 ISO 2023 C 标准（于2014年发布）。
 
 std=c2x
 C ObjC Alias(std=c23)
-Deprecated in favor of -std=c23.
+已弃用，请改用 -std=c23。
 
 std=c2y
 C ObjC
-Conform to the ISO 202Y C standard draft (experimental and incomplete support).
+遵循 ISO 202Y C 标准草案（试验性质的不完全支持）。
 
 std=c89
 C ObjC Alias(std=c90)
-Conform to the ISO 1990 C standard.
+遵循 ISO 1990 C 标准。
 
 std=c90
 C ObjC
-Conform to the ISO 1990 C standard.
+遵循 ISO 1990 C 标准。
 
 std=c99
 C ObjC
-Conform to the ISO 1999 C standard.
+遵循 ISO 1999 C 标准。
 
 std=c9x
 C ObjC Alias(std=c99)
-Deprecated in favor of -std=c99.
+已弃用，请改用 -std=c99。
 
 std=gnu++98
 C++ ObjC++
-Conform to the ISO 1998 C++ standard revised by the 2003 technical
-corrigendum with GNU extensions.
+遵循 ISO 1998 C++ 标准于 2003 年的技术勘误版本，也支持 GNU 扩展。
 
 std=gnu++03
 C++ ObjC++ Alias(std=gnu++98)
-Conform to the ISO 1998 C++ standard revised by the 2003 technical
-corrigendum with GNU extensions.
+遵循 ISO 1998 C++ 标准于 2003 年的技术勘误版本，也支持 GNU 扩展。
 
 std=gnu++11
 C++ ObjC++
-Conform to the ISO 2011 C++ standard with GNU extensions.
+遵循 ISO 2011 C++ 标准，也支持 GNU 扩展。
 
 std=gnu++0x
 C++ ObjC++ Alias(std=gnu++11) Undocumented
-Deprecated in favor of -std=gnu++11.
+已弃用，请改用 -std=gnu++11。
 
 std=gnu++1y
 C++ ObjC++ Alias(std=gnu++14) Undocumented
-Deprecated in favor of -std=gnu++14.
+已弃用，请改用 -std=gnu++14。
 
 std=gnu++14
 C++ ObjC++
-Conform to the ISO 2014 C++ standard with GNU extensions.
+遵循 ISO 2014 C++ 标准，也支持 GNU 扩展。
 
 std=gnu++1z
 C++ ObjC++ Alias(std=gnu++17) Undocumented
-Deprecated in favor of -std=gnu++17.
+已弃用，请改用 -std=gnu+17。
 
 std=gnu++17
 C++ ObjC++
-Conform to the ISO 2017 C++ standard with GNU extensions.
+遵循 ISO 2017 C++ 标准，也支持 GNU 扩展。
 
 std=gnu++2a
 C++ ObjC++ Alias(std=gnu++20) Undocumented
-Conform to the ISO 2020 C++ standard with GNU extensions (experimental and incomplete support).
+遵循 ISO 2020 C++ 标准和 GNU 扩展（试验性质的不完全支持）
 
 std=gnu++20
 C++ ObjC++
-Conform to the ISO 2020 C++ standard with GNU extensions (experimental and incomplete support).
+遵循 ISO 2020 C++ 标准和 GNU 扩展（试验性质的不完全支持）
 
 std=gnu++2b
 C++ ObjC++ Alias(std=gnu++23) Undocumented
@@ -2704,19 +2702,19 @@ Conform to the ISO 2026 C++ draft standard with GNU extensions (experimental and
 
 std=gnu11
 C ObjC
-Conform to the ISO 2011 C standard with GNU extensions.
+遵循 ISO 2011 C 标准，也支持 GNU 扩展。
 
 std=gnu1x
 C ObjC Alias(std=gnu11)
-Deprecated in favor of -std=gnu11.
+已弃用，请改用 -std=gnu11。
 
 std=gnu17
 C ObjC
-Conform to the ISO 2017 C standard (published in 2018) with GNU extensions.
+遵循 ISO 2017 C 标准（发布于2018年），也支持 GNU 扩展。
 
 std=gnu18
 C ObjC Alias(std=gnu17)
-Conform to the ISO 2017 C standard (published in 2018) with GNU extensions.
+遵循 ISO 2017 C 标准（发布于2018年），也支持 GNU 扩展。
 
 std=gnu23
 C ObjC
@@ -2724,7 +2722,7 @@ Conform to the ISO 2023 C standard (published in 2024) with GNU extensions.
 
 std=gnu2x
 C ObjC Alias(std=gnu23)
-Deprecated in favor of -std=gnu23.
+已弃用，请改用 -std=gnu23。
 
 std=gnu2y
 C ObjC
@@ -2732,56 +2730,55 @@ Conform to the ISO 202Y C standard draft with GNU extensions (experimental and i
 
 std=gnu89
 C ObjC Alias(std=gnu90)
-Conform to the ISO 1990 C standard with GNU extensions.
+遵循 ISO 1990 C 标准，也支持 GNU 扩展。
 
 std=gnu90
 C ObjC
-Conform to the ISO 1990 C standard with GNU extensions.
+遵循 ISO 1990 C 标准，也支持 GNU 扩展。
 
 std=gnu99
 C ObjC
-Conform to the ISO 1999 C standard with GNU extensions.
+遵循 ISO 1999 C 标准，也支持 GNU 扩展。
 
 std=gnu9x
 C ObjC Alias(std=gnu99)
-Deprecated in favor of -std=gnu99.
+已弃用，请改用 -std=gnu99。
 
 std=iso9899:1990
 C ObjC Alias(std=c90)
-Conform to the ISO 1990 C standard.
+遵循 ISO 1990 C 标准。
 
 std=iso9899:199409
 C ObjC
-Conform to the ISO 1990 C standard as amended in 1994.
+遵循 ISO 1990 C 标准于 1994 年修订的版本。
 
 std=iso9899:1999
 C ObjC Alias(std=c99)
-Conform to the ISO 1999 C standard.
+遵循 ISO 1999 C 标准。
 
 std=iso9899:199x
 C ObjC Alias(std=c99)
-Deprecated in favor of -std=iso9899:1999.
+已弃用，请改用 -std=iso9899:1999。
 
 std=iso9899:2011
 C ObjC Alias(std=c11)
-Conform to the ISO 2011 C standard.
+遵循 ISO 2011 C 标准。
 
 std=iso9899:2017
 C ObjC Alias(std=c17)
-Conform to the ISO 2017 C standard (published in 2018).
+遵循 ISO 2017 C 标准（于2018年发布）。
 
 std=iso9899:2018
 C ObjC Alias(std=c17)
-Conform to the ISO 2017 C standard (published in 2018).
+遵循 ISO 2017 C 标准（于2018年发布）。
 
 std=iso9899:2024
 C ObjC Alias(std=c23)
-Conform to the ISO 2023 C standard (published in 2024).
+遵循 ISO 2023 C 标准（于2014年发布）。
 
 stdlib=
 Driver C++ ObjC++ Common Condition(ENABLE_STDLIB_OPTION) Var(flag_stdlib_kind) Joined Enum(stdlib_kind) RejectNegative Init(1)
--stdlib=[libstdc++|libc++]	The standard library to be used for C++ headers
-and runtime.
+-stdlib=[libstdc++|libc++]\t要为 C++ 头文件和运行时使用的标准库。
 
 Enum
 Name(stdlib_kind) Type(int)
@@ -2797,15 +2794,15 @@ Driver
 
 traditional-cpp
 C ObjC C++ ObjC++
-Enable traditional preprocessing.
+启用传统预处理。
 
 trigraphs
 C ObjC C++ ObjC++
--trigraphs	Support ISO C trigraphs.
+-trigraphs	支持 ISO C 三元符。
 
 undef
 C ObjC C++ ObjC++ Var(flag_undef)
-Do not predefine system-specific and GCC-specific macros.
+不预定义系统或 GCC 特有的宏。
 
 v
 C ObjC C++ ObjC++

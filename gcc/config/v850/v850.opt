@@ -26,34 +26,34 @@ int small_memory_max[(int)SMALL_MEMORY_max] = { 0, 0, 0 }
 
 mapp-regs
 Target Mask(APP_REGS)
-Use registers r2 and r5.
+使用寄存器 r2 和 r5。
 
 mbig-switch
 Target Mask(BIG_SWITCH)
-Use 4 byte entries in switch tables.
+在 switch 分支表中使用 4 字节长的条目。
 
 mdebug
 Target Mask(DEBUG)
-Enable backend debugging.
+启用后端调试.
 
 mdisable-callt
 Target Mask(DISABLE_CALLT)
-Do not use the callt instruction (default).
+不要使用 callt 指令（默认）.
 
 mep
 Target Mask(EP)
-Reuse r30 on a per function basis.
+按函数重用 r30。
 
 mghs
 Target RejectNegative InverseMask(GCC_ABI) MaskExists
 
 mlong-calls
 Target Mask(LONG_CALLS)
-Prohibit PC relative function calls.
+禁止相对 PC 的函数调用。
 
 mprolog-function
 Target Mask(PROLOG_FUNCTION)
-Use stubs for function prologues.
+使用占位程序完成函数前言。
 
 msda=
 Target RejectNegative Joined UInteger
@@ -68,7 +68,7 @@ Enable the use of the short load instructions.
 
 mspace
 Target RejectNegative
-Same as: -mep -mprolog-function.
+等同于：-mep -mprolog-function。
 
 mtda=
 Target RejectNegative Joined UInteger
@@ -79,7 +79,7 @@ Target RejectNegative Joined Undocumented Alias(mtda=)
 
 mno-strict-align
 Target Mask(NO_STRICT_ALIGN)
-Do not enforce strict alignment.
+不强制严格对齐。
 
 mjump-tables-in-data-section
 Target Mask(JUMP_TABLES_IN_DATA_SECTION)
@@ -90,15 +90,15 @@ Target Mask(US_BIT_SET)
 
 mv850
 Target RejectNegative Mask(V850)
-Compile for the v850 processor.
+为 v850 处理器编译。
 
 mv850e
 Target RejectNegative Mask(V850E)
-Compile for the v850e processor.
+为 v850e 处理器编译。
 
 mv850e1
 Target RejectNegative Mask(V850E1)
-Compile for the v850e1 processor.
+为 v850e1 处理器编译。
 
 mv850es
 Target RejectNegative Mask(V850E1)
@@ -106,15 +106,15 @@ Compile for the v850es variant of the v850e1.
 
 mv850e2
 Target RejectNegative Mask(V850E2)
-Compile for the v850e2 processor.
+为 v850e2 处理器编译。
 
 mv850e2v3
 Target RejectNegative Mask(V850E2V3)
-Compile for the v850e2v3 processor.
+为 v850e2v3 处理器编译。
 
 mv850e3v5
 Target RejectNegative Mask(V850E3V5)
-Compile for the v850e3v5 processor.
+为 v850e2v3 处理器编译。
 
 mv850e2v4
 Target RejectNegative Mask(V850E3V5) MaskExists
@@ -136,7 +136,7 @@ Enable relaxing in the assembler.
 
 mlong-jumps
 Target Mask(BIG_SWITCH) MaskExists
-Prohibit PC relative jumps.
+禁止相对 PC 的跳转。
 
 msoft-float
 Target RejectNegative Mask(SOFT_FLOAT)
@@ -148,11 +148,11 @@ Allow the use of hardware floating point instructions for V850E2V3 and up.
 
 mrh850-abi
 Target RejectNegative InverseMask(GCC_ABI) MaskExists
-Enable support for the RH850 ABI.  This is the default.
+启用对 RH850 ABI 的支持。这是默认值。
 
 mgcc-abi
 Target RejectNegative Mask(GCC_ABI)
-Enable support for the old GCC ABI.
+启用对旧有 GCC ABI 的支持。
 
 m8byte-align
 Target Mask(8BYTE_ALIGN)

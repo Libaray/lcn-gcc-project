@@ -213,7 +213,7 @@ gm2_finish_build_array_type (tree arrayType, tree elt_type, tree index_type,
   ASSERT_CONDITION (index_type != NULL_TREE);
   if (TREE_CODE (elt_type) == FUNCTION_TYPE)
     {
-      error ("arrays of functions are not meaningful");
+      error ("函数数组是没有意义的");
       elt_type = integer_type_node;
     }
 
@@ -1245,7 +1245,7 @@ gm2_finish_decl (location_t location, tree decl)
           /* Don't give an error if we already gave one earlier.  */
           && TREE_TYPE (decl) != error_mark_node)
         {
-          error_at (location, "storage size of %q+D isn%'t known", decl);
+          error_at (location,"%q+D的存储大小未知", decl);
           TREE_TYPE (decl) = error_mark_node;
         }
 
@@ -1255,7 +1255,7 @@ gm2_finish_decl (location_t location, tree decl)
           if (TREE_CODE (DECL_SIZE (decl)) == INTEGER_CST)
             m2expr_ConstantExpressionWarning (DECL_SIZE (decl));
           else
-            error_at (location, "storage size of %q+D isn%'t constant", decl);
+            error_at (location,"%q+D的存储大小不是常量", decl);
         }
 
       if (TREE_USED (type))
@@ -2812,7 +2812,7 @@ m2type_SetAlignment (tree node, tree align)
   else if ((i = tree_log2 (align)) == -1)
     error ("requested alignment is not a power of 2");
   else if (i > HOST_BITS_PER_INT - 2)
-    error ("requested alignment is too large");
+    error ("要求的对齐边界太大");
   else if (is_type)
     {
       /* If we have a TYPE_DECL, then copy the type, so that we don't

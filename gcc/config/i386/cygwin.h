@@ -126,7 +126,7 @@ along with GCC; see the file COPYING3.  If not see
   %{mwindows:--subsystem windows} \
   %{mconsole:--subsystem console} \
   " CXX_WRAP_SPEC " \
-  %{shared: %{mdll: %eshared and mdll are not compatible}} \
+  %{shared: %{mdll: %eshared 和 mdll 互不兼容}} \
   %{shared: --shared} %{mdll:--dll} \
   %{static:-Bstatic} %{!static:-Bdynamic} \
   %{shared|mdll: --enable-auto-image-base -e __cygwin_dll_entry@12} \

@@ -3344,8 +3344,7 @@ cp_parser_error_1 (cp_parser* parser, const char* gmsgid,
 
   if (token->type == CPP_PRAGMA)
     {
-      error_at (token->location,
-		"%<#pragma%> is not allowed here");
+      error_at (token->location,"在这里不允许使用%<#pragma%>");
       cp_parser_skip_to_pragma_eol (parser, token);
       return;
     }
@@ -3453,7 +3452,7 @@ cp_parser_error_1 (cp_parser* parser, const char* gmsgid,
 	 print it as a secondary diagnostic.  */
       if (matching_location != UNKNOWN_LOCATION
 	  && !added_matching_location)
-	inform (matching_location, "to match this %qs",
+	inform (matching_location,"为了匹配这个%qs",
 		get_matching_symbol (missing_token_desc));
     }
 }
@@ -3504,17 +3503,17 @@ cp_parser_name_lookup_error (cp_parser* parser,
 			parser->scope, suggestion);
 	    }
 	  else
-	    error_at (location, "%<%E::%E%> has not been declared",
+	    error_at (location,"%<%E::%E%>尚未声明",
 		      parser->scope, name);
 	}
       else if (parser->scope == global_namespace)
-	error_at (location, "%<::%E%> has not been declared", name);
+	error_at (location,"%<::%E%>尚未声明", name);
       else if (parser->object_scope
 	       && !CLASS_TYPE_P (parser->object_scope))
-	error_at (location, "request for member %qE in non-class type %qT",
+	error_at (location,"在非类类型%2$qT中请求成员%1$qE",
 		  name, parser->object_scope);
       else if (parser->object_scope)
-	error_at (location, "%<%T::%E%> has not been declared",
+	error_at (location,"%<%T::%E%>尚未声明",
 		  parser->object_scope, name);
       else
 	{
@@ -3530,7 +3529,7 @@ cp_parser_name_lookup_error (cp_parser* parser,
 			name, suggestion);
 	    }
 	  else
-	    error_at (location, "%qE has not been declared", name);
+	    error_at (location,"%qE未声明", name);
 	}
     }
   else if (parser->scope && parser->scope != global_namespace)
@@ -3538,16 +3537,15 @@ cp_parser_name_lookup_error (cp_parser* parser,
       switch (desired)
 	{
 	  case NLE_TYPE:
-	    error_at (location, "%<%E::%E%> is not a type",
+	    error_at (location,"%<%E::%E%>不是一个类型",
 	    			parser->scope, name);
 	    break;
 	  case NLE_CXX98:
-	    error_at (location, "%<%E::%E%> is not a class or namespace",
+	    error_at (location,"%<%E::%E%>既不是类也不是命名空间",
 	    			parser->scope, name);
 	    break;
 	  case NLE_NOT_CXX98:
-	    error_at (location,
-	    	      "%<%E::%E%> is not a class, namespace, or enumeration",
+	    error_at (location,"%<%E::%E%>不是类、命名空间或枚举",
 		      parser->scope, name);
 	    break;
 	  default:
@@ -3560,14 +3558,13 @@ cp_parser_name_lookup_error (cp_parser* parser,
       switch (desired)
 	{
 	  case NLE_TYPE:
-	    error_at (location, "%<::%E%> is not a type", name);
+	    error_at (location,"%<::%E%>不是一个类型", name);
 	    break;
 	  case NLE_CXX98:
-	    error_at (location, "%<::%E%> is not a class or namespace", name);
+	    error_at (location,"%<::%E%>既不是类也不是命名空间", name);
 	    break;
 	  case NLE_NOT_CXX98:
-	    error_at (location,
-		      "%<::%E%> is not a class, namespace, or enumeration",
+	    error_at (location,"%<::%E%>不是类、命名空间或枚举",
 		      name);
 	    break;
 	  default:
@@ -3579,14 +3576,13 @@ cp_parser_name_lookup_error (cp_parser* parser,
       switch (desired)
 	{
 	  case NLE_TYPE:
-	    error_at (location, "%qE is not a type", name);
+	    error_at (location,"%qE不是一个类型", name);
 	    break;
 	  case NLE_CXX98:
-	    error_at (location, "%qE is not a class or namespace", name);
+	    error_at (location,"%qE既不是类也不是命名空间", name);
 	    break;
 	  case NLE_NOT_CXX98:
-	    error_at (location,
-		      "%qE is not a class, namespace, or enumeration", name);
+	    error_at (location,"%qE不是一个类、命名空间或枚举", name);
 	    break;
 	  default:
 	    gcc_unreachable ();
@@ -3650,10 +3646,8 @@ cp_parser_check_for_definition_in_return_type (cp_declarator *declarator,
       && declarator->kind == cdk_function)
     {
       auto_diagnostic_group d;
-      error_at (type_location,
-		"new types may not be defined in a return type");
-      inform (type_location,
-	      "(perhaps a semicolon is missing after the definition of %qT)",
+      error_at (type_location,"不能在返回类型中定义新类型");
+      inform (type_location,"(%qT的定义末尾可能缺少一个分号)",
 	      type);
     }
 }
@@ -3677,16 +3671,16 @@ cp_parser_check_for_invalid_template_id (cp_parser* parser,
       if (TREE_CODE (type) == TYPE_DECL)
 	type = TREE_TYPE (type);
       if (TYPE_P (type) && !template_placeholder_p (type))
-	error_at (location, "%qT is not a template", type);
+	error_at (location,"%qT不是一个模板", type);
       else if (identifier_p (type))
 	{
 	  if (tag_type != none_type)
 	    error_at (location, "%qE is not a class template", type);
 	  else
-	    error_at (location, "%qE is not a template", type);
+	    error_at (location,"%qE不是一个模板", type);
 	}
       else
-	error_at (location, "invalid template-id");
+	error_at (location,"无效的模板 ID");
       /* Remember the location of the invalid "<".  */
       if (cp_parser_uncommitted_to_tentative_parse_p (parser))
 	start = cp_lexer_token_position (parser->lexer, true);
@@ -3724,9 +3718,7 @@ cp_parser_non_integral_constant_expression (cp_parser  *parser,
 			 "in a constant-expression");
 		return true;
 	      case NIC_CAST:
-		error ("a cast to a type other than an integral or "
-		       "enumeration type cannot appear in a "
-		       "constant-expression");
+		error ("常量表达式中不能出现目标不是整型或枚举型的类型转换");
 		return true;
 	      case NIC_TYPEID:
 		error ("%<typeid%> operator "
@@ -3737,16 +3729,13 @@ cp_parser_non_integral_constant_expression (cp_parser  *parser,
 		       "cannot appear in a constant-expression");
 		return true;
 	      case NIC_FUNC_CALL:
-		error ("a function call "
-		       "cannot appear in a constant-expression");
+		error ("函数调用不能出现在常量表达式中");
 		return true;
 	      case NIC_INC:
-		error ("an increment "
-		       "cannot appear in a constant-expression");
+		error ("自增不能出现在常量表达式中");
 		return true;
 	      case NIC_DEC:
-		error ("an decrement "
-		       "cannot appear in a constant-expression");
+		error ("自减不能出现在常量表达式中");
 		return true;
 	      case NIC_ARRAY_REF:
 		error ("an array reference "
@@ -3851,19 +3840,18 @@ cp_parser_diagnose_invalid_type_name (cp_parser *parser, tree id,
   if (DECL_TYPE_TEMPLATE_P (decl))
     {
       auto_diagnostic_group d;
-      error_at (location,
-		"invalid use of template-name %qE without an argument list",
+      error_at (location,"使用模板名%qE时不带实参表无效",
 		decl);
       if (DECL_CLASS_TEMPLATE_P (decl) && cxx_dialect < cxx17)
 	inform (location, "class template argument deduction is only available "
 		"with %<-std=c++17%> or %<-std=gnu++17%>");
-      inform (DECL_SOURCE_LOCATION (decl), "%qD declared here", decl);
+      inform (DECL_SOURCE_LOCATION (decl),"%qD在此声明", decl);
     }
   else if (TREE_CODE (id) == BIT_NOT_EXPR)
-    error_at (location, "invalid use of destructor %qD as a type", id);
+    error_at (location,"将析构函数%qD用作类型无效", id);
   else if (TREE_CODE (decl) == TYPE_DECL)
     /* Something like 'unsigned A a;'  */
-    error_at (location, "invalid combination of multiple type-specifiers");
+    error_at (location,"无效的类型限定符组合");
   else if (!parser->scope)
     {
       /* Issue an error message.  */
@@ -3880,7 +3868,7 @@ cp_parser_diagnose_invalid_type_name (cp_parser *parser, tree id,
 		    id, suggestion);
 	}
       else
-	error_at (location, "%qE does not name a type", id);
+	error_at (location,"%qE不是一个类型名", id);
       /* If we're in a template class, it's possible that the user was
 	 referring to a type from a base class.  For example:
 
@@ -3940,8 +3928,7 @@ cp_parser_diagnose_invalid_type_name (cp_parser *parser, tree id,
 		    if (TREE_CODE (field) == TYPE_DECL
 			&& DECL_NAME (field) == id)
 		      {
-			inform (location,
-				"(perhaps %<typename %T::%E%> was intended)",
+			inform (location,"(也许您本意是想用%<typename %T::%E%>)",
 				BINFO_TYPE (b), id);
 			goto found;
 		      }
@@ -3998,22 +3985,20 @@ cp_parser_diagnose_invalid_type_name (cp_parser *parser, tree id,
 			  "; did you mean %qs?",
 			  id, parser->scope, suggestion);
 	      else
-		error_at (&richloc,
-			  "%qE in namespace %qE does not name a type",
+		error_at (&richloc,"%qE不是命名空间%qE中的一个类型名",
 			  id, parser->scope);
 	    }
 	  if (DECL_P (decl))
-	    inform (DECL_SOURCE_LOCATION (decl), "%qD declared here", decl);
+	    inform (DECL_SOURCE_LOCATION (decl),"%qD在此声明", decl);
 	}
       else if (CLASS_TYPE_P (parser->scope)
 	       && constructor_name_p (id, parser->scope))
 	{
 	  /* A<T>::A<T>() */
 	  auto_diagnostic_group d;
-	  error_at (location, "%<%T::%E%> names the constructor, not"
-		    " the type", parser->scope, id);
+	  error_at (location,"%<%T::%E%>命名了一个构造函数而非类型", parser->scope, id);
 	  if (cp_lexer_next_token_is (parser->lexer, CPP_LESS))
-	    error_at (location, "and %qT has no template constructors",
+	    error_at (location,"且%qT没有模板构造函数",
 		      parser->scope);
 	}
       else if (TYPE_P (parser->scope)
@@ -4031,8 +4016,7 @@ cp_parser_diagnose_invalid_type_name (cp_parser *parser, tree id,
 		      TYPE_CONTEXT (parser->scope),
 		      TYPENAME_TYPE_FULLNAME (parser->scope));
 	  else
-	    error_at (&richloc, "need %<typename%> before %<%T::%E%> because "
-		      "%qT is a dependent scope",
+	    error_at (&richloc,"%<%T::%E%>之前需要%<typename%>，因为%qT是一个有依赖的作用域",
 		      parser->scope, id, parser->scope);
 	}
       else if (TYPE_P (parser->scope))
@@ -4055,7 +4039,7 @@ cp_parser_diagnose_invalid_type_name (cp_parser *parser, tree id,
 		      "%qE in %q#T does not name a type",
 		      id, parser->scope);
 	  if (DECL_P (decl))
-	    inform (DECL_SOURCE_LOCATION (decl), "%qD declared here", decl);
+	    inform (DECL_SOURCE_LOCATION (decl),"%qD在此声明", decl);
 	}
       else
 	gcc_unreachable ();
@@ -4757,7 +4741,7 @@ cp_parser_string_literal_common (cp_parser *parser, bool translate,
   tok = cp_lexer_peek_token (parser->lexer);
   if (!cp_parser_is_string_literal (tok))
     {
-      cp_parser_error (parser, "expected string-literal");
+      cp_parser_error (parser,"需要字面字符串");
       return error_mark_node;
     }
 
@@ -4847,9 +4831,7 @@ cp_parser_string_literal_common (cp_parser *parser, bool translate,
 		{
 		  rich_location rich_loc (line_table, tok->location);
 		  rich_loc.add_range (last_tok_loc);
-		  error_at (&rich_loc,
-			    "concatenation of string literals with "
-			    "conflicting encoding prefixes");
+		  error_at (&rich_loc,"字符串字面量拼接时存在编码前缀冲突");
 		}
 	    }
 
@@ -4890,7 +4872,7 @@ cp_parser_string_literal_common (cp_parser *parser, bool translate,
 
   if (type != CPP_STRING && !wide_ok)
     {
-      cp_parser_error (parser, "a wide string is invalid in this context");
+      cp_parser_error (parser,"此上下文中宽字符串无效");
       type = CPP_STRING;
     }
   if (uneval)
@@ -5459,7 +5441,7 @@ cp_parser_translation_unit (cp_parser* parser)
 
       if (token->type == CPP_CLOSE_BRACE)
 	{
-	  cp_parser_error (parser, "expected declaration");
+	  cp_parser_error (parser,"需要声明");
 	  cp_lexer_consume_token (parser->lexer);
 	  /* If the next token is now a `;', consume it.  */
 	  if (cp_lexer_next_token_is (parser->lexer, CPP_SEMICOLON))
@@ -5846,7 +5828,7 @@ cp_parser_fold_expression (cp_parser *parser, tree expr1)
 
   if (cp_lexer_next_token_is_not (parser->lexer, CPP_ELLIPSIS))
     {
-      cp_parser_error (parser, "expected ...");
+      cp_parser_error (parser,"需要 ...");
       return error_mark_node;
     }
   cp_lexer_consume_token (parser->lexer);
@@ -6039,8 +6021,7 @@ cp_parser_primary_expression (cp_parser *parser,
       token = cp_lexer_consume_token (parser->lexer);
       if (TREE_CODE (token->u.value) == FIXED_CST)
 	{
-	  error_at (token->location,
-		    "fixed-point types not supported in C++");
+	  error_at (token->location,"C++ 不支持定点类型");
 	  return error_mark_node;
 	}
       /* Floating-point literals are only allowed in an integral
@@ -6129,8 +6110,7 @@ cp_parser_primary_expression (cp_parser *parser,
 	  && cp_lexer_nth_token_is (parser->lexer, 2, CPP_OPEN_BRACE))
 	{
 	  /* Statement-expressions are not allowed by the standard.  */
-	  pedwarn (token->location, OPT_Wpedantic,
-		   "ISO C++ forbids braced-groups within expressions");
+	  pedwarn (token->location, OPT_Wpedantic,"ISO C++ 不允许在表达式中使用花括号组");
 
 	  /* And they're not allowed outside of a function-body; you
 	     cannot, for example, write:
@@ -6141,9 +6121,7 @@ cp_parser_primary_expression (cp_parser *parser,
 	  if (!parser->in_function_body
 	      || parser->in_template_argument_list_p)
 	    {
-	      error_at (token->location,
-			"statement-expressions are not allowed outside "
-			"functions nor in template-argument lists");
+	      error_at (token->location,"语句表达式只能用于函数或模板实参列表内");
 	      cp_parser_skip_to_end_of_block_or_statement (parser);
 	      if (cp_lexer_next_token_is (parser->lexer, CPP_CLOSE_PAREN))
 		cp_lexer_consume_token (parser->lexer);
@@ -6243,7 +6221,7 @@ cp_parser_primary_expression (cp_parser *parser,
       if (c_dialect_objc ())
 	/* We have an Objective-C++ string literal. */
         return cp_parser_objc_expression (parser);
-      cp_parser_error (parser, "expected primary-expression");
+      cp_parser_error (parser,"需要元表达式");
       return error_mark_node;
 
     case CPP_KEYWORD:
@@ -6272,8 +6250,7 @@ cp_parser_primary_expression (cp_parser *parser,
 	  cp_lexer_consume_token (parser->lexer);
 	  if (parser->local_variables_forbidden_p & THIS_FORBIDDEN)
 	    {
-	      error_at (token->location,
-			"%<this%> may not be used in this context");
+	      error_at (token->location,"%<this%>不能用在此上下文中");
 	      return error_mark_node;
 	    }
 	  /* Pointers cannot appear in constant-expressions.  */
@@ -6398,7 +6375,7 @@ cp_parser_primary_expression (cp_parser *parser,
 	    }
 	  /* FALLTHRU */
 	default:
-	  cp_parser_error (parser, "expected primary-expression");
+	  cp_parser_error (parser,"需要元表达式");
 	  return error_mark_node;
 	}
 
@@ -6543,7 +6520,7 @@ cp_parser_primary_expression (cp_parser *parser,
 		const char *msg
 		  = (TREE_CODE (decl) == PARM_DECL
 		     ? G_("parameter %qD may not appear in this context")
-		     : G_("local variable %qD may not appear in this context"));
+		     : G_("局部变量%qD不应出现在此上下文中"));
 		error_at (id_expression.get_location (), msg,
 			  decl.get_value ());
 		return error_mark_node;
@@ -6587,7 +6564,7 @@ cp_parser_primary_expression (cp_parser *parser,
 
       /* Anything else is an error.  */
     default:
-      cp_parser_error (parser, "expected primary-expression");
+      cp_parser_error (parser,"需要元表达式");
       return error_mark_node;
     }
 }
@@ -6923,8 +6900,7 @@ cp_parser_unqualified_id (cp_parser* parser,
 	if (scope && TREE_CODE (scope) == NAMESPACE_DECL)
 	  {
 	    if (!cp_parser_uncommitted_to_tentative_parse_p (parser))
-	      error_at (token->location,
-			"scope %qT before %<~%> is not a class-name",
+	      error_at (token->location,"%<~%>前的作用域%qT不是一个类名",
 			scope);
 	    cp_parser_simulate_error (parser);
 	    if (cp_lexer_next_token_is (parser->lexer, CPP_NAME))
@@ -7098,8 +7074,7 @@ cp_parser_unqualified_id (cp_parser* parser,
 	if (declarator_p && scope && !check_dtor_name (scope, type_decl))
 	  {
 	    if (!cp_parser_uncommitted_to_tentative_parse_p (parser))
-	      error_at (loc,
-			"declaration of %<~%T%> as member of %qT",
+	      error_at (loc,"%<~%T%>声明为%qT的一个成员",
 			type_decl, scope);
 	    cp_parser_simulate_error (parser);
 	    return error_mark_node;
@@ -7113,8 +7088,7 @@ cp_parser_unqualified_id (cp_parser* parser,
 	    && !DECL_IMPLICIT_TYPEDEF_P (type_decl)
 	    && !DECL_SELF_REFERENCE_P (type_decl)
 	    && !cp_parser_uncommitted_to_tentative_parse_p (parser))
-	  error_at (loc,
-		    "typedef-name %qD used as destructor declarator",
+	  error_at (loc,"typedef 名%qD用于析构函数声明",
 		    type_decl);
 
 	/* "~T...[N]" is a C++26 pack-index-specifier.  */
@@ -7183,8 +7157,8 @@ check_template_keyword_in_nested_name_spec (tree name)
     return;
 
   permerror (input_location, TYPE_P (name)
-	     ? G_("%qT is not a template")
-	     : G_("%qD is not a template"),
+	     ? G_("%qT不是一个模板")
+	     : G_("%qD不是一个模板"),
 	     name);
 }
 
@@ -7429,8 +7403,7 @@ cp_parser_nested_name_specifier_opt (cp_parser *parser,
 			}
 		    }
 		  if (tmpl)
-		    inform (DECL_SOURCE_LOCATION (tmpl),
-			    "%qD declared here", tmpl);
+		    inform (DECL_SOURCE_LOCATION (tmpl),"%qD在此声明", tmpl);
 
 		  parser->scope = error_mark_node;
 		  error_p = true;
@@ -7478,8 +7451,7 @@ cp_parser_nested_name_specifier_opt (cp_parser *parser,
 			  if (cp_parser_uncommitted_to_tentative_parse_p
 			      (parser))
 			    {
-			      error_at (token->location,
-					"reference to %qD is ambiguous",
+			      error_at (token->location,"对%qD的引用有歧义",
 					token->u.value);
 			      print_candidates (ambiguous_decls);
 			    }
@@ -7810,7 +7782,7 @@ cp_parser_postfix_expression (cp_parser *parser, bool address_p, bool cast_p,
 	/* New types cannot be defined in the cast.  */
 	saved_message = parser->type_definition_forbidden_message;
 	parser->type_definition_forbidden_message
-	  = G_("types may not be defined in casts");
+	  = G_("类型不能定义在类型转换中");
 
 	/* Look for the opening `<'.  */
 	cp_parser_require (parser, CPP_LESS, RT_LESS);
@@ -7898,7 +7870,7 @@ cp_parser_postfix_expression (cp_parser *parser, bool address_p, bool cast_p,
 	/* Types cannot be defined in a `typeid' expression.  */
 	saved_message = parser->type_definition_forbidden_message;
 	parser->type_definition_forbidden_message
-	  = G_("types may not be defined in a %<typeid%> expression");
+	  = G_("类型不能定义在%<typeid%>表达式中");
 	/* We can't be sure yet whether we're looking at a type-id or an
 	   expression.  */
 	cp_parser_parse_tentatively (parser);
@@ -8212,8 +8184,7 @@ cp_parser_postfix_expression (cp_parser *parser, bool address_p, bool cast_p,
 	      {
 		/* Warn the user that a compound literal is not
 		   allowed in standard C++.  */
-		pedwarn (input_location, OPT_Wpedantic,
-			 "ISO C++ forbids compound-literals");
+		pedwarn (input_location, OPT_Wpedantic,"ISO C++ 不允许复合字面量");
 		/* For simplicity, we disallow compound literals in
 		   constant-expressions.  We could
 		   allow compound literals of integer type, whose
@@ -9007,7 +8978,7 @@ cp_parser_postfix_dot_deref_expression (cp_parser *parser,
 	 TYPE_DECL here.  That is invalid code.  */
       if (TREE_CODE (name) == TYPE_DECL)
 	{
-	  error_at (token->location, "invalid use of %qD", name);
+	  error_at (token->location,"错误地使用了%qD", name);
 	  postfix_expression = error_mark_node;
 	}
       else
@@ -9298,7 +9269,7 @@ cp_parser_pseudo_destructor_name (cp_parser* parser,
 	  || cp_lexer_peek_nth_token (parser->lexer, 2)->type != CPP_SCOPE
 	  || cp_lexer_peek_nth_token (parser->lexer, 3)->type != CPP_COMPL)
 	{
-	  cp_parser_error (parser, "non-scalar type");
+	  cp_parser_error (parser,"非标准类型");
 	  return;
 	}
 
@@ -9407,9 +9378,7 @@ cp_parser_unary_expression (cp_parser *parser, cp_id_kind * pidk,
 		   expressions. So pedwarn if alignof is used with a non-
 		   type expression. However, __alignof__ is ok.  */
 		if (std_alignof)
-		  pedwarn (token->location, OPT_Wpedantic,
-			   "ISO C++ does not allow %<alignof%> "
-			   "with a non-type");
+		  pedwarn (token->location, OPT_Wpedantic,"ISO C++ 不允许对非类型使用%<alignof%>");
 
 		ret = cxx_sizeof_or_alignof_expr (compound_loc, operand, op,
 						  std_alignof, true);
@@ -9875,7 +9844,7 @@ cp_parser_has_attribute_expression (cp_parser *parser)
     }
   else
     {
-      error_at (atloc, "expected identifier");
+      error_at (atloc,"需要标识符");
       cp_parser_skip_to_closing_parenthesis (parser, true, false, true);
     }
 
@@ -9963,10 +9932,8 @@ cp_parser_new_expression (cp_parser* parser)
 	{
 	  {
 	    auto_diagnostic_group d;
-	    error_at (token->location,
-		      "array bound forbidden after parenthesized type-id");
-	    inform (token->location,
-		    "try removing the parentheses around the type-id");
+	    error_at (token->location,"括起的类型标识符后面不能出现数组边界");
+	    inform (token->location,"请尝试删除类型标识符两边的括号");
 	  }
 	  cp_parser_direct_new_declarator (parser);
 	}
@@ -10073,7 +10040,7 @@ cp_parser_new_type_id (cp_parser* parser, tree *nelts)
      complete.)  */
   saved_message = parser->type_definition_forbidden_message;
   parser->type_definition_forbidden_message
-    = G_("types may not be defined in a new-type-id");
+    = G_("类型不能定义在 new-type-id 中");
   /* Parse the type-specifier-seq.  */
   cp_parser_type_specifier_seq (parser, CP_PARSER_FLAGS_TYPENAME_OPTIONAL,
 				/*is_declaration=*/false,
@@ -10216,9 +10183,7 @@ cp_parser_direct_new_declarator (cp_parser* parser)
 					  /*complain=*/true);
 	  if (!expression)
 	    {
-	      error_at (token->location,
-			"expression in new-declarator must have integral "
-			"or enumeration type");
+	      error_at (token->location,"new 声明中的表达式必须具有整数或枚举类型");
 	      expression = error_mark_node;
 	    }
 	}
@@ -10520,7 +10485,7 @@ cp_parser_cast_expression (cp_parser *parser, bool address_p, bool cast_p,
       /* Types may not be defined in a cast.  */
       saved_message = parser->type_definition_forbidden_message;
       parser->type_definition_forbidden_message
-	= G_("types may not be defined in casts");
+	= G_("类型不能定义在类型转换中");
       /* Consume the `('.  */
       matching_parens parens;
       cp_token *open_paren = parens.consume_open (parser);
@@ -10775,8 +10740,7 @@ cp_parser_binary_expression (cp_parser* parser, bool cast_p,
           if (warning_at (token->location, OPT_Wc__11_compat,
 			  "%<>>%> operator is treated"
 			  " as two right angle brackets in C++11"))
-	    inform (token->location,
-		    "suggest parentheses around %<>>%> expression");
+	    inform (token->location,"建议%<>>%>表达式周围加上括号");
         }
 
       new_prec = TOKEN_PRECEDENCE (token);
@@ -11339,9 +11303,7 @@ cp_parser_expression (cp_parser* parser, cp_id_kind * pidk,
 	     the expr-or-braced-init-list of a subscripting expression
 	     is deprecated.  A parenthesized comma expression is not
 	     deprecated.  */
-	  warning_at (loc, OPT_Wcomma_subscript,
-		      "top-level comma expression in array subscript "
-		      "is deprecated");
+	  warning_at (loc, OPT_Wcomma_subscript,"数组下标中的顶级逗号表达式已弃用");
 	  warn_comma_p = false;
 	}
       cp_lexer_consume_token (parser->lexer);
@@ -11925,7 +11887,7 @@ cp_parser_lambda_introducer (cp_parser* parser, tree lambda_expr)
 
       if (cp_lexer_next_token_is (parser->lexer, CPP_EOF))
 	{
-	  error ("expected end of capture-list");
+	  error ("捕获列表应在此结束");
 	  return;
 	}
 
@@ -12081,8 +12043,7 @@ cp_parser_lambda_introducer (cp_parser* parser, tree lambda_expr)
 			"capture of non-variable %qE",
 			capture_init_expr);
 	      if (DECL_P (capture_init_expr))
-		inform (DECL_SOURCE_LOCATION (capture_init_expr),
-			"%q#D declared here", capture_init_expr);
+		inform (DECL_SOURCE_LOCATION (capture_init_expr),"%q#D在此声明", capture_init_expr);
 	      continue;
 	    }
 	  if (VAR_P (capture_init_expr)
@@ -12092,8 +12053,7 @@ cp_parser_lambda_introducer (cp_parser* parser, tree lambda_expr)
 	      if (pedwarn (capture_token->location, 0, "capture of variable "
 			   "%qD with non-automatic storage duration",
 			   capture_init_expr))
-		inform (DECL_SOURCE_LOCATION (capture_init_expr),
-			"%q#D declared here", capture_init_expr);
+		inform (DECL_SOURCE_LOCATION (capture_init_expr),"%q#D在此声明", capture_init_expr);
 	      continue;
 	    }
 
@@ -12278,8 +12238,7 @@ cp_parser_lambda_declarator_opt (cp_parser* parser, tree lambda_expr)
 	for (tree t = param_list; t; t = TREE_CHAIN (t))
 	  if (TREE_PURPOSE (t) && DECL_P (TREE_VALUE (t)))
 	    pedwarn (DECL_SOURCE_LOCATION (TREE_VALUE (t)),
-		     OPT_Wc__14_extensions,
-		     "default argument specified for lambda parameter");
+		     OPT_Wc__14_extensions,"为 lambda 形参指定了默认参数");
 
       parens.require_close (parser);
       has_param_list = true;
@@ -13269,7 +13228,7 @@ cp_parser_statement (cp_parser* parser, tree in_statement_expr,
     }
   else if (token->type == CPP_EOF)
     {
-      cp_parser_error (parser, "expected statement");
+      cp_parser_error (parser,"需要语句");
       return;
     }
 
@@ -13457,7 +13416,7 @@ cp_parser_label_for_labeled_statement (cp_parser* parser, tree attributes)
   if (token->type != CPP_NAME
       && token->type != CPP_KEYWORD)
     {
-      cp_parser_error (parser, "expected labeled-statement");
+      cp_parser_error (parser,"需要标号语句");
       return;
     }
 
@@ -13505,8 +13464,7 @@ cp_parser_label_for_labeled_statement (cp_parser* parser, tree attributes)
 	      }
 	  }
 	else
-	  error_at (token->location,
-		    "case label %qE not within a switch statement",
+	  error_at (token->location,"case 标号%qE未出现在 switch 语句中",
 		    expr);
       }
       break;
@@ -13525,7 +13483,7 @@ cp_parser_label_for_labeled_statement (cp_parser* parser, tree attributes)
 	      }
 	}
       else
-	error_at (token->location, "case label not within a switch statement");
+	error_at (token->location,"case 标号出现在开关语句外");
       break;
 
     default:
@@ -13639,8 +13597,7 @@ cp_parser_expression_statement (cp_parser* parser, tree in_statement_expr)
     {
       bool has_errored = true;
       if (TREE_CODE (statement) == SCOPE_REF)
-	error_at (token->location, "need %<typename%> before %qE because "
-		  "%qT is a dependent scope",
+	error_at (token->location,"%qE之前需要%<typename%>，因为%qT是一个有依赖的作用域",
 		  statement, TREE_OPERAND (statement, 0));
       else if (is_overloaded_fn (statement)
 	       && DECL_CONSTRUCTOR_P (get_first_fn (statement)))
@@ -13813,7 +13770,7 @@ cp_parser_statement_seq_opt (cp_parser* parser, tree in_statement_expr)
 	  else
 	    {
 	      token = cp_lexer_consume_token (parser->lexer);
-	      error_at (token->location, "%<else%> without a previous %<if%>");
+	      error_at (token->location,"%<else%>之前没有%<if%>");
 	    }
 	}
 
@@ -14226,9 +14183,7 @@ cp_parser_selection_statement (cp_parser* parser, bool *if_p,
 		   statement which does have an else clause.  We warn
 		   about the potential ambiguity.  */
 		if (nested_if)
-		  warning_at (EXPR_LOCATION (statement), OPT_Wdangling_else,
-			      "suggest explicit braces to avoid ambiguous"
-			      " %<else%>");
+		  warning_at (EXPR_LOCATION (statement), OPT_Wdangling_else,"建议显式地使用花括号以避免出现有歧义的%<else%>");
 		if (warn_duplicated_cond)
 		  /* We don't need the condition chain anymore.  */
 		  vec_free (chain);
@@ -14264,7 +14219,7 @@ cp_parser_selection_statement (cp_parser* parser, bool *if_p,
       break;
 
     default:
-      cp_parser_error (parser, "expected selection-statement");
+      cp_parser_error (parser,"需要选择语句");
       return error_mark_node;
     }
 }
@@ -14348,7 +14303,7 @@ cp_parser_condition (cp_parser* parser, enum rid keyword)
      condition.  */
   saved_message = parser->type_definition_forbidden_message;
   parser->type_definition_forbidden_message
-    = G_("types may not be defined in conditions");
+    = G_("类型不能定义在条件表达式中");
   /* Parse the type-specifier-seq.  */
   cp_parser_decl_specifier_seq (parser,
 				CP_PARSER_FLAGS_ONLY_TYPE_OR_CONSTEXPR,
@@ -14450,7 +14405,7 @@ cp_parser_condition (cp_parser* parser, enum rid keyword)
 	    }
 	  else
 	    {
-	      cp_parser_error (parser, "expected initializer");
+	      cp_parser_error (parser,"需要初始值设定");
 	      initializer = error_mark_node;
 	    }
 	  if (BRACE_ENCLOSED_INITIALIZER_P (initializer))
@@ -15175,7 +15130,7 @@ cp_parser_iteration_statement (cp_parser* parser, bool *if_p, bool ivdep,
       break;
 
     default:
-      cp_parser_error (parser, "expected iteration-statement");
+      cp_parser_error (parser,"需要循环语句");
       statement = error_mark_node;
       break;
     }
@@ -15295,7 +15250,7 @@ cp_parser_jump_statement (cp_parser* parser, tree &std_attrs)
       switch (in_statement)
 	{
 	case 0:
-	  error_at (token->location, "break statement not within loop or switch");
+	  error_at (token->location,"break 语句不在循环或开关语句内");
 	  break;
 	default:
 	  gcc_assert ((in_statement & IN_SWITCH_STMT)
@@ -15305,10 +15260,10 @@ cp_parser_jump_statement (cp_parser* parser, tree &std_attrs)
 	    break_maybe_infinite_loop ();
 	  break;
 	case IN_OMP_BLOCK:
-	  error_at (token->location, "invalid exit from OpenMP structured block");
+	  error_at (token->location,"OpenMP 结构块出口无效");
 	  break;
 	case IN_OMP_FOR:
-	  error_at (token->location, "break statement used with OpenMP for loop");
+	  error_at (token->location,"OpenMP for 循环中使用了 break 语句");
 	  break;
 	}
       cp_parser_require (parser, CPP_SEMICOLON, RT_SEMICOLON);
@@ -15318,7 +15273,7 @@ cp_parser_jump_statement (cp_parser* parser, tree &std_attrs)
       switch (parser->in_statement & ~(IN_SWITCH_STMT | IN_IF_STMT))
 	{
 	case 0:
-	  error_at (token->location, "continue statement not within a loop");
+	  error_at (token->location,"continue 语句出现在循环以外");
 	  break;
 	  /* Fall through.  */
 	case IN_ITERATION_STMT:
@@ -15326,7 +15281,7 @@ cp_parser_jump_statement (cp_parser* parser, tree &std_attrs)
 	  statement = finish_continue_stmt ();
 	  break;
 	case IN_OMP_BLOCK:
-	  error_at (token->location, "invalid exit from OpenMP structured block");
+	  error_at (token->location,"OpenMP 结构块出口无效");
 	  break;
 	default:
 	  gcc_unreachable ();
@@ -15408,7 +15363,7 @@ cp_parser_jump_statement (cp_parser* parser, tree &std_attrs)
       if (cp_lexer_next_token_is (parser->lexer, CPP_MULT))
 	{
 	  /* Issue a warning about this use of a GNU extension.  */
-	  pedwarn (token->location, OPT_Wpedantic, "ISO C++ forbids computed gotos");
+	  pedwarn (token->location, OPT_Wpedantic,"ISO C++ 不允许计算转移");
 	  /* Consume the '*' token.  */
 	  cp_lexer_consume_token (parser->lexer);
 	  /* Parse the dependent expression.  */
@@ -15427,7 +15382,7 @@ cp_parser_jump_statement (cp_parser* parser, tree &std_attrs)
       break;
 
     default:
-      cp_parser_error (parser, "expected jump-statement");
+      cp_parser_error (parser,"需要跳转语句");
       break;
     }
 
@@ -15495,11 +15450,9 @@ cp_parser_implicitly_scoped_statement (cp_parser* parser, bool *if_p,
 
       if (guard_tinfo.keyword == RID_IF
 	  && !cp_lexer_next_token_is_keyword (parser->lexer, RID_ELSE))
-	warning_at (body_loc, OPT_Wempty_body,
-		    "suggest braces around empty body in an %<if%> statement");
+	warning_at (body_loc, OPT_Wempty_body,"建议在空的%<if%>语句体周围加上花括号");
       else if (guard_tinfo.keyword == RID_ELSE)
-	warning_at (body_loc, OPT_Wempty_body,
-		    "suggest braces around empty body in an %<else%> statement");
+	warning_at (body_loc, OPT_Wempty_body,"建议在空的%<else%>语句体周围加上花括号");
     }
   /* if a compound is opened, we simply parse the statement directly.  */
   else if (cp_lexer_next_token_is (parser->lexer, CPP_OPEN_BRACE))
@@ -15689,8 +15642,7 @@ cp_parser_module_declaration (cp_parser *parser, module_parse mp_state,
   else if (!(mp_state == MP_FIRST || mp_state == MP_GLOBAL))
     {
       /* Neither the first declaration, nor in a GMF.  */
-      error_at (token->location, "module-declaration only permitted as first"
-		" declaration, or ending a global module fragment");
+      error_at (token->location,"模块声明只允许作为第一个声明，或者结束全局模块片段");
     skip_eol:
       cp_parser_skip_to_pragma_eol (parser, token);
     }
@@ -15808,8 +15760,7 @@ cp_parser_module_export (cp_parser *parser)
   cp_token *token = cp_lexer_consume_token (parser->lexer);
 
   if (!module_interface_p ())
-    error_at (token->location,
-	      "%qE may only occur after a module interface declaration",
+    error_at (token->location,"%qE 只能在模块接口声明之后出现",
 	      token->u.value);
 
   bool braced = cp_lexer_next_token_is (parser->lexer, CPP_OPEN_BRACE);
@@ -15838,8 +15789,7 @@ cp_parser_module_export (cp_parser *parser)
       if (cp_lexer_next_token_is_keyword (parser->lexer, RID__MODULE)
 	  || cp_lexer_next_token_is_keyword (parser->lexer, RID__IMPORT)
 	  || cp_lexer_next_token_is_keyword (parser->lexer, RID__EXPORT))
-	error_at (token->location, "%<export%> not part of following"
-		  " module-directive");
+	error_at (token->location,"%<export%> 不是以下模块指令的一部分");
 
       bool saved_in_unbraced_export_declaration_p
 	= parser->in_unbraced_export_declaration_p;
@@ -16317,7 +16267,7 @@ cp_parser_block_declaration (cp_parser *parser,
   else if (token1->keyword == RID_LABEL)
     {
       cp_lexer_consume_token (parser->lexer);
-      error_at (token1->location, "%<__label__%> not at the beginning of a block");
+      error_at (token1->location,"%<__label__%>未出现在块起始");
       cp_parser_skip_to_end_of_statement (parser);
       /* If the next token is now a `;', consume it.  */
       if (cp_lexer_next_token_is (parser->lexer, CPP_SEMICOLON))
@@ -16426,7 +16376,7 @@ cp_parser_simple_declaration (cp_parser* parser,
   if (!function_definition_allowed_p
       && !decl_specifiers.any_specifiers_p)
     {
-      cp_parser_error (parser, "expected declaration");
+      cp_parser_error (parser,"需要声明");
       goto done;
     }
 
@@ -16481,7 +16431,7 @@ cp_parser_simple_declaration (cp_parser* parser,
 	    if ((decl != error_mark_node
 		 && DECL_INITIAL (decl) != error_mark_node)
 		|| cp_parser_uncommitted_to_tentative_parse_p (parser))
-	      cp_parser_error (parser, "expected %<;%>");
+	      cp_parser_error (parser,"需要%<;%>");
 	    /* Skip tokens until we reach the end of the statement.  */
 	    cp_parser_skip_to_end_of_statement (parser);
 	    /* If the next token is now a `;', consume it.  */
@@ -16581,8 +16531,7 @@ cp_parser_simple_declaration (cp_parser* parser,
 		 the type of each declared variable is determined as described
 		 above. If the type deduced for the template parameter U is not
 		 the same in each deduction, the program is ill-formed.  */
-	      error_at (decl_specifiers.locations[ds_type_spec],
-			"inconsistent deduction for %qT: %qT and then %qT",
+	      error_at (decl_specifiers.locations[ds_type_spec],"对%qT不一致的演绎：先是%qT然后是%qT",
 			decl_specifiers.type, last_type, auto_result);
 	      last_type = error_mark_node;
 	    }
@@ -16602,9 +16551,7 @@ cp_parser_simple_declaration (cp_parser* parser,
 	  if (cp_lexer_next_token_is (parser->lexer, CPP_COMMA))
 	    {
 	      cp_token *token = cp_lexer_peek_token (parser->lexer);
-	      error_at (token->location,
-			"mixing"
-			" declarations and function-definitions is forbidden");
+	      error_at (token->location,"不能混合声明和函数定义");
 	    }
 	  /* Otherwise, we're done with the list of declarators.  */
 	  else
@@ -16641,7 +16588,7 @@ cp_parser_simple_declaration (cp_parser* parser,
 		  functions.  */
 	       && (fndecl_p || DECL_INITIAL (decl) != error_mark_node))
 	      || cp_parser_uncommitted_to_tentative_parse_p (parser))
-	    cp_parser_error (parser, "expected %<,%> or %<;%>");
+	    cp_parser_error (parser,"需要%<,%>或%<;%>");
 	  /* Skip tokens until we reach the end of the statement.  */
 	  cp_parser_skip_to_end_of_statement (parser);
 	  /* If the next token is now a `;', consume it.  */
@@ -17062,7 +17009,7 @@ cp_parser_decl_specifier_seq (cp_parser* parser,
 	    {
 	      gcc_rich_location richloc (token->location);
 	      richloc.add_fixit_remove ();
-	      error_at (&richloc, "%<friend%> used outside of class");
+	      error_at (&richloc,"%<friend%>用在类外");
 	      cp_lexer_purge_token (parser->lexer);
 	    }
 	  else
@@ -17340,8 +17287,7 @@ cp_parser_decl_specifier_seq (cp_parser* parser,
   /* Don't allow a friend specifier with a class definition.  */
   if (decl_spec_seq_has_spec_p (decl_specs, ds_friend)
       && (*declares_class_or_enum & 2))
-    error_at (decl_specs->locations[ds_friend],
-	      "class definition may not be declared a friend");
+    error_at (decl_specs->locations[ds_friend],"类定义不能被声明为友元");
 }
 
 /* Parse an (optional) storage-class-specifier.
@@ -17414,7 +17360,7 @@ cp_parser_function_specifier_opt (cp_parser* parser,
 	 A member function template shall not be virtual.  */
       if (PROCESSING_REAL_TEMPLATE_DECL_P ()
 	  && current_class_type)
-	error_at (token->location, "templates may not be %<virtual%>");
+	error_at (token->location,"模板不能是%<virtual%>的");
       else
 	set_and_check_decl_spec_loc (decl_specs, ds_virtual, token);
       break;
@@ -17859,7 +17805,7 @@ cp_parser_decltype (cp_parser *parser)
 	 old message and set the new one.  */
       const char *saved_message = parser->type_definition_forbidden_message;
       parser->type_definition_forbidden_message
-	= G_("types may not be defined in %<decltype%> expressions");
+	= G_("类型不能定义在%<decltype%>中");
 
       /* The restrictions on constant-expressions do not apply inside
 	 decltype expressions.  */
@@ -18064,7 +18010,7 @@ cp_parser_conversion_type_id (cp_parser* parser)
     {
       if (cxx_dialect < cxx14)
 	{
-	  error ("invalid use of %<auto%> in conversion operator");
+	  error ("在转换运算符中使用%<auto%>无效");
 	  return error_mark_node;
 	}
       else if (template_parm_scope_p ())
@@ -18254,8 +18200,7 @@ cp_parser_mem_initializer (cp_parser* parser)
   /* Find out what is being initialized.  */
   if (cp_lexer_next_token_is (parser->lexer, CPP_OPEN_PAREN))
     {
-      permerror (token->location,
-		 "anachronistic old-style base class initializer");
+      permerror (token->location,"年代错误的旧式基类初始值设定");
       mem_initializer_id = NULL_TREE;
     }
   else
@@ -18342,9 +18287,7 @@ cp_parser_mem_initializer_id (cp_parser* parser)
   /* `typename' is not allowed in this context ([temp.res]).  */
   if (cp_lexer_next_token_is_keyword (parser->lexer, RID_TYPENAME))
     {
-      error_at (token->location,
-		"keyword %<typename%> not allowed in this context (a qualified "
-		"member initializer is implicitly a type)");
+      error_at (token->location,"关键字%<typename%>不允许用在此上下文中(限定的初始值设定隐式地是一个类型)");
       cp_lexer_consume_token (parser->lexer);
     }
   /* Look for the optional `::' operator.  */
@@ -18816,7 +18759,7 @@ cp_parser_operator (cp_parser* parser, location_t start_loc)
   /* Otherwise, no valid operator name was present.  */
   else
     {
-      cp_parser_error (parser, "expected operator");
+      cp_parser_error (parser,"需要操作符");
       id = error_mark_node;
     }
 
@@ -18863,7 +18806,7 @@ cp_parser_template_declaration (cp_parser* parser, bool member_p)
       cp_lexer_consume_token (parser->lexer);
       /* Warn that this use of export is deprecated.  */
       if (cxx_dialect < cxx11)
-	warning (0, "keyword %<export%> not implemented, and will be ignored");
+	warning (0,"关键字%<export%>未实现，将被忽略");
       else if (cxx_dialect < cxx20)
 	warning (0, "keyword %<export%> is deprecated, and is ignored");
       else
@@ -19331,13 +19274,9 @@ cp_parser_type_parameter (cp_parser* parser, bool *is_parameter_pack)
             if (*is_parameter_pack)
               {
                 if (identifier)
-                  error_at (token->location,
-			    "template parameter pack %qD cannot have a "
-			    "default argument", identifier);
+                  error_at (token->location,"模板参数包%qD不能有默认参数", identifier);
                 else
-                  error_at (token->location,
-			    "template parameter packs cannot have "
-			    "default arguments");
+                  error_at (token->location,"模板参数包不能有默认参数");
                 default_argument = NULL_TREE;
               }
 	    else if (check_for_bare_parameter_packs (default_argument))
@@ -19417,13 +19356,10 @@ cp_parser_type_parameter (cp_parser* parser, bool *is_parameter_pack)
             if (*is_parameter_pack)
               {
                 if (identifier)
-                  error_at (token->location,
-			    "template parameter pack %qD cannot "
-			    "have a default argument",
+                  error_at (token->location,"模板参数包%qD不能有默认参数",
 			    identifier);
                 else
-                  error_at (token->location, "template parameter packs cannot "
-			    "have default arguments");
+                  error_at (token->location,"模板参数包不能有默认参数");
                 default_argument = NULL_TREE;
               }
 	  }
@@ -19489,7 +19425,7 @@ cp_parser_template_id (cp_parser *parser,
 	  && !cp_parser_nth_token_starts_template_argument_list_p
 	       (parser, 2)))
     {
-      cp_parser_error (parser, "expected template-id");
+      cp_parser_error (parser,"需要模板 ID");
       return error_mark_node;
     }
 
@@ -19544,20 +19480,17 @@ cp_parser_template_id (cp_parser *parser,
 	     and return simply an error. Maybe this is not a template-id
 	     after all.  */
 	  next_token_2->type = CPP_COLON;
-	  cp_parser_error (parser, "expected %<<%>");
+	  cp_parser_error (parser,"需要%<<%>");
 	  pop_deferring_access_checks ();
 	  return error_mark_node;
 	}
       /* Otherwise, emit an error about the invalid digraph, but continue
 	 parsing because we got our argument list.  */
       auto_diagnostic_group d;
-      if (permerror (next_token->location,
-		     "%<<::%> cannot begin a template-argument list"))
+      if (permerror (next_token->location,"不能以%<<::%>开始一个模板实参列表"))
 	{
 	  static bool hint = false;
-	  inform (next_token->location,
-		  "%<<:%> is an alternate spelling for %<[%>."
-		  " Insert whitespace between %<<%> and %<::%>");
+	  inform (next_token->location,"%<<:%>是%<[%>的另一种拼法。请在%<<%>和%<::%>间加上空格");
 	  if (!hint && !flag_permissive)
 	    {
 	      inform (next_token->location, "(if you use %<-fpermissive%> "
@@ -19705,7 +19638,7 @@ cp_parser_template_id (cp_parser *parser,
 	 user, as opposed to simply marking the tentative parse as
 	 failed?  */
       if (cp_parser_error_occurred (parser) && template_id != error_mark_node)
-	error_at (token->location, "parse error in template argument list");
+	error_at (token->location,"模板实参表语法错误");
     }
 
   pop_to_parent_deferring_access_checks ();
@@ -19790,7 +19723,7 @@ cp_parser_template_name (cp_parser* parser,
       /* If that didn't work, try a conversion-function-id.  */
       if (!cp_parser_parse_definitely (parser))
 	{
-	  cp_parser_error (parser, "expected template-name");
+	  cp_parser_error (parser,"需要模板名");
 	  return error_mark_node;
 	}
     }
@@ -19838,10 +19771,9 @@ cp_parser_template_name (cp_parser* parser,
 	  /* Explain what went wrong.  */
 	  {
 	    auto_diagnostic_group d;
-	    error_at (token->location, "non-template %qD used as template",
+	    error_at (token->location,"非模板%qD用作模板",
 		      identifier);
-	    inform (token->location, "use %<%T::template %D%> to indicate "
-		    "that it is a template", parser->scope, identifier);
+	    inform (token->location,"使用%<%T::template %D%>来表示这是一个模板", parser->scope, identifier);
 	  }
 	  /* If parsing tentatively, find the location of the "<" token.  */
 	  if (cp_parser_simulate_error (parser))
@@ -19982,7 +19914,7 @@ cp_parser_template_name (cp_parser* parser,
       if (!found)
 	{
 	  /* The name does not name a template.  */
-	  cp_parser_error (parser, "expected template-name");
+	  cp_parser_error (parser,"需要模板名");
 	  return error_mark_node;
 	}
       else if ((!DECL_P (decl) && !is_overloaded_fn (decl))
@@ -20054,8 +19986,7 @@ cp_parser_template_argument_list (cp_parser* parser)
 	  if (argument == error_mark_node)
 	    {
 	      cp_token *token = cp_lexer_peek_token (parser->lexer);
-	      error_at (token->location,
-			"expected parameter pack before %<...%>");
+	      error_at (token->location,"%<...%>前需要形参包");
 	    }
           /* Consume the `...' token. */
           cp_lexer_consume_token (parser->lexer);
@@ -20156,7 +20087,7 @@ cp_parser_template_argument (cp_parser* parser)
       really finished. This means that the argument is not a valid
       type-id.  */
       if (!cp_parser_next_token_ends_template_argument_p (parser))
-	cp_parser_error (parser, "expected template-argument");
+	cp_parser_error (parser,"需要模板实参");
       /* If that worked, we're done.  */
       if (cp_parser_parse_definitely (parser))
 	return argument;
@@ -20174,7 +20105,7 @@ cp_parser_template_argument (cp_parser* parser)
   /* If the next token isn't a `,' or a `>', then this argument wasn't
      really finished.  */
   if (!cp_parser_next_token_ends_template_argument_p (parser))
-    cp_parser_error (parser, "expected template-argument");
+    cp_parser_error (parser,"需要模板实参");
   if (!cp_parser_error_occurred (parser))
     {
       /* Figure out what is being referred to.  If the id-expression
@@ -20191,7 +20122,7 @@ cp_parser_template_argument (cp_parser* parser)
 					  argument_start_token->location);
       if (TREE_CODE (argument) != TEMPLATE_DECL
 	       && TREE_CODE (argument) != UNBOUND_CLASS_TEMPLATE)
-	cp_parser_error (parser, "expected template-name");
+	cp_parser_error (parser,"需要模板名");
     }
   if (cp_parser_parse_definitely (parser))
     {
@@ -20350,7 +20281,7 @@ cp_parser_template_argument (cp_parser* parser)
   if (!maybe_type_id)
     return argument;
   if (!cp_parser_next_token_ends_template_argument_p (parser))
-    cp_parser_error (parser, "expected template-argument");
+    cp_parser_error (parser,"需要模板实参");
   if (cp_parser_parse_definitely (parser))
     return argument;
   /* We did our best to parse the argument as a non type-id, but that
@@ -20458,13 +20389,9 @@ cp_parser_explicit_instantiation (cp_parser* parser)
       if (declarator != cp_error_declarator)
 	{
 	  if (decl_spec_seq_has_spec_p (&decl_specifiers, ds_inline))
-	    permerror (decl_specifiers.locations[ds_inline],
-		       "explicit instantiation shall not use"
-		       " %<inline%> specifier");
+	    permerror (decl_specifiers.locations[ds_inline],"显式实例化不应当使用%<inline%>限定符");
 	  if (decl_spec_seq_has_spec_p (&decl_specifiers, ds_constexpr))
-	    permerror (decl_specifiers.locations[ds_constexpr],
-		       "explicit instantiation shall not use"
-		       " %<constexpr%> specifier");
+	    permerror (decl_specifiers.locations[ds_constexpr],"显式实例化不应当使用%<constexpr%>限定符");
 	  if (decl_spec_seq_has_spec_p (&decl_specifiers, ds_consteval))
 	    permerror (decl_specifiers.locations[ds_consteval],
 		       "explicit instantiation shall not use"
@@ -20528,7 +20455,7 @@ cp_parser_explicit_specialization (cp_parser* parser)
   if (need_lang_pop)
     {
       auto_diagnostic_group d;
-      error_at (token->location, "template specialization with C linkage");
+      error_at (token->location,"特例化模板有 C 链接");
       maybe_show_extern_c_location ();
 
       /* Give it C++ linkage to avoid confusing other parts of the
@@ -21265,7 +21192,7 @@ cp_parser_simple_type_specifier (cp_parser* parser,
   /* If we didn't get a type-name, issue an error message.  */
   if (!type && !(flags & CP_PARSER_FLAGS_OPTIONAL))
     {
-      cp_parser_error (parser, "expected type-name");
+      cp_parser_error (parser,"需要类型名");
       return error_mark_node;
     }
 
@@ -21883,7 +21810,7 @@ cp_parser_elaborated_type_specifier (cp_parser* parser,
           if (cp_lexer_next_token_is (parser->lexer, CPP_SEMICOLON)
 	      && !is_friend && is_declaration
 	      && !processing_explicit_instantiation)
-            warning (0, "declaration %qD does not declare anything", decl);
+            warning (0,"声明%qD没有声明任何东西", decl);
 
 	  type = TREE_TYPE (decl);
 	}
@@ -21970,14 +21897,12 @@ cp_parser_elaborated_type_specifier (cp_parser* parser,
   if (attributes)
     {
       if (TREE_CODE (type) == TYPENAME_TYPE)
-	warning (OPT_Wattributes,
-		 "attributes ignored on uninstantiated type");
+	warning (OPT_Wattributes,"属性在未初始化类型上被忽略");
       else if (tag_type != enum_type
 	       && TREE_CODE (type) != BOUND_TEMPLATE_TEMPLATE_PARM
 	       && CLASSTYPE_TEMPLATE_INSTANTIATION (type)
 	       && ! processing_explicit_instantiation)
-	warning (OPT_Wattributes,
-		 "attributes ignored on template instantiation");
+	warning (OPT_Wattributes,"属性在模板实例化上被忽略");
       else if (is_friend && cxx11_attribute_p (attributes))
 	{
 	  auto_diagnostic_group d;
@@ -21988,9 +21913,7 @@ cp_parser_elaborated_type_specifier (cp_parser* parser,
       else if (is_declaration && cp_parser_declares_only_class_p (parser))
 	cplus_decl_attributes (&type, attributes, (int) ATTR_FLAG_TYPE_IN_PLACE);
       else
-	warning (OPT_Wattributes,
-		 "attributes ignored on elaborated-type-specifier that is "
-		 "not a forward declaration");
+	warning (OPT_Wattributes,"类型在非前向声明的详尽类型限定符中被忽略");
     }
 
   if (tag_type == enum_type)
@@ -22129,8 +22052,7 @@ cp_parser_enum_specifier (cp_parser* parser)
 	    {
 	      /* Are template enums allowed in ISO? */
 	      if (template_parm_scope_p ())
-		pedwarn (type_start_token->location, OPT_Wpedantic,
-			 "%qD is an enumeration template", name);
+		pedwarn (type_start_token->location, OPT_Wpedantic,"%qD不是一个枚举模板", name);
 	      /* ignore a typename reference, for it will be solved by name
 	         in start_enum.  */
 	      type = NULL_TREE;
@@ -22140,8 +22062,7 @@ cp_parser_enum_specifier (cp_parser* parser)
 	/* We already issued an error.  */;
       else
 	{
-	  error_at (type_start_token->location,
-		    "%qD does not name an enumeration in %qT",
+	  error_at (type_start_token->location,"%qD 在 %qT 中不是一个枚举的名称",
 		    identifier, nested_name_specifier);
 	  nested_name_specifier = error_mark_node;
 	}
@@ -22209,7 +22130,7 @@ cp_parser_enum_specifier (cp_parser* parser)
 	{
 	  if (has_underlying_type)
 	    cp_parser_commit_to_tentative_parse (parser);
-	  cp_parser_error (parser, "expected %<{%>");
+	  cp_parser_error (parser,"需要%<{%>");
 	  if (has_underlying_type)
 	    return error_mark_node;
 	}
@@ -22224,7 +22145,7 @@ cp_parser_enum_specifier (cp_parser* parser)
 		     "fixed underlying type and no enumerator list is "
 		     "only permitted as a standalone declaration");
 	  else
-	    cp_parser_error (parser, "expected %<;%> or %<{%>");
+	    cp_parser_error (parser,"需要 %<;%> 或 %<{%>");
 	}
     }
 
@@ -22272,8 +22193,7 @@ cp_parser_enum_specifier (cp_parser* parser)
 
 	  if (TREE_CODE (nested_name_specifier) == TYPENAME_TYPE)
 	    {
-	      error_at (type_start_token->location,
-			"%<%T::%E%> has not been declared",
+	      error_at (type_start_token->location,"%<%T::%E%>尚未声明",
 			TYPE_CONTEXT (nested_name_specifier),
 			nested_name_specifier);
 	      type = error_mark_node;
@@ -22292,14 +22212,10 @@ cp_parser_enum_specifier (cp_parser* parser)
 					       nested_name_specifier))
 	    {
 	      if (at_namespace_scope_p ())
-		error_at (type_start_token->location,
-			  "declaration of %qD in namespace %qD which does not "
-			  "enclose %qD",
+		error_at (type_start_token->location,"%qD声明出现在命名空间%qD中，而后者并不包含%qD",
 			  type, prev_scope, nested_name_specifier);
 	      else
-		error_at (type_start_token->location,
-			  "declaration of %qD in %qD which does not "
-			  "enclose %qD",
+		error_at (type_start_token->location,"%qD声明出现在%qD中，而后者并不包含%qD",
 			  type, prev_scope, nested_name_specifier);
 	      type = error_mark_node;
 	    }
@@ -22309,8 +22225,7 @@ cp_parser_enum_specifier (cp_parser* parser)
 		   && CLASS_TYPE_P (prev_scope)
 		   && same_type_p (nested_name_specifier, prev_scope))
 	    {
-	      permerror (type_start_token->location,
-			 "extra qualification not allowed");
+	      permerror (type_start_token->location,"不允许有多余的限定");
 	      nested_name_specifier = NULL_TREE;
 	    }
 	}
@@ -22334,10 +22249,8 @@ cp_parser_enum_specifier (cp_parser* parser)
       else
 	{
 	  auto_diagnostic_group d;
-	  error_at (type_start_token->location,
-		    "multiple definition of %q#T", type);
-	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),
-		  "previous definition here");
+	  error_at (type_start_token->location,"%q#T多次定义", type);
+	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),"先前的定义在这里");
 	  type = error_mark_node;
 	}
 
@@ -22438,8 +22351,7 @@ cp_parser_enumerator_list (cp_parser* parser, tree type)
       if (cp_lexer_next_token_is (parser->lexer, CPP_CLOSE_BRACE))
 	{
 	  if (cxx_dialect < cxx11)
-	    pedwarn (input_location, OPT_Wpedantic,
-                     "comma at end of enumerator list");
+	    pedwarn (input_location, OPT_Wpedantic,"枚举表以逗号结尾");
 	  break;
 	}
     }
@@ -22572,16 +22484,15 @@ cp_parser_namespace_name (cp_parser* parser)
 	    {
 	      gcc_rich_location richloc (token->location);
 	      richloc.add_fixit_replace (suggestion);
-	      error_at (&richloc,
-			"%qD is not a namespace-name; did you mean %qs?",
+	      error_at (&richloc,"%qD 不是一个命名空间名；你是说 %qs 吗？",
 			identifier, suggestion);
 	    }
 	  else
-	    error_at (token->location, "%qD is not a namespace-name",
+	    error_at (token->location,"%qD不是一个命名空间名",
 		      identifier);
 	}
       else
-	cp_parser_error (parser, "expected namespace-name");
+	cp_parser_error (parser,"需要命名空间名");
       namespace_decl = error_mark_node;
     }
 
@@ -22758,7 +22669,7 @@ cp_parser_namespace_alias_definition (cp_parser* parser)
   if (!cp_parser_uncommitted_to_tentative_parse_p (parser)
       && cp_lexer_next_token_is (parser->lexer, CPP_OPEN_BRACE))
     {
-      error_at (token->location, "%<namespace%> definition is not allowed here");
+      error_at (token->location,"在这里不允许使用%<namespace%>定义");
       /* Skip the definition.  */
       cp_lexer_consume_token (parser->lexer);
       if (cp_parser_skip_to_closing_brace (parser))
@@ -22983,8 +22894,7 @@ cp_parser_using_declaration (cp_parser* parser,
     /* [namespace.udecl]
 
        A using declaration shall not name a template-id.  */
-    error_at (token->location,
-	      "a template-id may not appear in a using-declaration");
+    error_at (token->location,"模板标识符不允许出现在 using 声明中");
   else
     {
       tree decl = finish_using_decl (qscope, identifier, typename_p);
@@ -23079,7 +22989,7 @@ cp_parser_using_enum (cp_parser *parser)
       else if (OPAQUE_ENUM_P (type))
 	inform (loc, "opaque-enum-declaration here");
       else
-	inform (loc, "declared here");
+	inform (loc,"在此声明");
     }
 
   /* A using-enum-declaration introduces the enumerator names of the named
@@ -24000,9 +23910,7 @@ cp_parser_init_declarator (cp_parser* parser,
 		      "an %<asm%> specification is not allowed "
 		      "on a function-definition");
 	  if (attributes)
-	    error_at (attributes_start_token->location,
-		      "attributes are not allowed "
-		      "on a function-definition");
+	    error_at (attributes_start_token->location,"函数定义中不允许有属性");
 	  /* This is a function-definition.  */
 	  *function_definition_p = true;
 
@@ -24115,7 +24023,7 @@ cp_parser_init_declarator (cp_parser* parser,
 	  else
 	    {
 	      if (!maybe_range_for_decl)
-		cp_parser_error (parser, "expected initializer");
+		cp_parser_error (parser,"需要初始值设定");
 	      return error_mark_node;
 	    }
 	}
@@ -24210,7 +24118,7 @@ cp_parser_init_declarator (cp_parser* parser,
 		  know what the user intended, so just silently
 		  consume the initializer.  */
 	       if (decl != error_mark_node)
-		 error_at (tmp_init_loc, "initializer provided for function");
+		 error_at (tmp_init_loc,"为函数提供了初始值设定");
 	       cp_parser_skip_to_closing_parenthesis (parser,
 						      /*recovering=*/true,
 						      /*or_comma=*/false,
@@ -24254,8 +24162,7 @@ cp_parser_init_declarator (cp_parser* parser,
     {
       static bool hint;
       auto_diagnostic_group d;
-      if (permerror (input_location,
-		     "attributes after parenthesized initializer ignored")
+      if (permerror (input_location,"括起的初始值设定后出现的属性被忽略")
 	  && flag_permissive && !hint)
 	{
 	  hint = true;
@@ -24795,8 +24702,7 @@ cp_parser_direct_declarator (cp_parser* parser,
 		     expression.  However, as an extension, we allow VLAs
 		     in function scopes as long as they aren't part of a
 		     parameter declaration.  */
-		  cp_parser_error (parser,
-				   "array bound is not an integer constant");
+		  cp_parser_error (parser,"数组边界不是一个整数常量");
 		  bounds = error_mark_node;
 		}
 	      else if (processing_template_decl
@@ -24920,12 +24826,9 @@ cp_parser_direct_declarator (cp_parser* parser,
 		if (TREE_CODE (type) == TYPENAME_TYPE)
 		  {
 		    if (typedef_variant_p (type))
-		      error_at (declarator_id_start_token->location,
-				"cannot define member of dependent typedef "
-				"%qT", type);
+		      error_at (declarator_id_start_token->location,"生成引用类型%qT的成员指针", type);
 		    else
-		      error_at (declarator_id_start_token->location,
-				"%<%T::%E%> is not a type",
+		      error_at (declarator_id_start_token->location,"%<%T::%E%>不是一个类型",
 				TYPE_CONTEXT (qualifying_scope),
 				TYPE_IDENTIFIER (qualifying_scope));
 		  }
@@ -24954,7 +24857,7 @@ cp_parser_direct_declarator (cp_parser* parser,
 			   here because we do not have enough
 			   information about its original syntactic
 			   form.  */
-			cp_parser_error (parser, "invalid declarator");
+			cp_parser_error (parser,"无效的声明");
 			declarator = cp_error_declarator;
 			break;
 		      }
@@ -24962,11 +24865,8 @@ cp_parser_direct_declarator (cp_parser* parser,
 			     && CLASSTYPE_USE_TEMPLATE (name_type))
 		      {
 			auto_diagnostic_group d;
-			error_at (declarator_id_start_token->location,
-				  "invalid use of constructor as a template");
-			inform (declarator_id_start_token->location,
-				"use %<%T::%D%> instead of %<%T::%D%> to "
-				"name the constructor in a qualified name",
+			error_at (declarator_id_start_token->location,"将构造函数用作模板无效");
+			inform (declarator_id_start_token->location,"使用%<%T::%D%>而不是%<%T::%D%>来以限定名指定构造函数",
 				class_type,
 				DECL_NAME (TYPE_TI_TEMPLATE (class_type)),
 				class_type, name_type);
@@ -25105,7 +25005,7 @@ cp_parser_direct_declarator (cp_parser* parser,
   /* For an abstract declarator, we might wind up with nothing at this
      point.  That's an error; the declarator is not optional.  */
   if (!declarator)
-    cp_parser_error (parser, "expected declarator");
+    cp_parser_error (parser,"需要声明");
   else if (open_paren)
     {
       /* Record overly parenthesized declarator so we can give a
@@ -25226,7 +25126,7 @@ cp_parser_ptr_operator (cp_parser* parser,
 	  code = INDIRECT_REF;
 
 	  if (TREE_CODE (parser->scope) == NAMESPACE_DECL)
-	    error_at (token->location, "%qD is a namespace", parser->scope);
+	    error_at (token->location,"%qD是一个命名空间", parser->scope);
 	  else if (TREE_CODE (parser->scope) == ENUMERAL_TYPE)
 	    error_at (token->location, "cannot form pointer to member of "
 		      "non-class %q#T", parser->scope);
@@ -25310,7 +25210,7 @@ cp_parser_cv_qualifier_seq_opt (cp_parser* parser)
 	{
 	  gcc_rich_location richloc (token->location);
 	  richloc.add_fixit_remove ();
-	  error_at (&richloc, "duplicate cv-qualifier");
+	  error_at (&richloc,"重复的 cv 限定");
 	  cp_lexer_purge_token (parser->lexer);
 	}
       else
@@ -25743,14 +25643,14 @@ cp_parser_type_id_1 (cp_parser *parser, cp_parser_flags flags,
 		    richloc.add_fixit_insert_after ("<>");
 		    error_at (&richloc, "missing template arguments after %qE",
 			      tmpl);
-		    inform (DECL_SOURCE_LOCATION (tmpl), "%qD declared here",
+		    inform (DECL_SOURCE_LOCATION (tmpl),"%qD在此声明",
 			    tmpl);
 		  }
 		else if (parser->in_template_argument_list_p)
 		  error_at (loc, "%qT not permitted in template argument",
 			    auto_node);
 		else
-		  error_at (loc, "invalid use of %qT", auto_node);
+		  error_at (loc,"对%qT的使用非法", auto_node);
 	      }
 	    return error_mark_node;
 	  }
@@ -25776,7 +25676,7 @@ cp_parser_template_type_arg (cp_parser *parser)
 {
   const char *saved_message = parser->type_definition_forbidden_message;
   parser->type_definition_forbidden_message
-    = G_("types may not be defined in template arguments");
+    = G_("不能在模板实参中定义类型");
   tree r = cp_parser_type_id_1 (parser, CP_PARSER_FLAGS_NONE,
 				/*is_template_arg=*/true,
 				/*is_trailing_return=*/false, nullptr);
@@ -25906,7 +25806,7 @@ cp_parser_type_specifier_seq (cp_parser* parser,
 
 	      if (cp_parser_uncommitted_to_tentative_parse_p (parser)
 		  || !cp_parser_parse_and_diagnose_invalid_type_name (parser))
-		cp_parser_error (parser, "expected type-specifier");
+		cp_parser_error (parser,"需要类型限定");
 
 	      parser->in_declarator_p = in_decl;
 
@@ -26260,7 +26160,7 @@ cp_parser_parameter_declaration_list (cp_parser* parser,
 	}
       else
 	{
-	  cp_parser_error (parser, "expected %<,%> or %<...%>");
+	  cp_parser_error (parser,"需要%<,%>或%<...%>");
 	  if (!cp_parser_uncommitted_to_tentative_parse_p (parser))
 	    cp_parser_skip_to_closing_parenthesis (parser,
 						   /*recovering=*/true,
@@ -26338,7 +26238,7 @@ cp_parser_parameter_declaration (cp_parser *parser,
   /* Type definitions may not appear in parameter types.  */
   saved_message = parser->type_definition_forbidden_message;
   parser->type_definition_forbidden_message
-    = G_("types may not be defined in parameter types");
+    = G_("类型不能定义在参数类型中");
 
   int template_parm_idx = (function_being_declared_is_template_p (parser) ?
 			   TREE_VEC_LENGTH (INNERMOST_TEMPLATE_PARMS
@@ -26565,9 +26465,7 @@ cp_parser_parameter_declaration (cp_parser *parser,
 
       if (!parser->default_arg_ok_p)
 	{
-	  permerror (token->location,
-		     "default arguments are only "
-		     "permitted for function parameters");
+	  permerror (token->location,"默认参数只允许出现在函数参数中");
 	}
       else if ((declarator && declarator->parameter_pack_p)
 	       || template_parameter_pack_p
@@ -26582,16 +26480,14 @@ cp_parser_parameter_declaration (cp_parser *parser,
 	  if (id_declarator && id_declarator->kind == cdk_id)
 	    error_at (declarator_token_start->location,
 		      template_parm_p
-		      ? G_("template parameter pack %qD "
-			   "cannot have a default argument")
+		      ? G_("模板参数包%qD不能有默认参数")
 		      : G_("parameter pack %qD cannot have "
 			   "a default argument"),
 		      id_declarator->u.id.unqualified_name);
 	  else
 	    error_at (declarator_token_start->location,
 		      template_parm_p
-		      ? G_("template parameter pack cannot have "
-			   "a default argument")
+		      ? G_("模板参数包不能有默认参数")
 		      : G_("parameter pack cannot have a "
 			   "default argument"));
 
@@ -26834,7 +26730,7 @@ cp_parser_initializer (cp_parser *parser, bool *is_direct_init /*=nullptr*/,
   else
     {
       /* Anything else is an error.  */
-      cp_parser_error (parser, "expected initializer");
+      cp_parser_error (parser,"需要初始值设定");
       init = error_mark_node;
     }
 
@@ -27313,7 +27209,7 @@ cp_parser_class_name (cp_parser *parser,
   cp_token *token = cp_lexer_peek_token (parser->lexer);
   if (token->type != CPP_NAME && token->type != CPP_TEMPLATE_ID)
     {
-      cp_parser_error (parser, "expected class-name");
+      cp_parser_error (parser,"需要类名");
       return error_mark_node;
     }
 
@@ -27447,7 +27343,7 @@ cp_parser_class_name (cp_parser *parser,
     decl = error_mark_node;
 
   if (decl == error_mark_node)
-    cp_parser_error (parser, "expected class-name");
+    cp_parser_error (parser,"需要类名");
   else if (identifier && !parser->scope)
     maybe_note_name_used_in_class (identifier, decl);
 
@@ -27703,14 +27599,11 @@ cp_parser_class_specifier (cp_parser* parser)
 	  richloc.add_fixit_insert_before (next_loc, ";");
 
 	if (CLASSTYPE_DECLARED_CLASS (type))
-	  error_at (&richloc,
-		    "expected %<;%> after class definition");
+	  error_at (&richloc,"类定义后需要%<;%>");
 	else if (TREE_CODE (type) == RECORD_TYPE)
-	  error_at (&richloc,
-		    "expected %<;%> after struct definition");
+	  error_at (&richloc,"结构定义后需要%<;%>");
 	else if (TREE_CODE (type) == UNION_TYPE)
-	  error_at (&richloc,
-		    "expected %<;%> after union definition");
+	  error_at (&richloc,"联合定义后需要%<;%>");
 	else
 	  gcc_unreachable ();
 
@@ -28223,7 +28116,7 @@ cp_parser_class_head (cp_parser* parser,
      xref_tag, since that has irreversible side-effects.  */
   if (!cp_parser_nth_token_starts_class_definition_p (parser, 1))
     {
-      cp_parser_error (parser, "expected %<{%> or %<:%>");
+      cp_parser_error (parser,"需要%<{%>或%<:%>");
       type = error_mark_node;
       goto out;
     }
@@ -28259,8 +28152,7 @@ cp_parser_class_head (cp_parser* parser,
       /* Reject typedef-names in class heads.  */
       if (!DECL_IMPLICIT_TYPEDEF_P (type))
 	{
-	  error_at (type_start_token->location,
-		    "invalid class name in declaration of %qD",
+	  error_at (type_start_token->location,"%qD的声明中类名无效",
 		    type);
 	  type = NULL_TREE;
 	  goto done;
@@ -28273,13 +28165,10 @@ cp_parser_class_head (cp_parser* parser,
       if (scope && !is_ancestor (scope, nested_name_specifier))
 	{
 	  if (at_namespace_scope_p ())
-	    error_at (type_start_token->location,
-		      "declaration of %qD in namespace %qD which does not "
-		      "enclose %qD",
+	    error_at (type_start_token->location,"%qD声明出现在命名空间%qD中，而后者并不包含%qD",
 		      type, scope, nested_name_specifier);
 	  else
-	    error_at (type_start_token->location,
-		      "declaration of %qD in %qD which does not enclose %qD",
+	    error_at (type_start_token->location,"%qD声明出现在%qD中，而后者并不包含%qD",
 		      type, scope, nested_name_specifier);
 	  type = NULL_TREE;
 	  goto done;
@@ -28291,8 +28180,7 @@ cp_parser_class_head (cp_parser* parser,
 	 ... [or] the definition or explicit instantiation of a
 	 class member of a namespace outside of its namespace.  */
       if (scope == nested_name_specifier)
-	permerror (nested_name_specifier_token_start->location,
-		   "extra qualification not allowed");
+	permerror (nested_name_specifier_token_start->location,"不允许有多余的限定");
     }
   /* The name-declaration of an export-declaration shall not declare
      a partial specialization.  */
@@ -28335,9 +28223,7 @@ cp_parser_class_head (cp_parser* parser,
       else
 	{
 	  richloc.add_fixit_insert_before ("template <> ");
-	  error_at (&richloc,
-		    "an explicit specialization must be preceded by"
-		    " %<template <>%>");
+	  error_at (&richloc,"显式特例化前必须有%<template <>%>");
 	}
       invalid_explicit_specialization_p = true;
       /* Take the same action that would have been taken by
@@ -28368,8 +28254,7 @@ cp_parser_class_head (cp_parser* parser,
 	  && (DECL_FUNCTION_TEMPLATE_P (TREE_OPERAND (id, 0))
 	      || TREE_CODE (TREE_OPERAND (id, 0)) == OVERLOAD))
 	{
-	  error_at (type_start_token->location,
-		    "function template %qD redeclared as a class template", id);
+	  error_at (type_start_token->location,"函数模板%qD重声明为类模板", id);
 	  type = error_mark_node;
 	}
       else
@@ -28465,7 +28350,7 @@ cp_parser_class_head (cp_parser* parser,
       && (COMPLETE_TYPE_P (type) || TYPE_BEING_DEFINED (type)))
     {
       auto_diagnostic_group d;
-      error_at (type_start_token->location, "redefinition of %q#T",
+      error_at (type_start_token->location,"%q#T重定义",
 		type);
       inform (location_of (type), "previous definition of %q#T",
 	      type);
@@ -28867,8 +28752,7 @@ cp_parser_member_declaration (cp_parser* parser)
 	  if (decl_spec_token_start == token)
 	    maybe_warn_extra_semi (token->location, extra_semi_kind::member);
 	  else
-	    pedwarn (decl_spec_token_start->location, OPT_Wpedantic,
-		     "declaration does not declare anything");
+	    pedwarn (decl_spec_token_start->location, OPT_Wpedantic,"没有声明任何东西");
 	}
       else
 	{
@@ -28932,9 +28816,7 @@ cp_parser_member_declaration (cp_parser* parser)
 		  if (ellipsis)
 		    cp_lexer_consume_token (parser->lexer);
 		  if (!type || !TYPE_P (type))
-		    error_at (decl_spec_token_start->location,
-			      "friend declaration does not name a class or "
-			      "function");
+		    error_at (decl_spec_token_start->location,"友元声明没有指定类或函数名");
 		  else
 		    {
 		      if (ellipsis)
@@ -29304,8 +29186,7 @@ cp_parser_member_declaration (cp_parser* parser)
 		     standard, since a pure function may be defined
 		     outside of the class-specifier.  */
 		  if (initializer && initializer_token_start)
-		    error_at (initializer_token_start->location,
-			      "pure-specifier on function-definition");
+		    error_at (initializer_token_start->location,"函数定义上有 pure 指定");
 		  decl = cp_parser_save_member_function_body (parser,
 							      &decl_specifiers,
 							      declarator,
@@ -29491,7 +29372,7 @@ cp_parser_pure_specifier (cp_parser* parser)
     }
   if (PROCESSING_REAL_TEMPLATE_DECL_P ())
     {
-      error_at (token->location, "templates may not be %<virtual%>");
+      error_at (token->location,"模板不能是%<virtual%>的");
       return error_mark_node;
     }
 
@@ -29709,12 +29590,9 @@ cp_parser_base_specifier (cp_parser* parser)
     {
       token = cp_lexer_peek_token (parser->lexer);
       if (!processing_template_decl)
-	error_at (token->location,
-		  "keyword %<typename%> not allowed outside of templates");
+	error_at (token->location,"关键字%<typename%>不能在模板以外使用");
       else
-	error_at (token->location,
-		  "keyword %<typename%> not allowed in this context "
-		  "(the base class is implicitly a type)");
+	error_at (token->location,"关键字%<typename%>不允许用在此上下文中(基类隐式地是一个类型)");
       cp_lexer_consume_token (parser->lexer);
     }
 
@@ -29915,7 +29793,7 @@ cp_parser_noexcept_specification_opt (cp_parser* parser,
 	      /* Types may not be defined in an exception-specification.  */
 	      saved_message = parser->type_definition_forbidden_message;
 	      parser->type_definition_forbidden_message
-	      = G_("types may not be defined in an exception-specification");
+	      = G_("类型不能定义在异常规范中");
 
 	      bool non_constant_p;
 	      expr
@@ -30009,7 +29887,7 @@ cp_parser_exception_specification_opt (cp_parser* parser,
       /* Types may not be defined in an exception-specification.  */
       saved_message = parser->type_definition_forbidden_message;
       parser->type_definition_forbidden_message
-	= G_("types may not be defined in an exception-specification");
+	= G_("类型不能定义在异常规范中");
       /* Parse the type-id-list.  */
       type_id_list = cp_parser_type_id_list (parser);
       /* Restore the saved message.  */
@@ -30220,7 +30098,7 @@ cp_parser_exception_declaration (cp_parser* parser)
   /* Types may not be defined in exception-declarations.  */
   saved_message = parser->type_definition_forbidden_message;
   parser->type_definition_forbidden_message
-    = G_("types may not be defined in exception-declarations");
+    = G_("类型不能定义在异常声明中");
 
   /* Parse the type-specifier-seq.  */
   cp_parser_type_specifier_seq (parser, CP_PARSER_FLAGS_NONE,
@@ -33094,7 +32972,7 @@ cp_parser_lookup_name (cp_parser *parser, tree name,
       if (!cp_parser_simulate_error (parser))
 	{
 	  auto_diagnostic_group d;
-	  error_at (name_location, "reference to %qD is ambiguous",
+	  error_at (name_location,"对%qD的引用有歧义",
 		    name);
 	  print_candidates (decl);
 	}
@@ -33255,23 +33133,22 @@ cp_parser_check_template_parameters (cp_parser* parser,
   if (parser->num_template_parameter_lists < num_templates)
     {
       if (declarator && !current_function_decl)
-	error_at (location, "specializing member %<%T::%E%> "
-		  "requires %<template<>%> syntax",
+	error_at (location,"特例化成员%<%T::%E%>需要%<template<>%>语法",
 		  declarator->u.id.qualifying_scope,
 		  declarator->u.id.unqualified_name);
       else if (declarator)
-	error_at (location, "invalid declaration of %<%T::%E%>",
+	error_at (location,"%<%T::%E%>声明无效",
 		  declarator->u.id.qualifying_scope,
 		  declarator->u.id.unqualified_name);
       else
-	error_at (location, "too few template-parameter-lists");
+	error_at (location,"模板参数表太少");
       return false;
     }
   /* Otherwise, there are too many template parameter lists.  We have
      something like:
 
      template <class T> template <class U> void S::f();  */
-  error_at (location, "too many template-parameter-lists");
+  error_at (location,"模板参数表太多");
   return false;
 }
 
@@ -33673,8 +33550,7 @@ cp_parser_function_definition_after_declarator (cp_parser* parser,
 	 returned.  */
       cp_parser_identifier (parser);
       /* Issue an error message.  */
-      error_at (token->location,
-		"named return values are no longer supported");
+      error_at (token->location,"有名返回值不再被支持");
       /* Skip tokens until we reach the start of the function body.  */
       while (true)
 	{
@@ -33905,8 +33781,7 @@ cp_parser_explicit_template_declaration (cp_parser* parser, bool member_p)
       /* 14.5.2.2 [temp.mem]
 
          A local class shall not have member templates.  */
-      error_at (location,
-                "invalid declaration of member template in local class");
+      error_at (location,"局部类中对成员模板的声明无效");
       cp_parser_skip_to_end_of_block_or_statement (parser);
       return;
     }
@@ -33916,7 +33791,7 @@ cp_parser_explicit_template_declaration (cp_parser* parser, bool member_p)
   if (current_lang_name == lang_name_c)
     {
       auto_diagnostic_group d;
-      error_at (location, "template with C linkage");
+      error_at (location,"模板有 C 链接");
       maybe_show_extern_c_location ();
       /* Give it C++ linkage to avoid confusing other parts of the
          front end.  */
@@ -34045,8 +33920,7 @@ cp_parser_single_declaration (cp_parser* parser,
   /* There are no template typedefs.  */
   if (decl_spec_seq_has_spec_p (&decl_specifiers, ds_typedef))
     {
-      error_at (decl_spec_token_start->location,
-		"template declaration of %<typedef%>");
+      error_at (decl_spec_token_start->location,"%<typedef%>的模板声明");
       decl = error_mark_node;
     }
 
@@ -34148,8 +34022,7 @@ cp_parser_single_declaration (cp_parser* parser,
         && explicit_specialization_p
         && decl_specifiers.storage_class != sc_none)
       {
-        error_at (decl_spec_token_start->location,
-		  "explicit template specialization cannot have a storage class");
+        error_at (decl_spec_token_start->location,"显式特例化不能有存储类型");
         decl = error_mark_node;
       }
 
@@ -34468,8 +34341,7 @@ cp_parser_enclosed_template_argument_list (cp_parser* parser)
 	  cp_token *token = cp_lexer_peek_token (parser->lexer);
 	  gcc_rich_location richloc (token->location);
 	  richloc.add_fixit_replace ("> >");
-	  error_at (&richloc, "%<>>%> should be %<> >%> "
-		    "within a nested template argument list");
+	  error_at (&richloc,"在嵌套模板实参列表中应当使用%<> >%>而非%<>>%>");
 
 	  token->type = CPP_GREATER;
 	}
@@ -34480,9 +34352,7 @@ cp_parser_enclosed_template_argument_list (cp_parser* parser)
 	    Same deal about the token location, but here we can get it
 	    right by consuming the '>>' before issuing the diagnostic.  */
 	  cp_token *token = cp_lexer_consume_token (parser->lexer);
-	  error_at (token->location,
-		    "spurious %<>>%>, use %<>%> to terminate "
-		    "a template argument list");
+	  error_at (token->location,"可疑的%<>>%>，使用%<>%>来结束模板实参列表");
 	}
     }
   /* Similarly for >>= and >=.  */
@@ -34693,9 +34563,9 @@ cp_parser_late_parse_one_default_arg (cp_parser *parser, tree decl,
   if (!cp_lexer_next_token_is (parser->lexer, CPP_EOF))
     {
       if (TREE_CODE (decl) == PARM_DECL)
-	cp_parser_error (parser, "expected %<,%>");
+	cp_parser_error (parser,"需要 %<,%>");
       else
-	cp_parser_error (parser, "expected %<;%>");
+	cp_parser_error (parser,"需要%<;%>");
     }
 
   /* Revert to the main lexer.  */
@@ -35004,7 +34874,7 @@ cp_parser_set_storage_class (cp_parser *parser,
 
   if (parser->in_unbraced_linkage_specification_p)
     {
-      error_at (token->location, "invalid use of %qD in linkage specification",
+      error_at (token->location,"指定链接时使用%qD无效",
 		ridpointers[keyword]);
       return;
     }
@@ -35030,8 +34900,7 @@ cp_parser_set_storage_class (cp_parser *parser,
       && decl_spec_seq_has_spec_p (decl_specs, ds_thread)
       && decl_specs->gnu_thread_keyword_p)
     {
-      pedwarn (decl_specs->locations[ds_thread], 0,
-		"%<__thread%> before %qD", ridpointers[keyword]);
+      pedwarn (decl_specs->locations[ds_thread], 0,"%<__thread%>出现在%qD之前", ridpointers[keyword]);
     }
 
   decl_specs->storage_class = storage_class;
@@ -35150,14 +35019,12 @@ set_and_check_decl_spec_loc (cp_decl_specifier_seq *decl_specs,
       if (ds == ds_long)
 	{
 	  if (decl_specs->locations[ds_long_long] != 0)
-	    error_at (location,
-		      "%<long long long%> is too long for GCC");
+	    error_at (location,"%<long long long%>对 GCC 来说太长了");
 	  else
 	    {
 	      decl_specs->locations[ds_long_long] = location;
 	      pedwarn_cxx98 (location,
-			     OPT_Wlong_long,
-			     "ISO C++ 1998 does not support %<long long%>");
+			     OPT_Wlong_long,"ISO C++ 1998 不支持%<long long%>");
 	    }
 	}
       else if (ds == ds_thread)
@@ -35202,7 +35069,7 @@ set_and_check_decl_spec_loc (cp_decl_specifier_seq *decl_specs,
 	  };
 	  gcc_rich_location richloc (location);
 	  richloc.add_fixit_remove ();
-	  error_at (&richloc, "duplicate %qs", decl_spec_names[ds]);
+	  error_at (&richloc,"重复的%qs", decl_spec_names[ds]);
 	}
     }
 }
@@ -35254,67 +35121,67 @@ cp_parser_required_error (cp_parser *parser,
   switch (token_desc)
     {
       case RT_NEW:
-	gmsgid = G_("expected %<new%>");
+	gmsgid = G_("需要%<new%>");
 	break;
       case RT_DELETE:
-	gmsgid = G_("expected %<delete%>");
+	gmsgid = G_("需要%<delete%>");
 	break;
       case RT_RETURN:
-	gmsgid = G_("expected %<return%>");
+	gmsgid = G_("需要%<return%>");
 	break;
       case RT_WHILE:
-	gmsgid = G_("expected %<while%>");
+	gmsgid = G_("需要 %<while%>");
 	break;
       case RT_EXTERN:
-	gmsgid = G_("expected %<extern%>");
+	gmsgid = G_("需要%<extern%>");
 	break;
       case RT_STATIC_ASSERT:
-	gmsgid = G_("expected %<static_assert%>");
+	gmsgid = G_("需要%<static_assert%>");
 	break;
       case RT_DECLTYPE:
-	gmsgid = G_("expected %<decltype%>");
+	gmsgid = G_("需要%<decltype%>");
 	break;
       case RT_OPERATOR:
-	gmsgid = G_("expected %<operator%>");
+	gmsgid = G_("需要%<operator%>");
 	break;
       case RT_CLASS:
-	gmsgid = G_("expected %<class%>");
+	gmsgid = G_("需要%<class%>");
 	break;
       case RT_TEMPLATE:
-	gmsgid = G_("expected %<template%>");
+	gmsgid = G_("需要%<template%>");
 	break;
       case RT_NAMESPACE:
-	gmsgid = G_("expected %<namespace%>");
+	gmsgid = G_("需要%<namespace%>");
 	break;
       case RT_USING:
-	gmsgid = G_("expected %<using%>");
+	gmsgid = G_("需要%<using%>");
 	break;
       case RT_ASM:
-	gmsgid = G_("expected %<asm%>");
+	gmsgid = G_("需要%<asm%>");
 	break;
       case RT_TRY:
-	gmsgid = G_("expected %<try%>");
+	gmsgid = G_("需要%<try%>");
 	break;
       case RT_CATCH:
-	gmsgid = G_("expected %<catch%>");
+	gmsgid = G_("需要%<catch%>");
 	break;
       case RT_THROW:
-	gmsgid = G_("expected %<throw%>");
+	gmsgid = G_("需要%<throw%>");
 	break;
       case RT_AUTO:
         gmsgid = G_("expected %<auto%>");
         break;
       case RT_LABEL:
-	gmsgid = G_("expected %<__label__%>");
+	gmsgid = G_("需要%<__label__%>");
 	break;
       case RT_AT_TRY:
-	gmsgid = G_("expected %<@try%>");
+	gmsgid = G_("需要%<@try%>");
 	break;
       case RT_AT_SYNCHRONIZED:
-	gmsgid = G_("expected %<@synchronized%>");
+	gmsgid = G_("需要%<@synchronized%>");
 	break;
       case RT_AT_THROW:
-	gmsgid = G_("expected %<@throw%>");
+	gmsgid = G_("需要%<@throw%>");
 	break;
       case RT_TRANSACTION_ATOMIC:
 	gmsgid = G_("expected %<__transaction_atomic%>");
@@ -35334,79 +35201,79 @@ cp_parser_required_error (cp_parser *parser,
       switch (token_desc)
         {
 	  case RT_SEMICOLON:
-	    gmsgid = G_("expected %<;%>");
+	    gmsgid = G_("需要%<;%>");
 	    break;
 	  case RT_OPEN_PAREN:
-	    gmsgid = G_("expected %<(%>");
+	    gmsgid = G_("需要%<(%>");
 	    break;
 	  case RT_CLOSE_BRACE:
-	    gmsgid = G_("expected %<}%>");
+	    gmsgid = G_("需要 %<}%>");
 	    break;
 	  case RT_OPEN_BRACE:
-	    gmsgid = G_("expected %<{%>");
+	    gmsgid = G_("需要%<{%>");
 	    break;
 	  case RT_CLOSE_SQUARE:
-	    gmsgid = G_("expected %<]%>");
+	    gmsgid = G_("需要%<]%>");
 	    break;
 	  case RT_OPEN_SQUARE:
-	    gmsgid = G_("expected %<[%>");
+	    gmsgid = G_("需要%<[%>");
 	    break;
 	  case RT_COMMA:
-	    gmsgid = G_("expected %<,%>");
+	    gmsgid = G_("需要 %<,%>");
 	    break;
 	  case RT_SCOPE:
-	    gmsgid = G_("expected %<::%>");
+	    gmsgid = G_("需要%<::%>");
 	    break;
 	  case RT_LESS:
-	    gmsgid = G_("expected %<<%>");
+	    gmsgid = G_("需要%<<%>");
 	    break;
 	  case RT_GREATER:
-	    gmsgid = G_("expected %<>%>");
+	    gmsgid = G_("需要 %<>%>");
 	    break;
 	  case RT_EQ:
-	    gmsgid = G_("expected %<=%>");
+	    gmsgid = G_("需要%<=%>");
 	    break;
 	  case RT_ELLIPSIS:
-	    gmsgid = G_("expected %<...%>");
+	    gmsgid = G_("需要%<...%>");
 	    break;
 	  case RT_MULT:
-	    gmsgid = G_("expected %<*%>");
+	    gmsgid = G_("需要%<*%>");
 	    break;
 	  case RT_COMPL:
-	    gmsgid = G_("expected %<~%>");
+	    gmsgid = G_("需要%<~%>");
 	    break;
 	  case RT_COLON:
-	    gmsgid = G_("expected %<:%>");
+	    gmsgid = G_("需要 %<:%>");
 	    break;
 	  case RT_COLON_SCOPE:
-	    gmsgid = G_("expected %<:%> or %<::%>");
+	    gmsgid = G_("需要%<:%>或%<::%>");
 	    break;
 	  case RT_CLOSE_PAREN:
-	    gmsgid = G_("expected %<)%>");
+	    gmsgid = G_("需要%<)%>");
 	    break;
 	  case RT_COMMA_CLOSE_PAREN:
-	    gmsgid = G_("expected %<,%> or %<)%>");
+	    gmsgid = G_("需要 %<,%> 或 %<)%>");
 	    break;
 	  case RT_PRAGMA_EOL:
-	    gmsgid = G_("expected end of line");
+	    gmsgid = G_("需要行尾");
 	    break;
 	  case RT_NAME:
-	    gmsgid = G_("expected identifier");
+	    gmsgid = G_("需要标识符");
 	    break;
 	  case RT_SELECT:
-	    gmsgid = G_("expected selection-statement");
+	    gmsgid = G_("需要选择语句");
 	    break;
 	  case RT_ITERATION:
-	    gmsgid = G_("expected iteration-statement");
+	    gmsgid = G_("需要循环语句");
 	    break;
 	  case RT_JUMP:
-	    gmsgid = G_("expected jump-statement");
+	    gmsgid = G_("需要跳转语句");
 	    break;
 	  case RT_CLASS_KEY:
 	    gmsgid = G_("expected class-key");
 	    break;
 	  case RT_CLASS_TYPENAME_TEMPLATE:
-	    gmsgid = G_("expected %<class%>, %<typename%>, or %<template%>");
+	    gmsgid = G_("需要%<class%>、%<typename%>或%<template%>");
 	    break;
 	  default:
 	    gcc_unreachable ();
@@ -35893,12 +35760,11 @@ cp_parser_check_class_key (cp_parser *parser, location_t key_loc,
   if (seen_as_union != (class_key == union_type))
     {
       auto_diagnostic_group d;
-      if (permerror (input_location, "%qs tag used in naming %q#T",
+      if (permerror (input_location,"使用了%qs标记，在命名%q#T时",
 		     class_key == union_type ? "union"
 		     : class_key == record_type ? "struct" : "class",
 		     type))
-	inform (DECL_SOURCE_LOCATION (TYPE_NAME (type)),
-		"%q#T was previously declared here", type);
+	inform (DECL_SOURCE_LOCATION (TYPE_NAME (type)),"%q#T之前在此声明过", type);
       return;
     }
 
@@ -36276,7 +36142,7 @@ cp_parser_check_access_in_redeclaration (tree decl, location_t location)
        != (current_access_specifier == access_private_node))
       || (TREE_PROTECTED (decl)
 	  != (current_access_specifier == access_protected_node)))
-    error_at (location, "%qD redeclared with different access", decl);
+    error_at (location,"%qD重声明时有不同的可访问性", decl);
 }
 
 /* Look for the `template' keyword, as a syntactic disambiguator.
@@ -36546,7 +36412,7 @@ cp_parser_cache_defarg (cp_parser *parser, bool nsdmi)
 
 	  /* If we run out of tokens, issue an error message.  */
 	case CPP_EOF:
-	  error_at (token->location, "file ends in default argument");
+	  error_at (token->location,"文件在默认参数处结束");
 	  return error_mark_node;
 
 	case CPP_NAME:
@@ -36786,8 +36652,7 @@ cp_parser_objc_expression (cp_parser* parser)
 	}
       /* FALLTHRU */
     default:
-      error_at (kwd->location,
-		"misplaced %<@%D%> Objective-C++ construct",
+      error_at (kwd->location,"位置错误的%<@%D%>Objective-C++ 构造",
 		kwd->u.value);
       cp_parser_skip_to_end_of_block_or_statement (parser);
     }
@@ -36962,8 +36827,7 @@ cp_parser_objc_encode_expression (cp_parser* parser)
 
   if (!type)
     {
-      error_at (token->location,
-		"%<@encode%> must specify a type as an argument");
+      error_at (token->location,"%<@encode%>必须指定一个类型作为实参");
       return error_mark_node;
     }
 
@@ -37083,7 +36947,7 @@ cp_parser_objc_selector_expression (cp_parser* parser)
 	    }
 	  else
 	    {
-	      cp_parser_error (parser, "expected %<:%>");
+	      cp_parser_error (parser,"需要 %<:%>");
 	    }
 	}
       maybe_unary_selector_p = false;
@@ -37367,7 +37231,7 @@ cp_parser_objc_selector (cp_parser* parser)
 
   if (!cp_parser_objc_selector_p (token->type))
     {
-      error_at (token->location, "invalid Objective-C++ selector name");
+      error_at (token->location,"无效的 Objective-C++ 选择子名");
       return error_mark_node;
     }
 
@@ -37657,7 +37521,7 @@ cp_parser_objc_method_prototype_list (cp_parser* parser)
   if (token->type != CPP_EOF)
     cp_lexer_consume_token (parser->lexer);  /* Eat '@end'.  */
   else
-    cp_parser_error (parser, "expected %<@end%>");
+    cp_parser_error (parser,"需要 %<@end%>");
 
   objc_finish_interface ();
 }
@@ -37678,7 +37542,7 @@ cp_parser_objc_method_definition_list (cp_parser* parser)
 	}
       else if (token->type == CPP_EOF)
 	{
-	  cp_parser_error (parser, "expected %<@end%>");
+	  cp_parser_error (parser,"需要 %<@end%>");
 	  break;
 	}
       else if (token->type == CPP_PLUS || token->type == CPP_MINUS)
@@ -37867,7 +37731,7 @@ cp_parser_objc_class_ivars (cp_parser* parser)
     }
 
   if (token->keyword == RID_AT_END)
-    cp_parser_error (parser, "expected %<}%>");
+    cp_parser_error (parser,"需要 %<}%>");
 
   /* Do not consume the RID_AT_END, so it will be read again as terminating
      the @interface of @implementation.  */
@@ -37891,7 +37755,7 @@ cp_parser_objc_protocol_declaration (cp_parser* parser, tree attributes)
   if (cp_lexer_next_token_is_not (parser->lexer, CPP_NAME))
     {
       tok = cp_lexer_peek_token (parser->lexer);
-      error_at (tok->location, "identifier expected after %<@protocol%>");
+      error_at (tok->location,"%<@protocol%>需要标识符");
       cp_parser_consume_semicolon_at_end_of_statement (parser);
       return;
     }
@@ -38099,7 +37963,7 @@ cp_parser_objc_declaration (cp_parser* parser, tree attributes)
       cp_parser_objc_end_implementation (parser);
       break;
     default:
-      error_at (kwd->location, "misplaced %<@%D%> Objective-C++ construct",
+      error_at (kwd->location,"位置错误的%<@%D%>Objective-C++ 构造",
 		kwd->u.value);
       cp_parser_skip_to_end_of_block_or_statement (parser);
     }
@@ -38288,7 +38152,7 @@ cp_parser_objc_statement (cp_parser * parser)
     case RID_AT_THROW:
       return cp_parser_objc_throw_statement (parser);
     default:
-      error_at (kwd->location, "misplaced %<@%D%> Objective-C++ construct",
+      error_at (kwd->location,"位置错误的%<@%D%>Objective-C++ 构造",
 	       kwd->u.value);
       cp_parser_skip_to_end_of_block_or_statement (parser);
     }
@@ -38623,7 +38487,7 @@ cp_parser_objc_at_property_declaration (cp_parser *parser)
   if (properties == error_mark_node)
     cp_parser_skip_to_end_of_statement (parser);
   else if (properties == NULL_TREE)
-    cp_parser_error (parser, "expected identifier");
+    cp_parser_error (parser,"需要标识符");
   else
     {
       /* Comma-separated properties are chained together in reverse order;
@@ -39019,7 +38883,7 @@ check_no_duplicate_clause (tree clauses, enum omp_clause_code code,
 			   const char *name, location_t location)
 {
   if (omp_find_clause (clauses, code))
-    error_at (location, "too many %qs clauses", name);
+    error_at (location,"太多的%qs子句", name);
 }
 
 /* OpenMP 2.5:
@@ -39239,7 +39103,7 @@ cp_parser_omp_var_list_no_open (cp_parser *parser, enum omp_clause_code kind,
 		 elements or subarrays".  */
 	      if (cp_lexer_peek_token (parser->lexer)->type != CPP_OPEN_SQUARE)
 		{
-		  error_at (token->location, "expected %<[%>");
+		  error_at (token->location,"需要%<[%>");
 		  decl = error_mark_node;
 		  break;
 		}
@@ -39673,7 +39537,7 @@ cp_parser_oacc_shape_clause (cp_parser *parser, location_t loc,
 	      idx = 1;
 	      if (ops[idx] != NULL)
 		{
-		  cp_parser_error (parser, "too many %<static%> arguments");
+		  cp_parser_error (parser,"太多 %<static%> 参数");
 		  goto cleanup_error;
 		}
 
@@ -39706,7 +39570,7 @@ cp_parser_oacc_shape_clause (cp_parser *parser, location_t loc,
 	  /* Now collect the actual argument.  */
 	  if (ops[idx] != NULL_TREE)
 	    {
-	      cp_parser_error (parser, "unexpected argument");
+	      cp_parser_error (parser,"非预期的参数");
 	      goto cleanup_error;
 	    }
 
@@ -39910,7 +39774,7 @@ cp_parser_omp_clause_collapse (cp_parser *parser, tree list, location_t location
       || (n = tree_to_shwi (num)) <= 0
       || (int) n != n)
     {
-      error_at (loc, "collapse argument needs positive constant integer expression");
+      error_at (loc,"折叠参数需要正整常量表达式");
       return list;
     }
 
@@ -40179,7 +40043,7 @@ cp_parser_omp_clause_if (cp_parser *parser, tree list, location_t location,
 		{
 		  location_t loc
 		    = cp_lexer_peek_nth_token (parser->lexer, n)->location;
-		  error_at (loc, "expected %<:%>");
+		  error_at (loc,"需要 %<:%>");
 		}
 	      if_modifier = ERROR_MARK;
 	    }
@@ -40989,7 +40853,7 @@ cp_parser_omp_clause_reduction (cp_parser *parser, enum omp_clause_code kind,
 	}
       else
 	{
-	  error ("invalid reduction-identifier");
+	  error ("无效还原标识符");
 	 resync_fail:
 	  cp_parser_skip_to_closing_parenthesis (parser, /*recovering=*/true,
 						 /*or_comma=*/false,
@@ -41072,7 +40936,7 @@ cp_parser_omp_clause_schedule (cp_parser *parser, tree list, location_t location
 	}
     }
   if (comma != UNKNOWN_LOCATION)
-    error_at (comma, "expected %<:%>");
+    error_at (comma,"需要 %<:%>");
 
   if (cp_lexer_next_token_is (parser->lexer, CPP_NAME))
     {
@@ -41132,11 +40996,9 @@ cp_parser_omp_clause_schedule (cp_parser *parser, tree list, location_t location
       if (t == error_mark_node)
 	goto resync_fail;
       else if (OMP_CLAUSE_SCHEDULE_KIND (c) == OMP_CLAUSE_SCHEDULE_RUNTIME)
-	error_at (token->location, "schedule %<runtime%> does not take "
-		  "a %<chunk_size%> parameter");
+	error_at (token->location,"调度%<runtime%>不接受一个%<chunk_size%>参数");
       else if (OMP_CLAUSE_SCHEDULE_KIND (c) == OMP_CLAUSE_SCHEDULE_AUTO)
-	error_at (token->location, "schedule %<auto%> does not take "
-		  "a %<chunk_size%> parameter");
+	error_at (token->location,"调度%<auto%>不接受一个%<chunk_size%>参数");
       else
 	OMP_CLAUSE_SCHEDULE_CHUNK_EXPR (c) = t;
 
@@ -41155,7 +41017,7 @@ cp_parser_omp_clause_schedule (cp_parser *parser, tree list, location_t location
   return c;
 
  invalid_kind:
-  cp_parser_error (parser, "invalid schedule kind");
+  cp_parser_error (parser,"无效的调度类型");
  resync_fail:
   cp_parser_skip_to_closing_parenthesis (parser, /*recovering=*/true,
 					 /*or_comma=*/false,
@@ -41868,7 +41730,7 @@ cp_parser_omp_clause_doacross_sink (cp_parser *parser, location_t clause_loc,
 
   if (cp_lexer_next_token_is_not (parser->lexer, CPP_NAME))
     {
-      cp_parser_error (parser, "expected identifier");
+      cp_parser_error (parser,"需要标识符");
       return list;
     }
 
@@ -41924,14 +41786,14 @@ cp_parser_omp_clause_doacross_sink (cp_parser *parser, location_t clause_loc,
 
       if (cp_lexer_next_token_is_not (parser->lexer, CPP_NUMBER))
 	{
-	  cp_parser_error (parser, "expected integer");
+	  cp_parser_error (parser,"需要整数");
 	  return list;
 	}
 
       addend = cp_lexer_peek_token (parser->lexer)->u.value;
       if (TREE_CODE (addend) != INTEGER_CST)
 	{
-	  cp_parser_error (parser, "expected integer");
+	  cp_parser_error (parser,"需要整数");
 	  return list;
 	}
       cp_lexer_consume_token (parser->lexer);
@@ -42060,7 +41922,7 @@ cp_parser_omp_iterators (cp_parser *parser)
       location_t loc = cp_lexer_peek_token (parser->lexer)->location;
       if (cp_lexer_next_token_is_not (parser->lexer, CPP_NAME))
 	{
-	  cp_parser_error (parser, "expected identifier");
+	  cp_parser_error (parser,"需要标识符");
 	  break;
 	}
 
@@ -42700,7 +42562,7 @@ cp_parser_omp_clause_dist_schedule (cp_parser *parser, tree list,
   /* check_no_duplicate_clause (list, OMP_CLAUSE_DIST_SCHEDULE,
 				"dist_schedule", location); */
   if (omp_find_clause (list, OMP_CLAUSE_DIST_SCHEDULE))
-    warning_at (location, OPT_Wopenmp, "too many %qs clauses", "dist_schedule");
+    warning_at (location, OPT_Wopenmp,"太多的%qs子句", "dist_schedule");
   OMP_CLAUSE_CHAIN (c) = list;
   return c;
 
@@ -42943,7 +42805,7 @@ cp_parser_omp_modifier_prefer_type (cp_parser *parser)
 	  }
 	if (cp_lexer_peek_token (parser->lexer)->type != CPP_CLOSE_PAREN)
 	  {
-	    cp_parser_error (parser, "expected %<,%> or %<)%>");
+	    cp_parser_error (parser,"需要 %<,%> 或 %<)%>");
 	    return error_mark_node;
 	  }
 	cp_lexer_consume_token (parser->lexer);
@@ -43043,7 +42905,7 @@ cp_parser_omp_modifier_prefer_type (cp_parser *parser)
 		}
 	      else if (!is_fr)
 		{
-		    cp_parser_error (parser, "expected string literal");
+		    cp_parser_error (parser,"需要字面字符串");
 		    return error_mark_node;
 		}
 	      else
@@ -43092,8 +42954,8 @@ cp_parser_omp_modifier_prefer_type (cp_parser *parser)
 	      if (cp_lexer_peek_token (parser->lexer)->type != CPP_CLOSE_PAREN)
 		{
 		  cp_parser_error (parser,
-				   is_fr ? G_("expected %<)%>")
-					 : G_("expected %<)%> or %<,%>"));
+				   is_fr ? G_("需要%<)%>")
+					 : G_("需要 %<)%> 或 %<,%>"));
 		  return error_mark_node;
 		}
 	      cp_lexer_consume_token (parser->lexer);
@@ -43106,7 +42968,7 @@ cp_parser_omp_modifier_prefer_type (cp_parser *parser)
 	    }
 	  if (cp_lexer_peek_token (parser->lexer)->type != CPP_CLOSE_BRACE)
 	    {
-	      cp_parser_error (parser, "expected %<,%> or %<}%>");
+	      cp_parser_error (parser,"需要%<,%>或%<}%>");
 	      return error_mark_node;
 	    }
 	  cp_lexer_consume_token (parser->lexer);
@@ -43120,7 +42982,7 @@ cp_parser_omp_modifier_prefer_type (cp_parser *parser)
 	break;
       if (cp_lexer_peek_token (parser->lexer)->type != CPP_COMMA)
 	{
-	  cp_parser_error (parser, "expected %<)%> or %<,%>");
+	  cp_parser_error (parser,"需要 %<)%> 或 %<,%>");
 	  return error_mark_node;
 	}
       cp_lexer_consume_token (parser->lexer);
@@ -43546,7 +43408,7 @@ cp_parser_oacc_all_clauses (cp_parser *parser, omp_clause_mask mask,
 	  /* Remove the invalid clause(s) from the list to avoid
 	     confusing the rest of the compiler.  */
 	  clauses = prev;
-	  error_at (here, "%qs is not valid for %qs", c_name, where);
+	  error_at (here,"%qs对%qs而言无效", c_name, where);
 	}
     }
 
@@ -43999,7 +43861,7 @@ cp_parser_omp_all_clauses (cp_parser *parser, omp_clause_mask mask,
 	  /* Remove the invalid clause(s) from the list to avoid
 	     confusing the rest of the compiler.  */
 	  clauses = prev;
-	  error_at (token->location, "%qs is not valid for %qs", c_name, where);
+	  error_at (token->location,"%qs对%qs而言无效", c_name, where);
 	}
     }
  saw_error:
@@ -44102,7 +43964,7 @@ cp_parser_omp_allocate (cp_parser *parser, cp_token *pragma_tok)
       tree expr = cp_parser_assignment_expression (parser);
       if (p[2] == 'i' && alignment)
 	{
-	  error_at (cloc, "too many %qs clauses", "align");
+	  error_at (cloc,"太多的%qs子句", "align");
 	  break;
 	}
       else if (p[2] == 'i')
@@ -44139,7 +44001,7 @@ cp_parser_omp_allocate (cp_parser *parser, cp_token *pragma_tok)
 	}
       else if (allocator)
 	{
-	  error_at (cloc, "too many %qs clauses", "allocator");
+	  error_at (cloc,"太多的%qs子句", "allocator");
 	  break;
 	}
       else
@@ -44328,7 +44190,7 @@ cp_parser_omp_atomic (cp_parser *parser, cp_token *pragma_tok, bool openacc)
 		{
 		  cp_lexer_consume_token (parser->lexer);
 		  if (fail != OMP_MEMORY_ORDER_UNSPECIFIED)
-		    error_at (cloc, "too many %qs clauses", "fail");
+		    error_at (cloc,"太多的%qs子句", "fail");
 		  else
 		    fail = new_fail;
 		}
@@ -44391,21 +44253,21 @@ cp_parser_omp_atomic (cp_parser *parser, cp_token *pragma_tok, bool openacc)
 	      else if (new_capture)
 		{
 		  if (capture)
-		    error_at (cloc, "too many %qs clauses", "capture");
+		    error_at (cloc,"太多的%qs子句", "capture");
 		  else
 		    capture = true;
 		}
 	      else if (new_compare)
 		{
 		  if (compare)
-		    error_at (cloc, "too many %qs clauses", "compare");
+		    error_at (cloc,"太多的%qs子句", "compare");
 		  else
 		    compare = true;
 		}
 	      else if (new_weak)
 		{
 		  if (weak)
-		    error_at (cloc, "too many %qs clauses", "weak");
+		    error_at (cloc,"太多的%qs子句", "weak");
 		  else
 		    weak = true;
 		}
@@ -44576,7 +44438,7 @@ cp_parser_omp_atomic (cp_parser *parser, cp_token *pragma_tok, bool openacc)
 	      && cp_lexer_next_token_is_keyword (parser->lexer, RID_IF))
 	    {
 	      location_t eloc = cp_lexer_peek_token (parser->lexer)->location;
-	      error_at (eloc, "expected expression");
+	      error_at (eloc,"需要表达式");
 	      goto saw_error;
 	    }
 	}
@@ -44638,7 +44500,7 @@ restart:
 	goto saw_error;
       if (!cp_lexer_next_token_is (parser->lexer, CPP_EQ))
 	{
-	  cp_parser_error (parser, "expected %<=%>");
+	  cp_parser_error (parser,"需要%<=%>");
 	  goto saw_error;
 	}
       cp_lexer_consume_token (parser->lexer);
@@ -44811,7 +44673,7 @@ restart:
     default:
       if (compare && !cp_lexer_next_token_is (parser->lexer, CPP_EQ))
 	{
-	  cp_parser_error (parser, "expected %<=%>");
+	  cp_parser_error (parser,"需要%<=%>");
 	  goto saw_error;
 	}
       switch (cp_lexer_peek_token (parser->lexer)->type)
@@ -45057,8 +44919,7 @@ restart:
 	      opcode = LT_EXPR;
 	      break;
 	    default:
-	      cp_parser_error (parser,
-			       "invalid operator for %<#pragma omp atomic%>");
+	      cp_parser_error (parser,"%<#pragma omp atomic%>运算符无效");
 	      goto saw_error;
 	    }
 	  if (compare
@@ -45091,8 +44952,7 @@ restart:
 	    }
 	  goto stmt_done;
 	default:
-	  cp_parser_error (parser,
-			   "invalid operator for %<#pragma omp atomic%>");
+	  cp_parser_error (parser,"%<#pragma omp atomic%>运算符无效");
 	  goto saw_error;
 	}
       cp_lexer_consume_token (parser->lexer);
@@ -45613,8 +45473,7 @@ cp_parser_omp_for_loop_init (cp_parser *parser,
 	    {
 	      if (cp_lexer_next_token_is (parser->lexer,
 					  CPP_OPEN_PAREN))
-	        error ("parenthesized initialization is not allowed in "
-		       "OpenMP %<for%> loop");
+	        error ("括起的初始化不允许使用在 OpenMP %<for%>循环中");
 	      else
 		/* Trigger an error.  */
 		cp_parser_require (parser, CPP_EQ, RT_EQ);
@@ -46239,7 +46098,7 @@ cp_parser_next_tokens_can_be_canon_loop (cp_parser *parser, enum tree_code code,
       if (cp_lexer_next_token_is_keyword (parser->lexer, RID_FOR))
 	return true;
       if (error_p)
-	cp_parser_error (parser, "for statement expected");
+	cp_parser_error (parser,"需要 for 语句");
     }
   else
     {
@@ -46577,8 +46436,7 @@ cp_parser_omp_loop_nest (cp_parser *parser, bool *if_p)
 	if (OMP_CLAUSE_CODE (*c) == OMP_CLAUSE_FIRSTPRIVATE
 	    && OMP_CLAUSE_DECL (*c) == real_decl)
 	  {
-	    error_at (loc, "iteration variable %qD"
-		      " should not be firstprivate", real_decl);
+	    error_at (loc,"迭代变量%qD不应当是 firstprivate", real_decl);
 	    *c = OMP_CLAUSE_CHAIN (*c);
 	  }
 	else if (OMP_CLAUSE_CODE (*c) == OMP_CLAUSE_LASTPRIVATE
@@ -46620,13 +46478,12 @@ cp_parser_omp_loop_nest (cp_parser *parser, bool *if_p)
 	    break;
 	  else if (OMP_CLAUSE_CODE (c) == OMP_CLAUSE_FIRSTPRIVATE
 		   && OMP_CLAUSE_DECL (c) == decl)
-	    error_at (loc, "iteration variable %qD "
-		      "should not be firstprivate",
+	    error_at (loc,"迭代变量%qD不应当是 firstprivate",
 		      decl);
 	  else if ((OMP_CLAUSE_CODE (c) == OMP_CLAUSE_REDUCTION
 		    || OMP_CLAUSE_CODE (c) == OMP_CLAUSE_IN_REDUCTION)
 		   && OMP_CLAUSE_DECL (c) == decl)
-	    error_at (loc, "iteration variable %qD should not be reduction",
+	    error_at (loc,"迭代变量%qD不应当是 reduction",
 		      decl);
 	}
       if (c == NULL)
@@ -47674,7 +47531,7 @@ cp_parser_omp_sections_scope (cp_parser *parser)
 	}
       else if (!error_suppress)
 	{
-	  cp_parser_error (parser, "expected %<#pragma omp section%> or %<}%>");
+	  cp_parser_error (parser,"需要%<#pragma omp section%>或%<}%>");
 	  error_suppress = true;
 	}
 
@@ -48161,7 +48018,7 @@ cp_parser_omp_cancellation_point (cp_parser *parser, cp_token *pragma_tok,
 		  "%<#pragma %s%> may only be used in compound statements",
 		  "omp cancellation point");
       else
-	cp_parser_error (parser, "expected declaration specifiers");
+	cp_parser_error (parser,"需要指定声明");
       cp_parser_skip_to_pragma_eol (parser, pragma_tok);
       return true;
     }
@@ -49858,7 +49715,7 @@ cp_parser_omp_context_selector (cp_parser *parser, enum omp_tss_code set,
 		}
 	      else
 		{
-		  cp_parser_error (parser, "expected identifier");
+		  cp_parser_error (parser,"需要标识符");
 		  return error_mark_node;
 		}
 	      break;
@@ -50079,21 +49936,21 @@ cp_parser_omp_assumption_clauses (cp_parser *parser, cp_token *pragma_tok,
 	{
 	  cp_lexer_consume_token (parser->lexer);
 	  if (no_openmp)
-	    error_at (cloc, "too many %qs clauses", "no_openmp");
+	    error_at (cloc,"太多的%qs子句", "no_openmp");
 	  no_openmp = true;
 	}
       else if (!strcmp (p, "no_openmp_routines"))
 	{
 	  cp_lexer_consume_token (parser->lexer);
 	  if (no_openmp_routines)
-	    error_at (cloc, "too many %qs clauses", "no_openmp_routines");
+	    error_at (cloc,"太多的%qs子句", "no_openmp_routines");
 	  no_openmp_routines = true;
 	}
       else if (!strcmp (p, "no_parallelism"))
 	{
 	  cp_lexer_consume_token (parser->lexer);
 	  if (no_parallelism)
-	    error_at (cloc, "too many %qs clauses", "no_parallelism");
+	    error_at (cloc,"太多的%qs子句", "no_parallelism");
 	  no_parallelism = true;
 	}
       else if (!strcmp (p, "holds"))
@@ -50571,7 +50428,7 @@ cp_finish_omp_declare_variant (cp_parser *parser, cp_token *pragma_tok,
 			  break;
 		      if (arg == NULL_TREE)
 			{
-			  error_at (arg_loc, "%qD is not a function argument",
+			  error_at (arg_loc,"%qD 不是一个函数参数",
 				    decl);
 			  continue;
 			}
@@ -50626,7 +50483,7 @@ cp_finish_omp_declare_variant (cp_parser *parser, cp_token *pragma_tok,
       else if (ccode == append_args)
 	{
 	  if (append_args_tree)
-	     error_at (append_args_loc, "too many %qs clauses", "append_args");
+	     error_at (append_args_loc,"太多的%qs子句", "append_args");
 	  do
 	    {
 	      location_t loc = cp_lexer_peek_token (parser->lexer)->location;
@@ -50668,7 +50525,7 @@ cp_finish_omp_declare_variant (cp_parser *parser, cp_token *pragma_tok,
 		append_args_tree = append_args_last = t;
 	      if (cp_lexer_next_token_is_not (parser->lexer, CPP_CLOSE_PAREN))
 		{
-		  cp_parser_error (parser, "expected %<)%> or %<,%>");
+		  cp_parser_error (parser,"需要 %<)%> 或 %<,%>");
 		  goto fail;
 		}
 	      cp_lexer_consume_token (parser->lexer); // ')'
@@ -50679,7 +50536,7 @@ cp_finish_omp_declare_variant (cp_parser *parser, cp_token *pragma_tok,
 		}
 	      if (cp_lexer_next_token_is_not (parser->lexer, CPP_COMMA))
 		{
-		  cp_parser_error (parser, "expected %<)%> or %<,%>");
+		  cp_parser_error (parser,"需要 %<)%> 或 %<,%>");
 		  goto fail;
 		}
 	      cp_lexer_consume_token (parser->lexer); // ','
@@ -51493,7 +51350,7 @@ cp_parser_omp_metadirective (cp_parser *parser, cp_token *pragma_tok,
 	}
       if (!default_p && strcmp (p, "when") != 0)
 	{
-	  error_at (match_loc, "%qs is not valid for %qs",
+	  error_at (match_loc,"%qs对%qs而言无效",
 		    p, "metadirective");
 	  goto fail;
 	}
@@ -52401,7 +52258,7 @@ cp_parser_omp_requires (cp_parser *parser, cp_token *pragma_tok)
 	      if ((this_req & ~OMP_REQUIRES_ATOMIC_DEFAULT_MEM_ORDER) != 0)
 		{
 		  if ((this_req & new_req) != 0)
-		    error_at (cloc, "too many %qs clauses", p);
+		    error_at (cloc,"太多的%qs子句", p);
 		  if (this_req != OMP_REQUIRES_DYNAMIC_ALLOCATORS
 		      && (omp_requires_mask & OMP_REQUIRES_TARGET_USED) != 0)
 		    error_at (cloc, "%qs clause used lexically after first "
@@ -52409,7 +52266,7 @@ cp_parser_omp_requires (cp_parser *parser, cp_token *pragma_tok)
 		}
 	      else if ((new_req & OMP_REQUIRES_ATOMIC_DEFAULT_MEM_ORDER) != 0)
 		{
-		  error_at (cloc, "too many %qs clauses",
+		  error_at (cloc,"太多的%qs子句",
 			    "atomic_default_mem_order");
 		  this_req = (enum omp_requires) 0;
 		}
@@ -52561,7 +52418,7 @@ cp_parser_omp_error (cp_parser *parser, cp_token *pragma_tok,
 	    {
 	      if (message)
 		{
-		  error_at (cloc, "too many %qs clauses", p);
+		  error_at (cloc,"太多的%qs子句", p);
 		  bad = true;
 		}
 	      else
@@ -52571,7 +52428,7 @@ cp_parser_omp_error (cp_parser *parser, cp_token *pragma_tok,
 	    {
 	      if (*v != -1)
 		{
-		  error_at (cloc, "too many %qs clauses", p);
+		  error_at (cloc,"太多的%qs子句", p);
 		  bad = true;
 		}
 	      else
@@ -52820,15 +52677,14 @@ cp_parser_oacc_routine (cp_parser *parser, cp_token *pragma_tok,
 	 namespaces?  */
       if (!DECL_NAMESPACE_SCOPE_P (decl))
 	{
-	  error_at (name_loc,
-		    "%qD does not refer to a namespace scope function", decl);
+	  error_at (name_loc,"%qD 不引用命名空间范围内的函数", decl);
 	  parser->oacc_routine = NULL;
 	  return;
 	}
 
       if (TREE_CODE (decl) != FUNCTION_DECL)
 	{
-	  error_at (name_loc, "%qD does not refer to a function", decl);
+	  error_at (name_loc,"%qD 不引用一个函数", decl);
 	  parser->oacc_routine = NULL;
 	  return;
 	}
@@ -53160,7 +53016,7 @@ cp_parser_txn_attribute_opt (cp_parser *parser)
       attr = build_tree_list (attr_name, NULL_TREE);
     }
   else
-    cp_parser_error (parser, "expected identifier");
+    cp_parser_error (parser,"需要标识符");
 
   cp_parser_require (parser, CPP_CLOSE_SQUARE, RT_CLOSE_SQUARE);
  error1:
@@ -53536,8 +53392,7 @@ cp_parser_pragma (cp_parser *parser, enum pragma_context context, bool *if_p)
   switch (id)
     {
     case PRAGMA_GCC_PCH_PREPROCESS:
-      error_at (pragma_tok->location,
-		"%<#pragma GCC pch_preprocess%> must be first");
+      error_at (pragma_tok->location,"%<#pragma GCC pch_preprocess%>必须是第一个");
       break;
 
     case PRAGMA_OMP_BARRIER:
@@ -53836,9 +53691,7 @@ cp_parser_pragma (cp_parser *parser, enum pragma_context context, bool *if_p)
       break;
 
     case PRAGMA_OMP_SECTION:
-      error_at (pragma_tok->location,
-		"%<#pragma omp section%> may only be used in "
-		"%<#pragma omp sections%> construct");
+      error_at (pragma_tok->location,"%<#pragma omp section%>只能用在%<#pragma omp sections%>结构中");
       break;
 
     case PRAGMA_OMP_DISPATCH:
@@ -53933,7 +53786,7 @@ cp_parser_pragma (cp_parser *parser, enum pragma_context context, bool *if_p)
       break;
 
     bad_stmt:
-      cp_parser_error (parser, "expected declaration specifiers");
+      cp_parser_error (parser,"需要指定声明");
       break;
     }
 

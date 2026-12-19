@@ -25,11 +25,11 @@ Call mcount for profiling before a function prologue.
 
 mcmodel=
 Target RejectNegative Joined Enum(rs6000_cmodel) Var(rs6000_current_cmodel)
-Select code model.
+选择代码模型。
 
 Enum
 Name(rs6000_cmodel) Type(enum rs6000_cmodel)
-Known code models (for use with the -mcmodel= option):
+已知编码模型 (用于 -mcmodel= 选项)：
 
 EnumValue
 Enum(rs6000_cmodel) String(small) Value(CMODEL_SMALL)

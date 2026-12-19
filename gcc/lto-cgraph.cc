@@ -1513,13 +1513,13 @@ input_edge (class lto_input_block *ib, vec<symtab_node *> nodes,
 
   caller = dyn_cast<cgraph_node *> (nodes[streamer_read_hwi (ib)]);
   if (caller == NULL || caller->decl == NULL_TREE)
-    internal_error ("bytecode stream: no caller found while reading edge");
+    internal_error ("字节码流：读取边时找不到调用者");
 
   if (!indirect)
     {
       callee = dyn_cast<cgraph_node *> (nodes[streamer_read_hwi (ib)]);
       if (callee == NULL || callee->decl == NULL_TREE)
-	internal_error ("bytecode stream: no callee found while reading edge");
+	internal_error ("字节码流：读取边时找不到被调用者");
     }
   else
     callee = NULL;
@@ -1596,7 +1596,7 @@ input_cgraph_1 (struct lto_file_decl_data *file_data,
 	{
 	  node = input_node (file_data, ib, tag, nodes);
 	  if (node == NULL || node->decl == NULL_TREE)
-	    internal_error ("bytecode stream: found empty cgraph node");
+	    internal_error ("字节码流：找到空的 cgraph 节点");
 	  nodes.safe_push (node);
 	  lto_symtab_encoder_encode (file_data->symtab_node_encoder, node);
 	}
@@ -1949,14 +1949,14 @@ input_offload_tables (bool do_force_output)
 		      error ("OpenMP %<requires%> directive with non-identical "
 			     "clauses in multiple compilation units: %qs vs. "
 			     "%qs", buf1, buf2);
-		      inform (UNKNOWN_LOCATION, "%qs has %qs", fn1, buf1);
-		      inform (UNKNOWN_LOCATION, "%qs has %qs", fn2, buf2);
+		      inform (UNKNOWN_LOCATION,"%qs 具有 %qs", fn1, buf1);
+		      inform (UNKNOWN_LOCATION,"%qs 具有 %qs", fn2, buf2);
 		    }
 		  else
 		    {
 		      error ("OpenMP %<requires%> directive with %qs specified "
 			     "only in some compilation units", buf2);
-		      inform (UNKNOWN_LOCATION, "%qs has %qs",
+		      inform (UNKNOWN_LOCATION,"%qs 具有 %qs",
 			      val != OMP_REQUIRES_TARGET_USED ? fn2 : fn1,
 			      buf2);
 		      inform (UNKNOWN_LOCATION, "but %qs has not",

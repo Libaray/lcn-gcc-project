@@ -216,7 +216,7 @@ extern void vxworks_driver_init (unsigned int *, struct cl_decoded_option **);
  %{Bdynamic:-Bdynamic}					\
  %{!Xbind-lazy:-z now}					\
  %{Xbind-now:%{Xbind-lazy:				\
-   %e-Xbind-now and -Xbind-lazy are incompatible}}	\
+   %e-Xbind-now 与 -Xbind-lazy 不兼容}}	\
  %{mrtp:-q %{!shared:%{!non-static:-static}}            \
         %{h*} %{R*} %{!T*: %(link_start)}"              \
         VXWORKS_LINK_OS_SPEC "}"

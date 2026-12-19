@@ -5062,8 +5062,7 @@ resolve_args (vec<tree, va_gc> *args, tsubst_flags_t complain)
       else if (VOID_TYPE_P (TREE_TYPE (arg)))
 	{
 	  if (complain & tf_error)
-	    error_at (cp_expr_loc_or_input_loc (arg),
-		      "invalid use of void expression");
+	    error_at (cp_expr_loc_or_input_loc (arg),"对 void 表达式的使用无效");
 	  return NULL;
 	}
       else if (invalid_nonstatic_memfn_p (EXPR_LOCATION (arg), arg, complain))
@@ -5156,10 +5155,10 @@ print_error_for_call_failure (tree fn, const vec<tree, va_gc> *args,
 
   auto_diagnostic_group d;
   if (!any_strictly_viable (candidates))
-    error_at (loc, "no matching function for call to %<%D(%A)%>",
+    error_at (loc,"对%<%D(%A)%>的调用没有匹配的函数",
 	      name, build_tree_list_vec (args));
   else
-    error_at (loc, "call of overloaded %<%D(%A)%> is ambiguous",
+    error_at (loc,"调用重载的%<%D(%A)%>有歧义",
 	      name, build_tree_list_vec (args));
   if (candidates)
     print_z_candidates (loc, candidates);
@@ -5522,7 +5521,7 @@ build_op_call (tree obj, vec<tree, va_gc> **args, tsubst_flags_t complain)
       if (complain & tf_error)
         {
           auto_diagnostic_group d;
-          error ("no match for call to %<(%T) (%A)%>", TREE_TYPE (obj),
+          error ("对%<(%T) (%A)%>的调用没有匹配", TREE_TYPE (obj),
 		 build_tree_list_vec (*args));
           print_z_candidates (location_of (TREE_TYPE (obj)), candidates);
         }
@@ -5536,7 +5535,7 @@ build_op_call (tree obj, vec<tree, va_gc> **args, tsubst_flags_t complain)
           if (complain & tf_error)
             {
               auto_diagnostic_group d;
-              error ("call of %<(%T) (%A)%> is ambiguous",
+              error ("对%<(%T) (%A)%>的调用有歧义",
                      TREE_TYPE (obj), build_tree_list_vec (*args));
               print_z_candidates (location_of (TREE_TYPE (obj)), candidates);
             }
@@ -5579,7 +5578,7 @@ concat_op_error_string (bool match, const char *errmsg, const char *suffix)
 {
   return concat (match
 		 ? G_("ambiguous overload for ")
-		 : G_("no match for "),
+		 : G_("没有找到匹配的 "),
 		 errmsg, suffix, nullptr);
 }
 
@@ -5592,9 +5591,9 @@ op_error_string (const char *errmsg, int ntypes, bool match)
 {
   const char *suffix;
   if (ntypes == 3)
-    suffix = G_(" (operand types are %qT, %qT, and %qT)");
+    suffix = G_(" (操作数类型分别是 %qT, %qT 和 %qT)");
   else if (ntypes == 2)
-    suffix = G_(" (operand types are %qT and %qT)");
+    suffix = G_(" (操作数类型分别是 %qT 和 %qT)");
   else
     suffix = G_(" (operand type is %qT)");
   return concat_op_error_string (match, errmsg, suffix);
@@ -5659,7 +5658,7 @@ op_error (const op_location_t &loc,
 	error_at (loc, op_error_string (G_("%qs"), 1, match),
 		  opname, TREE_TYPE (arg1));
       else
-	error_at (loc, op_error_string (G_("%qs in %<%s %E%>"), 1, match),
+	error_at (loc, op_error_string (G_("%qs 在 %<%s %E%> 中"), 1, match),
 		  opname, opname, arg1, TREE_TYPE (arg1));
       break;
 
@@ -6088,15 +6087,9 @@ build_conditional_expr (const op_location_t &loc,
           if (complain & tf_error)
             {
               if (VOID_TYPE_P (arg2_type))
-                error_at (cp_expr_loc_or_loc (arg3, loc),
-			  "second operand to the conditional operator "
-			  "is of type %<void%>, but the third operand is "
-			  "neither a throw-expression nor of type %<void%>");
+                error_at (cp_expr_loc_or_loc (arg3, loc),"条件运算符的第二个操作数类型为%<void%>，但第三个操作数既不是异常表达式，也不拥有%<void%>类型");
               else
-                error_at (cp_expr_loc_or_loc (arg2, loc),
-			  "third operand to the conditional operator "
-			  "is of type %<void%>, but the second operand is "
-			  "neither a throw-expression nor of type %<void%>");
+                error_at (cp_expr_loc_or_loc (arg2, loc),"条件运算符的第三个操作数类型为%<void%>，但第二个操作数既不是异常表达式，也不拥有%<void%>类型");
             }
 	  return error_mark_node;
 	}
@@ -7372,9 +7365,8 @@ build_new_op (const op_location_t &loc, enum tree_code code, int flags,
 	    {
 	      tree fnname = ovl_op_identifier (ismodop, ismodop ? code2 : code);
 	      const char *msg = (flag_permissive)
-		? G_("no %<%D(int)%> declared for postfix %qs,"
-		     " trying prefix operator instead")
-		: G_("no %<%D(int)%> declared for postfix %qs");
+		? G_("%<%D(int)%>没有出现在后缀%qs中，尝试使用前缀运算符")
+		: G_("没有为后缀%2$qs声明%<%1$D(int)%>");
 	      permerror (loc, msg, fnname, OVL_OP_INFO (false, code)->name);
 	    }
 
@@ -7591,8 +7583,7 @@ build_new_op (const op_location_t &loc, enum tree_code code, int flags,
 		  else if (cxx_dialect >= cxx26 || (complain & tf_warning))
 		    emit_diagnostic (cxx_dialect >= cxx26
 				     ? DK_PEDWARN : DK_WARNING,
-				     loc, OPT_Wenum_compare,
-				     "comparison between %q#T and %q#T",
+				     loc, OPT_Wenum_compare,"在%q#T和%q#T间比较",
 				     arg1_type, arg2_type);
 		}
 	      break;
@@ -7779,7 +7770,7 @@ build_op_subscript (const op_location_t &loc, tree obj,
       if (complain & tf_error)
 	{
 	  auto_diagnostic_group d;
-	  error ("no match for call to %<%T::operator[] (%A)%>",
+	  error ("对%<%T::operator[] (%A)%>的调用没有匹配",
 		 TREE_TYPE (obj), build_tree_list_vec (*args));
 	  print_z_candidates (loc, candidates);
 	}
@@ -8307,8 +8298,7 @@ build_op_delete_call_1 (enum tree_code code, tree addr, tree size,
       if ((complain & tf_warning)
 	  && !placement)
 	{
-	  bool w = warning (0,
-			    "no corresponding deallocation function for %qD",
+	  bool w = warning (0,"%qD没有相应的释放函数",
 			    alloc_fn);
 	  if (w && excluded_destroying)
 	    inform (DECL_SOURCE_LOCATION (excluded_destroying), "destroying "
@@ -8320,7 +8310,7 @@ build_op_delete_call_1 (enum tree_code code, tree addr, tree size,
     }
 
   if (complain & tf_error)
-    error ("no suitable %<operator %s%> for %qT",
+    error ("没有合适的%<operator %s%>给%qT",
 	   OVL_OP_INFO (false, code)->name, type);
   return error_mark_node;
 }
@@ -8392,7 +8382,7 @@ complain_about_access (tree decl, tree diag_decl, tree diag_location,
     {
       if (issue_error)
 	error ("%q#D is inaccessible within this context", diag_decl);
-      inform (DECL_SOURCE_LOCATION (diag_decl), "declared here");
+      inform (DECL_SOURCE_LOCATION (diag_decl),"在此声明");
     }
 }
 
@@ -8471,15 +8461,12 @@ conversion_null_warnings (tree totype, tree expr, tree fn, int argnum)
       if (fn)
 	{
 	  auto_diagnostic_group d;
-	  if (warning_at (loc, OPT_Wconversion_null,
-			  "passing NULL to non-pointer argument %P of %qD",
+	  if (warning_at (loc, OPT_Wconversion_null,"将 NULL 作为非指针实参 %P 传递给%qD",
 			  argnum, fn))
-	    inform (get_fndecl_argument_location (fn, argnum),
-		    "declared here");
+	    inform (get_fndecl_argument_location (fn, argnum),"在此声明");
 	}
       else
-	warning_at (loc, OPT_Wconversion_null,
-		    "converting to non-pointer type %qT from NULL", totype);
+	warning_at (loc, OPT_Wconversion_null,"将 NULL 转换到非指针类型%qT", totype);
     }
 
   /* Issue warnings if "false" is converted to a NULL pointer */
@@ -8490,11 +8477,8 @@ conversion_null_warnings (tree totype, tree expr, tree fn, int argnum)
       if (fn)
 	{
 	  auto_diagnostic_group d;
-	  if (warning_at (loc, OPT_Wconversion_null,
-			  "converting %<false%> to pointer type for argument "
-			  "%P of %qD", argnum, fn))
-	    inform (get_fndecl_argument_location (fn, argnum),
-		    "declared here");
+	  if (warning_at (loc, OPT_Wconversion_null,"将%<false%>转换为指向%2$qD的实参 %1$P 的指针类型", argnum, fn))
+	    inform (get_fndecl_argument_location (fn, argnum),"在此声明");
 	}
       else
 	warning_at (loc, OPT_Wconversion_null,
@@ -8674,8 +8658,7 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 	  && CONSTRUCTOR_NELTS (expr) > 0
 	  && BRACE_ENCLOSED_INITIALIZER_P (CONSTRUCTOR_ELT (expr, 0)->value))
 	{
-	  complained = permerror (loc, "too many braces around initializer "
-				  "for %qT", totype);
+	  complained = permerror (loc,"%qT的初始值设定周围花括号太多", totype);
 	  while (BRACE_ENCLOSED_INITIALIZER_P (expr)
 		 && CONSTRUCTOR_NELTS (expr) == 1)
 	    expr = CONSTRUCTOR_ELT (expr, 0)->value;
@@ -8805,11 +8788,10 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 		&& FUNCTION_FIRST_USER_PARMTYPE (convfn) != void_list_node)
 	      {
 		auto_diagnostic_group d;
-		if (pedwarn (loc, 0, "converting to %qT from initializer list "
-			     "would use explicit constructor %qD",
+		if (pedwarn (loc, 0,"从初始化列表转换为%qT将使用显式构造函数%qD",
 			     totype, convfn))
 		  {
-		    inform (DECL_SOURCE_LOCATION (convfn), "%qD declared here",
+		    inform (DECL_SOURCE_LOCATION (convfn),"%qD在此声明",
 			    convfn);
 		    inform (loc, "in C++11 and above a default constructor "
 			    "can be explicit");
@@ -8818,9 +8800,8 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 	    else
 	      {
 		auto_diagnostic_group d;
-		error ("converting to %qT from initializer list would use "
-		       "explicit constructor %qD", totype, convfn);
-		inform (DECL_SOURCE_LOCATION (convfn), "%qD declared here",
+		error ("从初始化列表转换为%qT将使用显式构造函数%qD", totype, convfn);
+		inform (DECL_SOURCE_LOCATION (convfn),"%qD在此声明",
 			convfn);
 	      }
 	  }
@@ -9125,9 +9106,7 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 	  if ((codel == POINTER_TYPE || codel == REFERENCE_TYPE)
 	      && coder == codel
 	      && check_missing_format_attribute (totype, rhstype))
-	    warning (OPT_Wsuggest_attribute_format,
-		     "argument of function call might be a candidate "
-		     "for a format attribute");
+	    warning (OPT_Wsuggest_attribute_format,"函数的实参可能是 format 属性的备选");
 	}
 
       if (! MAYBE_CLASS_TYPE_P (totype))
@@ -9192,8 +9171,7 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 	    auto_diagnostic_group d;
 	    if (TYPE_REF_IS_RVALUE (ref_type)
 		&& lvalue_p (expr))
-	      error_at (loc, "cannot bind rvalue reference of type %qH to "
-                        "lvalue of type %qI", totype, extype);
+	      error_at (loc,"无法将类型为 %qH 的右值引用绑定到类型为 %qI 的左值", totype, extype);
 	    else if (!TYPE_REF_IS_RVALUE (ref_type) && !lvalue_p (expr)
 		     && !CP_TYPE_CONST_NON_VOLATILE_P (TREE_TYPE (ref_type)))
 	      {
@@ -9201,13 +9179,11 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 		if (next->kind == ck_std)
 		  {
 		    next = next_conversion (next);
-		    error_at (loc, "cannot bind non-const lvalue reference of "
-			      "type %qH to a value of type %qI",
+		    error_at (loc,"无法将类型为 %qH 的非常量左值引用绑定到类型为 %qI 的值",
 			      totype, next->type);
 		  }
 		else if (!CP_TYPE_CONST_P (TREE_TYPE (ref_type)))
-		  error_at (loc, "cannot bind non-const lvalue reference of "
-			    "type %qH to an rvalue of type %qI", totype, extype);
+		  error_at (loc,"无法将类型为 %qH 的非常量左值引用绑定到类型为 %qI 的右值", totype, extype);
 		else // extype is volatile
 		  error_at (loc, "cannot bind lvalue reference of type "
 			    "%qH to an rvalue of type %qI", totype,
@@ -9267,10 +9243,10 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 		      error_at (loc, "cannot bind bit-field %qE to %qT",
 				expr, ref_type);
 		    else if (lvalue & clk_packed)
-		      error_at (loc, "cannot bind packed field %qE to %qT",
+		      error_at (loc,"不能将紧实的字段%qE绑定到%qT",
 				expr, ref_type);
 		    else
-		      error_at (loc, "cannot bind rvalue %qE to %qT",
+		      error_at (loc,"无法将右值%qE绑定到%qT",
 				expr, ref_type);
 		  }
 		return error_mark_node;
@@ -9285,7 +9261,7 @@ convert_like_internal (conversion *convs, tree expr, tree fn, int argnum,
 		&& CLASS_TYPE_P (type)
 		&& type_has_nontrivial_copy_init (type))
 	      {
-		error_at (loc, "cannot bind packed field %qE to %qT",
+		error_at (loc,"不能将紧实的字段%qE绑定到%qT",
 			  expr, ref_type);
 		return error_mark_node;
 	      }
@@ -9658,7 +9634,7 @@ convert_default_arg (tree type, tree arg, tree fn, int parmnum,
     if (t == fn)
       {
 	if (complain & tf_error)
-	  error ("recursive evaluation of default argument for %q#D", fn);
+	  error ("递归计算%q#D的默认参数", fn);
 	return error_mark_node;
       }
 
@@ -10477,7 +10453,7 @@ build_over_call (struct z_candidate *cand, int flags, tsubst_flags_t complain)
 	      if (permerror (input_location, "passing %qT as %<this%> "
 			     "argument discards qualifiers",
 			     TREE_TYPE (argtype)))
-		inform (DECL_SOURCE_LOCATION (fn), "  in call to %qD", fn);
+		inform (DECL_SOURCE_LOCATION (fn),"在调用%qD时", fn);
 	    }
 	  else
 	    return error_mark_node;
@@ -10502,7 +10478,7 @@ build_over_call (struct z_candidate *cand, int flags, tsubst_flags_t complain)
 			      BINFO_TYPE (cand->conversion_path), true))
 	{
 	  if (complain & tf_error)
-	    error ("%qT is not an accessible base of %qT",
+	    error ("%qT是%qT的一个不可访问的基类",
 		   BINFO_TYPE (cand->conversion_path),
 		   TREE_TYPE (argtype));
 	  else
@@ -10731,7 +10707,7 @@ build_over_call (struct z_candidate *cand, int flags, tsubst_flags_t complain)
 	    {
 	      sorry ("passing arguments to ellipsis of inherited constructor "
 		     "%qD", cand->fn);
-	      inform (DECL_SOURCE_LOCATION (cand->fn), "declared here");
+	      inform (DECL_SOURCE_LOCATION (cand->fn),"在此声明");
 	    }
 	  return error_mark_node;
 	}
@@ -11280,7 +11256,7 @@ maybe_warn_class_memaccess (location_t loc, tree fndecl,
 	warnfmt = G_("%qD clearing an object of type %#qT with "
 		     "no trivial copy-assignment%s");
       else if (!trivial)
-	warnfmt =  G_("%qD clearing an object of non-trivial type %#qT%s");
+	warnfmt =  G_("%qD 正在清除一个非平凡类型 %#qT%s 的对象");
       else if (!zero_init_p (desttype))
 	warnfmt = G_("%qD clearing an object of type %#qT containing "
 		     "a pointer-to-member%s");
@@ -11408,7 +11384,7 @@ maybe_warn_class_memaccess (location_t loc, tree fndecl,
     }
 
   if (warned)
-    inform (location_of (desttype), "%#qT declared here", desttype);
+    inform (location_of (desttype),"%#qT在此声明", desttype);
 }
 
 /* Build and return a call to FN, using NARGS arguments in ARGARRAY.
@@ -11806,8 +11782,7 @@ complain_about_bad_argument (location_t arg_loc,
       label = NULL;
     }
   gcc_rich_location richloc (arg_loc, label, highlight_colors::percent_h);
-  error_at (&richloc,
-	    "cannot convert %qH to %qI",
+  error_at (&richloc,"不能将%qH转换为%qI",
 	    from_type, to_type);
   maybe_inform_about_fndecl_for_bogus_argument_init
     (fndecl,
@@ -11831,7 +11806,7 @@ complain_about_no_candidates_for_method_call (tree instance,
   if (!COMPLETE_OR_OPEN_TYPE_P (basetype))
     cxx_incomplete_type_error (instance, basetype);
   else if (optype)
-    error ("no matching function for call to %<%T::operator %T(%A)%#V%>",
+    error ("对%<%T::operator %T(%A)%#V%>的调用没有匹配的函数",
 	   basetype, optype, build_tree_list_vec (user_args),
 	   TREE_TYPE (instance));
   else
@@ -11863,7 +11838,7 @@ complain_about_no_candidates_for_method_call (tree instance,
 	errname = lookup_template_function (errname, explicit_targs);
       if (skip_first_for_error)
 	arglist = TREE_CHAIN (arglist);
-      error ("no matching function for call to %<%T::%s%E(%A)%#V%>",
+      error ("对%<%T::%s%E(%A)%#V%>的调用没有匹配的函数",
 	     basetype, &"~"[!twiddle], errname, arglist,
 	     TREE_TYPE (instance));
     }
@@ -11911,7 +11886,7 @@ build_new_method_call (tree instance, tree fns, vec<tree, va_gc> **args,
   if (!BASELINK_P (fns))
     {
       if (complain & tf_error)
-	error ("call to non-function %qD", fns);
+	error ("调用非函数的%qD", fns);
       return error_mark_node;
     }
 
@@ -11948,8 +11923,7 @@ build_new_method_call (tree instance, tree fns, vec<tree, va_gc> **args,
       basetype = DECL_CONTEXT (fn);
       name = constructor_name (basetype);
       auto_diagnostic_group d;
-      if (permerror (input_location,
-		     "cannot call constructor %<%T::%D%> directly",
+      if (permerror (input_location,"不能直接调用构造函数%<%T::%D%>",
 		     basetype, name))
 	inform (input_location, "for a function-style cast, remove the "
 		"redundant %<::%D%>", name);
@@ -12133,10 +12107,10 @@ build_new_method_call (tree instance, tree fns, vec<tree, va_gc> **args,
 		arglist = TREE_CHAIN (arglist);
 	      auto_diagnostic_group d;
 	      if (!any_strictly_viable (candidates))
-		error ("no matching function for call to %<%s(%A)%>",
+		error ("对%<%s(%A)%>的调用没有匹配的函数",
 		       pretty_name, arglist);
 	      else
-		error ("call of overloaded %<%s(%A)%> is ambiguous",
+		error ("对重载的%<%s(%A)%>的调用有歧义",
 		       pretty_name, arglist);
 	      print_z_candidates (location_of (name), candidates);
 	      if (free_p)
@@ -12188,7 +12162,7 @@ build_new_method_call (tree instance, tree fns, vec<tree, va_gc> **args,
 	      else
 		{
 		  if (complain & tf_error)
-		    error ("cannot call member function %qD without object",
+		    error ("没有对象无法调用成员函数%qD",
 			   fn);
 		  call = error_mark_node;
 		}
@@ -13322,9 +13296,9 @@ joust (struct z_candidate *cand1, struct z_candidate *cand2, bool warn,
 
 	      if (warn)
 		{
-		  warning (OPT_Wsign_promo, "passing %qT chooses %qT over %qT",
+		  warning (OPT_Wsign_promo,"传递%qT时选择%qT而不是%qT",
 			   type, type1, type2);
-		  warning (OPT_Wsign_promo, "  in call to %qD", w->fn);
+		  warning (OPT_Wsign_promo,"在调用%qD时", w->fn);
 		}
 	      else
 		add_warning (w, l);
@@ -13352,9 +13326,9 @@ joust (struct z_candidate *cand1, struct z_candidate *cand2, bool warn,
 				   "even though the second is reversed:"))
 			{
 			  print_z_candidate (input_location,
-					     N_("candidate 1:"), w);
+					     N_("备选 1:"), w);
 			  print_z_candidate (input_location,
-					     N_("candidate 2:"), l);
+					     N_("备选 2:"), l);
 			  if (w->fn == l->fn
 			      && DECL_IOBJ_MEMBER_FUNCTION_P (w->fn)
 			      && (type_memfn_quals (TREE_TYPE (w->fn))
@@ -13434,12 +13408,11 @@ joust (struct z_candidate *cand1, struct z_candidate *cand2, bool warn,
 	  if (INDIRECT_TYPE_P (source))
 	    source = TREE_TYPE (source);
 	  auto_diagnostic_group d;
-	  if (warning (OPT_Wconversion, "choosing %qD over %qD", w->fn, l->fn)
-	      && warning (OPT_Wconversion, "  for conversion from %qH to %qI",
+	  if (warning (OPT_Wconversion,"选择%qD而不是%qD", w->fn, l->fn)
+	      && warning (OPT_Wconversion,"以从%qH转换为%qI",
 			  source, w->second_conv->type))
 	    {
-	      inform (input_location, "  because conversion sequence "
-		      "for the argument is better");
+	      inform (input_location,"因为前者的实参类型转换序列更好");
 	    }
 	}
       else
@@ -13747,14 +13720,10 @@ joust (struct z_candidate *cand1, struct z_candidate *cand2, bool warn,
 		  if (complain & tf_error)
 		    {
 		      auto_diagnostic_group d;
-		      if (permerror (input_location,
-				     "default argument mismatch in "
-				     "overload resolution"))
+		      if (permerror (input_location,"重载解决时默认参数不匹配"))
 			{
-			  inform (DECL_SOURCE_LOCATION (cand1->fn),
-				  " candidate 1: %q#F", cand1->fn);
-			  inform (DECL_SOURCE_LOCATION (cand2->fn),
-				  " candidate 2: %q#F", cand2->fn);
+			  inform (DECL_SOURCE_LOCATION (cand1->fn),"备选 1: %q#F", cand1->fn);
+			  inform (DECL_SOURCE_LOCATION (cand2->fn),"备选 2: %q#F", cand2->fn);
 			}
 		    }
 		  else
@@ -13799,13 +13768,10 @@ tweak:
 	  if (warn)
 	    {
 	      auto_diagnostic_group d;
-	      if (pedwarn (input_location, 0,
-			   "ISO C++ says that these are ambiguous, even "
-			   "though the worst conversion for the first is "
-			   "better than the worst conversion for the second:"))
+	      if (pedwarn (input_location, 0,"ISO C++ 认为有歧义，尽管第一个备选的最差类型转换要好于第二个备选的最差类型转换："))
 		{
-		  print_z_candidate (input_location, N_("candidate 1:"), w);
-		  print_z_candidate (input_location, N_("candidate 2:"), l);
+		  print_z_candidate (input_location, N_("备选 1:"), w);
+		  print_z_candidate (input_location, N_("备选 2:"), l);
 		}
 	    }
 	  else

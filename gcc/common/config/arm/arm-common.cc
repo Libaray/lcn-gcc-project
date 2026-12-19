@@ -533,7 +533,7 @@ arm_unrecognized_feature (const char *opt, size_t len,
   strncpy (this_opt, opt, len);
   this_opt[len] = 0;
 
-  error_at (input_location, "%qs does not support feature %qs", target->name,
+  error_at (input_location,"%qs 不支持特性 %qs", target->name,
 	    this_opt);
   for (const cpu_arch_extension *list = target->extensions;
        list->name != NULL;

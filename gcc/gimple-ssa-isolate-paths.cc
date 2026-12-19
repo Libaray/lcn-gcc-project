@@ -418,11 +418,11 @@ diag_returned_locals (bool maybe, const locmap_t &locmap)
       unsigned nargs = argsloc.locvec.length ();
       if (warning_at (stmtloc, OPT_Wreturn_local_addr,
 		      (maybe || argsloc.nargs > nargs
-		       ? G_("function may return address of local variable")
-		       : G_("function returns address of local variable"))))
+		       ? G_("函数可能返回局部变量的地址")
+		       : G_("函数返回局部变量的地址"))))
 	{
 	  for (unsigned i = 0; i != nargs; ++i)
-	    inform (argsloc.locvec[i], "declared here");
+	    inform (argsloc.locvec[i],"在此声明");
 	}
     }
 }

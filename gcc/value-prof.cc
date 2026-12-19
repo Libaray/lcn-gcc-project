@@ -485,7 +485,7 @@ visit_hist (void **slot, void *data)
   if (!visited->contains (hist)
       && hist->type != HIST_TYPE_TIME_PROFILE)
     {
-      error ("dead histogram");
+      error ("不活跃直方图");
       dump_histogram_value (stderr, hist);
       debug_gimple_stmt (hist->hvalue.stmt);
       error_found = true;
@@ -526,7 +526,7 @@ verify_histograms (void)
   if (VALUE_HISTOGRAMS (cfun))
     htab_traverse (VALUE_HISTOGRAMS (cfun), visit_hist, &visited_hists);
   if (error_found)
-    internal_error ("%qs failed", __func__);
+    internal_error ("%qs 失败", __func__);
 }
 
 /* Helper function for verify_histograms.  For each histogram reachable via htab

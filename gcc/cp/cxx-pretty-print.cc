@@ -131,7 +131,7 @@ pp_cxx_unqualified_id (cxx_pretty_printer *pp, tree t)
   switch (code)
     {
     case RESULT_DECL:
-      pp->translate_string ("<return-value>");
+      pp->translate_string ("<返回值>");
       break;
 
     case OVERLOAD:
@@ -152,7 +152,7 @@ pp_cxx_unqualified_id (cxx_pretty_printer *pp, tree t)
 
     case IDENTIFIER_NODE:
       if (t == NULL)
-	pp->translate_string ("<unnamed>");
+	pp->translate_string ("<无名>");
       else if (IDENTIFIER_CONV_OP_P (t))
 	pp_cxx_conversion_function_id (pp, t);
       else
@@ -2336,7 +2336,7 @@ pp_cxx_canonical_template_parameter (cxx_pretty_printer *pp, tree parm)
     parm = TEMPLATE_TYPE_PARM_INDEX (parm);
 
   pp_cxx_begin_template_argument_list (pp);
-  pp->translate_string ("template-parameter-");
+  pp->translate_string ("模板形参-");
   pp_wide_integer (pp, TEMPLATE_PARM_LEVEL (parm));
   pp_minus (pp);
   pp_wide_integer (pp, TEMPLATE_PARM_IDX (parm) + 1);
@@ -2861,7 +2861,7 @@ pp_cxx_parameter_mapping (cxx_pretty_printer *pp, tree map)
       else if (tree name = DECL_NAME (TEMPLATE_PARM_DECL (parm)))
 	pp_cxx_tree_identifier (pp, name);
       else
-	pp->translate_string ("<unnamed>");
+	pp->translate_string ("<无名>");
 
       pp_cxx_whitespace (pp);
       pp_equal (pp);

@@ -343,9 +343,7 @@ gfc_conv_constant_to_tree (gfc_expr * expr)
 			gfc_build_string_const (expr->representation.length,
 						expr->representation.string));
 	  if (!integer_zerop (tmp) && !integer_onep (tmp))
-	    gfc_warning (flag_dec_char_conversions ? OPT_Wsurprising : 0,
-			 "Assigning value other than 0 or 1 to LOGICAL has "
-			 "undefined result at %L", &expr->where);
+	    gfc_warning (flag_dec_char_conversions ? OPT_Wsurprising : 0,"%L处向 LOGICAL 赋 0 或 1 以外的值有未定义的结果", &expr->where);
 	  return fold_convert (gfc_get_logical_type (expr->ts.kind), tmp);
 	}
       else
@@ -410,7 +408,7 @@ gfc_conv_constant (gfc_se * se, gfc_expr * expr)
   if (expr->expr_type != EXPR_CONSTANT)
     {
       gfc_expr *e = gfc_get_int_expr (gfc_default_integer_kind, NULL, 0);
-      gfc_error ("non-constant initialization expression at %L", &expr->where);
+      gfc_error ("%L处非常量初始化表达式", &expr->where);
       se->expr = gfc_conv_constant_to_tree (e);
       return;
     }

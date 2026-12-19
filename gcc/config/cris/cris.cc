@@ -831,7 +831,7 @@ cris_print_index (rtx index, FILE *file)
 	fprintf (file, "[$%s].d", reg_names[REGNO (inner)]);
     }
   else
-    cris_operand_lossage ("unexpected index-type in cris_print_index",
+    cris_operand_lossage ("cris_print_index 中有非预期的索引类型",
 			  index);
 }
 
@@ -845,7 +845,7 @@ cris_print_base (rtx base, FILE *file)
   else if (GET_CODE (base) == POST_INC)
     fprintf (file, "$%s+", reg_names[REGNO (XEXP (base, 0))]);
   else
-    cris_operand_lossage ("unexpected base-type in cris_print_base",
+    cris_operand_lossage ("cris_print_base 中有非预期的基类型",
 			  base);
 }
 
@@ -900,7 +900,7 @@ cris_print_operand (FILE *file, rtx x, int code)
       /* Print the unsigned supplied integer as if it were signed
 	 and < 0, i.e print 255 or 65535 as -1, 254, 65534 as -2, etc.  */
       if (!satisfies_constraint_O (x))
-	LOSE_AND_RETURN ("invalid operand for 'b' modifier", x);
+	LOSE_AND_RETURN ("‘b’修饰符的操作数无效", x);
       fprintf (file, HOST_WIDE_INT_PRINT_DEC,
 	       INTVAL (x)| (INTVAL (x) <= 255 ? ~255 : ~65535));
       return;
@@ -917,7 +917,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	int regno;
 
 	if (GET_CODE (x) != PARALLEL)
-	  LOSE_AND_RETURN ("invalid operand for 'o' modifier", x);
+	  LOSE_AND_RETURN ("‘o’修饰符的操作数无效", x);
 
 	/* The second item can be (set reg (plus reg const)) to denote a
 	   postincrement.  */
@@ -936,7 +936,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	rtx addr;
 
 	if (GET_CODE (x) != PARALLEL)
-	  LOSE_AND_RETURN ("invalid operand for 'O' modifier", x);
+	  LOSE_AND_RETURN ("‘O’修饰符的操作数无效", x);
 
 	/* The lowest mem operand is in the first item, but perhaps it
 	   needs to be output as postincremented.  */
@@ -969,7 +969,7 @@ cris_print_operand (FILE *file, rtx x, int code)
     case 'p':
       /* Adjust a power of two to its log2.  */
       if (!CONST_INT_P (x) || exact_log2 (INTVAL (x)) < 0 )
-	LOSE_AND_RETURN ("invalid operand for 'p' modifier", x);
+	LOSE_AND_RETURN ("‘p’修饰符的操作数无效", x);
       fprintf (file, "%d", exact_log2 (INTVAL (x)));
       return;
 
@@ -1008,7 +1008,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	 w for -32768 <= x <= 65535, else die.  */
       if (!CONST_INT_P (x)
 	  || INTVAL (x) < -32768 || INTVAL (x) > 65535)
-	LOSE_AND_RETURN ("invalid operand for 'z' modifier", x);
+	LOSE_AND_RETURN ("‘z’修饰符的操作数无效", x);
       putc (INTVAL (x) >= -128 && INTVAL (x) <= 255 ? 'b' : 'w', file);
       return;
 
@@ -1055,7 +1055,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	      return;
 	    }
 	  else
-	    LOSE_AND_RETURN ("invalid operand for 'H' modifier", x);
+	    LOSE_AND_RETURN ("‘H’修饰符的操作数无效", x);
 
 	case REG:
 	  /* Print reg + 1.  Check that there's not an attempt to print
@@ -1065,7 +1065,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	      && (REGNO (operand) != CRIS_SRP_REGNUM
 		  || CRIS_SRP_REGNUM + 1 != CRIS_MOF_REGNUM
 		  || fixed_regs[CRIS_MOF_REGNUM] != 0))
-	    LOSE_AND_RETURN ("bad register", operand);
+	    LOSE_AND_RETURN ("错误的寄存器名", operand);
 	  fprintf (file, "$%s", reg_names[REGNO (operand) + 1]);
 	  return;
 
@@ -1089,7 +1089,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	  }
 
 	default:
-	  LOSE_AND_RETURN ("invalid operand for 'H' modifier", x);
+	  LOSE_AND_RETURN ("‘H’修饰符的操作数无效", x);
 	}
 
     case 'L':
@@ -1109,7 +1109,7 @@ cris_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (operand) != SIGN_EXTEND
 	  && GET_CODE (operand) != ZERO_EXTEND
 	  && !CONST_INT_P (operand))
-	LOSE_AND_RETURN ("invalid operand for 'e' modifier", x);
+	LOSE_AND_RETURN ("‘e’修饰符的操作数无效", x);
 
       if (cris_output_insn_is_bound)
 	{
@@ -1126,7 +1126,7 @@ cris_print_operand (FILE *file, rtx x, int code)
       /* Print the size letter of the inner element.  We can do it by
 	 calling ourselves with the 's' modifier.  */
       if (GET_CODE (operand) != SIGN_EXTEND && GET_CODE (operand) != ZERO_EXTEND)
-	LOSE_AND_RETURN ("invalid operand for 'm' modifier", x);
+	LOSE_AND_RETURN ("‘m’修饰符的操作数无效", x);
       cris_print_operand (file, XEXP (operand, 0), 's');
       return;
 
@@ -1151,7 +1151,7 @@ cris_print_operand (FILE *file, rtx x, int code)
       /* When emitting an add for the high part of a DImode constant, we
 	 want to use addq for 0 and adds.w for -1.  */
       if (!CONST_INT_P (operand))
-	LOSE_AND_RETURN ("invalid operand for 'A' modifier", x);
+	LOSE_AND_RETURN ("‘A’修饰符的操作数无效", x);
       fprintf (file, INTVAL (operand) < 0 ? "adds.w" : "addq");
       return;
 
@@ -1206,7 +1206,7 @@ cris_print_operand (FILE *file, rtx x, int code)
       /* When emitting an sub for the high part of a DImode constant, we
 	 want to use subq for 0 and subs.w for -1.  */
       if (!CONST_INT_P (operand))
-	LOSE_AND_RETURN ("invalid operand for 'D' modifier", x);
+	LOSE_AND_RETURN ("‘D’修饰符的操作数无效", x);
       fprintf (file, INTVAL (operand) < 0 ? "subs.w" : "subq");
       return;
 
@@ -1223,12 +1223,12 @@ cris_print_operand (FILE *file, rtx x, int code)
 	int shiftval;
 
 	if (!CONST_INT_P (operand))
-	  LOSE_AND_RETURN ("invalid operand for 'T' modifier", x);
+	  LOSE_AND_RETURN ("‘T’修饰符的操作数无效", x);
 
 	shiftval = INTVAL (operand);
 
 	if (!(shiftval == 1 || shiftval == 2))
-	  LOSE_AND_RETURN ("invalid operand for 'T' modifier", x);
+	  LOSE_AND_RETURN ("‘T’修饰符的操作数无效", x);
 
 	fprintf (file, "%s", shiftval == 1 ? ".w" : ".d");
       }
@@ -1239,7 +1239,7 @@ cris_print_operand (FILE *file, rtx x, int code)
       break;
 
     default:
-      LOSE_AND_RETURN ("invalid operand modifier letter", x);
+      LOSE_AND_RETURN ("无效的操作数修饰符字母", x);
     }
 
   /* Print an operand as without a modifier letter.  */
@@ -1250,7 +1250,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	  && REGNO (operand) != CRIS_MOF_REGNUM
 	  && REGNO (operand) != CRIS_SRP_REGNUM
 	  && REGNO (operand) != CRIS_CC0_REGNUM)
-	internal_error ("internal error: bad register: %d", REGNO (operand));
+	internal_error ("内部错误：错误的寄存器：%dt", REGNO (operand));
       fprintf (file, "$%s", reg_names[REGNO (operand)]);
       return;
 
@@ -1291,7 +1291,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	if (!REG_P (reg)
 	    || (!CONST_INT_P (XEXP (operand, 0))
 		&& !CONST_INT_P (XEXP (operand, 1))))
-	  LOSE_AND_RETURN ("unexpected multiplicative operand", x);
+	  LOSE_AND_RETURN ("无效的乘性操作数", x);
 
 	cris_print_base (reg, file);
 	fprintf (file, ".%c",
@@ -1311,7 +1311,7 @@ cris_print_operand (FILE *file, rtx x, int code)
 	  return;
 	}
 
-      LOSE_AND_RETURN ("unexpected operand", x);
+      LOSE_AND_RETURN ("非预期的操作数", x);
     }
 }
 
@@ -1350,7 +1350,7 @@ cris_print_operand_address (FILE *file, machine_mode /*mode*/, rtx x)
 	  cris_print_index (x1, file);
 	}
       else
-	LOSE_AND_RETURN ("unrecognized address", x);
+	LOSE_AND_RETURN ("无法识别的地址", x);
     }
   else if (MEM_P (x))
     {
@@ -1360,7 +1360,7 @@ cris_print_operand_address (FILE *file, machine_mode /*mode*/, rtx x)
       putc (']', file);
     }
   else
-    LOSE_AND_RETURN ("unrecognized address", x);
+    LOSE_AND_RETURN ("无法识别的地址", x);
 
   putc (']', file);
 }
@@ -2624,7 +2624,7 @@ cris_split_movdx (rtx *operands)
 		 GO_IF_LEGITIMATE_ADDRESS, but we're here for your
 		 safety.  */
 	      if (side_effects_p (addr))
-		fatal_insn ("unexpected side-effects in address", addr);
+		fatal_insn ("地址中有非预期的副作用", addr);
 
 	      emit_move_insn (operand_subword (dest, reverse, TRUE, mode),
 			      change_address
@@ -2640,7 +2640,7 @@ cris_split_movdx (rtx *operands)
 	    }
 	}
       else
-	internal_error ("unknown src");
+	internal_error ("未知源");
     }
   /* Reg-to-mem copy or clear mem.  */
   else if (MEM_P (dest)
@@ -2677,7 +2677,7 @@ cris_split_movdx (rtx *operands)
 	     postincrements.  They should be stopped in
 	     GO_IF_LEGITIMATE_ADDRESS, but we're here for your safety.  */
 	  if (side_effects_p (addr))
-	    fatal_insn ("unexpected side-effects in address", addr);
+	    fatal_insn ("地址中有非预期的副作用", addr);
 
 	  emit_move_insn (change_address (dest, SImode, addr),
 			  operand_subword (src, 0, TRUE, mode));
@@ -2690,7 +2690,7 @@ cris_split_movdx (rtx *operands)
     }
 
   else
-    internal_error ("unknown dest");
+    internal_error ("未知目标");
 
   val = get_insns ();
   end_sequence ();
@@ -3092,7 +3092,7 @@ cris_expand_prologue (void)
   /* FIXME: -mmax-stackframe=SIZE is obsoleted; use -Wstack-usage=SIZE
      instead.  Make it an alias?  */
   if (cris_max_stackframe && framesize > cris_max_stackframe)
-    warning (0, "stackframe too big: %d bytes", framesize);
+    warning (0,"栈帧太大：%d 字节", framesize);
 
   if (flag_stack_usage_info)
     current_function_static_stack_size = framesize;

@@ -64,14 +64,14 @@ rs6000_pragma_longcall (cpp_reader *pfile ATTRIBUTE_UNUSED)
      leader and the word "longcall".  */
 
   if (pragma_lex (&x) != CPP_OPEN_PAREN)
-    SYNTAX_ERROR ("missing open paren");
+    SYNTAX_ERROR ("缺少左括号");
   if (pragma_lex (&n) != CPP_NUMBER)
-    SYNTAX_ERROR ("missing number");
+    SYNTAX_ERROR ("缺少数字");
   if (pragma_lex (&x) != CPP_CLOSE_PAREN)
-    SYNTAX_ERROR ("missing close paren");
+    SYNTAX_ERROR ("缺少右括号");
 
   if (n != integer_zero_node && n != integer_one_node)
-    SYNTAX_ERROR ("number must be 0 or 1");
+    SYNTAX_ERROR ("数字必须是 0 或 1");
 
   if (pragma_lex (&x) != CPP_EOF)
     warning (OPT_Wpragmas, "junk at end of %<#pragma longcall%>");

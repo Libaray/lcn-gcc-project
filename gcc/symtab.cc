@@ -1127,7 +1127,7 @@ symtab_node::verify_base (void)
     }
   else
     {
-      error ("node has unknown type");
+      error ("节点类型未知");
       error_found = true;
     }
   if (order < 0 || order >= symtab->order)
@@ -1364,7 +1364,7 @@ symtab_node::verify (void)
     if (verify_base ())
       {
 	debug ();
-	internal_error ("symtab_node::verify failed");
+	internal_error ("symtab_node::verify 失败");
       }
   timevar_pop (TV_CGRAPH_VERIFY);
 }
@@ -1474,7 +1474,7 @@ symtab_node::verify_symtab_nodes (void)
     if (anode->order < 0 || anode->order >= symtab->order)
        {
 	  error ("invalid order in asm node %i", anode->order);
-	  internal_error ("symtab_node::verify failed");
+	  internal_error ("symtab_node::verify 失败");
        }
 
   FOR_EACH_SYMBOL (node)
@@ -1501,7 +1501,7 @@ symtab_node::verify_symtab_nodes (void)
 			 "the same_comdat_group list.");
 		  (*entry)->debug ();
 		  node->debug ();
-		  internal_error ("symtab_node::verify failed");
+		  internal_error ("symtab_node::verify 失败");
 		}
 	    }
 	}

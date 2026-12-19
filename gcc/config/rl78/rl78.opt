@@ -24,7 +24,7 @@ config/rl78/rl78-opts.h
 
 msim
 Target
-Use the simulator runtime.
+使用仿真器运行时。
 
 mmul=
 Target RejectNegative Joined Var(rl78_mul_type) Tolower Enum(rl78_mul_types) Init(MUL_UNINIT)
@@ -74,19 +74,19 @@ Enum(rl78_cpu_types) String(rl78) Value(CPU_G14)
 
 mg10
 Target RejectNegative Alias(mcpu=, g10)
-Alias for -mcpu=g10.
+-mcpu=g10 的别名。
 
 mg13
 Target RejectNegative Alias(mcpu=, g13)
-Alias for -mcpu=g13.
+-mcpu=g13 的别名。
 
 mg14
 Target RejectNegative Alias(mcpu=, g14)
-Alias for -mcpu=g14.
+-mcpu=g14 的别名。
 
 mrl78
 Target RejectNegative Alias(mcpu=, g14)
-Alias for -mcpu=g14.
+-mcpu=g14 的别名。
 
 mes0
 Target Mask(ES0)

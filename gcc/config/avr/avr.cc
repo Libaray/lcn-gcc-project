@@ -516,13 +516,13 @@ avr_option_override (void)
   flag_ipa_icf_variables = 0;
 
   if (flag_pic == 1)
-    warning (OPT_fpic, "%<-fpic%> is not supported");
+    warning (OPT_fpic,"不支持 %<-fpic%>");
   if (flag_pic == 2)
-    warning (OPT_fPIC, "%<-fPIC%> is not supported");
+    warning (OPT_fPIC,"不支持 %<-fPIC%>");
   if (flag_pie == 1)
-    warning (OPT_fpie, "%<-fpie%> is not supported");
+    warning (OPT_fpie,"不支持 %<-fpie%>");
   if (flag_pie == 2)
-    warning (OPT_fPIE, "%<-fPIE%> is not supported");
+    warning (OPT_fPIE,"不支持 %<-fPIE%>");
 
 #if !defined (HAVE_AS_AVR_MGCCISR_OPTION)
   avropt_gasisr_prologues = 0;
@@ -975,13 +975,13 @@ avr_set_current_function (tree decl)
 
       if (args && TREE_CODE (TREE_VALUE (args)) != VOID_TYPE)
 	{
-	  error_at (loc, "%qs function cannot have arguments", isr);
+	  error_at (loc,"%qs 函数不能有参数", isr);
 	  if (TREE_CODE (TREE_TYPE (decl)) == METHOD_TYPE)
 	    inform (loc, "method %qs has an implicit %<this%> argument", name);
 	}
 
       if (TREE_CODE (ret) != VOID_TYPE)
-	error_at (loc, "%qs function cannot return a value", isr);
+	error_at (loc,"%qs 函数不能有返回值", isr);
 
 #if defined WITH_AVRLIBC
       /* If the function has the 'signal' or 'interrupt' attribute, ensure
@@ -2519,8 +2519,7 @@ ptrreg_to_str (int regno)
     case REG_Y: return "Y";
     case REG_Z: return "Z";
     default:
-      output_operand_lossage ("address operand requires constraint for"
-			      " X, Y, or Z register");
+      output_operand_lossage ("地址操作数需要 X、Y 或 Z 寄存器约束");
     }
   return nullptr;
 }
@@ -2813,8 +2812,7 @@ avr_print_operand (FILE *file, rtx x, int code)
 	      location_t loc = avr_insn_location != UNKNOWN_LOCATION
 		? avr_insn_location
 		: input_location;
-	      if (warning_at (loc, 0, "accessing data memory with"
-			      " program memory address"))
+	      if (warning_at (loc, 0,"用程序内存地址访问数据内存"))
 		{
 		  output_addr_const (stderr, addr);
 		  fprintf (stderr,"\n");
@@ -2825,21 +2823,21 @@ avr_print_operand (FILE *file, rtx x, int code)
       else if (code == 'o')
 	{
 	  if (GET_CODE (addr) != PLUS)
-	    fatal_insn ("bad address, not (reg+disp):", addr);
+	    fatal_insn ("地址错误，不是(reg+disp)：", addr);
 
 	  avr_print_operand (file, XEXP (addr, 1), 0);
 	}
       else if (code == 'b')
 	{
 	  if (GET_CODE (addr) != PLUS)
-	    fatal_insn ("bad address, not (reg+disp):", addr);
+	    fatal_insn ("地址错误，不是(reg+disp)：", addr);
 
 	  avr_print_operand_address (file, VOIDmode, XEXP (addr, 0));
 	}
       else if (code == 'p' || code == 'r')
 	{
 	  if (GET_CODE (addr) != POST_INC && GET_CODE (addr) != PRE_DEC)
-	    fatal_insn ("bad address, not post_inc or pre_dec:", addr);
+	    fatal_insn ("错误的地址，不是 post_inc 或 pre_dec：", addr);
 
 	  if (code == 'p')
 	    /* X, Y, Z */
@@ -2851,7 +2849,7 @@ avr_print_operand (FILE *file, rtx x, int code)
 	{
 	  avr_print_operand_address (file, VOIDmode, XEXP (addr, 0));
 	  if (REGNO (XEXP (addr, 0)) == REG_X)
-	    fatal_insn ("internal compiler error.  Bad address:", addr);
+	    fatal_insn ("编译器内部错误。错误的地址：", addr);
 	  fputc ('+', file);
 	  avr_print_operand (file, XEXP (addr, 1), code);
 	}
@@ -2899,7 +2897,7 @@ avr_print_operand (FILE *file, rtx x, int code)
 	  fprintf (file, "0x%lx%08lx", l[1] & 0xffffffff, l[0] & 0xffffffff);
 	}
       else
-	fatal_insn ("internal compiler error.  Unknown mode:", x);
+	fatal_insn ("编译器内部错误。未知的模式：", x);
     }
   else if (GET_CODE (x) == CONST_STRING)
     fputs (XSTR (x, 0), file);
@@ -4313,7 +4311,7 @@ output_movhi (rtx_insn *insn, rtx xop[], int *plen)
       return out_movhi_mr_r (insn, xop, plen);
     }
 
-  fatal_insn ("invalid insn:", insn);
+  fatal_insn ("无效指令：", insn);
 
   return "";
 }
@@ -4396,7 +4394,7 @@ out_movqi_r_mr (rtx_insn *insn, rtx op[], int *plen)
 	    avr_asm_len ("mov __tmp_reg__,%0", &base2, plen, 1);
 
 	  if (REGNO (XEXP (x, 0)) != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  if (disp <= 63 + MAX_LD_OFFSET (GET_MODE (src)))
 	    avr_asm_len ("adiw r28,%o1-63" CR_TAB
@@ -4521,7 +4519,7 @@ avr_out_movhi_r_mr_pre_dec_tiny (rtx_insn *insn, rtx op[], int *plen)
   bool mem_volatile_p = MEM_VOLATILE_P (src);
 
   if (reg_overlap_mentioned_p (dest, XEXP (base, 0)))
-    fatal_insn ("incorrect insn:", insn);
+    fatal_insn ("错误指令：", insn);
 
   if (!mem_volatile_p)
     return avr_asm_len ("ld %B0,%1" CR_TAB
@@ -4579,7 +4577,7 @@ out_movhi_r_mr (rtx_insn *insn, rtx op[], int *plen)
       if (disp > MAX_LD_OFFSET (GET_MODE (src)))
 	{
 	  if (REGNO (XEXP (base, 0)) != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  return disp <= 63 + MAX_LD_OFFSET (GET_MODE (src))
 	    ? avr_asm_len ("adiw r28,%o1-62" CR_TAB
@@ -4631,7 +4629,7 @@ out_movhi_r_mr (rtx_insn *insn, rtx op[], int *plen)
 	return avr_out_movhi_r_mr_pre_dec_tiny (insn, op, plen);
 
       if (reg_overlap_mentioned_p (dest, XEXP (base, 0)))
-	fatal_insn ("incorrect insn:", insn);
+	fatal_insn ("错误指令：", insn);
 
       if (!mem_volatile_p)
 	return avr_asm_len ("ld %B0,%1" CR_TAB
@@ -4650,7 +4648,7 @@ out_movhi_r_mr (rtx_insn *insn, rtx op[], int *plen)
   else if (GET_CODE (base) == POST_INC) /* (R++) */
     {
       if (reg_overlap_mentioned_p (dest, XEXP (base, 0)))
-	fatal_insn ("incorrect insn:", insn);
+	fatal_insn ("错误指令：", insn);
 
       return avr_asm_len ("ld %A0,%1"  CR_TAB
 			  "ld %B0,%1", op, plen, -2);
@@ -4666,7 +4664,7 @@ out_movhi_r_mr (rtx_insn *insn, rtx op[], int *plen)
 		       "lds %B0,%m1+1", op, plen, -n_words);
     }
 
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -4842,7 +4840,7 @@ out_movsi_r_mr (rtx_insn *insn, rtx op[], int *l)
       if (disp > MAX_LD_OFFSET (GET_MODE (src)))
 	{
 	  if (REGNO (XEXP (base, 0)) != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  if (disp <= 63 + MAX_LD_OFFSET (GET_MODE (src)))
 	    return *l = 6, ("adiw r28,%o1-60" CR_TAB
@@ -4941,7 +4939,7 @@ out_movsi_r_mr (rtx_insn *insn, rtx op[], int *l)
 	}
     }
 
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -5150,7 +5148,7 @@ out_movsi_mr_r (rtx_insn *insn, rtx op[], int *l)
       if (disp > MAX_LD_OFFSET (GET_MODE (dest)))
 	{
 	  if (reg_base != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  if (disp <= 63 + MAX_LD_OFFSET (GET_MODE (dest)))
 	    return *l = 6, ("adiw r28,%o0-60" CR_TAB
@@ -5221,7 +5219,7 @@ out_movsi_mr_r (rtx_insn *insn, rtx op[], int *l)
 		  "st %0,%B1" CR_TAB
 		  "st %0,%C1" CR_TAB
 		  "st %0,%D1");
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -5299,7 +5297,7 @@ output_movsisf (rtx_insn *insn, rtx operands[], int *l)
       operands[1] = src;
       return "";
     }
-  fatal_insn ("invalid insn:", insn);
+  fatal_insn ("无效指令：", insn);
   return "";
 }
 
@@ -5435,7 +5433,7 @@ avr_out_load_psi (rtx_insn *insn, rtx *op, int *plen)
       if (disp > MAX_LD_OFFSET (GET_MODE (src)))
 	{
 	  if (REGNO (XEXP (base, 0)) != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  if (disp <= 63 + MAX_LD_OFFSET (GET_MODE (src)))
 	    return avr_asm_len ("adiw r28,%o1-61" CR_TAB
@@ -5507,7 +5505,7 @@ avr_out_load_psi (rtx_insn *insn, rtx *op, int *plen)
 			  "lds %C0,%m1+2", op, plen , -n_words);
     }
 
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -5639,7 +5637,7 @@ avr_out_store_psi (rtx_insn *insn, rtx *op, int *plen)
       if (disp > MAX_LD_OFFSET (GET_MODE (dest)))
 	{
 	  if (reg_base != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  if (disp <= 63 + MAX_LD_OFFSET (GET_MODE (dest)))
 	    return avr_asm_len ("adiw r28,%o0-61" CR_TAB
@@ -5685,7 +5683,7 @@ avr_out_store_psi (rtx_insn *insn, rtx *op, int *plen)
 			"st %0,%B1" CR_TAB
 			"st %0,%C1", op, plen, -3);
 
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -5746,7 +5744,7 @@ avr_out_movpsi (rtx_insn *insn, rtx *op, int *plen)
       return avr_out_store_psi (insn, xop, plen);
     }
 
-  fatal_insn ("invalid insn:", insn);
+  fatal_insn ("无效指令：", insn);
   return "";
 }
 
@@ -5803,7 +5801,7 @@ out_movqi_mr_r (rtx_insn *insn, rtx op[], int *plen)
       if (disp - GET_MODE_SIZE (GET_MODE (dest)) >= 63)
 	{
 	  if (REGNO (XEXP (x, 0)) != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  if (disp <= 63 + MAX_LD_OFFSET (GET_MODE (dest)))
 	    return avr_asm_len ("adiw r28,%o0-63" CR_TAB
@@ -5896,7 +5894,7 @@ avr_out_movhi_mr_r_xmega (rtx_insn *insn, rtx op[], int *plen)
       if (disp > MAX_LD_OFFSET (GET_MODE (dest)))
 	{
 	  if (reg_base != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  return disp <= 63 + MAX_LD_OFFSET (GET_MODE (dest))
 	    ? avr_asm_len ("adiw r28,%o0-62" CR_TAB
@@ -5952,7 +5950,7 @@ avr_out_movhi_mr_r_xmega (rtx_insn *insn, rtx op[], int *plen)
 			  "st %0,%B1", op, plen, -2);
 
     }
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -6094,7 +6092,7 @@ out_movhi_mr_r (rtx_insn *insn, rtx op[], int *plen)
       if (disp > MAX_LD_OFFSET (GET_MODE (dest)))
 	{
 	  if (reg_base != REG_Y)
-	    fatal_insn ("incorrect insn:",insn);
+	    fatal_insn ("错误指令：",insn);
 
 	  return disp <= 63 + MAX_LD_OFFSET (GET_MODE (dest))
 	    ? avr_asm_len ("adiw r28,%o0-62" CR_TAB
@@ -6152,7 +6150,7 @@ out_movhi_mr_r (rtx_insn *insn, rtx op[], int *plen)
 		       "st %p0,%A1"    CR_TAB
 		       "adiw %r0,2", op, plen, -3);
     }
-  fatal_insn ("unknown move insn:",insn);
+  fatal_insn ("无效的 move 指令：",insn);
   return "";
 }
 
@@ -7138,7 +7136,7 @@ ashlqi3_out (rtx_insn *insn, rtx operands[], int *plen)
 	}
     }
   else if (CONSTANT_P (operands[2]))
-    fatal_insn ("internal compiler error.  Incorrect shift:", insn);
+    fatal_insn ("编译器内部错误。不正确的移位量：", insn);
 
   out_shift_with_cnt ("lsl %0",
 		      insn, operands, plen, 1);
@@ -7675,7 +7673,7 @@ ashrqi3_out (rtx_insn *insn, rtx operands[], int *plen)
 	}
     }
   else if (CONSTANT_P (operands[2]))
-    fatal_insn ("internal compiler error.  Incorrect shift:", insn);
+    fatal_insn ("编译器内部错误。不正确的移位量：", insn);
 
   out_shift_with_cnt ("asr %0",
 		      insn, operands, plen, 1);
@@ -8149,7 +8147,7 @@ lshrqi3_out (rtx_insn *insn, rtx operands[], int *plen)
 	}
     }
   else if (CONSTANT_P (operands[2]))
-    fatal_insn ("internal compiler error.  Incorrect shift:", insn);
+    fatal_insn ("编译器内部错误。不正确的移位量：", insn);
 
   out_shift_with_cnt ("lsr %0",
 		      insn, operands, plen, 1);
@@ -11361,7 +11359,7 @@ avr_handle_progmem_attribute (tree *node, tree name, tree args,
 	}
       else
 	{
-	  warning (OPT_Wattributes, "%qE attribute ignored",
+	  warning (OPT_Wattributes,"%qE属性被忽略",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -11380,7 +11378,7 @@ avr_handle_fndecl_attribute (tree *node, tree name, tree /*args*/,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -11394,7 +11392,7 @@ avr_handle_fntype_attribute (tree *node, tree name, tree /*args*/,
 {
   if (TREE_CODE (*node) != FUNCTION_TYPE)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -11441,8 +11439,7 @@ avr_handle_addr_attribute (tree *node, tree name, tree args,
 
   if (!VAR_P (*node))
     {
-      warning_at (loc, OPT_Wattributes, "%qE attribute only applies to "
-		  "variables", name);
+      warning_at (loc, OPT_Wattributes,"属性%qE只能用于变量", name);
       *no_add = true;
       return NULL_TREE;
     }
@@ -11454,8 +11451,7 @@ avr_handle_addr_attribute (tree *node, tree name, tree args,
       tree arg = TREE_VALUE (args);
       if (TREE_CODE (arg) != INTEGER_CST)
 	{
-	  warning_at (loc, OPT_Wattributes, "%qE attribute allows only an "
-		      "integer constant argument", name);
+	  warning_at (loc, OPT_Wattributes,"%qE属性需要一个整常量作为实参", name);
 	  *no_add = true;
 	}
       else if (io_p

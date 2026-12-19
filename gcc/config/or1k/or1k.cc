@@ -1249,7 +1249,7 @@ or1k_print_operand (FILE *file, rtx x, int code)
       else if (x == CONST0_RTX (GET_MODE (x)))
 	fprintf (file, "r0");
       else
-	output_operand_lossage ("invalid %%r value");
+	output_operand_lossage ("无效 %%r 值");
       break;
 
     case 'H':
@@ -1269,7 +1269,7 @@ or1k_print_operand (FILE *file, rtx x, int code)
 	    fprintf (file, "%s", reg_names[REGNO (operand)]);
 	}
       else
-	output_operand_lossage ("invalid %%d value");
+	output_operand_lossage ("无效的 %%d 值");
       break;
 
     case 'h':
@@ -1291,7 +1291,7 @@ or1k_print_operand (FILE *file, rtx x, int code)
 	{
 	case REG:
 	  if (REGNO (operand) > 31)
-	    internal_error ("internal error: bad register: %d",
+	    internal_error ("内部错误：错误的寄存器：%dt",
 			    REGNO (operand));
 	  fprintf (file, "%s", reg_names[REGNO (operand)]);
 	  break;

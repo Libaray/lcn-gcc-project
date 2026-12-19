@@ -1735,7 +1735,7 @@ eval_component_reference (const constexpr_ctx *ctx, tree t, bool lval,
   if (!*non_constant_p && TREE_CODE (whole) != CONSTRUCTOR)
     {
       if (!ctx->quiet)
-	error ("%qE is not a constant expression", orig_whole);
+	error ("%qE不是一个常量表达式", orig_whole);
       *non_constant_p = true;
     }
   if (DECL_MUTABLE_P (part))
@@ -1905,7 +1905,7 @@ eval_constant_expression (const constexpr_ctx *ctx, tree t, bool lval,
     {
       if (TREE_OVERFLOW (t))
 	{
-	  error_at (loc, "overflow in constant expression");
+	  error_at (loc,"常量表达式溢出");
 	  return t;
 	}
 
@@ -1980,7 +1980,7 @@ eval_constant_expression (const constexpr_ctx *ctx, tree t, bool lval,
       else
 	{
 	  if (!ctx->quiet)
-	    error ("%qE is not a constant expression", t);
+	    error ("%qE不是一个常量表达式", t);
 	  *non_constant_p = true;
 	}
       break;
@@ -2222,7 +2222,7 @@ eval_constant_expression (const constexpr_ctx *ctx, tree t, bool lval,
       else
 	{
 	  if (!ctx->quiet)
-	    error ("%qE is not a constant expression", t);
+	    error ("%qE不是一个常量表达式", t);
 	  *non_constant_p = true;
 	}
       break;
@@ -3331,7 +3331,7 @@ eval_builtin_function_call (const constexpr_ctx *ctx, tree t, tree fun,
 	    {
 	      new_call = build_call_array_loc (EXPR_LOCATION (t), TREE_TYPE (t),
 					       CALL_EXPR_FN (t), nargs, args);
-	      error ("%q+E is not a constant expression", new_call);
+	      error ("%q+E不是一个常量表达式", new_call);
 	    }
 	}
       *non_constant_p = true;
@@ -3341,7 +3341,7 @@ eval_builtin_function_call (const constexpr_ctx *ctx, tree t, tree fun,
   if (!potential_constant_expression (new_call))
     {
       if (!*non_constant_p && !ctx->quiet)
-	error ("%q+E is not a constant expression", new_call);
+	error ("%q+E不是一个常量表达式", new_call);
       *non_constant_p = true;
       return t;
     }
@@ -3498,7 +3498,7 @@ eval_call_expression (const constexpr_ctx *ctx, tree t, bool lval,
       else if (entry->result == NULL)
 	{
 	  if (!ctx->quiet)
-	    error ("call has circular dependency");
+	    error ("调用存在循环依赖");
 	  *non_constant_p = true;
 	  entry->result = result = error_mark_node;
 	}
@@ -4321,14 +4321,14 @@ verify_constant (tree t, bool allow_non_constant, bool *non_constant_p,
   if (!*non_constant_p && !reduced_constant_expression_p (t) && t != void_node)
     {
       if (!allow_non_constant)
-	error ("%q+E is not a constant expression", t);
+	error ("%q+E不是一个常量表达式", t);
       *non_constant_p = true;
     }
   if (TREE_OVERFLOW_P (t))
     {
       if (!allow_non_constant)
 	{
-	  permerror (input_location, "overflow in constant expression");
+	  permerror (input_location,"常量表达式溢出");
 	  /* If we're being permissive (and are in an enforcing
 	     context), ignore the overflow.  */
 	  if (flag_permissive)
@@ -4404,7 +4404,7 @@ diag_array_subscript (location_t loc, const constexpr_ctx *ctx, tree array,
 		      "nonzero array subscript %qE is used with array %qD of "
 		      "type %qT with unknown bounds",
 		      sidx, array, arraytype);
-	  inform (DECL_SOURCE_LOCATION (array), "declared here");
+	  inform (DECL_SOURCE_LOCATION (array),"在此声明");
 	}
       else if (TYPE_DOMAIN (arraytype))
 	error_at (loc,
@@ -4740,7 +4740,7 @@ eval_bit_field_ref (const constexpr_ctx *ctx, tree t, bool lval,
       && TREE_CODE (whole) != CONSTRUCTOR)
     {
       if (!ctx->quiet)
-	error ("%qE is not a constant expression", orig_whole);
+	error ("%qE不是一个常量表达式", orig_whole);
       *non_constant_p = true;
     }
   if (*non_constant_p)
@@ -5709,7 +5709,7 @@ potential_constant_expression_1 (tree t, bool want_rval, bool strict, bool now,
 	    /* An empty class has no data to read.  */
 	    return true;
 	  if (flags & tf_error)
-	    error ("%qE is not a constant expression", t);
+	    error ("%qE不是一个常量表达式", t);
 	  return false;
 	}
       return true;
@@ -6168,18 +6168,14 @@ potential_constant_expression_1 (tree t, bool want_rval, bool strict, bool now,
 	  if (RS_DECL_THREAD_LOCAL_P (tmp))
 	    {
 	      if (flags & tf_error)
-		error_at (DECL_SOURCE_LOCATION (tmp),
-			  "%qD declared "
-			  "%<thread_local%> in %<constexpr%> context",
+		error_at (DECL_SOURCE_LOCATION (tmp),"%qD 在 %<constexpr%> 上下文中被声明为 %<thread_local%>",
 			  tmp);
 	      return false;
 	    }
 	  else if (TREE_STATIC (tmp))
 	    {
 	      if (flags & tf_error)
-		error_at (DECL_SOURCE_LOCATION (tmp),
-			  "%qD declared "
-			  "%<static%> in %<constexpr%> context",
+		error_at (DECL_SOURCE_LOCATION (tmp),"%qD 在 %<constexpr%> 上下文中被声明为 %<static%>",
 			  tmp);
 	      return false;
 	    }

@@ -1098,7 +1098,7 @@ shorten_branches (rtx_insn *first)
 #ifdef ADJUST_INSN_LENGTH
       ADJUST_INSN_LENGTH (insn, insn_lengths[uid]);
       if (insn_lengths[uid] < 0)
-	fatal_insn ("negative insn length", insn);
+	fatal_insn ("指令长度为负", insn);
 #endif
     }
 
@@ -2810,7 +2810,7 @@ final_scan_insn_1 (rtx_insn *insn, FILE *file, int optimize_p ATTRIBUTE_UNUSED,
 
 	    /* If we didn't split the insn, go away.  */
 	    if (new_rtx == insn && PATTERN (new_rtx) == body)
-	      fatal_insn ("could not split insn", insn);
+	      fatal_insn ("无法分离指令", insn);
 
 	    /* If we have a length attribute, this instruction should have
 	       been split in shorten_branches, to ensure that we would have
@@ -3186,7 +3186,7 @@ output_operand_lossage (const char *cmsgid, ...)
 
   va_start (ap, cmsgid);
 
-  pfx_str = this_is_asm_operands ? _("invalid 'asm': ") : "output_operand: ";
+  pfx_str = this_is_asm_operands ? _("无效的‘asm’：") : "output_operand: ";
   fmt_string = xasprintf ("%s%s", pfx_str, _(cmsgid));
   new_message = xvasprintf (fmt_string, ap);
 
@@ -3319,7 +3319,7 @@ do_assembler_dialects (const char *p, int *dialect)
         int i;
 
         if (*dialect)
-          output_operand_lossage ("nested assembly dialect alternatives");
+          output_operand_lossage ("嵌套的汇编风格指示");
         else
           *dialect = 1;
 
@@ -3347,7 +3347,7 @@ do_assembler_dialects (const char *p, int *dialect)
           }
 
         if (*p == '\0')
-          output_operand_lossage ("unterminated assembly dialect alternative");
+          output_operand_lossage ("未结束的汇编风格指示");
       }
       break;
 
@@ -3359,7 +3359,7 @@ do_assembler_dialects (const char *p, int *dialect)
             {
 	      if (*p == '\0')
 		{
-		  output_operand_lossage ("unterminated assembly dialect alternative");
+		  output_operand_lossage ("未结束的汇编风格指示");
 		  break;
 		}
 
@@ -3504,10 +3504,9 @@ output_asm_insn (const char *templ, rtx *operands)
 	    opnum = strtoul (p, &endptr, 10);
 
 	    if (endptr == p)
-	      output_operand_lossage ("operand number missing "
-				      "after %%-letter");
+	      output_operand_lossage ("%% 字母后缺少操作数号");
 	    else if (this_is_asm_operands && opnum >= insn_noperands)
-	      output_operand_lossage ("operand number out of range");
+	      output_operand_lossage ("操作数号超出范围");
 	    else if (letter == 'l')
 	      output_asm_label (operands[opnum]);
 	    else if (letter == 'a')
@@ -3548,7 +3547,7 @@ output_asm_insn (const char *templ, rtx *operands)
 
 	    opnum = strtoul (p, &endptr, 10);
 	    if (this_is_asm_operands && opnum >= insn_noperands)
-	      output_operand_lossage ("operand number out of range");
+	      output_operand_lossage ("操作数号超出范围");
 	    else
 	      output_operand (operands[opnum], 0);
 
@@ -3565,7 +3564,7 @@ output_asm_insn (const char *templ, rtx *operands)
 	else if (targetm.asm_out.print_operand_punct_valid_p ((unsigned char) *p))
 	  output_operand (NULL_RTX, *p++);
 	else
-	  output_operand_lossage ("invalid %%-code");
+	  output_operand_lossage ("无效的 %%-code");
 	break;
 
       default:
@@ -3599,7 +3598,7 @@ output_asm_label (rtx x)
 	  && NOTE_KIND (x) == NOTE_INSN_DELETED_LABEL))
     ASM_GENERATE_INTERNAL_LABEL (buf, "L", CODE_LABEL_NUMBER (x));
   else
-    output_operand_lossage ("'%%l' operand isn't a label");
+    output_operand_lossage ("‘%%l’操作数不是一个标号");
 
   assemble_name (asm_out_file, buf);
 }
@@ -3735,7 +3734,7 @@ output_addr_const (FILE *file, rtx x)
       else
 	/* We can't handle floating point constants;
 	   PRINT_OPERAND must handle them.  */
-	output_operand_lossage ("floating constant misused");
+	output_operand_lossage ("错误地使用了浮点常量");
       break;
 
     case CONST_FIXED:
@@ -3793,7 +3792,7 @@ output_addr_const (FILE *file, rtx x)
       if (targetm.asm_out.output_addr_const_extra (file, x))
 	break;
 
-      output_operand_lossage ("invalid expression as operand");
+      output_operand_lossage ("无效的表达式用作操作数");
     }
 }
 

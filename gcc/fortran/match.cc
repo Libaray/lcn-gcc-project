@@ -495,7 +495,7 @@ gfc_match_small_literal_int (int *value, int *cnt, bool gobble_ws)
 
       if (i > 99999999)
 	{
-	  gfc_error ("Integer too large at %C");
+	  gfc_error ("%C处整数太大");
 	  return MATCH_ERROR;
 	}
     }
@@ -550,13 +550,13 @@ gfc_match_st_label (gfc_st_label **label)
 
   if (cnt > 5)
     {
-      gfc_error ("Too many digits in statement label at %C");
+      gfc_error ("%C处语句标号中数字太多");
       goto cleanup;
     }
 
   if (i == 0)
     {
-      gfc_error ("Statement label at %C is zero");
+      gfc_error ("%C处的语句标号为零");
       goto cleanup;
     }
 
@@ -631,7 +631,7 @@ gfc_match_name (char *buffer, bool gobble_ws)
 	 error message for code of the form 'c = exp(-a*b) )' where an
 	 extra ')' appears at the end of statement.  */
       if (!gfc_error_flag_test () && c != '(' && c != '-' && c != '+')
-	gfc_error ("Invalid character in name at %C");
+	gfc_error ("%C处的名字中有非法字符");
       gfc_current_locus = old_loc;
       return MATCH_NO;
     }
@@ -644,7 +644,7 @@ gfc_match_name (char *buffer, bool gobble_ws)
 
       if (i > gfc_option.max_identifier_length)
 	{
-	  gfc_error ("Name at %C is too long");
+	  gfc_error ("%C 的名字太长");
 	  return MATCH_ERROR;
 	}
 
@@ -1004,7 +1004,7 @@ gfc_match_iterator (gfc_iterator *iter, int init_flag)
 
   if (var->ref != NULL)
     {
-      gfc_error ("Loop variable at %C cannot be a sub-component");
+      gfc_error ("%C处的循环变量不能是一个子组件");
       goto cleanup;
     }
 
@@ -1038,7 +1038,7 @@ gfc_match_iterator (gfc_iterator *iter, int init_flag)
     goto cleanup;
   if (m == MATCH_NO)
     {
-      gfc_error ("Expected a step value in iterator at %C");
+      gfc_error ("%C处的迭代子需要一个步进值");
       goto cleanup;
     }
 
@@ -1050,7 +1050,7 @@ done:
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in iterator at %C");
+  gfc_error ("%C处游标语法错误");
 
 cleanup:
   gfc_free_expr (e1);
@@ -1297,7 +1297,7 @@ gfc_match_program (void)
 
   if (m == MATCH_NO)
     {
-      gfc_error ("Invalid form of PROGRAM statement at %C");
+      gfc_error ("%C处 PROGRAM 语句格式无效");
       m = MATCH_ERROR;
     }
 
@@ -1454,7 +1454,7 @@ match_arithmetic_if (void)
     }
 
   if (!gfc_notify_std (GFC_STD_F95_OBS | GFC_STD_F2018_DEL,
-		       "Arithmetic IF statement at %C"))
+		       "%C 处的算术 IF 语句"))
     return MATCH_ERROR;
 
   new_st.op = EXEC_ARITHMETIC_IF;
@@ -1519,7 +1519,7 @@ gfc_match_if (gfc_statement *if_type)
 
   if (gfc_match_char (')') != MATCH_YES)
     {
-      gfc_error ("Syntax error in IF-expression at %C");
+      gfc_error ("%C处 IF 表达式语法错误");
       gfc_free_expr (expr);
       return MATCH_ERROR;
     }
@@ -1530,8 +1530,7 @@ gfc_match_if (gfc_statement *if_type)
     {
       if (n == MATCH_YES)
 	{
-	  gfc_error ("Block label not appropriate for arithmetic IF "
-		     "statement at %C");
+	  gfc_error ("%C处的块标号不适于算术 IF 语句");
 	  gfc_free_expr (expr);
 	  return MATCH_ERROR;
 	}
@@ -1545,7 +1544,7 @@ gfc_match_if (gfc_statement *if_type)
 	}
 
       if (!gfc_notify_std (GFC_STD_F95_OBS | GFC_STD_F2018_DEL,
-			   "Arithmetic IF statement at %C"))
+			   "%C 处的算术 IF 语句"))
 	return MATCH_ERROR;
 
       new_st.op = EXEC_ARITHMETIC_IF;
@@ -1568,7 +1567,7 @@ gfc_match_if (gfc_statement *if_type)
 
   if (n == MATCH_YES)
     {
-      gfc_error ("Block label is not appropriate for IF statement at %C");
+      gfc_error ("%C处的块标号不适于 IF 语句");
       gfc_free_expr (expr);
       return MATCH_ERROR;
     }
@@ -2034,7 +2033,7 @@ gfc_match_associate (void)
 	break;
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expected %<)%> or %<,%> at %C");
+	  gfc_error ("在%C处需要 %<)%> 或 %<,%>");
 	  return MATCH_ERROR;
 	}
 
@@ -2253,7 +2252,7 @@ gfc_match_type_spec (gfc_typespec *ts)
       c = gfc_peek_ascii_char ();
       if (c == '*')
 	{
-	  gfc_error ("Invalid type-spec at %C");
+	  gfc_error ("%C处类型指定无效");
 	  return MATCH_ERROR;
 	}
 
@@ -2325,7 +2324,7 @@ found:
 	  ts->kind = (int) mpz_get_si (e->value.integer);
 	  if (gfc_validate_kind (ts->type, ts->kind , true) == -1)
 	    {
-	      gfc_error ("Invalid type-spec at %C");
+	      gfc_error ("%C处类型指定无效");
 	      return MATCH_ERROR;
 	    }
 
@@ -2348,7 +2347,7 @@ kind_selector:
   /* This prevents INTEGER*4, etc.  */
   if (gfc_peek_ascii_char () == '*')
     {
-      gfc_error ("Invalid type-spec at %C");
+      gfc_error ("%C处类型指定无效");
       return MATCH_ERROR;
     }
 
@@ -2443,7 +2442,7 @@ match_forall_iterator (gfc_forall_iterator **result)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in FORALL iterator at %C");
+  gfc_error ("%C处 FORALL 游标语法错误");
   m = MATCH_ERROR;
 
 cleanup:
@@ -2932,7 +2931,7 @@ gfc_match_do (void)
 
 		if (gfc_match_char (':') != MATCH_YES)
 		  {
-		    gfc_error ("Expected %<:%> at %C");
+		    gfc_error ("在%C处需要%<:%>");
 		    goto concurr_cleanup;
 		  }
 
@@ -3294,7 +3293,7 @@ match_exit_cycle (gfc_statement st, gfc_exec_op op)
 	  }
 	if (st == ST_EXIT && cnt <= count)
 	  {
-	    gfc_error ("EXIT statement at %C terminating !$OMP DO loop");
+	    gfc_error ("%C处的 EXIT 语句终结了 !$OMP DO 循环");
 	    return MATCH_ERROR;
 	  }
 	if (st == ST_CYCLE && cnt < count)
@@ -3469,7 +3468,7 @@ checks:
 	}
       else
 	{
-	  gfc_error ("%s statement not allowed in PURE procedure at %C",
+	  gfc_error ("%s 语句不允许出现在%C处的 PURE 程序中",
 		     gfc_ascii_statement (st));
 	  goto cleanup;
 	}
@@ -4429,7 +4428,7 @@ gfc_match_goto (void)
 
   if (gfc_match_variable (&expr, 0) == MATCH_YES)
     {
-      if (!gfc_notify_std (GFC_STD_F95_DEL, "Assigned GOTO statement at %C"))
+      if (!gfc_notify_std (GFC_STD_F95_DEL, "%C 处赋值 GOTO 语句"))
 	return MATCH_ERROR;
 
       new_st.op = EXEC_GOTO;
@@ -4473,7 +4472,7 @@ gfc_match_goto (void)
 
       if (head == NULL)
 	{
-	   gfc_error ("Statement label list in GOTO at %C cannot be empty");
+	   gfc_error ("%C处 GOTO 中的语句标号列表不能为空");
 	   goto syntax;
 	}
       new_st.block = head;
@@ -4524,7 +4523,7 @@ gfc_match_goto (void)
 
   if (head == NULL)
     {
-      gfc_error ("Statement label list in GOTO at %C cannot be empty");
+      gfc_error ("%C处 GOTO 中的语句标号列表不能为空");
       goto syntax;
     }
 
@@ -4685,7 +4684,7 @@ gfc_match_allocate (void)
       bool impure = gfc_impure_variable (tail->expr->symtree->n.sym);
       if (impure && gfc_pure (NULL))
 	{
-	  gfc_error ("Bad allocate-object at %C for a PURE procedure");
+	  gfc_error ("%C处 PURE 过程中分配对象错误");
 	  goto cleanup;
 	}
 
@@ -4761,16 +4760,14 @@ gfc_match_allocate (void)
 	  /* Enforce F03:C624.  */
 	  if (!gfc_type_compatible (&tail->expr->ts, &ts))
 	    {
-	      gfc_error ("Type of entity at %L is type incompatible with "
-			 "typespec", &tail->expr->where);
+	      gfc_error ("%L处实体类型与 typepec 类型不兼容", &tail->expr->where);
 	      goto cleanup;
 	    }
 
 	  /* Enforce F03:C627.  */
 	  if (ts.kind != tail->expr->ts.kind && !UNLIMITED_POLY (tail->expr))
 	    {
-	      gfc_error ("Kind type parameter for entity at %L differs from "
-			 "the kind type parameter of the typespec",
+	      gfc_error ("%L实体的种别类型参数与类型限定中的种别类型参数不同",
 			 &tail->expr->where);
 	      goto cleanup;
 	    }
@@ -4786,7 +4783,7 @@ gfc_match_allocate (void)
 
       if (gfc_peek_ascii_char () == '(' && !sym->attr.dimension)
 	{
-	  gfc_error ("Shape specification for allocatable scalar at %C");
+	  gfc_error ("%C处可分配标量的外形规格说明");
 	  goto cleanup;
 	}
 
@@ -4865,7 +4862,7 @@ alloc_opt_list:
 	  /* The next 2 conditionals check C631.  */
 	  if (ts.type != BT_UNKNOWN)
 	    {
-	      gfc_error ("SOURCE tag at %L conflicts with the typespec at %L",
+	      gfc_error ("%L处的 SOURCE 标记与%L处的类型指定冲突",
 			 &tmp->where, &old_locus);
 	      goto cleanup;
 	    }
@@ -5125,7 +5122,7 @@ gfc_match_deallocate (void)
       bool impure = gfc_impure_variable (sym);
       if (impure && gfc_pure (NULL))
 	{
-	  gfc_error ("Illegal allocate-object at %C for a PURE procedure");
+	  gfc_error ("%C处 PURE 过程中的分配对象非法");
 	  goto cleanup;
 	}
 
@@ -5267,8 +5264,7 @@ gfc_match_return (void)
 
   if (!gfc_find_state (COMP_SUBROUTINE))
     {
-      gfc_error ("Alternate RETURN statement at %C is only allowed within "
-		 "a SUBROUTINE");
+      gfc_error ("%C处的替代 RETURN 语句只允许出现在 SUBROUTINE 中");
       goto cleanup;
     }
 
@@ -5326,7 +5322,7 @@ match_typebound_call (gfc_symtree* varst)
 
   m = gfc_match_varspec (base, 0, true, true);
   if (m == MATCH_NO)
-    gfc_error ("Expected component reference at %C");
+    gfc_error ("%C处需要组件引用");
   if (m != MATCH_YES)
     {
       gfc_free_expr (base);
@@ -5335,7 +5331,7 @@ match_typebound_call (gfc_symtree* varst)
 
   if (gfc_match_eos () != MATCH_YES)
     {
-      gfc_error ("Junk after CALL at %C");
+      gfc_error ("%C处在 CALL 以后有垃圾字符");
       gfc_free_expr (base);
       return MATCH_ERROR;
     }
@@ -5346,8 +5342,7 @@ match_typebound_call (gfc_symtree* varst)
     new_st.op = EXEC_CALL_PPC;
   else
     {
-      gfc_error ("Expected type-bound procedure or procedure pointer component "
-		 "at %C");
+      gfc_error ("%C处需要一个类型限定的过程或过程指针组件");
       gfc_free_expr (base);
       return MATCH_ERROR;
     }
@@ -5585,7 +5580,7 @@ gfc_match_common_name (char *name)
   if (m == MATCH_YES && gfc_match_char ('/') == MATCH_YES)
     return MATCH_YES;
 
-  gfc_error ("Syntax error in common block name at %C");
+  gfc_error ("%C处公共块名语法错误");
   return MATCH_ERROR;
 }
 
@@ -6166,16 +6161,14 @@ gfc_match_equivalence (void)
 
 	  if (gfc_match_char ('%') == MATCH_YES)
 	    {
-	      gfc_error ("Derived type component %C is not a "
-			 "permitted EQUIVALENCE member");
+	      gfc_error ("派生类型组件%C不是允许的 EQUIVALENCE 成员");
 	      goto cleanup;
 	    }
 
 	  for (ref = set->expr->ref; ref; ref = ref->next)
 	    if (ref->type == REF_ARRAY && ref->u.ar.type == AR_SECTION)
 	      {
-		gfc_error ("Array reference in EQUIVALENCE at %C cannot "
-			   "be an array section");
+		gfc_error ("%C处 EQUIVALENCE 中的数组引用不能是个数组段");
 		goto cleanup;
 	      }
 
@@ -6207,7 +6200,7 @@ gfc_match_equivalence (void)
 
       if (cnt < 2)
 	{
-	  gfc_error ("EQUIVALENCE at %C requires two or more objects");
+	  gfc_error ("%C处的 EQUIVALENCE 需要两个或更多的对象");
 	  goto cleanup;
 	}
 
@@ -6221,8 +6214,7 @@ gfc_match_equivalence (void)
 	    sym = set->expr->symtree->n.sym;
 	    if (sym->common_head && sym->common_head != common_head)
 	      {
-		gfc_error ("Attempt to indirectly overlap COMMON "
-			   "blocks %s and %s by EQUIVALENCE at %C",
+		gfc_error ("%3$C处的 EQUIVALENCE 试图间接地重叠 COMMON 块 %1$s 和 %2$s",
 			   sym->common_head->name, common_head->name);
 		goto cleanup;
 	      }
@@ -6234,7 +6226,7 @@ gfc_match_equivalence (void)
 	break;
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expecting a comma in EQUIVALENCE at %C");
+	  gfc_error ("%C处 EQUIVALENCE 中需要逗号");
 	  goto cleanup;
 	}
     }
@@ -6399,7 +6391,7 @@ gfc_match_st_function (void)
 
   if (recursive_stmt_fcn (expr, sym))
     {
-      gfc_error ("Statement function at %L is recursive", &expr->where);
+      gfc_error ("%L处的语句函数是递归的", &expr->where);
       return MATCH_ERROR;
     }
 
@@ -6615,7 +6607,7 @@ match_case_selector (gfc_case **cp)
   return MATCH_YES;
 
 need_expr:
-  gfc_error ("Expected initialization expression in CASE at %C");
+  gfc_error ("%C处 CASE 中需要初始化表达式");
 
 cleanup:
   free_case (c);
@@ -7085,8 +7077,7 @@ gfc_match_select_type (void)
   if (!expr2 && (expr1->expr_type != EXPR_VARIABLE
 		 || (!class_array && expr1->ref != NULL)))
     {
-      gfc_error ("Selector in SELECT TYPE at %C is not a named variable; "
-		 "use associate-name=>");
+      gfc_error ("%C处 SELECT TYPE 中的选择子不是一个有名变量；请使用 associate-name=>");
       m = MATCH_ERROR;
       goto cleanup;
     }
@@ -7414,7 +7405,7 @@ gfc_match_case (void)
 
   if (gfc_current_state () != COMP_SELECT)
     {
-      gfc_error ("Unexpected CASE statement at %C");
+      gfc_error ("%C处非预期的 CASE 语句");
       return MATCH_ERROR;
     }
 
@@ -7466,7 +7457,7 @@ gfc_match_case (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in CASE specification at %C");
+  gfc_error ("%C处 CASE 规格语法错误");
 
 cleanup:
   gfc_free_case_list (head);  /* new_st is cleaned up in parse.cc.  */
@@ -7484,7 +7475,7 @@ gfc_match_type_is (void)
 
   if (gfc_current_state () != COMP_SELECT_TYPE)
     {
-      gfc_error ("Unexpected TYPE IS statement at %C");
+      gfc_error ("%C处非预期的 TYPE IS 语句");
       return MATCH_ERROR;
     }
 
@@ -7538,7 +7529,7 @@ gfc_match_type_is (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in TYPE IS specification at %C");
+  gfc_error ("%C处 TYPE IS 规格语法错误");
 
 cleanup:
   if (c != NULL)
@@ -7614,7 +7605,7 @@ gfc_match_class_is (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in CLASS IS specification at %C");
+  gfc_error ("%C处 CLASS IS 规格语法错误");
 
 cleanup:
   if (c != NULL)
@@ -7838,7 +7829,7 @@ gfc_match_elsewhere (void)
 
   if (gfc_current_state () != COMP_WHERE)
     {
-      gfc_error ("ELSEWHERE statement at %C not enclosed in WHERE block");
+      gfc_error ("%C处的 ELSEWHERE 语句不在 WHERE 块中");
       return MATCH_ERROR;
     }
 

@@ -1555,8 +1555,7 @@ gfc_trans_create_temp_array (stmtblock_t * pre, stmtblock_t * post, gfc_ss * ss,
   gcc_assert (ss->loop->dimen == ss->dimen);
 
   if (warn_array_temporaries && where)
-    gfc_warning (OPT_Warray_temporaries,
-		 "Creating array temporary at %L", where);
+    gfc_warning (OPT_Warray_temporaries,"在%L处建立临时数组", where);
 
   /* Set the lower bound to zero.  */
   for (s = ss; s; s = s->parent)
@@ -2051,8 +2050,7 @@ gfc_trans_array_ctor_element (stmtblock_t * pblock, tree desc,
 					   logical_type_node, first_len_val,
 					   rhs);
 	      gfc_trans_runtime_check
-		(true, false, cond, &se->pre, &expr->where,
-		 "Different CHARACTER lengths (%ld/%ld) in array constructor",
+		(true, false, cond, &se->pre, &expr->where,"数组构造函数中 CHARACTER 长度不同(%ld/%ld)",
 		 fold_convert (long_integer_type_node, first_len_val),
 		 fold_convert (long_integer_type_node, se->string_length));
 	    }
@@ -7534,8 +7532,7 @@ gfc_trans_dummy_array_bias (gfc_symbol * sym, tree tmpdesc,
 	{
 	  locus where;
 	  gfc_locus_from_location (&where, loc);
-	  gfc_warning (OPT_Warray_temporaries,
-		     "Creating array temporary at %L", &where);
+	  gfc_warning (OPT_Warray_temporaries,"在%L处建立临时数组", &where);
 	}
     }
 
@@ -9361,8 +9358,7 @@ gfc_conv_array_parameter (gfc_se *se, gfc_expr *expr, bool g77,
 			 "Creating array temporary at %L for argument %qs",
 			 &expr->where, fsym->name);
 	  else
-	    gfc_warning (OPT_Warray_temporaries,
-			 "Creating array temporary at %L", &expr->where);
+	    gfc_warning (OPT_Warray_temporaries,"在%L处建立临时数组", &expr->where);
 	}
 
       /* When optimizing, we can use gfc_conv_subref_array_arg for
@@ -12881,7 +12877,7 @@ gfc_walk_subexpr (gfc_ss * ss, gfc_expr * expr)
       break;
 
     default:
-      gfc_internal_error ("bad expression type during walk (%d)",
+      gfc_internal_error ("走过错误的表达式类型(%d)",
 		      expr->expr_type);
     }
   return ss;

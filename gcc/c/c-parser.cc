@@ -367,8 +367,7 @@ c_lex_one_token (c_parser *parser, c_token *token, bool raw = false)
 	    if (rid_code == RID_CXX_COMPAT_WARN)
 	      {
 		warning_at (token->location,
-			    OPT_Wc___compat,
-			    "identifier %qE conflicts with C++ keyword",
+			    OPT_Wc___compat,"标识符%qE与 C++ 关键字冲突",
 			    token->value);
 	      }
 	    else if (rid_code >= RID_FIRST_ADDR_SPACE
@@ -1178,8 +1177,8 @@ struct matching_paren_traits
   static const char * const close_gmsgid;
 };
 
-const char * const matching_paren_traits::open_gmsgid = "expected %<(%>";
-const char * const matching_paren_traits::close_gmsgid = "expected %<)%>";
+const char * const matching_paren_traits::open_gmsgid ="需要%<(%>";
+const char * const matching_paren_traits::close_gmsgid ="需要%<)%>";
 
 /* "matching_parens" is a token_pair<T> class for tracking matching
    pairs of parentheses.  */
@@ -1196,8 +1195,8 @@ struct matching_brace_traits
   static const char * const close_gmsgid;
 };
 
-const char * const matching_brace_traits::open_gmsgid = "expected %<{%>";
-const char * const matching_brace_traits::close_gmsgid = "expected %<}%>";
+const char * const matching_brace_traits::open_gmsgid ="需要%<{%>";
+const char * const matching_brace_traits::close_gmsgid ="需要 %<}%>";
 
 /* "matching_braces" is a token_pair<T> class for tracking matching
    pairs of braces.  */
@@ -1232,10 +1231,9 @@ get_matching_symbol (enum cpp_ttype type)
    CPP_CLOSE_PAREN).
 
    If TYPE_IS_UNIQUE is true (the default) then msgid describes exactly
-   one type (e.g. "expected %<)%>") and thus it may be reasonable to
+   one type (e.g."需要%<)%>") and thus it may be reasonable to
    attempt to generate a fix-it hint for the problem.
-   Otherwise msgid describes multiple token types (e.g.
-   "expected %<;%>, %<,%> or %<)%>"), and thus we shouldn't attempt to
+   Otherwise msgid describes multiple token types (e.g."需要 %<;%>、%<,%> 或 %<)%>"), and thus we shouldn't attempt to
    generate a fix-it hint.  */
 
 bool
@@ -1274,7 +1272,7 @@ c_parser_require (c_parser *parser,
 	/* If we weren't able to consolidate matching_location, then
 	   print it as a secondary diagnostic.  */
 	if (matching_location != UNKNOWN_LOCATION && !added_matching_location)
-	  inform (matching_location, "to match this %qs",
+	  inform (matching_location,"为了匹配这个%qs",
 		  get_matching_symbol (type));
 
       return false;
@@ -1473,7 +1471,7 @@ c_parser_skip_to_pragma_eol (c_parser *parser, bool error_if_not_eol = true)
   parser->in_pragma = false;
 
   if (error_if_not_eol && c_parser_peek_token (parser)->type != CPP_PRAGMA_EOL)
-    c_parser_error (parser, "expected end of line");
+    c_parser_error (parser,"需要行尾");
 
   cpp_ttype token_type;
   do
@@ -1993,8 +1991,7 @@ c_parser_translation_unit (c_parser *parser)
 {
   if (c_parser_next_token_is (parser, CPP_EOF))
     {
-      pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,
-	       "ISO C forbids an empty translation unit");
+      pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,"ISO C 不允许翻译单元为空");
     }
   else
     {
@@ -2013,7 +2010,7 @@ c_parser_translation_unit (c_parser *parser)
   tree decl;
   FOR_EACH_VEC_ELT (incomplete_record_decls, i, decl)
     if (DECL_SIZE (decl) == NULL_TREE && TREE_TYPE (decl) != error_mark_node)
-      error ("storage size of %q+D isn%'t known", decl);
+      error ("%q+D的存储大小未知", decl);
 
   if (vec_safe_length (current_omp_declare_target_attribute))
     {
@@ -2124,8 +2121,7 @@ c_parser_external_declaration (c_parser *parser)
 	}
       break;
     case CPP_SEMICOLON:
-      pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,
-	       "ISO C does not allow extra %<;%> outside of a function");
+      pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,"ISO C 不支持在函数外使用多余的%<;%>");
       c_parser_consume_token (parser);
       break;
     case CPP_PRAGMA:
@@ -2188,8 +2184,7 @@ handle_assume_attribute (location_t here, tree attrs, bool nested)
 	int nargs = list_length (args);
 	if (nargs != 1)
 	  {
-	    error_at (here, "wrong number of arguments specified "
-			    "for %qE attribute",
+	    error_at (here,"为%qE属性给定的实参数目错误",
 		      get_attribute_name (attr));
 	    inform (here, "expected %i, found %i", 1, nargs);
 	  }
@@ -2441,7 +2436,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 			name, suggestion);
 	    }
 	  else
-	    error_at (here, "unknown type name %qE", name);
+	    error_at (here,"未知的类型名%qE", name);
 	}
 
       /* Parse declspecs normally to get a correct pointer type, but avoid
@@ -2468,7 +2463,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
     }
   if (nested && !specs->declspecs_seen_p)
     {
-      c_parser_error (parser, "expected declaration specifiers");
+      c_parser_error (parser,"需要指定声明");
       c_parser_skip_to_end_of_block_or_statement (parser);
       return result;
     }
@@ -2533,7 +2528,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	    = handle_assume_attribute (here, specs->attrs, nested);
 	}
       if (any_auto_type_p)
-	error_at (here, "%qs in empty declaration", auto_type_keyword);
+	error_at (here,"%qs 在空的声明中出现", auto_type_keyword);
       else if (specs->typespec_kind == ctsk_none
 	       && attribute_fallthrough_p (specs->attrs))
 	{
@@ -2557,7 +2552,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	{
 	  shadow_tag_warned (specs, 1);
 	  if (!handled_assume)
-	    pedwarn (here, 0, "empty declaration");
+	    pedwarn (here, 0,"空声明");
 	}
       /* We still have to evaluate size expressions.  */
       if (specs->expr)
@@ -2675,7 +2670,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	case RID_AT_PROPERTY:
 	  if (specs->attrs)
 	    {
-	      c_parser_error (parser, "unexpected attribute");
+	      c_parser_error (parser,"非预期的属性");
 	      specs->attrs = NULL;
 	    }
 	  break;
@@ -2777,7 +2772,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	  if (!diagnosed_no_specs && !specs->declspecs_seen_p)
 	    {
 	      diagnosed_no_specs = true;
-	      pedwarn (here, 0, "data definition has no type or storage class");
+	      pedwarn (here, 0,"数据定义时没有类型或存储类");
 	    }
 	  /* Having seen a data definition, there cannot now be a
 	     function definition.  */
@@ -3075,7 +3070,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	    {
 	      if (!simple_ok)
 		{
-		  c_parser_error (parser, "expected %<,%> or %<;%>");
+		  c_parser_error (parser,"需要%<,%>或%<;%>");
 		  c_parser_skip_to_end_of_block_or_statement (parser);
 		}
 	      /* It's not valid to use if (int i = 2, j = 3).  */
@@ -3099,8 +3094,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	    /* Let c_parser_selection_header emit the error.  */;
 	  else
 	    {
-	      c_parser_error (parser, "expected %<=%>, %<,%>, %<;%>, "
-			      "%<asm%> or %<__attribute__%>");
+	      c_parser_error (parser,"需要%<=%>，%<,%>，%<;%>，%<asm%>或%<__attribute__%>");
 	      c_parser_skip_to_end_of_block_or_statement (parser);
 	    }
 	  return result;
@@ -3108,7 +3102,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
       /* Function definition (nested or otherwise).  */
       if (nested)
 	{
-	  pedwarn (here, OPT_Wpedantic, "ISO C forbids nested functions");
+	  pedwarn (here, OPT_Wpedantic,"ISO C 不允许嵌套函数");
 	  c_push_function_context ();
 	}
       if (!start_function (specs, declarator, all_prefix_attrs))
@@ -3133,7 +3127,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 						    ;
 		   <~~~~~~~~~ declaration ~~~~~~~~~~>
 		 Use c_parser_require to get an error with a fix-it hint.  */
-	      c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>");
+	      c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>");
 	      parser->error = false;
 	    }
 	  else
@@ -3141,8 +3135,7 @@ c_parser_declaration_or_fndef (c_parser *parser, bool fndef_ok,
 	      /* This can appear in many cases looking nothing like a
 		 function definition, so we don't give a more specific
 		 error suggesting there was one.  */
-	      c_parser_error (parser, "expected %<=%>, %<,%>, %<;%>, %<asm%> "
-			      "or %<__attribute__%>");
+	      c_parser_error (parser,"需要%<=%>，%<,%>，%<;%>，%<asm%>或%<__attribute__%>");
 	    }
 	  if (nested)
 	    c_pop_function_context ();
@@ -3286,7 +3279,7 @@ c_parser_asm_definition (c_parser *parser)
 	  ++section;
 	  if (section == 2)
 	    {
-	      c_parser_error (parser, "expected %<)%>");
+	      c_parser_error (parser,"需要%<)%>");
 	    error_close_paren:
 	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 	      asm_str = NULL_TREE;
@@ -3294,8 +3287,7 @@ c_parser_asm_definition (c_parser *parser)
 	    }
 	  c_parser_consume_token (parser);
 	}
-      else if (!c_parser_require (parser, CPP_COLON,
-				  "expected %<:%> or %<)%>",
+      else if (!c_parser_require (parser, CPP_COLON,"需要 %<:%> 或 %<)%>",
 				  UNKNOWN_LOCATION, false))
 	goto error_close_paren;
       if (!c_parser_next_token_is (parser, CPP_COLON)
@@ -3323,7 +3315,7 @@ c_parser_asm_definition (c_parser *parser)
 done:
   if (asm_str)
     symtab->finalize_toplevel_asm (asm_str);
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 }
 
 /* Parse a static assertion (C11 6.7.10).
@@ -3337,7 +3329,7 @@ c_parser_static_assert_declaration (c_parser *parser)
 {
   c_parser_static_assert_declaration_no_semi (parser);
   if (parser->error
-      || !c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+      || !c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
     c_parser_skip_to_end_of_block_or_statement (parser);
 }
 
@@ -3363,11 +3355,9 @@ c_parser_static_assert_declaration_no_semi (c_parser *parser)
   tree spelling = c_parser_peek_token (parser)->value;
   assert_loc = c_parser_peek_token (parser)->location;
   if (flag_isoc99)
-    pedwarn_c99 (assert_loc, OPT_Wpedantic,
-		 "ISO C99 does not support %qE", spelling);
+    pedwarn_c99 (assert_loc, OPT_Wpedantic,"ISO C99 不支持 %qE", spelling);
   else
-    pedwarn_c99 (assert_loc, OPT_Wpedantic,
-		 "ISO C90 does not support %qE", spelling);
+    pedwarn_c99 (assert_loc, OPT_Wpedantic,"ISO C90 不支持 %qE", spelling);
   c_parser_consume_token (parser);
   matching_parens parens;
   if (!parens.require_open (parser))
@@ -3390,7 +3380,7 @@ c_parser_static_assert_declaration_no_semi (c_parser *parser)
 	  string = c_parser_string_literal (parser, false, true).value;
 	  break;
 	default:
-	  c_parser_error (parser, "expected string literal");
+	  c_parser_error (parser,"需要字面字符串");
 	  return;
 	}
     }
@@ -3426,9 +3416,9 @@ c_parser_static_assert_declaration_no_semi (c_parser *parser)
   if (integer_zerop (value))
     {
       if (string)
-	error_at (assert_loc, "static assertion failed: %E", string);
+	error_at (assert_loc,"静态断言错误：%E", string);
       else
-	error_at (assert_loc, "static assertion failed");
+	error_at (assert_loc,"静态断言错误");
     }
 }
 
@@ -3636,7 +3626,7 @@ c_parser_declspecs (c_parser *parser, struct c_declspecs *specs,
 			    value, suggestion);
 		}
 	      else
-		error_at (loc, "unknown type name %qE", value);
+		error_at (loc,"未知的类型名%qE", value);
 	      t.kind = ctsk_typedef;
 	      t.spec = error_mark_node;
 	    }
@@ -3810,11 +3800,9 @@ c_parser_declspecs (c_parser *parser, struct c_declspecs *specs,
 	  if (c_dialect_objc ())
 	    sorry ("%<_Atomic%> in Objective-C");
 	  if (flag_isoc99)
-	    pedwarn_c99 (loc, OPT_Wpedantic,
-			 "ISO C99 does not support the %<_Atomic%> qualifier");
+	    pedwarn_c99 (loc, OPT_Wpedantic,"ISO C99 不支持 %<_Atomic%> 限定符");
 	  else
-	    pedwarn_c99 (loc, OPT_Wpedantic,
-			 "ISO C90 does not support the %<_Atomic%> qualifier");
+	    pedwarn_c99 (loc, OPT_Wpedantic,"ISO C90 不支持 %<_Atomic%> 限定符");
 	  attrs_ok = true;
 	  tree value;
 	  value = c_parser_peek_token (parser)->value;
@@ -3833,8 +3821,7 @@ c_parser_declspecs (c_parser *parser, struct c_declspecs *specs,
 	      if (type != NULL)
 		t.spec = groktypename (type, &t.expr,
 				       &t.expr_const_operands);
-	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					 "expected %<)%>");
+	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	      if (t.spec != error_mark_node)
 		{
 		  if (TREE_CODE (t.spec) == ARRAY_TYPE)
@@ -3932,7 +3919,7 @@ report_bad_enum_name (c_parser *parser)
     }
 
   /* Otherwise, a more generic error message.  */
-  c_parser_error (parser, "expected identifier");
+  c_parser_error (parser,"需要标识符");
 }
 
 /* Parse an enum specifier (C90 6.5.2.2, C99 6.7.2.2, C11 6.7.2.2).
@@ -4045,7 +4032,7 @@ c_parser_enum_specifier (c_parser *parser)
 	  specs->type = integer_type_node;
 	}
       else if (specs->restrict_p)
-	error_at (enum_loc, "invalid use of %<restrict%>");
+	error_at (enum_loc,"错误地使用了%<restrict%>");
       fixed_underlying_type = TYPE_MAIN_VARIANT (specs->type);
       if (ident)
 	{
@@ -4146,14 +4133,13 @@ c_parser_enum_specifier (c_parser *parser)
 	  if (c_parser_next_token_is (parser, CPP_CLOSE_BRACE))
 	    {
 	      if (seen_comma)
-		pedwarn_c90 (comma_loc, OPT_Wpedantic,
-			     "comma at end of enumerator list");
+		pedwarn_c90 (comma_loc, OPT_Wpedantic,"枚举表以逗号结尾");
 	      c_parser_consume_token (parser);
 	      break;
 	    }
 	  if (!seen_comma)
 	    {
-	      c_parser_error (parser, "expected %<,%> or %<}%>");
+	      c_parser_error (parser,"需要%<,%>或%<}%>");
 	      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE, NULL);
 	      values = error_mark_node;
 	      break;
@@ -4172,7 +4158,7 @@ c_parser_enum_specifier (c_parser *parser)
     }
   else if (!ident)
     {
-      c_parser_error (parser, "expected %<{%>");
+      c_parser_error (parser,"需要%<{%>");
       ret.spec = error_mark_node;
       ret.kind = ctsk_tagref;
       ret.expr = NULL_TREE;
@@ -4185,7 +4171,7 @@ c_parser_enum_specifier (c_parser *parser)
      GNU C analogously to struct and union forward declarations in
      standard C).  */
   if (have_std_attrs && c_parser_next_token_is_not (parser, CPP_SEMICOLON))
-    c_parser_error (parser, "expected %<;%>");
+    c_parser_error (parser,"需要%<;%>");
   if (fixed_underlying_type == NULL_TREE)
     {
       ret = parser_xref_tag (ident_loc, ENUMERAL_TYPE, ident, have_std_attrs,
@@ -4195,8 +4181,7 @@ c_parser_enum_specifier (c_parser *parser)
       if (pedantic && !COMPLETE_TYPE_P (ret.spec))
 	{
 	  gcc_assert (ident);
-	  pedwarn (enum_loc, OPT_Wpedantic,
-		   "ISO C forbids forward references to %<enum%> types");
+	  pedwarn (enum_loc, OPT_Wpedantic,"ISO C 不允许%<enum%>类型的前向引用");
 	}
     }
   return ret;
@@ -4321,7 +4306,7 @@ c_parser_struct_or_union_specifier (c_parser *parser)
 	    }
 	  else
 	    {
-	      c_parser_error (parser, "expected class name");
+	      c_parser_error (parser,"需要类名");
 	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 	      goto end_at_defs;
 	    }
@@ -4342,8 +4327,7 @@ c_parser_struct_or_union_specifier (c_parser *parser)
 		= c_parser_peek_token (parser)->location;
 	      gcc_rich_location richloc (semicolon_loc);
 	      richloc.add_fixit_remove ();
-	      pedwarn (&richloc, OPT_Wpedantic,
-		       "extra semicolon in struct or union specified");
+	      pedwarn (&richloc, OPT_Wpedantic,"为联合或结构指定了多余的分号");
 	      c_parser_consume_token (parser);
 	      continue;
 	    }
@@ -4371,12 +4355,11 @@ c_parser_struct_or_union_specifier (c_parser *parser)
 	  else
 	    {
 	      if (c_parser_next_token_is (parser, CPP_CLOSE_BRACE))
-		pedwarn (c_parser_peek_token (parser)->location, 0,
-			 "no semicolon at end of struct or union");
+		pedwarn (c_parser_peek_token (parser)->location, 0,"结构或联合后没有分号");
 	      else if (parser->error
 		       || !c_parser_next_token_starts_declspecs (parser))
 		{
-		  c_parser_error (parser, "expected %<;%>");
+		  c_parser_error (parser,"需要%<;%>");
 		  c_parser_skip_until_found (parser, CPP_CLOSE_BRACE, NULL);
 		  break;
 		}
@@ -4400,7 +4383,7 @@ c_parser_struct_or_union_specifier (c_parser *parser)
     }
   else if (!ident)
     {
-      c_parser_error (parser, "expected %<{%>");
+      c_parser_error (parser,"需要%<{%>");
       ret.spec = error_mark_node;
       ret.kind = ctsk_tagref;
       ret.expr = NULL_TREE;
@@ -4411,7 +4394,7 @@ c_parser_struct_or_union_specifier (c_parser *parser)
   /* Attributes may only appear when the members are defined or in
      certain forward declarations.  */
   if (have_std_attrs && c_parser_next_token_is_not (parser, CPP_SEMICOLON))
-    c_parser_error (parser, "expected %<;%>");
+    c_parser_error (parser,"需要%<;%>");
   /* ??? Existing practice is that GNU attributes are ignored after
      the struct or union keyword when not defining the members.  */
   ret = parser_xref_tag (ident_loc, code, ident, have_std_attrs, std_attrs,
@@ -4489,7 +4472,7 @@ c_parser_struct_declaration (c_parser *parser, tree *expr)
     return NULL_TREE;
   if (!specs->declspecs_seen_p)
     {
-      c_parser_error (parser, "expected specifier-qualifier-list");
+      c_parser_error (parser,"需要指定符-限制符列表");
       return NULL_TREE;
     }
   finish_declspecs (specs);
@@ -4499,8 +4482,7 @@ c_parser_struct_declaration (c_parser *parser, tree *expr)
       tree ret;
       if (specs->typespec_kind == ctsk_none)
 	{
-	  pedwarn (decl_loc, OPT_Wpedantic,
-		   "ISO C forbids member declarations with no members");
+	  pedwarn (decl_loc, OPT_Wpedantic,"ISO C 不允许不含成员的成员声明");
 	  shadow_tag_warned (specs, pedantic);
 	  ret = NULL_TREE;
 	}
@@ -4594,15 +4576,13 @@ c_parser_struct_declaration (c_parser *parser, tree *expr)
 	    }
 	  else
 	    {
-	      c_parser_error (parser, "expected %<,%>, %<;%> or %<}%>");
+	      c_parser_error (parser,"需要%<,%>、%<;%>或%<}%>");
 	      break;
 	    }
 	}
       else
 	{
-	  c_parser_error (parser,
-			  "expected %<:%>, %<,%>, %<;%>, %<}%> or "
-			  "%<__attribute__%>");
+	  c_parser_error (parser,"需要%<:%>，%<,%>，%<;%>，%<}%>或%<__attribute__%>");
 	  break;
 	}
     }
@@ -4673,7 +4653,7 @@ c_parser_typeof_specifier (c_parser *parser)
       in_typeof--;
       if (TREE_CODE (expr.value) == COMPONENT_REF
 	  && DECL_C_BIT_FIELD (TREE_OPERAND (expr.value, 1)))
-	error_at (here, "%<typeof%> applied to a bit-field");
+	error_at (here,"为位段使用%<typeof%>");
       mark_exp_read (expr.value);
       ret.spec = TREE_TYPE (expr.value);
       was_vm = c_type_variably_modified_p (ret.spec);
@@ -4734,11 +4714,9 @@ c_parser_alignas_specifier (c_parser * parser)
   tree spelling = c_parser_peek_token (parser)->value;
   c_parser_consume_token (parser);
   if (flag_isoc99)
-    pedwarn_c99 (loc, OPT_Wpedantic,
-		 "ISO C99 does not support %qE", spelling);
+    pedwarn_c99 (loc, OPT_Wpedantic,"ISO C99 不支持 %qE", spelling);
   else
-    pedwarn_c99 (loc, OPT_Wpedantic,
-		 "ISO C90 does not support %qE", spelling);
+    pedwarn_c99 (loc, OPT_Wpedantic,"ISO C90 不支持 %qE", spelling);
   matching_parens parens;
   if (!parens.require_open (parser))
     return ret;
@@ -4986,8 +4964,7 @@ c_parser_direct_declarator (c_parser *parser, bool type_seen_p, c_dtr_syn kind,
 	}
       else
 	{
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  return NULL;
 	}
     }
@@ -4995,7 +4972,7 @@ c_parser_direct_declarator (c_parser *parser, bool type_seen_p, c_dtr_syn kind,
     {
       if (kind == C_DTR_NORMAL)
 	{
-	  c_parser_error (parser, "expected identifier or %<(%>");
+	  c_parser_error (parser,"需要标识符或%<(%>");
 	  return NULL;
 	}
       else
@@ -5072,8 +5049,7 @@ c_parser_direct_declarator_inner (c_parser *parser, bool id_present,
 	c_parser_consume_token (parser);
       else
 	{
-	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-				     "expected %<]%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 	  return NULL;
 	}
       if (dimen.value)
@@ -5164,7 +5140,7 @@ c_parser_parms_declarator (c_parser *parser, bool id_list_ok, tree attrs,
 	  c_parser_consume_token (parser);
 	  if (c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      break;
 	    }
 	}
@@ -5178,8 +5154,7 @@ c_parser_parms_declarator (c_parser *parser, bool id_list_ok, tree attrs,
 	}
       else
 	{
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  pop_scope ();
 	  return NULL;
 	}
@@ -5236,8 +5211,7 @@ c_parser_parms_list_declarator (c_parser *parser, tree attrs, tree expr,
 	}
       else
 	{
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  return NULL;
 	}
     }
@@ -5274,8 +5248,7 @@ c_parser_parms_list_declarator (c_parser *parser, tree attrs, tree expr,
 	  else
 	    return get_parm_info (false, expr);
 	}
-      if (!c_parser_require (parser, CPP_COMMA,
-			     "expected %<;%>, %<,%> or %<)%>",
+      if (!c_parser_require (parser, CPP_COMMA,"需要 %<;%>、%<,%> 或 %<)%>",
 			     UNKNOWN_LOCATION, false))
 	{
 	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
@@ -5294,8 +5267,7 @@ c_parser_parms_list_declarator (c_parser *parser, tree attrs, tree expr,
 	    }
 	  else
 	    {
-	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					 "expected %<)%>");
+	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	      return NULL;
 	    }
 	}
@@ -5343,14 +5315,13 @@ c_parser_parameter_declaration (c_parser *parser, tree attrs,
 			token->value, suggestion);
 	    }
 	  else
-	    error_at (token->location, "unknown type name %qE", token->value);
+	    error_at (token->location,"未知的类型名%qE", token->value);
 	  parser->error = true;
 	}
       /* ??? In some Objective-C cases '...' isn't applicable so there
 	 should be a different message.  */
       else
-	c_parser_error (parser,
-			"expected declaration specifiers or %<...%>");
+	c_parser_error (parser,"需要指定声明或%<...%>");
       c_parser_skip_to_end_of_parameter (parser);
       return NULL;
     }
@@ -5678,8 +5649,7 @@ c_parser_gnu_attribute (c_parser *parser, tree attrs,
 	{
 	  /* A comma is missing between the last attribute on the chain
 	     and this one.  */
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  return error_mark_node;
 	}
       attr = build_tree_list (attr_name, NULL_TREE);
@@ -5701,8 +5671,7 @@ c_parser_gnu_attribute (c_parser *parser, tree attrs,
     c_parser_consume_token (parser);
   else
     {
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				 "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       return error_mark_node;
     }
 
@@ -5710,8 +5679,7 @@ c_parser_gnu_attribute (c_parser *parser, tree attrs,
     {
       /* A comma is missing between the last attribute on the chain
 	 and this one.  */
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				 "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       return error_mark_node;
     }
 
@@ -5731,12 +5699,12 @@ c_parser_gnu_attributes (c_parser *parser)
       /* Consume the `__attribute__' keyword.  */
       c_parser_consume_token (parser);
       /* Look for the two `(' tokens.  */
-      if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+      if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	{
 	  parser->translate_strings_p = save_translate_strings_p;
 	  return attrs;
 	}
-      if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+      if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	{
 	  parser->translate_strings_p = save_translate_strings_p;
 	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
@@ -5761,8 +5729,7 @@ c_parser_gnu_attributes (c_parser *parser)
       else
 	{
 	  parser->translate_strings_p = save_translate_strings_p;
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  return attrs;
 	}
       if (c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
@@ -5770,8 +5737,7 @@ c_parser_gnu_attributes (c_parser *parser)
       else
 	{
 	  parser->translate_strings_p = save_translate_strings_p;
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  return attrs;
 	}
       parser->translate_strings_p = save_translate_strings_p;
@@ -5822,7 +5788,7 @@ c_parser_balanced_token_sequence (c_parser *parser)
 	case CPP_OPEN_SQUARE:
 	  c_parser_consume_token (parser);
 	  c_parser_balanced_token_sequence (parser);
-	  c_parser_require (parser, CPP_CLOSE_SQUARE, "expected %<]%>");
+	  c_parser_require (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 	  break;
 
 	case CPP_CLOSE_BRACE:
@@ -6022,7 +5988,7 @@ c_parser_std_attribute (c_parser *parser, bool for_tm)
   /* Parse the attribute-token.  */
   if (token->type != CPP_NAME && token->type != CPP_KEYWORD)
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       return error_mark_node;
     }
   name = canonicalize_attr_name (token->value);
@@ -6039,7 +6005,7 @@ c_parser_std_attribute (c_parser *parser, bool for_tm)
       token = c_parser_peek_token (parser);
       if (token->type != CPP_NAME && token->type != CPP_KEYWORD)
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  return error_mark_node;
 	}
       name = canonicalize_attr_name (token->value);
@@ -6141,7 +6107,7 @@ c_parser_std_attribute (c_parser *parser, bool for_tm)
 	 is a constraint violation if it is not one of the known
 	 standard attributes.  Diagnose it here with a pedwarn and
 	 then discard it to prevent a duplicate warning later.  */
-      pedwarn (input_location, OPT_Wattributes, "%qE attribute ignored",
+      pedwarn (input_location, OPT_Wattributes,"%qE属性被忽略",
 	       name);
       return error_mark_node;
     }
@@ -6178,11 +6144,11 @@ static tree
 c_parser_std_attribute_specifier (c_parser *parser, bool for_tm)
 {
   location_t loc = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_OPEN_SQUARE, "expected %<[%>"))
+  if (!c_parser_require (parser, CPP_OPEN_SQUARE,"需要%<[%>"))
     return NULL_TREE;
-  if (!c_parser_require (parser, CPP_OPEN_SQUARE, "expected %<[%>"))
+  if (!c_parser_require (parser, CPP_OPEN_SQUARE,"需要%<[%>"))
     {
-      c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE, "expected %<]%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
       return NULL_TREE;
     }
   tree attributes;
@@ -6200,8 +6166,8 @@ c_parser_std_attribute_specifier (c_parser *parser, bool for_tm)
 		     "ISO C does not support %<[[]]%> attributes before C23");
       attributes = c_parser_std_attribute_list (parser, for_tm);
     }
-  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE, "expected %<]%>");
-  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE, "expected %<]%>");
+  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
+  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
   return nreverse (attributes);
 }
 
@@ -6364,7 +6330,7 @@ c_parser_type_name (c_parser *parser, bool alignas_ok)
 		      false, true, cla_prefer_type);
   if (!specs->declspecs_seen_p)
     {
-      c_parser_error (parser, "expected specifier-qualifier-list");
+      c_parser_error (parser,"需要指定符-限制符列表");
       return NULL;
     }
   if (specs->type != error_mark_node)
@@ -6587,8 +6553,7 @@ c_parser_initelt (c_parser *parser, struct obstack * braced_init_obstack)
 		      c_parser_peek_token (parser)->location,
 		      braced_init_obstack);
       /* Use the colon as the error location.  */
-      pedwarn (c_parser_peek_2nd_token (parser)->location, OPT_Wpedantic,
-	       "obsolete use of designated initializer with %<:%>");
+      pedwarn (c_parser_peek_2nd_token (parser)->location, OPT_Wpedantic,"使用%<:%>来指定元素初始值的作法已过时");
       c_parser_consume_token (parser);
       c_parser_consume_token (parser);
     }
@@ -6624,7 +6589,7 @@ c_parser_initelt (c_parser *parser, struct obstack * braced_init_obstack)
 		  init.set_error ();
 		  init.original_code = ERROR_MARK;
 		  init.original_type = NULL;
-		  c_parser_error (parser, "expected identifier");
+		  c_parser_error (parser,"需要标识符");
 		  c_parser_skip_until_found (parser, CPP_COMMA, NULL);
 		  process_init_element (input_location, init, false,
 					braced_init_obstack);
@@ -6703,8 +6668,7 @@ c_parser_initelt (c_parser *parser, struct obstack * braced_init_obstack)
 		parse_message_args:
 		  /* Now parse the objc-message-args.  */
 		  args = c_parser_objc_message_args (parser);
-		  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-					     "expected %<]%>");
+		  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 		  mexpr.value
 		    = objc_build_message_expr (rec, args);
 		  mexpr.original_code = ERROR_MARK;
@@ -6743,35 +6707,30 @@ c_parser_initelt (c_parser *parser, struct obstack * braced_init_obstack)
 		  set_init_index (array_index_loc, first, second,
 				  braced_init_obstack);
 		  if (second)
-		    pedwarn (ellipsis_loc, OPT_Wpedantic,
-			     "ISO C forbids specifying range of elements to initialize");
+		    pedwarn (ellipsis_loc, OPT_Wpedantic,"ISO C 不允许在初始化指定元素的范围");
 		}
 	      else
-		c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-					   "expected %<]%>");
+		c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 	    }
 	}
       if (des_seen >= 1)
 	{
 	  if (c_parser_next_token_is (parser, CPP_EQ))
 	    {
-	      pedwarn_c90 (des_loc, OPT_Wpedantic,
-			   "ISO C90 forbids specifying subobject "
-			   "to initialize");
+	      pedwarn_c90 (des_loc, OPT_Wpedantic,"ISO C90 不允许指定子对象的初始值");
 	      c_parser_consume_token (parser);
 	    }
 	  else
 	    {
 	      if (des_seen == 1)
-		pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,
-			 "obsolete use of designated initializer without %<=%>");
+		pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,"过时的用法，应使用%<=%>来指定元素初始值");
 	      else
 		{
 		  struct c_expr init;
 		  init.set_error ();
 		  init.original_code = ERROR_MARK;
 		  init.original_type = NULL;
-		  c_parser_error (parser, "expected %<=%>");
+		  c_parser_error (parser,"需要%<=%>");
 		  c_parser_skip_until_found (parser, CPP_COMMA, NULL);
 		  process_init_element (input_location, init, false,
 					braced_init_obstack);
@@ -7008,7 +6967,7 @@ c_parser_compound_statement (c_parser *parser, location_t *endlocp)
   tree stmt;
   location_t brace_loc;
   brace_loc = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+  if (!c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
     {
       /* Ensure a scope is entered and left anyway to avoid confusion
 	 if we have just prepared to enter a function body.  */
@@ -7533,7 +7492,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
 	      tree label;
 	      if (c_parser_next_token_is_not (parser, CPP_NAME))
 		{
-		  c_parser_error (parser, "expected identifier");
+		  c_parser_error (parser,"需要标识符");
 		  break;
 		}
 	      label
@@ -7546,15 +7505,15 @@ c_parser_compound_statement_nostart (c_parser *parser)
 	      else
 		break;
 	    }
-	  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+	  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 	}
-      pedwarn (label_loc, OPT_Wpedantic, "ISO C forbids label declarations");
+      pedwarn (label_loc, OPT_Wpedantic,"HISO C 不允许标号声明");
     }
   /* We must now have at least one statement, label or declaration.  */
   if (c_parser_next_token_is (parser, CPP_CLOSE_BRACE))
     {
       mark_valid_location_for_stdc_pragma (save_valid_for_pragma);
-      c_parser_error (parser, "expected declaration or statement");
+      c_parser_error (parser,"需要声明或语句");
       location_t endloc = c_parser_peek_token (parser)->location;
       c_parser_consume_token (parser);
       return endloc;
@@ -7675,9 +7634,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
 		   && (have_std_attrs = true)))
 	{
 	  if (last_label)
-	    pedwarn_c11 (c_parser_peek_token (parser)->location, OPT_Wfree_labels,
-			 "a label can only be part of a statement and "
-			 "a declaration is not a statement");
+	    pedwarn_c11 (c_parser_peek_token (parser)->location, OPT_Wfree_labels,"标号只能是语句的一部分，而声明并非语句");
 	  /* It's unlikely we'll see a nested loop in a declaration in
 	     intervening code in an OMP loop, but disallow it anyway.  */
 	  if (in_omp_loop_block)
@@ -7695,8 +7652,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
 	  if (in_omp_loop_block)
 	      omp_for_parse_state->want_nested_loop = want_nested_loop;
 	  if (last_stmt && !fallthru_attr_p)
-	    pedwarn_c90 (loc, OPT_Wdeclaration_after_statement,
-			 "ISO C90 forbids mixed declarations and code");
+	    pedwarn_c90 (loc, OPT_Wdeclaration_after_statement,"ISO C90 不允许混合使用声明和代码");
 	  last_stmt = fallthru_attr_p;
 	  last_label = false;
 	  before_labels = get_before_labels ();
@@ -7738,8 +7694,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
 		 disable this diagnostic.  */
 	      restore_extension_diagnostics (ext);
 	      if (last_stmt)
-		pedwarn_c90 (loc, OPT_Wdeclaration_after_statement,
-			     "ISO C90 forbids mixed declarations and code");
+		pedwarn_c90 (loc, OPT_Wdeclaration_after_statement,"ISO C90 不允许混合使用声明和代码");
 	      last_stmt = false;
 	      before_labels = get_before_labels ();
 	    }
@@ -7749,7 +7704,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
       else if (c_parser_next_token_is (parser, CPP_PRAGMA))
 	{
 	  if (have_std_attrs && !parser->in_omp_attribute_pragma)
-	    c_parser_error (parser, "expected declaration or statement");
+	    c_parser_error (parser,"需要声明或语句");
 	  else if (std_attrs)
 	    c_warn_unused_attributes (std_attrs);
 	  /* External pragmas, and some omp pragmas, are not associated
@@ -7775,7 +7730,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
       else if (c_parser_next_token_is (parser, CPP_EOF))
 	{
 	  mark_valid_location_for_stdc_pragma (save_valid_for_pragma);
-	  c_parser_error (parser, "expected declaration or statement");
+	  c_parser_error (parser,"需要声明或语句");
 	  return c_parser_peek_token (parser)->location;
 	}
       else if (c_parser_next_token_is_keyword (parser, RID_ELSE))
@@ -7783,12 +7738,12 @@ c_parser_compound_statement_nostart (c_parser *parser)
           if (parser->in_if_block)
             {
 	      mark_valid_location_for_stdc_pragma (save_valid_for_pragma);
-	      error_at (loc, "expected %<}%> before %<else%>");
+	      error_at (loc,"%<else%>前需要%<}%>");
 	      return c_parser_peek_token (parser)->location;
             }
           else
             {
-              error_at (loc, "%<else%> without a previous %<if%>");
+              error_at (loc,"%<else%>之前没有%<if%>");
               c_parser_consume_token (parser);
 	      before_labels = get_before_labels ();
 	      astate.reset ();
@@ -7824,8 +7779,7 @@ c_parser_compound_statement_nostart (c_parser *parser)
       astate.reset ();
     }
   if (last_label)
-    pedwarn_c11 (label_loc, OPT_Wfree_labels,
-		 "label at end of compound statement");
+    pedwarn_c11 (label_loc, OPT_Wfree_labels,"标号位于复合语句末尾");
   location_t endloc = c_parser_peek_token (parser)->location;
   c_parser_consume_token (parser);
 
@@ -7882,11 +7836,11 @@ c_parser_all_labels (c_parser *parser)
 	  || std_attrs))
     {
       if (have_std_attrs && c_parser_next_token_is (parser, CPP_SEMICOLON))
-	c_parser_error (parser, "expected statement");
+	c_parser_error (parser,"需要语句");
       c_warn_unused_attributes (std_attrs);
     }
   else if (have_std_attrs && c_parser_next_token_is (parser, CPP_SEMICOLON))
-    c_parser_error (parser, "expected statement");
+    c_parser_error (parser,"需要语句");
   return attr;
 }
 
@@ -7963,16 +7917,16 @@ c_parser_label (c_parser *parser, tree std_attrs)
 					   c_parser_expr_no_commas (parser,
 								    NULL),
 					   true, true).value;
-	  if (c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+	  if (c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	    label = do_case (loc1, exp1, exp2, std_attrs);
 	}
       else
-	c_parser_error (parser, "expected %<:%> or %<...%>");
+	c_parser_error (parser,"需要%<:%>或%<...%>");
     }
   else if (c_parser_next_token_is_keyword (parser, RID_DEFAULT))
     {
       c_parser_consume_token (parser);
-      if (c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	label = do_case (loc1, NULL_TREE, NULL_TREE, std_attrs);
     }
   else
@@ -8250,7 +8204,7 @@ c_parser_statement_after_labels (c_parser *parser, bool *if_p,
 	      stmt = c_finish_goto_ptr (loc, val);
 	    }
 	  else
-	    c_parser_error (parser, "expected identifier or %<*%>");
+	    c_parser_error (parser,"需要标识符或%<*%>");
 	  goto expect_semicolon;
 	case RID_CONTINUE:
 	  c_parser_consume_token (parser);
@@ -8394,7 +8348,7 @@ c_parser_statement_after_labels (c_parser *parser, bool *if_p,
 	 c_parser_skip_until_found stops at a closing nesting
 	 delimiter without consuming it, but here we need to consume
 	 it to proceed further.  */
-      c_parser_error (parser, "expected statement");
+      c_parser_error (parser,"需要语句");
       c_parser_consume_token (parser);
       break;
     case CPP_PRAGMA:
@@ -8405,7 +8359,7 @@ c_parser_statement_after_labels (c_parser *parser, bool *if_p,
     expr_stmt:
       stmt = c_finish_expr_stmt (loc, c_parser_expression_conv (parser).value);
     expect_semicolon:
-      c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+      c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
       break;
     }
   /* Two cases cannot and do not have line numbers associated: If stmt
@@ -8525,7 +8479,7 @@ c_parser_selection_header (c_parser *parser, bool switch_p)
     }
   else if (have_std_attrs)
     {
-      c_parser_error (parser, "expected declaration");
+      c_parser_error (parser,"需要声明");
       expr.original_type = error_mark_node;
       expr.set_error ();
       return expr;
@@ -8605,8 +8559,7 @@ c_parser_if_body (c_parser *parser, bool *if_p,
       add_stmt (build_empty_stmt (loc));
       c_parser_consume_token (parser);
       if (!c_parser_next_token_is_keyword (parser, RID_ELSE))
-	warning_at (loc, OPT_Wempty_body,
-		    "suggest braces around empty body in an %<if%> statement");
+	warning_at (loc, OPT_Wempty_body,"建议在空的%<if%>语句体周围加上花括号");
     }
   else if (c_parser_next_token_is (parser, CPP_OPEN_BRACE))
     add_stmt (c_parser_compound_statement (parser));
@@ -8648,8 +8601,7 @@ c_parser_else_body (c_parser *parser, const token_indent_info &else_tinfo,
     {
       location_t loc = c_parser_peek_token (parser)->location;
       warning_at (loc,
-		  OPT_Wempty_body,
-	         "suggest braces around empty body in an %<else%> statement");
+		  OPT_Wempty_body,"建议在空的%<else%>语句体周围加上花括号");
       add_stmt (build_empty_stmt (loc));
       c_parser_consume_token (parser);
     }
@@ -8742,8 +8694,7 @@ c_parser_if_statement (c_parser *parser, bool *if_p, vec<tree> *chain)
       /* Diagnose an ambiguous else if if-then-else is nested inside
 	 if-then.  */
       if (nested_if)
-	warning_at (loc, OPT_Wdangling_else,
-		    "suggest explicit braces to avoid ambiguous %<else%>");
+	warning_at (loc, OPT_Wdangling_else,"建议显式地使用花括号以避免出现有歧义的%<else%>");
 
       if (warn_duplicated_cond)
 	/* This if statement does not have an else clause.  We don't
@@ -8947,8 +8898,7 @@ c_parser_do_statement (c_parser *parser, bool ivdep, unsigned short unroll,
   c_parser_consume_token (parser);
   if (c_parser_next_token_is (parser, CPP_SEMICOLON))
     warning_at (c_parser_peek_token (parser)->location,
-		OPT_Wempty_body,
-		"suggest braces around empty body in %<do%> statement");
+		OPT_Wempty_body,"建议在空的%<do%>语句体周围加上花括号");
   block = c_begin_compound_stmt (flag_isoc99);
   loc = c_parser_peek_token (parser)->location;
   save_in_statement = in_statement;
@@ -8959,7 +8909,7 @@ c_parser_do_statement (c_parser *parser, bool ivdep, unsigned short unroll,
       in_statement |= IN_NAMED_STMT;
     }
   body = c_parser_c99_block_statement (parser, NULL);
-  c_parser_require_keyword (parser, RID_WHILE, "expected %<while%>");
+  c_parser_require_keyword (parser, RID_WHILE,"需要 %<while%>");
   in_statement = save_in_statement;
   if (num_names)
     {
@@ -8983,7 +8933,7 @@ c_parser_do_statement (c_parser *parser, bool ivdep, unsigned short unroll,
 		   build_int_cst (integer_type_node,
 				  annot_expr_no_vector_kind),
 		   integer_zero_node);
-  if (!c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+  if (!c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
     c_parser_skip_to_end_of_block_or_statement (parser);
 
   add_stmt (build_stmt (loc, DO_STMT, cond, body, loop_name));
@@ -9174,8 +9124,7 @@ c_parser_for_statement (c_parser *parser, bool ivdep, unsigned short unroll,
 		ce = convert_lvalue_to_rvalue (loc, ce, true, false);
 		init_expression = ce.value;
 		c_finish_expr_stmt (loc, init_expression);
-		c_parser_skip_until_found (parser, CPP_SEMICOLON,
-					   "expected %<;%>");
+		c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 	      }
 	  }
 	}
@@ -9207,8 +9156,7 @@ c_parser_for_statement (c_parser *parser, bool ivdep, unsigned short unroll,
 	  else
 	    {
 	      cond = c_parser_condition (parser);
-	      c_parser_skip_until_found (parser, CPP_SEMICOLON,
-					 "expected %<;%>");
+	      c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 	    }
 	  if (ivdep && cond != error_mark_node)
 	    cond = build3 (ANNOTATE_EXPR, TREE_TYPE (cond), cond,
@@ -9458,15 +9406,15 @@ c_parser_asm_statement (c_parser *parser)
 	  ++section;
 	  if (section == nsections)
 	    {
-	      c_parser_error (parser, "expected %<)%>");
+	      c_parser_error (parser,"需要%<)%>");
 	      goto error_close_paren;
 	    }
 	  c_parser_consume_token (parser);
 	}
       else if (!c_parser_require (parser, CPP_COLON,
 				  is_goto
-				  ? G_("expected %<:%>")
-				  : G_("expected %<:%> or %<)%>"),
+				  ? G_("需要 %<:%>")
+				  : G_("需要 %<:%> 或 %<)%>"),
 				  UNKNOWN_LOCATION, is_goto))
 	goto error_close_paren;
 
@@ -9506,7 +9454,7 @@ c_parser_asm_statement (c_parser *parser)
       goto error;
     }
 
-  if (!c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+  if (!c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
     c_parser_skip_to_end_of_block_or_statement (parser);
 
   ret = build_asm_stmt (is_volatile,
@@ -9552,12 +9500,11 @@ c_parser_asm_operands (c_parser *parser)
 	    }
 	  else
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE, NULL);
 	      return NULL_TREE;
 	    }
-	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-				     "expected %<]%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 	}
       else
 	name = NULL_TREE;
@@ -9635,7 +9582,7 @@ c_parser_asm_goto_operands (c_parser *parser)
 	}
       else
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  return NULL_TREE;
 	}
 
@@ -9685,7 +9632,7 @@ c_parser_string_literal (c_parser *parser, bool translate, bool wide_ok)
       break;
 
     default:
-      c_parser_error (parser, "expected string literal");
+      c_parser_error (parser,"需要字面字符串");
       ret.set_error ();
       ret.value = NULL_TREE;
       ret.original_code = ERROR_MARK;
@@ -9724,8 +9671,7 @@ c_parser_string_literal (c_parser *parser, bool translate, bool wide_ok)
 	      if (type == CPP_STRING)
 		type = tok->type;
 	      else if (tok->type != CPP_STRING)
-		error ("unsupported non-standard concatenation "
-		       "of string literals");
+		error ("不受支持的非标准字面字符串毗连");
 	    }
 	  obstack_grow (&str_ob, &str, sizeof (cpp_string));
 	  obstack_grow (&loc_ob, &last_tok_loc, sizeof (location_t));
@@ -9744,8 +9690,7 @@ c_parser_string_literal (c_parser *parser, bool translate, bool wide_ok)
     }
 
   if (count > 1 && !in_system_header_at (input_location))
-    warning (OPT_Wtraditional,
-	     "traditional C rejects string constant concatenation");
+    warning (OPT_Wtraditional,"传统 C 不接受字符串常量毗连");
 
   if ((type == CPP_STRING || wide_ok)
       && ((translate
@@ -9765,7 +9710,7 @@ c_parser_string_literal (c_parser *parser, bool translate, bool wide_ok)
     {
       if (type != CPP_STRING && !wide_ok)
 	{
-	  error_at (loc, "a wide string is invalid in this context");
+	  error_at (loc,"此上下文中宽字符串无效");
 	  type = CPP_STRING;
 	}
       /* Callers cannot generally handle error_mark_node in this
@@ -10006,7 +9951,7 @@ c_parser_conditional_expression (c_parser *parser, struct c_expr *after,
     }
 
   colon_loc = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
     {
       c_inhibit_evaluation_warnings -= cond.value == truthvalue_true_node;
       ret.set_error ();
@@ -10577,8 +10522,7 @@ c_parser_unary_expression (c_parser *parser)
     case CPP_PLUS:
       if (!c_dialect_objc () && !in_system_header_at (input_location))
 	warning_at (op_loc,
-		    OPT_Wtraditional,
-		    "traditional C rejects the unary plus operator");
+		    OPT_Wtraditional,"传统 C 不接受单目 + 运算符");
       c_parser_consume_token (parser);
       exp_loc = c_parser_peek_token (parser)->location;
       op = c_parser_cast_expression (parser, NULL);
@@ -10615,7 +10559,7 @@ c_parser_unary_expression (c_parser *parser)
 	}
       else
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  ret.set_error ();
 	}
       return ret;
@@ -10727,7 +10671,7 @@ c_parser_sizeof_expression (c_parser *parser)
       mark_exp_read (expr.value);
       if (TREE_CODE (expr.value) == COMPONENT_REF
 	  && DECL_C_BIT_FIELD (TREE_OPERAND (expr.value, 1)))
-	error_at (expr_loc, "%<sizeof%> applied to a bit-field");
+	error_at (expr_loc,"对位段使用%<sizeof%>");
       result = c_expr_sizeof_expr (expr_loc, expr);
     }
   if (finish == UNKNOWN_LOCATION)
@@ -10756,10 +10700,10 @@ c_parser_alignof_expression (c_parser *parser)
   if (is_c11_alignof)
     {
       if (flag_isoc99)
-	pedwarn_c99 (start_loc, OPT_Wpedantic, "ISO C99 does not support %qE",
+	pedwarn_c99 (start_loc, OPT_Wpedantic,"ISO C99 不支持 %qE",
 		     alignof_spelling);
       else
-	pedwarn_c99 (start_loc, OPT_Wpedantic, "ISO C90 does not support %qE",
+	pedwarn_c99 (start_loc, OPT_Wpedantic,"ISO C90 不支持 %qE",
 		     alignof_spelling);
     }
   c_parser_consume_token (parser);
@@ -10904,7 +10848,7 @@ c_parser_has_attribute_expression (c_parser *parser)
   result.original_code = ERROR_MARK;
   result.original_type = NULL;
 
-  if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+  if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
     {
       /* Consume the closing parenthesis if that's the next token
 	 in the likely case the built-in was invoked with fewer
@@ -10930,7 +10874,7 @@ c_parser_has_attribute_expression (c_parser *parser)
     c_parser_consume_token (parser);
   else
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 
       result.set_error ();
@@ -10939,9 +10883,8 @@ c_parser_has_attribute_expression (c_parser *parser)
 
   if (!attr)
     {
-      error_at (atloc, "expected identifier");
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				 "expected %<)%>");
+      error_at (atloc,"需要标识符");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       result.set_error ();
       return result;
     }
@@ -11027,7 +10970,7 @@ c_parser_get_builtin_args (c_parser *parser, const char *bname,
     }
 
   *out_close_paren_loc = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+  if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
     return false;
 
   *ret_cexpr_list = cexpr_list;
@@ -11086,11 +11029,9 @@ c_parser_generic_selection (c_parser *parser)
   generic_loc = c_parser_peek_token (parser)->location;
   c_parser_consume_token (parser);
   if (flag_isoc99)
-    pedwarn_c99 (generic_loc, OPT_Wpedantic,
-		 "ISO C99 does not support %<_Generic%>");
+    pedwarn_c99 (generic_loc, OPT_Wpedantic,"ISO C99 不支持 %<_Generic%>");
   else
-    pedwarn_c99 (generic_loc, OPT_Wpedantic,
-		 "ISO C90 does not support %<_Generic%>");
+    pedwarn_c99 (generic_loc, OPT_Wpedantic,"ISO C90 不支持 %<_Generic%>");
 
   matching_parens parens;
   if (!parens.require_open (parser))
@@ -11134,7 +11075,7 @@ c_parser_generic_selection (c_parser *parser)
 	  = c_build_pointer_type (TYPE_MAIN_VARIANT (TREE_TYPE (selector_type)));
     }
 
-  if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+  if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
     {
       c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
       return error_expr;
@@ -11185,7 +11126,7 @@ c_parser_generic_selection (c_parser *parser)
 		      "variable length type");
 	}
 
-      if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	{
 	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 	  return error_expr;
@@ -11357,8 +11298,7 @@ c_parser_predefined_identifier (c_parser *parser)
 	       "identifier", "__PRETTY_FUNCTION__");
       break;
     case RID_C99_FUNCTION_NAME:
-      pedwarn_c90 (loc, OPT_Wpedantic, "ISO C90 does not support "
-		   "%<__func__%> predefined identifier");
+      pedwarn_c90 (loc, OPT_Wpedantic,"ISO C90 不支持 %<__func__%> 预定义标识符");
       break;
     default:
       gcc_unreachable ();
@@ -11492,7 +11432,7 @@ c_parser_postfix_expression (c_parser *parser)
       if (TREE_CODE (expr.value) == FIXED_CST
 	  && !targetm.fixed_point_supported_p ())
 	{
-	  error_at (loc, "fixed-point types not supported for this target");
+	  error_at (loc,"定点类型在此目标机上不受支持");
 	  expr.set_error ();
 	}
       break;
@@ -11545,14 +11485,14 @@ c_parser_postfix_expression (c_parser *parser)
 	    tree component;
 	    c_parser_consume_token (parser);
 	    gcc_assert (c_dialect_objc ());
-	    if (!c_parser_require (parser, CPP_DOT, "expected %<.%>"))
+	    if (!c_parser_require (parser, CPP_DOT,"需要%<.%>"))
 	      {
 		expr.set_error ();
 		break;
 	      }
 	    if (c_parser_next_token_is_not (parser, CPP_NAME))
 	      {
-		c_parser_error (parser, "expected identifier");
+		c_parser_error (parser,"需要标识符");
 		expr.set_error ();
 		break;
 	      }
@@ -11566,7 +11506,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    break;
 	  }
 	default:
-	  c_parser_error (parser, "expected expression");
+	  c_parser_error (parser,"需要表达式");
 	  expr.set_error ();
 	  break;
 	}
@@ -11588,8 +11528,7 @@ c_parser_postfix_expression (c_parser *parser)
 	     declaration, statement expressions are not allowed.  */
 	  if (!building_stmt_list_p () || old_style_parameter_scope ())
 	    {
-	      error_at (loc, "braced-group within expression allowed "
-			"only inside a function");
+	      error_at (loc,"表达式中的花括号组只允许出现在函数中");
 	      parser->error = true;
 	      c_parser_skip_until_found (parser, CPP_CLOSE_BRACE, NULL);
 	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
@@ -11600,10 +11539,8 @@ c_parser_postfix_expression (c_parser *parser)
 	  stmt = c_begin_stmt_expr ();
 	  c_parser_compound_statement_nostart (parser);
 	  location_t close_loc = c_parser_peek_token (parser)->location;
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
-	  pedwarn (loc, OPT_Wpedantic,
-		   "ISO C forbids braced-groups within expressions");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
+	  pedwarn (loc, OPT_Wpedantic,"ISO C 不允许在表达式中使用花括号组");
 	  expr.value = c_finish_stmt_expr (brace_loc, stmt);
 	  set_c_expr_source_range (&expr, loc, close_loc);
 	  mark_exp_read (expr.value);
@@ -11626,8 +11563,7 @@ c_parser_postfix_expression (c_parser *parser)
 	  /* Don't change EXPR.ORIGINAL_TYPE.  */
 	  location_t loc_close_paren = c_parser_peek_token (parser)->location;
 	  set_c_expr_source_range (&expr, loc_open_paren, loc_close_paren);
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>", loc_open_paren);
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>", loc_open_paren);
 	}
       break;
     case CPP_KEYWORD:
@@ -11651,7 +11587,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    e1 = c_parser_expr_no_commas (parser, NULL);
 	    mark_exp_read (e1.value);
 	    e1.value = c_fully_fold (e1.value, false, NULL);
-	    if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+	    if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
 	      {
 		c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 		expr.set_error ();
@@ -11660,8 +11596,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    loc = c_parser_peek_token (parser)->location;
 	    t1 = c_parser_type_name (parser);
 	    location_t end_loc = c_parser_peek_token (parser)->get_finish ();
-	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				       "expected %<)%>");
+	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	    if (t1 == NULL)
 	      {
 		expr.set_error ();
@@ -11696,7 +11631,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    if (!c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
 	      {
 		location_t cloc = c_parser_peek_token (parser)->location;
-		if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+		if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
 		  {
 		    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 		    expr.set_error ();
@@ -11789,7 +11724,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    t1 = c_parser_type_name (parser);
 	    if (t1 == NULL)
 	      parser->error = true;
-	    if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+	    if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
 	      gcc_assert (parser->error);
 	    if (parser->error)
 	      {
@@ -11840,7 +11775,7 @@ c_parser_postfix_expression (c_parser *parser)
 			if (c_parser_next_token_is_not (parser,
 							CPP_NAME))
 			  {
-			    c_parser_error (parser, "expected identifier");
+			    c_parser_error (parser,"需要标识符");
 			    break;
 			  }
 			c_token *comp_tok = c_parser_peek_token (parser);
@@ -11864,17 +11799,15 @@ c_parser_postfix_expression (c_parser *parser)
 			ce = convert_lvalue_to_rvalue (loc, ce, false, false);
 			idx = ce.value;
 			idx = c_fully_fold (idx, false, NULL);
-			c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-						   "expected %<]%>");
+			c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 			offsetof_ref = build_array_ref (loc, offsetof_ref, idx);
 		      }
 		  }
 	      }
 	    else
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	    location_t end_loc = c_parser_peek_token (parser)->get_finish ();
-	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				       "expected %<)%>");
+	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	    expr.value = fold_offsetof (offsetof_ref);
 	    set_c_expr_source_range (&expr, loc, end_loc);
 	  }
@@ -11913,9 +11846,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    mark_exp_read (e3_p->value);
 	    if (TREE_CODE (c) != INTEGER_CST
 		|| !INTEGRAL_TYPE_P (TREE_TYPE (c)))
-	      error_at (loc,
-			"first argument to %<__builtin_choose_expr%> not"
-			" a constant");
+	      error_at (loc,"%<__builtin_choose_expr%>的第一个实参不是一个常量");
 	    constant_expression_warning (c);
 	    expr = integer_zerop (c) ? *e3_p : *e2_p;
 	    set_c_expr_source_range (&expr, loc, close_paren_loc);
@@ -11936,7 +11867,7 @@ c_parser_postfix_expression (c_parser *parser)
 		expr.set_error ();
 		break;
 	      }
-	    if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+	    if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
 	      {
 		c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 		expr.set_error ();
@@ -12590,8 +12521,7 @@ c_parser_postfix_expression (c_parser *parser)
 		expr.set_error ();
 		break;
 	      }
-	    pedwarn_c90 (loc, OPT_Wpedantic,
-			 "ISO C90 does not support complex types");
+	    pedwarn_c90 (loc, OPT_Wpedantic,"ISO C90 不支持复数类型");
 	    expr.value = build2_loc (loc, COMPLEX_EXPR,
 				     build_complex_type
 				     (TYPE_MAIN_VARIANT
@@ -12736,7 +12666,7 @@ c_parser_postfix_expression (c_parser *parser)
 	      }
 	    e1 = c_parser_expr_no_commas (parser, NULL);
 	    mark_exp_read (e1.value);
-	    if (!c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+	    if (!c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
 	      {
 		c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 		expr.set_error ();
@@ -12745,8 +12675,7 @@ c_parser_postfix_expression (c_parser *parser)
 	    loc = c_parser_peek_token (parser)->location;
 	    t1 = c_parser_type_name (parser);
 	    location_t end_loc = c_parser_peek_token (parser)->get_finish ();
-	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				       "expected %<)%>");
+	    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	    if (t1 == NULL)
 	      expr.set_error ();
 	    else
@@ -13238,7 +13167,7 @@ c_parser_postfix_expression (c_parser *parser)
 	      }
 	    if (c_parser_next_token_is_not (parser, CPP_NAME))
 	      {
-		c_parser_error (parser, "expected identifier");
+		c_parser_error (parser,"需要标识符");
 		c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 		expr.set_error ();
 		break;
@@ -13305,7 +13234,7 @@ c_parser_postfix_expression (c_parser *parser)
 	  set_c_expr_source_range (&expr, tok_range);
 	  break;
 	default:
-	  c_parser_error (parser, "expected expression");
+	  c_parser_error (parser,"需要表达式");
 	  expr.set_error ();
 	  break;
 	}
@@ -13318,8 +13247,7 @@ c_parser_postfix_expression (c_parser *parser)
 	  receiver = c_parser_objc_receiver (parser);
 	  args = c_parser_objc_message_args (parser);
 	  location_t close_loc = c_parser_peek_token (parser)->location;
-	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-				     "expected %<]%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 	  expr.value = objc_build_message_expr (receiver, args);
 	  set_c_expr_source_range (&expr, loc, close_loc);
 	  break;
@@ -13327,7 +13255,7 @@ c_parser_postfix_expression (c_parser *parser)
       /* Else fall through to report error.  */
       /* FALLTHRU */
     default:
-      c_parser_error (parser, "expected expression");
+      c_parser_error (parser,"需要表达式");
       expr.set_error ();
       break;
     }
@@ -13400,7 +13328,7 @@ c_parser_postfix_expression_after_paren_type (c_parser *parser,
   type = groktypename (type_name, &type_expr, &type_expr_const);
   if (type != error_mark_node && C_TYPE_VARIABLE_SIZE (type))
     {
-      error_at (type_loc, "compound literal has variable size");
+      error_at (type_loc,"复合字面量大小可变");
       type = error_mark_node;
     }
   else if (TREE_CODE (type) == FUNCTION_TYPE)
@@ -13436,12 +13364,11 @@ c_parser_postfix_expression_after_paren_type (c_parser *parser,
       && !ADDR_SPACE_GENERIC_P (TYPE_ADDR_SPACE (type))
       && current_function_decl)
     {
-      error ("compound literal qualified by address-space qualifier");
+      error ("组合字面常量有地址空间限定");
       type = error_mark_node;
     }
 
-  if (!pedwarn_c90 (start_loc, OPT_Wpedantic,
-		    "ISO C90 forbids compound literals") && scspecs)
+  if (!pedwarn_c90 (start_loc, OPT_Wpedantic,"ISO C90 不允许复合字面量") && scspecs)
     pedwarn_c11 (start_loc, OPT_Wpedantic,
 		 "ISO C forbids storage class specifiers in compound literals "
 		 "before C23");
@@ -13690,8 +13617,7 @@ c_parser_postfix_expression_after_primary (c_parser *parser,
 	  else
 	    expr.value = build_array_ref (op_loc, expr.value, idx);
 
-	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,
-				     "expected %<]%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_SQUARE,"需要%<]%>");
 
 	  start = expr.get_start ();
 	  finish = parser->tokens_buf[0].location;
@@ -13812,7 +13738,7 @@ c_parser_postfix_expression_after_primary (c_parser *parser,
 	    }
 	  else
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      expr.set_error ();
 	      expr.original_code = ERROR_MARK;
               expr.original_type = NULL;
@@ -13850,7 +13776,7 @@ c_parser_postfix_expression_after_primary (c_parser *parser,
 	    }
 	  else
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      expr.set_error ();
 	      expr.original_code = ERROR_MARK;
 	      expr.original_type = NULL;
@@ -14164,7 +14090,7 @@ c_parser_objc_class_definition (c_parser *parser, tree attributes)
   c_parser_consume_token (parser);
   if (c_parser_next_token_is_not (parser, CPP_NAME))
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       return;
     }
   id1 = c_parser_peek_token (parser)->value;
@@ -14186,7 +14112,7 @@ c_parser_objc_class_definition (c_parser *parser, tree attributes)
 	    }
 	  else
 	    {
-	      c_parser_error (parser, "expected identifier or %<)%>");
+	      c_parser_error (parser,"需要标识符 or %<)%>");
 	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, NULL);
 	      return;
 	    }
@@ -14206,7 +14132,7 @@ c_parser_objc_class_definition (c_parser *parser, tree attributes)
 	proto = c_parser_objc_protocol_refs (parser);
       objc_start_category_interface (id1, id2, proto, attributes);
       c_parser_objc_methodprotolist (parser);
-      c_parser_require_keyword (parser, RID_AT_END, "expected %<@end%>");
+      c_parser_require_keyword (parser, RID_AT_END,"需要 %<@end%>");
       objc_finish_interface ();
       return;
     }
@@ -14215,7 +14141,7 @@ c_parser_objc_class_definition (c_parser *parser, tree attributes)
       c_parser_consume_token (parser);
       if (c_parser_next_token_is_not (parser, CPP_NAME))
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  return;
 	}
       superclass = c_parser_peek_token (parser)->value;
@@ -14238,7 +14164,7 @@ c_parser_objc_class_definition (c_parser *parser, tree attributes)
     {
       objc_continue_interface ();
       c_parser_objc_methodprotolist (parser);
-      c_parser_require_keyword (parser, RID_AT_END, "expected %<@end%>");
+      c_parser_require_keyword (parser, RID_AT_END,"需要 %<@end%>");
       objc_finish_interface ();
     }
   else
@@ -14353,7 +14279,7 @@ c_parser_objc_class_instance_variables (c_parser *parser)
 	  for (; ivar; ivar = DECL_CHAIN (ivar))
 	    objc_add_instance_variable (copy_node (ivar));
 	}
-      c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+      c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
     }
 }
 
@@ -14375,7 +14301,7 @@ c_parser_objc_class_declaration (c_parser *parser)
       tree id;
       if (c_parser_next_token_is_not (parser, CPP_NAME))
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
 	  parser->error = false;
 	  return;
@@ -14388,7 +14314,7 @@ c_parser_objc_class_declaration (c_parser *parser)
       else
 	break;
     }
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 }
 
 /* Parse an objc-alias-declaration.
@@ -14405,7 +14331,7 @@ c_parser_objc_alias_declaration (c_parser *parser)
   c_parser_consume_token (parser);
   if (c_parser_next_token_is_not (parser, CPP_NAME))
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
       return;
     }
@@ -14413,13 +14339,13 @@ c_parser_objc_alias_declaration (c_parser *parser)
   c_parser_consume_token (parser);
   if (c_parser_next_token_is_not (parser, CPP_NAME))
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
       return;
     }
   id2 = c_parser_peek_token (parser)->value;
   c_parser_consume_token (parser);
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
   objc_declare_alias (id1, id2);
 }
 
@@ -14442,7 +14368,7 @@ c_parser_objc_protocol_definition (c_parser *parser, tree attributes)
   c_parser_consume_token (parser);
   if (c_parser_next_token_is_not (parser, CPP_NAME))
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       return;
     }
   if (c_parser_peek_2nd_token (parser)->type == CPP_COMMA
@@ -14455,7 +14381,7 @@ c_parser_objc_protocol_definition (c_parser *parser, tree attributes)
 	  tree id;
 	  if (c_parser_next_token_is_not (parser, CPP_NAME))
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      break;
 	    }
 	  id = c_parser_peek_token (parser)->value;
@@ -14466,7 +14392,7 @@ c_parser_objc_protocol_definition (c_parser *parser, tree attributes)
 	  else
 	    break;
 	}
-      c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+      c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
     }
   else
     {
@@ -14478,7 +14404,7 @@ c_parser_objc_protocol_definition (c_parser *parser, tree attributes)
       parser->objc_pq_context = true;
       objc_start_protocol (id, proto, attributes);
       c_parser_objc_methodprotolist (parser);
-      c_parser_require_keyword (parser, RID_AT_END, "expected %<@end%>");
+      c_parser_require_keyword (parser, RID_AT_END,"需要 %<@end%>");
       parser->objc_pq_context = false;
       objc_finish_interface ();
     }
@@ -14529,13 +14455,12 @@ c_parser_objc_method_definition (c_parser *parser)
   if (c_parser_next_token_is (parser, CPP_SEMICOLON))
     {
       c_parser_consume_token (parser);
-      pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,
-	       "extra semicolon in method definition specified");
+      pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,"为方法定义指定了多余的分号");
     }
 
   if (!c_parser_next_token_is (parser, CPP_OPEN_BRACE))
     {
-      c_parser_error (parser, "expected %<{%>");
+      c_parser_error (parser,"需要%<{%>");
       return;
     }
 
@@ -14581,8 +14506,7 @@ c_parser_objc_methodprotolist (c_parser *parser)
       switch (c_parser_peek_token (parser)->type)
 	{
 	case CPP_SEMICOLON:
-	  pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,
-		   "ISO C does not allow extra %<;%> outside of a function");
+	  pedwarn (c_parser_peek_token (parser)->location, OPT_Wpedantic,"ISO C 不支持在函数外使用多余的%<;%>");
 	  c_parser_consume_token (parser);
 	  break;
 	case CPP_PLUS:
@@ -14640,14 +14564,14 @@ c_parser_objc_methodproto (c_parser *parser)
      method implementation in the interface section.  */
   if (!c_parser_next_token_is (parser, CPP_SEMICOLON))
     {
-      c_parser_error (parser, "expected %<;%>");
+      c_parser_error (parser,"需要%<;%>");
       return;
     }
 
   if (decl != error_mark_node)
     objc_add_method_declaration (is_class_method, decl, attributes);
 
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 }
 
 /* If we are at a position that method attributes may be present, check that
@@ -14747,21 +14671,20 @@ c_parser_objc_method_decl (c_parser *parser, bool is_class_method,
 	{
 	  tree atype = NULL_TREE, id, keyworddecl;
 	  tree param_attr = NULL_TREE;
-	  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+	  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	    break;
 	  if (c_parser_next_token_is (parser, CPP_OPEN_PAREN))
 	    {
 	      c_parser_consume_token (parser);
 	      atype = c_parser_objc_type_name (parser);
-	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					 "expected %<)%>");
+	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	    }
 	  /* New ObjC allows attributes on method parameters.  */
 	  if (c_parser_next_token_is_keyword (parser, RID_ATTRIBUTE))
 	    param_attr = c_parser_gnu_attributes (parser);
 	  if (c_parser_next_token_is_not (parser, CPP_NAME))
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      return error_mark_node;
 	    }
 	  id = c_parser_peek_token (parser)->value;
@@ -14885,7 +14808,7 @@ c_parser_objc_protocol_refs (c_parser *parser)
       tree id;
       if (c_parser_next_token_is_not (parser, CPP_NAME))
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  break;
 	}
       id = c_parser_peek_token (parser)->value;
@@ -14896,7 +14819,7 @@ c_parser_objc_protocol_refs (c_parser *parser)
       else
 	break;
     }
-  c_parser_require (parser, CPP_GREATER, "expected %<>%>");
+  c_parser_require (parser, CPP_GREATER,"需要 %<>%>");
   return list;
 }
 
@@ -14983,7 +14906,7 @@ c_parser_objc_try_catch_finally_statement (c_parser *parser)
 	     forget about the closing parenthesis and keep going.  */
 	}
       objc_begin_catch_clause (parameter_declaration);
-      if (c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+      if (c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
 	c_parser_compound_statement_nostart (parser);
       objc_finish_catch_clause ();
     }
@@ -15144,7 +15067,7 @@ c_parser_objc_selector_arg (c_parser *parser)
 	}
       else
 	{
-	  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+	  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	    return list;
 	  list = chainon (list, build_tree_list (sel, NULL_TREE));
 	}
@@ -15208,7 +15131,7 @@ c_parser_objc_message_args (c_parser *parser)
   while (true)
     {
       tree keywordexpr;
-      if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	return error_mark_node;
       keywordexpr = c_parser_objc_keywordexpr (parser);
       list = chainon (list, build_tree_list (sel, keywordexpr));
@@ -15470,7 +15393,7 @@ c_parser_objc_at_property_declaration (c_parser *parser)
   else
     {
       if (properties == NULL_TREE)
-	c_parser_error (parser, "expected identifier");
+	c_parser_error (parser,"需要标识符");
       else
 	{
 	  /* Comma-separated properties are chained together in reverse order;
@@ -15480,7 +15403,7 @@ c_parser_objc_at_property_declaration (c_parser *parser)
 	    objc_add_property_declaration (loc, copy_node (properties),
 					    prop_attr_list);
 	}
-      c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+      c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
     }
 
   while (!prop_attr_list.is_empty())
@@ -15523,7 +15446,7 @@ c_parser_objc_at_synthesize_declaration (c_parser *parser)
       tree property, ivar;
       if (c_parser_next_token_is_not (parser, CPP_NAME))
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
 	  /* Once we find the semicolon, we can resume normal parsing.
 	     We have to reset parser->error manually because
@@ -15539,7 +15462,7 @@ c_parser_objc_at_synthesize_declaration (c_parser *parser)
 	  c_parser_consume_token (parser);
 	  if (c_parser_next_token_is_not (parser, CPP_NAME))
 	    {
-	      c_parser_error (parser, "expected identifier");
+	      c_parser_error (parser,"需要标识符");
 	      c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
 	      parser->error = false;
 	      return;
@@ -15555,7 +15478,7 @@ c_parser_objc_at_synthesize_declaration (c_parser *parser)
       else
 	break;
     }
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
   objc_add_synthesize_declaration (loc, list);
 }
 
@@ -15585,7 +15508,7 @@ c_parser_objc_at_dynamic_declaration (c_parser *parser)
       tree property;
       if (c_parser_next_token_is_not (parser, CPP_NAME))
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  c_parser_skip_until_found (parser, CPP_SEMICOLON, NULL);
 	  parser->error = false;
 	  return;
@@ -15598,7 +15521,7 @@ c_parser_objc_at_dynamic_declaration (c_parser *parser)
       else
 	break;
     }
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
   objc_add_dynamic_declaration (loc, list);
 }
 
@@ -15826,9 +15749,7 @@ c_parser_pragma (c_parser *parser, enum pragma_context context, bool *if_p,
       return false;
 
     case PRAGMA_OMP_SECTION:
-      error_at (c_parser_peek_token (parser)->location,
-		"%<#pragma omp section%> may only be used in "
-		"%<#pragma omp sections%> construct");
+      error_at (c_parser_peek_token (parser)->location,"%<#pragma omp section%>只能用在%<#pragma omp sections%>结构中");
       c_parser_skip_until_found (parser, CPP_PRAGMA_EOL, NULL);
       return false;
 
@@ -15942,7 +15863,7 @@ c_parser_pragma (c_parser *parser, enum pragma_context context, bool *if_p,
       return true;
 
     case PRAGMA_GCC_PCH_PREPROCESS:
-      c_parser_error (parser, "%<#pragma GCC pch_preprocess%> must be first");
+      c_parser_error (parser,"%<#pragma GCC pch_preprocess%>必须是第一个");
       c_parser_skip_until_found (parser, CPP_PRAGMA_EOL, NULL);
       return false;
 
@@ -15960,7 +15881,7 @@ c_parser_pragma (c_parser *parser, enum pragma_context context, bool *if_p,
 	  if (context != pragma_stmt && context != pragma_compound)
 	    {
 	    bad_stmt:
-	      c_parser_error (parser, "expected declaration specifiers");
+	      c_parser_error (parser,"需要指定声明");
 	      c_parser_skip_until_found (parser, CPP_PRAGMA_EOL, NULL);
 	      return false;
 	    }
@@ -16033,7 +15954,7 @@ c_parser_pragma_pch_preprocess (c_parser *parser)
       c_parser_consume_token (parser);
     }
   else
-    c_parser_error (parser, "expected string literal");
+    c_parser_error (parser,"需要字面字符串");
   c_parser_skip_to_pragma_eol (parser);
   parser->lex_joined_string = false;
 
@@ -16325,7 +16246,7 @@ check_no_duplicate_clause (tree clauses, enum omp_clause_code code,
 			   const char *name)
 {
   if (tree c = omp_find_clause (clauses, code))
-    error_at (OMP_CLAUSE_LOCATION (c), "too many %qs clauses", name);
+    error_at (OMP_CLAUSE_LOCATION (c),"太多的%qs子句", name);
 }
 
 /* OpenACC 2.0
@@ -16606,7 +16527,7 @@ c_parser_omp_variable_list (c_parser *parser,
 	t = c_parser_predefined_identifier (parser).value;
       else
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  break;
 	}
 
@@ -16621,7 +16542,7 @@ c_parser_omp_variable_list (c_parser *parser,
 		 elements or subarrays".  */
 	      if (c_parser_peek_token (parser)->type != CPP_OPEN_SQUARE)
 		{
-		  c_parser_error (parser, "expected %<[%>");
+		  c_parser_error (parser,"需要%<[%>");
 		  t = error_mark_node;
 		  break;
 		}
@@ -16651,7 +16572,7 @@ c_parser_omp_variable_list (c_parser *parser,
 		  c_parser_consume_token (parser);
 		  if (!c_parser_next_token_is (parser, CPP_NAME))
 		    {
-		      c_parser_error (parser, "expected identifier");
+		      c_parser_error (parser,"需要标识符");
 		      t = error_mark_node;
 		      break;
 		    }
@@ -16697,8 +16618,7 @@ c_parser_omp_variable_list (c_parser *parser,
 		  else
 		    {
 		      /* Look for `:'.  */
-		      if (!c_parser_require (parser, CPP_COLON,
-					     "expected %<:%>"))
+		      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 			{
 			  t = error_mark_node;
 			  break;
@@ -16715,8 +16635,7 @@ c_parser_omp_variable_list (c_parser *parser,
 			}
 		    }
 		  /* Look for the closing `]'.  */
-		  if (!c_parser_require (parser, CPP_CLOSE_SQUARE,
-					 "expected %<]%>"))
+		  if (!c_parser_require (parser, CPP_CLOSE_SQUARE,"需要%<]%>"))
 		    {
 		      t = error_mark_node;
 		      break;
@@ -16755,8 +16674,7 @@ c_parser_omp_variable_list (c_parser *parser,
 		{
 		  if (array_section_p)
 		    {
-		      error_at (c_parser_peek_token (parser)->location,
-				"expected %<)%> or %<,%>");
+		      error_at (c_parser_peek_token (parser)->location,"需要 %<)%> 或 %<,%>");
 		      t = error_mark_node;
 		    }
 		  else
@@ -16767,8 +16685,7 @@ c_parser_omp_variable_list (c_parser *parser,
 		      t = c_parser_expr_no_commas (parser, NULL).value;
 		      if (t != error_mark_node && parser->tokens_avail != 2)
 			{
-			  error_at (c_parser_peek_token (parser)->location,
-				    "expected %<)%> or %<,%>");
+			  error_at (c_parser_peek_token (parser)->location,"需要 %<)%> 或 %<,%>");
 			  t = error_mark_node;
 			}
 		    }
@@ -16959,11 +16876,11 @@ c_parser_oacc_data_clause_deviceptr (c_parser *parser, tree list)
       location_t loc = EXPR_LOCATION (TREE_VALUE (t));
 
       if (!VAR_P (v) && TREE_CODE (v) != PARM_DECL)
-	error_at (loc, "%qD is not a variable", v);
+	error_at (loc,"%qD不是一个变量", v);
       else if (TREE_TYPE (v) == error_mark_node)
 	;
       else if (!POINTER_TYPE_P (TREE_TYPE (v)))
-	error_at (loc, "%qD is not a pointer variable", v);
+	error_at (loc,"%qD 不是一个指针变量", v);
 
       tree u = build_omp_clause (loc, OMP_CLAUSE_MAP);
       OMP_CLAUSE_SET_MAP_KIND (u, GOMP_MAP_FORCE_DEVICEPTR);
@@ -17004,8 +16921,7 @@ c_parser_omp_clause_collapse (c_parser *parser, tree list)
       || (n = tree_to_shwi (num)) <= 0
       || (int) n != n)
     {
-      error_at (loc,
-		"collapse argument needs positive constant integer expression");
+      error_at (loc,"折叠参数需要正整常量表达式");
       return list;
     }
   c = build_omp_clause (loc, OMP_CLAUSE_COLLAPSE);
@@ -17158,7 +17074,7 @@ c_parser_omp_clause_final (c_parser *parser, tree list)
       list = c;
     }
   else
-    c_parser_error (parser, "expected %<(%>");
+    c_parser_error (parser,"需要%<(%>");
 
   return list;
 }
@@ -17302,7 +17218,7 @@ c_parser_omp_clause_if (c_parser *parser, tree list, bool is_omp)
 	      if (n > 2)
 		{
 		  location_t loc = c_parser_peek_2nd_token (parser)->location;
-		  error_at (loc, "expected %<:%>");
+		  error_at (loc,"需要 %<:%>");
 		}
 	      if_modifier = ERROR_MARK;
 	    }
@@ -17377,7 +17293,7 @@ c_parser_omp_clause_lastprivate (c_parser *parser, tree list)
   /* The clauses location.  */
   location_t loc = c_parser_peek_token (parser)->location;
 
-  if (c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     {
       bool conditional = false;
       if (c_parser_next_token_is (parser, CPP_NAME)
@@ -17394,7 +17310,7 @@ c_parser_omp_clause_lastprivate (c_parser *parser, tree list)
 	}
       tree nlist = c_parser_omp_variable_list (parser, loc,
 					       OMP_CLAUSE_LASTPRIVATE, list);
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       if (conditional)
 	for (tree c = nlist; c != list; c = OMP_CLAUSE_CHAIN (c))
 	  OMP_CLAUSE_LASTPRIVATE_CONDITIONAL (c) = 1;
@@ -17457,7 +17373,7 @@ c_parser_omp_clause_num_threads (c_parser *parser, tree list)
 
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
 
@@ -17467,8 +17383,7 @@ c_parser_omp_clause_num_threads (c_parser *parser, tree list)
       protected_set_expr_location (c, expr_loc);
       if (c == boolean_true_node)
 	{
-	  warning_at (expr_loc, OPT_Wopenmp,
-		      "%<num_threads%> value must be positive");
+	  warning_at (expr_loc, OPT_Wopenmp,"%<num_threads%>值必须为正");
 	  t = integer_one_node;
 	}
 
@@ -17517,7 +17432,7 @@ c_parser_omp_clause_num_tasks (c_parser *parser, tree list)
 
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
 
@@ -17579,7 +17494,7 @@ c_parser_omp_clause_grainsize (c_parser *parser, tree list)
 
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
 
@@ -17627,7 +17542,7 @@ c_parser_omp_clause_priority (c_parser *parser, tree list)
 
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
 
@@ -17707,7 +17622,7 @@ c_parser_omp_clause_filter (c_parser *parser, tree list)
       t = c_fully_fold (t, false, NULL);
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
       parens.skip_until_found_close (parser);
@@ -17809,7 +17724,7 @@ c_parser_omp_clause_defaultmap (c_parser *parser, tree list)
 
   if (!c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
     {
-      if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	goto out_err;
       if (!c_parser_next_token_is (parser, CPP_NAME))
 	{
@@ -17978,7 +17893,7 @@ c_parser_oacc_single_int_clause (c_parser *parser, omp_clause_code code,
     return list;
   else if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
     {
-      error_at (expr_loc, "%qs expression must be integral",
+      error_at (expr_loc,"%qs 表达式必须是整型",
 		omp_clause_code_name[code]);
       return list;
     }
@@ -18046,13 +17961,13 @@ c_parser_oacc_shape_clause (c_parser *parser, location_t loc,
 	    {
 	      c_parser_consume_token (parser);
 
-	      if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+	      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 		goto cleanup_error;
 
 	      idx = 1;
 	      if (ops[idx] != NULL_TREE)
 		{
-		  c_parser_error (parser, "too many %<static%> arguments");
+		  c_parser_error (parser,"太多 %<static%> 参数");
 		  goto cleanup_error;
 		}
 
@@ -18086,7 +18001,7 @@ c_parser_oacc_shape_clause (c_parser *parser, location_t loc,
 	  /* Now collect the actual argument.  */
 	  if (ops[idx] != NULL_TREE)
 	    {
-	      c_parser_error (parser, "unexpected argument");
+	      c_parser_error (parser,"非预期的参数");
 	      goto cleanup_error;
 	    }
 
@@ -18104,7 +18019,7 @@ c_parser_oacc_shape_clause (c_parser *parser, location_t loc,
 
 	  if (!INTEGRAL_TYPE_P (TREE_TYPE (expr)))
 	    {
-	      c_parser_error (parser, "expected integer expression");
+	      c_parser_error (parser,"需要整数表达式");
 	      return list;
 	    }
 
@@ -18129,7 +18044,7 @@ c_parser_oacc_shape_clause (c_parser *parser, location_t loc,
 	}
       while (1);
 
-      if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+      if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	goto cleanup_error;
     }
 
@@ -18186,9 +18101,9 @@ c_parser_oacc_clause_async (c_parser *parser, tree list)
 
       t = c_parser_expr_no_commas (parser, NULL).value;
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
-	c_parser_error (parser, "expected integer expression");
+	c_parser_error (parser,"需要整数表达式");
       else if (t == error_mark_node
-	  || !c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+	  || !c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	return list;
     }
   else
@@ -18218,12 +18133,12 @@ c_parser_oacc_clause_tile (c_parser *parser, tree list)
   check_no_duplicate_clause (list, OMP_CLAUSE_COLLAPSE, "collapse");
 
   loc = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     return list;
 
   do
     {
-      if (tile && !c_parser_require (parser, CPP_COMMA, "expected %<,%>"))
+      if (tile && !c_parser_require (parser, CPP_COMMA,"需要 %<,%>"))
 	return list;
 
       if (c_parser_next_token_is (parser, CPP_MULT)
@@ -18242,8 +18157,7 @@ c_parser_oacc_clause_tile (c_parser *parser, tree list)
 
 	  if (expr == error_mark_node)
 	    {
-	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-					 "expected %<)%>");
+	      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	      return list;
 	    }
 
@@ -18599,7 +18513,7 @@ c_parser_omp_clause_reduction (c_parser *parser, enum omp_clause_code kind,
 	}
       c_parser_consume_token (parser);
       reduc_id = c_omp_reduction_id (code, reduc_id);
-      if (c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	{
 	  tree nl, c;
 
@@ -18702,12 +18616,12 @@ c_parser_omp_clause_schedule (c_parser *parser, tree list)
 	}
       else
 	{
-	  c_parser_require (parser, CPP_COLON, "expected %<:%>");
+	  c_parser_require (parser, CPP_COLON,"需要 %<:%>");
 	  break;
 	}
     }
   if (comma != UNKNOWN_LOCATION)
-    error_at (comma, "expected %<:%>");
+    error_at (comma,"需要 %<:%>");
 
   if ((modifiers & (OMP_CLAUSE_SCHEDULE_MONOTONIC
 		    | OMP_CLAUSE_SCHEDULE_NONMONOTONIC))
@@ -18768,12 +18682,9 @@ c_parser_omp_clause_schedule (c_parser *parser, tree list)
       t = c_fully_fold (t, false, NULL);
 
       if (OMP_CLAUSE_SCHEDULE_KIND (c) == OMP_CLAUSE_SCHEDULE_RUNTIME)
-	error_at (here, "schedule %<runtime%> does not take "
-		  "a %<chunk_size%> parameter");
+	error_at (here,"调度%<runtime%>不接受一个%<chunk_size%>参数");
       else if (OMP_CLAUSE_SCHEDULE_KIND (c) == OMP_CLAUSE_SCHEDULE_AUTO)
-	error_at (here,
-		  "schedule %<auto%> does not take "
-		  "a %<chunk_size%> parameter");
+	error_at (here,"调度%<auto%>不接受一个%<chunk_size%>参数");
       else if (TREE_CODE (TREE_TYPE (t)) == INTEGER_TYPE
 	       || TREE_CODE (TREE_TYPE (t)) == BITINT_TYPE)
 	{
@@ -18791,13 +18702,12 @@ c_parser_omp_clause_schedule (c_parser *parser, tree list)
 	  OMP_CLAUSE_SCHEDULE_CHUNK_EXPR (c) = t;
 	}
       else
-	c_parser_error (parser, "expected integer expression");
+	c_parser_error (parser,"需要整数表达式");
 
       parens.skip_until_found_close (parser);
     }
   else
-    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-			       "expected %<,%> or %<)%>");
+    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要 %<,%> 或 %<)%>");
 
   OMP_CLAUSE_SCHEDULE_KIND (c)
     = (enum omp_clause_schedule_kind)
@@ -18808,7 +18718,7 @@ c_parser_omp_clause_schedule (c_parser *parser, tree list)
   return c;
 
  invalid_kind:
-  c_parser_error (parser, "invalid schedule kind");
+  c_parser_error (parser,"无效的调度类型");
   c_parser_skip_until_found (parser, CPP_CLOSE_PAREN, 0);
   return list;
 }
@@ -18936,7 +18846,7 @@ c_parser_omp_clause_num_teams (c_parser *parser, tree list)
       if (!INTEGRAL_TYPE_P (TREE_TYPE (upper))
 	  || (lower && !INTEGRAL_TYPE_P (TREE_TYPE (lower))))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
 
@@ -19004,7 +18914,7 @@ c_parser_omp_clause_thread_limit (c_parser *parser, tree list)
 
       if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	{
-	  c_parser_error (parser, "expected integer expression");
+	  c_parser_error (parser,"需要整数表达式");
 	  return list;
 	}
 
@@ -19243,7 +19153,7 @@ c_parser_omp_clause_allocate (c_parser *parser, tree list)
 				"power of two integer expression");
 	  align = NULL_TREE;
 	}
-      if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	{
 	  parens.skip_until_found_close (parser);
 	  return list;
@@ -19527,7 +19437,7 @@ c_parser_omp_clause_doacross_sink (c_parser *parser, location_t clause_loc,
   if (c_parser_next_token_is_not (parser, CPP_NAME)
       || c_parser_peek_token (parser)->id_kind != C_ID_ID)
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       return list;
     }
 
@@ -19583,14 +19493,14 @@ c_parser_omp_clause_doacross_sink (c_parser *parser, location_t clause_loc,
 
       if (c_parser_next_token_is_not (parser, CPP_NUMBER))
 	{
-	  c_parser_error (parser, "expected integer");
+	  c_parser_error (parser,"需要整数");
 	  return list;
 	}
 
       addend = c_parser_peek_token (parser)->value;
       if (TREE_CODE (addend) != INTEGER_CST)
 	{
-	  c_parser_error (parser, "expected integer");
+	  c_parser_error (parser,"需要整数");
 	  return list;
 	}
       c_parser_consume_token (parser);
@@ -19664,14 +19574,14 @@ c_parser_omp_iterators (c_parser *parser)
       location_t loc = c_parser_peek_token (parser)->location;
       if (!c_parser_next_token_is (parser, CPP_NAME))
 	{
-	  c_parser_error (parser, "expected identifier");
+	  c_parser_error (parser,"需要标识符");
 	  break;
 	}
 
       tree id = c_parser_peek_token (parser)->value;
       c_parser_consume_token (parser);
 
-      if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+      if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 	break;
 
       location_t eloc = c_parser_peek_token (parser)->location;
@@ -19679,7 +19589,7 @@ c_parser_omp_iterators (c_parser *parser)
       expr = convert_lvalue_to_rvalue (eloc, expr, true, false);
       tree begin = expr.value;
 
-      if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	break;
 
       eloc = c_parser_peek_token (parser)->location;
@@ -19755,7 +19665,7 @@ c_parser_omp_clause_affinity (c_parser *parser, tree list)
       if (parse_iter)
 	{
 	  iterators = c_parser_omp_iterators (parser);
-	  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+	  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
 	    {
 	      if (iterators)
 		pop_scope ();
@@ -19824,7 +19734,7 @@ c_parser_omp_clause_depend (c_parser *parser, tree list)
       if (strcmp ("iterator", p) == 0 && iterators == NULL_TREE)
 	{
 	  iterators = c_parser_omp_iterators (parser);
-	  c_parser_require (parser, CPP_COMMA, "expected %<,%>");
+	  c_parser_require (parser, CPP_COMMA,"需要 %<,%>");
 	  continue;
 	}
       if (strcmp ("in", p) == 0)
@@ -19872,7 +19782,7 @@ c_parser_omp_clause_depend (c_parser *parser, tree list)
       return c;
     }
 
-  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
     goto resync_fail;
 
   if (dkind == OMP_CLAUSE_DOACROSS_SINK)
@@ -19944,7 +19854,7 @@ c_parser_omp_clause_doacross (c_parser *parser, tree list)
 
   c_parser_consume_token (parser);
 
-  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
     goto resync_fail;
 
   if (kind == OMP_CLAUSE_DOACROSS_SOURCE)
@@ -20101,8 +20011,7 @@ c_parser_omp_clause_map (c_parser *parser, tree list)
       else
 	{
 	  c_parser_error (parser, "invalid map kind");
-	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				     "expected %<)%>");
+	  c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	  return list;
 	}
       c_parser_consume_token (parser);
@@ -20182,7 +20091,7 @@ c_parser_omp_clause_device (c_parser *parser, tree list)
 
   if (!INTEGRAL_TYPE_P (TREE_TYPE (t)))
     {
-      c_parser_error (parser, "expected integer expression");
+      c_parser_error (parser,"需要整数表达式");
       return list;
     }
   if (ancestor && TREE_CODE (t) == INTEGER_CST && !integer_onep (t))
@@ -20221,8 +20130,7 @@ c_parser_omp_clause_dist_schedule (c_parser *parser, tree list)
   if (!c_parser_next_token_is_keyword (parser, RID_STATIC))
     {
       c_parser_error (parser, "invalid dist_schedule kind");
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				 "expected %<)%>");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       return list;
     }
 
@@ -20239,13 +20147,12 @@ c_parser_omp_clause_dist_schedule (c_parser *parser, tree list)
       parens.skip_until_found_close (parser);
     }
   else
-    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-			       "expected %<,%> or %<)%>");
+    c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要 %<,%> 或 %<)%>");
 
   /* check_no_duplicate_clause (list, OMP_CLAUSE_DIST_SCHEDULE,
 				"dist_schedule"); */
   if (omp_find_clause (list, OMP_CLAUSE_DIST_SCHEDULE))
-    warning_at (loc, OPT_Wopenmp, "too many %qs clauses", "dist_schedule");
+    warning_at (loc, OPT_Wopenmp,"太多的%qs子句", "dist_schedule");
   if (t == error_mark_node)
     return list;
 
@@ -20530,7 +20437,7 @@ c_parser_omp_clause_detach (c_parser *parser, tree list)
   if (c_parser_next_token_is_not (parser, CPP_NAME)
       || c_parser_peek_token (parser)->id_kind != C_ID_ID)
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       parens.skip_until_found_close (parser);
       return list;
     }
@@ -20603,7 +20510,7 @@ c_parser_omp_clause_destroy (c_parser *parser, tree list)
 static tree
 c_parser_omp_modifier_prefer_type (c_parser *parser)
 {
-  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     return error_mark_node;
 
   std::string str;
@@ -20665,8 +20572,7 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
 	    c_parser_consume_token (parser);
 	    continue;
 	  }
-	if (!c_parser_require (parser, CPP_CLOSE_PAREN,
-			       "expected %<,%> or %<)%>"))
+	if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要 %<,%> 或 %<)%>"))
 	  return error_mark_node;
 	str += '\0';
 	tree res = build_string (str.length (), str.data ());
@@ -20679,7 +20585,7 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
   std::string str2;
   while (true)
     {
-      if (!c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+      if (!c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
 	return error_mark_node;
       str += (char) GOMP_INTEROP_IFR_SEPARATOR;
       str2.clear ();
@@ -20702,7 +20608,7 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
 	      c_parser_error (parser, "duplicated %<fr%> preference selector");
 	      return error_mark_node;
 	    }
-	  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	    return error_mark_node;
 	  while (true)
 	    {
@@ -20759,7 +20665,7 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
 		}
 	      else if (!is_fr)
 		{
-		  c_parser_error (parser, "expected string literal");
+		  c_parser_error (parser,"需要字面字符串");
 		  return error_mark_node;
 		}
 	      else
@@ -20795,8 +20701,8 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
 		  continue;
 		}
 	      if (!c_parser_require (parser, CPP_CLOSE_PAREN,
-				     is_fr ? G_("expected %<)%>")
-					   : G_("expected %<)%> or %<,%>")))
+				     is_fr ? G_("需要%<)%>")
+					   : G_("需要 %<)%> 或 %<,%>")))
 		return error_mark_node;
 	      break;
 	    }
@@ -20807,7 +20713,7 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
 	    }
 	  if (c_parser_next_token_is (parser, CPP_CLOSE_BRACE))
 	    break;
-	  c_parser_error (parser, "expected %<,%> or %<}%>");
+	  c_parser_error (parser,"需要%<,%>或%<}%>");
 	  return error_mark_node;
 	}
       str += (char) GOMP_INTEROP_IFR_SEPARATOR;
@@ -20816,7 +20722,7 @@ c_parser_omp_modifier_prefer_type (c_parser *parser)
       c_parser_consume_token (parser);
       if (c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
 	break;
-      if (!c_parser_require (parser, CPP_COMMA, "expected %<)%> or %<,%>"))
+      if (!c_parser_require (parser, CPP_COMMA,"需要 %<)%> 或 %<,%>"))
 	return error_mark_node;
     }
   c_parser_consume_token (parser);
@@ -20917,7 +20823,7 @@ c_parser_omp_clause_init (c_parser *parser, tree list)
 
   if (!c_parser_omp_clause_init_modifiers (parser, &target, &targetsync,
 					   &prefer_type_tree)
-      || !c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+      || !c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
     {
       if (prefer_type_tree != error_mark_node)
 	parens.skip_until_found_close (parser);
@@ -21178,7 +21084,7 @@ c_parser_oacc_all_clauses (c_parser *parser, omp_clause_mask mask,
 	  /* Remove the invalid clause(s) from the list to avoid
 	     confusing the rest of the compiler.  */
 	  clauses = prev;
-	  error_at (here, "%qs is not valid for %qs", c_name, where);
+	  error_at (here,"%qs对%qs而言无效", c_name, where);
 	}
     }
 
@@ -21575,7 +21481,7 @@ c_parser_omp_all_clauses (c_parser *parser, omp_clause_mask mask,
 	  /* Remove the invalid clause(s) from the list to avoid
 	     confusing the rest of the compiler.  */
 	  clauses = prev;
-	  error_at (here, "%qs is not valid for %qs", c_name, where);
+	  error_at (here,"%qs对%qs而言无效", c_name, where);
 	}
     }
 
@@ -22171,15 +22077,14 @@ c_parser_oacc_routine (c_parser *parser, enum pragma_context context)
 	{
 	  decl = lookup_name (name_token->value);
 	  if (!decl)
-	    error_at (name_loc,
-		      "%qE has not been declared", name_token->value);
+	    error_at (name_loc,"%qE未声明", name_token->value);
 	  c_parser_consume_token (parser);
 	}
       else
 	c_parser_error (parser, "expected function name");
 
       if (!decl
-	  || !c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+	  || !c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	{
 	  c_parser_skip_to_pragma_eol (parser, false);
 	  return;
@@ -22194,7 +22099,7 @@ c_parser_oacc_routine (c_parser *parser, enum pragma_context context)
 
       if (TREE_CODE (decl) != FUNCTION_DECL)
 	{
-	  error_at (name_loc, "%qD does not refer to a function", decl);
+	  error_at (name_loc,"%qD 不引用一个函数", decl);
 	  return;
 	}
 
@@ -22394,7 +22299,7 @@ c_check_omp_allocate_allocator_r (tree *tp, int *, void *data)
 	{
 	  error_at (loc, "variable %qD used in the %<allocator%> clause must "
 			 "be declared before %qD", *tp, var);
-	  inform (DECL_SOURCE_LOCATION (*tp), "declared here");
+	  inform (DECL_SOURCE_LOCATION (*tp),"在此声明");
 	  inform (DECL_SOURCE_LOCATION (var),
 		  "to be allocated variable declared here");
 	  return *tp;
@@ -22474,7 +22379,7 @@ c_parser_omp_allocate (c_parser *parser)
 	;
       else if (p[2] == 'i' && alignment)
 	{
-	  error_at (expr_loc, "too many %qs clauses", "align");
+	  error_at (expr_loc,"太多的%qs子句", "align");
 	  break;
 	}
       else if (p[2] == 'i')
@@ -22493,7 +22398,7 @@ c_parser_omp_allocate (c_parser *parser)
 	}
       else if (allocator)
 	{
-	  error_at (expr_loc, "too many %qs clauses", "allocator");
+	  error_at (expr_loc,"太多的%qs子句", "allocator");
 	  break;
 	}
       else
@@ -22535,7 +22440,7 @@ c_parser_omp_allocate (c_parser *parser)
 	  error_at (OMP_CLAUSE_LOCATION (nl),
 		    "%<allocate%> directive must be in the same scope as %qD",
 		    var);
-	  inform (DECL_SOURCE_LOCATION (var), "declared here");
+	  inform (DECL_SOURCE_LOCATION (var),"在此声明");
 	  continue;
 	}
       if (lookup_attribute ("omp allocate", DECL_ATTRIBUTES (var)))
@@ -22746,7 +22651,7 @@ c_parser_omp_atomic (location_t loc, c_parser *parser, bool openacc)
 		{
 		  c_parser_consume_token (parser);
 		  if (fail != OMP_MEMORY_ORDER_UNSPECIFIED)
-		    error_at (cloc, "too many %qs clauses", "fail");
+		    error_at (cloc,"太多的%qs子句", "fail");
 		  else
 		    fail = new_fail;
 		}
@@ -22804,21 +22709,21 @@ c_parser_omp_atomic (location_t loc, c_parser *parser, bool openacc)
 	      else if (new_capture)
 		{
 		  if (capture)
-		    error_at (cloc, "too many %qs clauses", "capture");
+		    error_at (cloc,"太多的%qs子句", "capture");
 		  else
 		    capture = true;
 		}
 	      else if (new_compare)
 		{
 		  if (compare)
-		    error_at (cloc, "too many %qs clauses", "compare");
+		    error_at (cloc,"太多的%qs子句", "compare");
 		  else
 		    compare = true;
 		}
 	      else if (new_weak)
 		{
 		  if (weak)
-		    error_at (cloc, "too many %qs clauses", "weak");
+		    error_at (cloc,"太多的%qs子句", "weak");
 		  else
 		    weak = true;
 		}
@@ -22956,7 +22861,7 @@ c_parser_omp_atomic (location_t loc, c_parser *parser, bool openacc)
       if (non_lvalue_p)
 	v = non_lvalue (v);
       loc = c_parser_peek_token (parser)->location;
-      if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+      if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 	goto saw_error;
       if (code == NOP_EXPR)
 	{
@@ -23001,12 +22906,12 @@ c_parser_omp_atomic (location_t loc, c_parser *parser, bool openacc)
 	    goto saw_error;
 	  if (non_lvalue_p)
 	    v = non_lvalue (v);
-	  if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+	  if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 	    goto saw_error;
 	  if (compare && c_parser_next_token_is_keyword (parser, RID_IF))
 	    {
 	      eloc = c_parser_peek_token (parser)->location;
-	      error_at (eloc, "expected expression");
+	      error_at (eloc,"需要表达式");
 	      goto saw_error;
 	    }
 	}
@@ -23061,7 +22966,7 @@ restart:
 		    "condition");
 	  goto saw_error;
 	}
-      if (!c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+      if (!c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
 	goto saw_error;
 
       extra_scope = true;
@@ -23078,7 +22983,7 @@ restart:
 	lhs = non_lvalue (lhs);
       if (!c_parser_next_token_is (parser, CPP_EQ))
 	{
-	  c_parser_error (parser, "expected %<=%>");
+	  c_parser_error (parser,"需要%<=%>");
 	  goto saw_error;
 	}
       c_parser_consume_token (parser);
@@ -23086,10 +22991,10 @@ restart:
       expr = c_parser_expr_no_commas (parser, NULL);
       rhs1 = expr.value;
 
-      if (!c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+      if (!c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	goto saw_error;
 
-      if (!c_parser_require (parser, CPP_CLOSE_BRACE, "expected %<}%>"))
+      if (!c_parser_require (parser, CPP_CLOSE_BRACE,"需要 %<}%>"))
 	goto saw_error;
 
       extra_scope = false;
@@ -23147,7 +23052,7 @@ restart:
 
 	  c_parser_consume_token (parser);
 
-	  if (!c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+	  if (!c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
 	    goto saw_error;
 
 	  extra_scope = true;
@@ -23158,7 +23063,7 @@ restart:
 	    goto saw_error;
 	  if (non_lvalue_p)
 	    v = non_lvalue (v);
-	  if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+	  if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 	    goto saw_error;
 
 	  expr = c_parser_expr_no_commas (parser, NULL);
@@ -23166,10 +23071,10 @@ restart:
 	  if (!c_tree_equal (expr.value, unfolded_lhs))
 	    goto bad_if;
 
-	  if (!c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+	  if (!c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	    goto saw_error;
 
-	  if (!c_parser_require (parser, CPP_CLOSE_BRACE, "expected %<}%>"))
+	  if (!c_parser_require (parser, CPP_CLOSE_BRACE,"需要 %<}%>"))
 	    goto saw_error;
 
 	  extra_scope = false;
@@ -23301,7 +23206,7 @@ restart:
 	lhs = non_lvalue (lhs);
       if (compare && !c_parser_next_token_is (parser, CPP_EQ))
 	{
-	  c_parser_error (parser, "expected %<=%>");
+	  c_parser_error (parser,"需要%<=%>");
 	  goto saw_error;
 	}
       switch (c_parser_peek_token (parser)->type)
@@ -23475,8 +23380,7 @@ restart:
 	  c_parser_error (parser, "invalid form of %<#pragma omp atomic%>");
 	  goto saw_error;
 	default:
-	  c_parser_error (parser,
-			  "invalid operator for %<#pragma omp atomic%>");
+	  c_parser_error (parser,"%<#pragma omp atomic%>运算符无效");
 	  goto saw_error;
 	}
 
@@ -23495,7 +23399,7 @@ stmt_done:
   if (structured_block && code == OMP_ATOMIC_CAPTURE_NEW && r == NULL_TREE)
     {
       if (!no_semicolon
-	  && !c_parser_require (parser, CPP_SEMICOLON, "expected %<;%>"))
+	  && !c_parser_require (parser, CPP_SEMICOLON,"需要%<;%>"))
 	goto saw_error;
       no_semicolon = false;
       v = c_parser_cast_expression (parser, NULL).value;
@@ -23505,7 +23409,7 @@ stmt_done:
 	goto saw_error;
       if (non_lvalue_p)
 	v = non_lvalue (v);
-      if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+      if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 	goto saw_error;
       eloc = c_parser_peek_token (parser)->location;
       expr = c_parser_cast_expression (parser, NULL);
@@ -23521,8 +23425,8 @@ stmt_done:
   if (structured_block)
     {
       if (!no_semicolon)
-	c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
-      c_parser_require (parser, CPP_CLOSE_BRACE, "expected %<}%>");
+	c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
+      c_parser_require (parser, CPP_CLOSE_BRACE,"需要 %<}%>");
     }
 done:
   if (weak && opcode != COND_EXPR)
@@ -23544,7 +23448,7 @@ done:
     add_stmt (stmt);
 
   if (!structured_block && !no_semicolon)
-    c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+    c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 }
 
 
@@ -23586,10 +23490,10 @@ c_parser_omp_critical (location_t loc, c_parser *parser, bool *if_p)
 	{
 	  name = c_parser_peek_token (parser)->value;
 	  c_parser_consume_token (parser);
-	  c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>");
+	  c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>");
 	}
       else
-	c_parser_error (parser, "expected identifier");
+	c_parser_error (parser,"需要标识符");
 
       if (c_parser_next_token_is (parser, CPP_COMMA)
 	  && c_parser_peek_2nd_token (parser)->type == CPP_NAME)
@@ -23782,7 +23686,7 @@ c_parser_omp_flush (c_parser *parser)
       c_parser_omp_var_list_parens (parser, OMP_CLAUSE_ERROR, NULL);
     }
   else if (c_parser_next_token_is_not (parser, CPP_PRAGMA_EOL))
-    c_parser_error (parser, "expected %<(%> or end of line");
+    c_parser_error (parser,"需要%<(%>或行尾");
   c_parser_skip_to_pragma_eol (parser);
 
   c_finish_omp_flush (loc, mo);
@@ -23908,7 +23812,7 @@ c_parser_omp_scan_loop_body (c_parser *parser, bool open_brace_parsed)
 
   loc = c_parser_peek_token (parser)->location;
   if (!open_brace_parsed
-      && !c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+      && !c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
     {
       /* Avoid skipping until the end of the block.  */
       parser->error = false;
@@ -23976,8 +23880,7 @@ c_parser_omp_scan_loop_body (c_parser *parser, bool open_brace_parsed)
   SET_EXPR_LOCATION (substmt, loc);
   add_stmt (substmt);
 
-  c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,
-			     "expected %<}%>");
+  c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,"需要 %<}%>");
 }
 
 
@@ -23993,7 +23896,7 @@ c_parser_omp_next_tokens_can_be_canon_loop (c_parser *parser,
       if (c_parser_next_token_is_keyword (parser, RID_FOR))
 	return true;
       if (error_p)
-	c_parser_error (parser, "for statement expected");
+	c_parser_error (parser,"需要 for 语句");
     }
   else
     {
@@ -24217,7 +24120,7 @@ c_parser_omp_loop_nest (c_parser *parser, bool *if_p)
       decl_exp = c_parser_postfix_expression (parser);
       decl = decl_exp.value;
 
-      c_parser_require (parser, CPP_EQ, "expected %<=%>");
+      c_parser_require (parser, CPP_EQ,"需要%<=%>");
 
       init_loc = c_parser_peek_token (parser)->location;
       init_exp = c_parser_expr_no_commas (parser, NULL);
@@ -24230,15 +24133,13 @@ c_parser_omp_loop_nest (c_parser *parser, bool *if_p)
       c_in_omp_for = false;
       init = c_process_expr_stmt (init_loc, init);
 
-      c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+      c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
     }
   else
     {
     error_init:
-      c_parser_error (parser,
-		      "expected iteration declaration or initialization");
-      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,
-				 "expected %<)%>");
+      c_parser_error (parser,"需要迭代声明或初始化");
+      c_parser_skip_until_found (parser, CPP_CLOSE_PAREN,"需要%<)%>");
       omp_for_parse_state->fail = true;
       goto parse_next;
     }
@@ -24273,7 +24174,7 @@ c_parser_omp_loop_nest (c_parser *parser, bool *if_p)
 	}
       protected_set_expr_location (cond, cond_loc);
     }
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
 
   /* Parse the increment expression.  */
   if (c_parser_next_token_is_not (parser, CPP_CLOSE_PAREN))
@@ -24565,8 +24466,7 @@ c_parser_omp_for_loop (location_t loc, c_parser *parser, enum tree_code code,
 		      c = &OMP_CLAUSE_CHAIN (*c);
 		    else if (OMP_CLAUSE_CODE (*c) == OMP_CLAUSE_FIRSTPRIVATE)
 		      {
-			error_at (loc,
-				  "iteration variable %qD should not be firstprivate",
+			error_at (loc,"迭代变量%qD不应当是 firstprivate",
 				  OMP_CLAUSE_DECL (*c));
 			*c = OMP_CLAUSE_CHAIN (*c);
 		      }
@@ -24976,7 +24876,7 @@ c_parser_omp_ordered (c_parser *parser, enum pragma_context context,
 
   if (context != pragma_stmt && context != pragma_compound)
     {
-      c_parser_error (parser, "expected declaration specifiers");
+      c_parser_error (parser,"需要指定声明");
       c_parser_skip_to_pragma_eol (parser, false);
       return false;
     }
@@ -25048,7 +24948,7 @@ c_parser_omp_sections_scope (location_t sections_loc, c_parser *parser)
   location_t loc;
 
   loc = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+  if (!c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
     {
       /* Avoid skipping until the end of the block.  */
       parser->error = false;
@@ -25084,7 +24984,7 @@ c_parser_omp_sections_scope (location_t sections_loc, c_parser *parser)
 	}
       else if (!error_suppress)
 	{
-	  error_at (loc, "expected %<#pragma omp section%> or %<}%>");
+	  error_at (loc,"需要%<#pragma omp section%>或%<}%>");
 	  error_suppress = true;
 	}
 
@@ -25094,8 +24994,7 @@ c_parser_omp_sections_scope (location_t sections_loc, c_parser *parser)
       SET_EXPR_LOCATION (substmt, loc);
       add_stmt (substmt);
     }
-  c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,
-			     "expected %<#pragma omp section%> or %<}%>");
+  c_parser_skip_until_found (parser, CPP_CLOSE_BRACE,"需要%<#pragma omp section%>或%<}%>");
 
   substmt = pop_stmt_list (stmt);
 
@@ -25423,7 +25322,7 @@ c_parser_omp_dispatch_body (c_parser *parser)
     return lhs.value;
 
   location_t op_location = c_parser_peek_token (parser)->location;
-  if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+  if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
     return error_mark_node;
 
   /* Parse function name.  */
@@ -25540,7 +25439,7 @@ c_parser_omp_dispatch (location_t loc, c_parser *parser)
     loc, IFN_GOMP_DISPATCH,
     TREE_TYPE (TREE_TYPE (CALL_EXPR_FN (*dispatch_call))), 1, *dispatch_call);
 
-  c_parser_skip_until_found (parser, CPP_SEMICOLON, "expected %<;%>");
+  c_parser_skip_until_found (parser, CPP_SEMICOLON,"需要%<;%>");
   OMP_DISPATCH_BODY (stmt) = dispatch_body;
 
   return add_stmt (stmt);
@@ -25719,7 +25618,7 @@ c_parser_omp_cancellation_point (c_parser *parser, enum pragma_context context)
 		  "%<#pragma %s%> may only be used in compound statements",
 		  "omp cancellation point");
       else
-	c_parser_error (parser, "expected declaration specifiers");
+	c_parser_error (parser,"需要指定声明");
       c_parser_skip_to_pragma_eol (parser, false);
       return true;
     }
@@ -26305,7 +26204,7 @@ c_parser_omp_target (c_parser *parser, enum pragma_context context, bool *if_p)
 
   if (context != pragma_stmt && context != pragma_compound)
     {
-      c_parser_error (parser, "expected declaration specifiers");
+      c_parser_error (parser,"需要指定声明");
       c_parser_skip_to_pragma_eol (parser);
       return false;
     }
@@ -26751,7 +26650,7 @@ c_parser_omp_context_selector (c_parser *parser, enum omp_tss_code set,
 	      parens2.require_open (parser);
 	      tree score = c_parser_expr_no_commas (parser, NULL).value;
 	      parens2.skip_until_found_close (parser);
-	      c_parser_require (parser, CPP_COLON, "expected %<:%>");
+	      c_parser_require (parser, CPP_COLON,"需要 %<:%>");
 	      if (!allow_score)
 		error_at (token->location,
 			  "%<score%> cannot be specified in traits "
@@ -26787,7 +26686,7 @@ c_parser_omp_context_selector (c_parser *parser, enum omp_tss_code set,
 		}
 	      else
 		{
-		  c_parser_error (parser, "expected identifier");
+		  c_parser_error (parser,"需要标识符");
 		  return error_mark_node;
 		}
 	      break;
@@ -26879,7 +26778,7 @@ c_parser_omp_context_selector (c_parser *parser, enum omp_tss_code set,
 	       && property_kind != OMP_TRAIT_PROPERTY_CLAUSE_LIST
 	       && property_kind != OMP_TRAIT_PROPERTY_EXTENSION)
 	{
-	  c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>");
+	  c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>");
 	  return error_mark_node;
 	}
 
@@ -26927,7 +26826,7 @@ c_parser_omp_context_selector_specification (c_parser *parser, tree parms)
 
       c_parser_consume_token (parser);
 
-      if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+      if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 	return error_mark_node;
 
       matching_braces braces;
@@ -26974,7 +26873,7 @@ c_finish_omp_declare_variant (c_parser *parser, tree fndecl, tree parms)
   if (c_parser_next_token_is_not (parser, CPP_NAME)
       || c_parser_peek_token (parser)->id_kind != C_ID_ID)
     {
-      c_parser_error (parser, "expected identifier");
+      c_parser_error (parser,"需要标识符");
       goto fail;
     }
 
@@ -27116,8 +27015,7 @@ c_finish_omp_declare_variant (c_parser *parser, tree fndecl, tree parms)
 			    break;
 			if (arg == NULL_TREE)
 			  {
-			    error_at (arg_loc,
-				      "%qD is not a function argument",
+			    error_at (arg_loc,"%qD 不是一个函数参数",
 				      decl);
 			    goto fail;
 			  }
@@ -27170,7 +27068,7 @@ c_finish_omp_declare_variant (c_parser *parser, tree fndecl, tree parms)
 	{
 	  if (append_args_tree)
 	    {
-	      error_at (append_args_loc, "too many %qs clauses", "append_args");
+	      error_at (append_args_loc,"太多的%qs子句", "append_args");
 	      append_args_tree = NULL_TREE;
 	    }
 	  do
@@ -27186,7 +27084,7 @@ c_finish_omp_declare_variant (c_parser *parser, tree fndecl, tree parms)
 		}
 	      c_parser_consume_token (parser);
 
-	      if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	      if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 		goto fail;
 	      bool target = false;
 	      bool targetsync = false;
@@ -27194,8 +27092,7 @@ c_finish_omp_declare_variant (c_parser *parser, tree fndecl, tree parms)
 	      if (!c_parser_omp_clause_init_modifiers (parser, &target,
 						       &targetsync,
 						       &prefer_type_tree)
-		  || !c_parser_require (parser, CPP_CLOSE_PAREN,
-					"expected %<)%> or %<,%>"))
+		  || !c_parser_require (parser, CPP_CLOSE_PAREN,"需要 %<)%> 或 %<,%>"))
 		goto fail;
 	      if (!target && !targetsync)
 		error_at (loc,
@@ -27216,7 +27113,7 @@ c_finish_omp_declare_variant (c_parser *parser, tree fndecl, tree parms)
 		append_args_tree = append_args_last = t;
 	      if (c_parser_next_token_is (parser, CPP_CLOSE_PAREN))
 		break;
-	      if (!c_parser_require (parser, CPP_COMMA, "expected %<)%> or %<,%>"))
+	      if (!c_parser_require (parser, CPP_COMMA,"需要 %<)%> 或 %<,%>"))
 		goto fail;
 	    }
 	  while (true);
@@ -27874,7 +27771,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
       goto fail;
     }
 
-  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
     goto fail;
 
   switch (c_parser_peek_token (parser)->type)
@@ -27931,7 +27828,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
   reduc_decl = c_omp_reduction_decl (reduc_id);
   c_parser_consume_token (parser);
 
-  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>"))
+  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>"))
     goto fail;
 
   while (true)
@@ -27990,7 +27887,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
 	break;
     }
 
-  if (!c_parser_require (parser, CPP_COLON, "expected %<:%>")
+  if (!c_parser_require (parser, CPP_COLON,"需要 %<:%>")
       || types.is_empty ())
     {
      fail:
@@ -28066,7 +27963,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
       tree omp_priv = NULL_TREE, omp_orig = NULL_TREE;
       bool bad = false;
       initializer.set_error ();
-      if (!c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+      if (!c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	bad = true;
       else if (c_parser_next_token_is (parser, CPP_COMMA)
 	       && c_parser_peek_2nd_token (parser)->type == CPP_NAME)
@@ -28091,7 +27988,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
 	  DECL_ARTIFICIAL (omp_orig) = 1;
 	  DECL_CONTEXT (omp_orig) = fndecl;
 	  pushdecl (omp_orig);
-	  if (!c_parser_require (parser, CPP_OPEN_PAREN, "expected %<(%>"))
+	  if (!c_parser_require (parser, CPP_OPEN_PAREN,"需要%<(%>"))
 	    bad = true;
 	  else if (!c_parser_next_token_is (parser, CPP_NAME))
 	    {
@@ -28132,7 +28029,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
 	  else
 	    {
 	      c_parser_consume_token (parser);
-	      if (!c_parser_require (parser, CPP_EQ, "expected %<=%>"))
+	      if (!c_parser_require (parser, CPP_EQ,"需要%<=%>"))
 		bad = true;
 	      else
 		{
@@ -28148,7 +28045,7 @@ c_parser_omp_declare_reduction (c_parser *parser, enum pragma_context context)
 		}
 	    }
 	  if (!bad
-	      && !c_parser_require (parser, CPP_CLOSE_PAREN, "expected %<)%>"))
+	      && !c_parser_require (parser, CPP_CLOSE_PAREN,"需要%<)%>"))
 	    bad = true;
 	}
 
@@ -28375,7 +28272,7 @@ c_parser_omp_requires (c_parser *parser)
 	      if ((this_req & ~OMP_REQUIRES_ATOMIC_DEFAULT_MEM_ORDER) != 0)
 		{
 		  if ((this_req & new_req) != 0)
-		    error_at (cloc, "too many %qs clauses", p);
+		    error_at (cloc,"太多的%qs子句", p);
 		  if (this_req != OMP_REQUIRES_DYNAMIC_ALLOCATORS
 		      && (omp_requires_mask & OMP_REQUIRES_TARGET_USED) != 0)
 		    error_at (cloc, "%qs clause used lexically after first "
@@ -28383,7 +28280,7 @@ c_parser_omp_requires (c_parser *parser)
 		}
 	      else if ((new_req & OMP_REQUIRES_ATOMIC_DEFAULT_MEM_ORDER) != 0)
 		{
-		  error_at (cloc, "too many %qs clauses",
+		  error_at (cloc,"太多的%qs子句",
 			    "atomic_default_mem_order");
 		  this_req = (enum omp_requires) 0;
 		}
@@ -28759,7 +28656,7 @@ c_parser_omp_error (c_parser *parser, enum pragma_context context)
 	    {
 	      if (message)
 		{
-		  error_at (cloc, "too many %qs clauses", p);
+		  error_at (cloc,"太多的%qs子句", p);
 		  bad = true;
 		}
 	      else
@@ -28769,7 +28666,7 @@ c_parser_omp_error (c_parser *parser, enum pragma_context context)
 	    {
 	      if (*v != -1)
 		{
-		  error_at (cloc, "too many %qs clauses", p);
+		  error_at (cloc,"太多的%qs子句", p);
 		  bad = true;
 		}
 	      else
@@ -28863,21 +28760,21 @@ c_parser_omp_assumption_clauses (c_parser *parser, bool is_assume)
 	{
 	  c_parser_consume_token (parser);
 	  if (no_openmp)
-	    error_at (cloc, "too many %qs clauses", "no_openmp");
+	    error_at (cloc,"太多的%qs子句", "no_openmp");
 	  no_openmp = true;
 	}
       else if (!strcmp (p, "no_openmp_routines"))
 	{
 	  c_parser_consume_token (parser);
 	  if (no_openmp_routines)
-	    error_at (cloc, "too many %qs clauses", "no_openmp_routines");
+	    error_at (cloc,"太多的%qs子句", "no_openmp_routines");
 	  no_openmp_routines = true;
 	}
       else if (!strcmp (p, "no_parallelism"))
 	{
 	  c_parser_consume_token (parser);
 	  if (no_parallelism)
-	    error_at (cloc, "too many %qs clauses", "no_parallelism");
+	    error_at (cloc,"太多的%qs子句", "no_parallelism");
 	  no_parallelism = true;
 	}
       else if (!strcmp (p, "holds"))
@@ -29160,7 +29057,7 @@ c_parser_omp_metadirective (c_parser *parser, bool *if_p)
 	}
       if (!default_p && strcmp (p, "when") != 0)
 	{
-	  error_at (match_loc, "%qs is not valid for %qs",
+	  error_at (match_loc,"%qs对%qs而言无效",
 		    p, "metadirective");
 	  goto error;
 	}
@@ -29189,7 +29086,7 @@ c_parser_omp_metadirective (c_parser *parser, bool *if_p)
 
 	  if (c_parser_next_token_is_not (parser, CPP_COLON))
 	    {
-	      c_parser_require (parser, CPP_COLON, "expected %<:%>");
+	      c_parser_require (parser, CPP_COLON,"需要 %<:%>");
 	      goto error;
 	    }
 	  c_parser_consume_token (parser);
@@ -29586,15 +29483,15 @@ c_parser_omp_threadprivate (c_parser *parser)
       /* If V had already been marked threadprivate, it doesn't matter
 	 whether it had been used prior to this point.  */
       if (!VAR_P (v))
-	error_at (loc, "%qD is not a variable", v);
+	error_at (loc,"%qD不是一个变量", v);
       else if (TREE_USED (v) && !C_DECL_THREADPRIVATE_P (v))
-	error_at (loc, "%qE declared %<threadprivate%> after first use", v);
+	error_at (loc,"%qE在其首次使用后被声明为%<threadprivate%>", v);
       else if (! is_global_var (v))
-	error_at (loc, "automatic variable %qE cannot be %<threadprivate%>", v);
+	error_at (loc,"自动变量%qE不能是%<threadprivate%>", v);
       else if (TREE_TYPE (v) == error_mark_node)
 	;
       else if (! COMPLETE_TYPE_P (TREE_TYPE (v)))
-	error_at (loc, "%<threadprivate%> %qE has incomplete type", v);
+	error_at (loc,"%<threadprivate%>%qE的类型不完全", v);
       else
 	{
 	  if (! DECL_THREAD_LOCAL_P (v))
@@ -29867,7 +29764,7 @@ c_init_preprocess (void)
 location_t
 c_parser_parse_rtl_body (c_parser *parser, char *start_with_pass)
 {
-  if (!c_parser_require (parser, CPP_OPEN_BRACE, "expected %<{%>"))
+  if (!c_parser_require (parser, CPP_OPEN_BRACE,"需要%<{%>"))
     {
       free (start_with_pass);
       return c_parser_peek_token (parser)->location;

@@ -1523,10 +1523,9 @@ alter_access (tree t, tree fdecl, tree access)
       if (TREE_VALUE (elem) != access)
 	{
 	  if (TREE_CODE (TREE_TYPE (fdecl)) == FUNCTION_DECL)
-	    error ("conflicting access specifications for method"
-		   " %q+D, ignored", TREE_TYPE (fdecl));
+	    error ("方法%q+D的权限设定冲突，已忽略", TREE_TYPE (fdecl));
 	  else
-	    error ("conflicting access specifications for field %qE, ignored",
+	    error ("字段%qE的权限设定冲突，已忽略",
 		   DECL_NAME (fdecl));
 	}
       else
@@ -1718,21 +1717,21 @@ check_tag (tree tag, tree id, tree *tp, abi_tag_data *p)
 	  if (warning (OPT_Wabi_tag, "%qD inherits the %E ABI tag "
 		       "that %qT (used in its return type) has",
 		       p->t, tag, *tp))
-	    inform (location_of (*tp), "%qT declared here", *tp);
+	    inform (location_of (*tp),"%qT在此声明", *tp);
 	}
       else if (VAR_P (p->t))
 	{
 	  auto_diagnostic_group d;
 	  if (warning (OPT_Wabi_tag, "%qD inherits the %E ABI tag "
 		       "that %qT (used in its type) has", p->t, tag, *tp))
-	    inform (location_of (*tp), "%qT declared here", *tp);
+	    inform (location_of (*tp),"%qT在此声明", *tp);
 	}
       else if (TYPE_P (p->subob))
 	{
 	  auto_diagnostic_group d;
 	  if (warning (OPT_Wabi_tag, "%qT does not have the %E ABI tag "
 		       "that base %qT has", p->t, tag, p->subob))
-	    inform (location_of (p->subob), "%qT declared here",
+	    inform (location_of (p->subob),"%qT在此声明",
 		    p->subob);
 	}
       else
@@ -1742,9 +1741,9 @@ check_tag (tree tag, tree id, tree *tp, abi_tag_data *p)
 		       "that %qT (used in the type of %qD) has",
 		       p->t, tag, *tp, p->subob))
 	    {
-	      inform (location_of (p->subob), "%qD declared here",
+	      inform (location_of (p->subob),"%qD在此声明",
 		      p->subob);
-	      inform (location_of (*tp), "%qT declared here", *tp);
+	      inform (location_of (*tp),"%qT在此声明", *tp);
 	    }
 	}
     }
@@ -2519,8 +2518,7 @@ maybe_warn_about_overly_private_class (tree t)
 	  }
       if (!has_nonprivate_method)
 	{
-	  warning (OPT_Wctor_dtor_privacy,
-		   "all member functions in class %qT are private", t);
+	  warning (OPT_Wctor_dtor_privacy,"类%qT中所有成员函数都是私有的", t);
 	  return;
 	}
     }
@@ -2531,8 +2529,7 @@ maybe_warn_about_overly_private_class (tree t)
   if (tree dtor = CLASSTYPE_DESTRUCTOR (t))
     if (TREE_PRIVATE (dtor))
       {
-	warning (OPT_Wctor_dtor_privacy,
-		 "%q#T only defines a private destructor and has no friends",
+	warning (OPT_Wctor_dtor_privacy,"%q#T仅定义了一个私有析构函数且没有友元",
 		 t);
 	return;
       }
@@ -2575,9 +2572,7 @@ maybe_warn_about_overly_private_class (tree t)
       if (!nonprivate_ctor)
 	{
 	  auto_diagnostic_group d;
-	  bool w = warning (OPT_Wctor_dtor_privacy,
-			    "%q#T only defines private constructors and has "
-			    "no friends", t);
+	  bool w = warning (OPT_Wctor_dtor_privacy,"%q#T仅定义了一个私有构造函数且没有友元", t);
 	  if (w && copy_or_move)
 	    inform (DECL_SOURCE_LOCATION (copy_or_move),
 		    "%q#D is public, but requires an existing %q#T object",
@@ -2870,7 +2865,7 @@ update_vtable_entry_for_fn (tree t, tree binfo, tree fn, tree* virtuals,
   overrider = find_final_overrider (TYPE_BINFO (t), b, target_fn);
   if (overrider == error_mark_node)
     {
-      error ("no unique final overrider for %qD in %qT", target_fn, t);
+      error ("%qD的最终重载在%qT中不唯一", target_fn, t);
       return;
     }
   overrider_target = overrider_fn = TREE_PURPOSE (overrider);
@@ -3229,8 +3224,7 @@ check_for_override (tree decl, tree ctype)
 	  && !DECL_OVERRIDE_P (decl)
 	  && !DECL_FINAL_P (decl)
 	  && !DECL_DESTRUCTOR_P (decl))
-	warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wsuggest_override,
-		    "%qD can be marked override", decl);
+	warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wsuggest_override,"%qD 可以标记为 override", decl);
     }
   else if (DECL_OVERRIDE_P (decl))
     error ("%q+#D marked %<override%>, but does not override", decl);
@@ -3349,7 +3343,7 @@ warn_hidden (tree t)
 			    "%qD was hidden", hidden_fndecl))
 	      {
 		tree hider = hidden_base_fndecl.second;
-		inform (location_of (hider), "  by %qD", hider);
+		inform (location_of (hider),"%qD所隐藏", hider);
 	      }
 	  }
       }
@@ -3563,7 +3557,7 @@ one_inherited_ctor (tree ctor, tree t, tree using_decl)
       auto_diagnostic_group d;
       if (warning (OPT_Winherited_variadic_ctor,
 		   "the ellipsis in %qD is not inherited", ctor))
-	inform (DECL_SOURCE_LOCATION (ctor), "%qD declared here", ctor);
+	inform (DECL_SOURCE_LOCATION (ctor),"%qD在此声明", ctor);
     }
 }
 
@@ -3782,17 +3776,17 @@ check_bitfield_decl (tree field)
 
       if (TREE_CODE (w) != INTEGER_CST)
 	{
-	  error ("bit-field %q+D width not an integer constant", field);
+	  error ("位段%q+D的宽度不是一个整数常量", field);
 	  w = error_mark_node;
 	}
       else if (tree_int_cst_sgn (w) < 0)
 	{
-	  error ("negative width in bit-field %q+D", field);
+	  error ("位段%q+D宽度为负", field);
 	  w = error_mark_node;
 	}
       else if (integer_zerop (w) && DECL_NAME (field) != 0)
 	{
-	  error ("zero width for bit-field %q+D", field);
+	  error ("位段%q+D宽度为 0", field);
 	  w = error_mark_node;
 	}
       else if ((TREE_CODE (type) != ENUMERAL_TYPE
@@ -3870,12 +3864,12 @@ check_field_decl (tree field,
 	  auto_diagnostic_group d;
 	  int oldcount = errorcount;
 	  if (TYPE_NEEDS_CONSTRUCTING (type))
-	    error ("member %q+#D with constructor not allowed in union",
+	    error ("有构造函数的成员%q+#D不能用在联合中",
 		   field);
 	  if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (type))
-	    error ("member %q+#D with destructor not allowed in union", field);
+	    error ("有析构函数的成员%q+#D不能用在联合中", field);
 	  if (TYPE_HAS_COMPLEX_COPY_ASSIGN (type))
-	    error ("member %q+#D with copy assignment operator not allowed in union",
+	    error ("有拷贝赋值运算符的成员%q+#D不能用在联合中",
 		   field);
 	  if (!warned && errorcount > oldcount)
 	    {
@@ -4185,7 +4179,7 @@ check_field_decls (tree t, tree *access_decls,
 	      && TREE_CODE (t) == UNION_TYPE)
 	    {
 	      auto_diagnostic_group d;
-	      error ("multiple fields in union %qT initialized", t);
+	      error ("初始化了联合%qT中的多个字段", t);
 	      inform (DECL_SOURCE_LOCATION (default_init_member),
 		      "initialized member %q+D declared here",
 		      default_init_member);
@@ -4264,20 +4258,19 @@ check_field_decls (tree t, tree *access_decls,
       && !(TYPE_HAS_COPY_CTOR (t) && TYPE_HAS_COPY_ASSIGN (t)))
     {
       auto_diagnostic_group d;
-      if (warning (OPT_Weffc__, "%q#T has pointer data members", t))
+      if (warning (OPT_Weffc__,"%q#T有指针数据成员", t))
 	{
 	  if (! TYPE_HAS_COPY_CTOR (t))
 	    {
 	      warning (OPT_Weffc__,
 		       "  but does not declare %<%T(const %T&)%>", t, t);
 	      if (!TYPE_HAS_COPY_ASSIGN (t))
-		warning (OPT_Weffc__, "  or %<operator=(const %T&)%>", t);
+		warning (OPT_Weffc__,"或者%<operator=(const %T&)%>", t);
 	    }
 	  else if (! TYPE_HAS_COPY_ASSIGN (t))
 	    warning (OPT_Weffc__,
 		     "  but does not declare %<operator=(const %T&)%>", t);
-	  inform (DECL_SOURCE_LOCATION (pointer_member),
-		  "pointer member %q+D declared here", pointer_member);
+	  inform (DECL_SOURCE_LOCATION (pointer_member),"指针成员%q+D已在此声明过", pointer_member);
 	}
     }
 
@@ -5089,7 +5082,7 @@ check_methods (tree t)
 
 	if (DECL_PURE_VIRTUAL_P (x)
 	    && (TREE_CODE (x) != FUNCTION_DECL || ! DECL_VINDEX (x)))
-	  error ("initializer specified for non-virtual method %q+D", x);
+	  error ("为非虚方法%q+D指定了初始值设定项", x);
 	/* The name of the field is the original field name
 	   Save this in auxiliary field for later overloading.  */
 	if (TREE_CODE (x) == FUNCTION_DECL && DECL_VINDEX (x))
@@ -6287,20 +6280,17 @@ explain_non_literal_class (tree t)
 	    "  %qT is a closure type, which is only literal in "
 	    "C++17 and later", t);
   else if (cxx_dialect < cxx20 && TYPE_HAS_NONTRIVIAL_DESTRUCTOR (t))
-    inform (UNKNOWN_LOCATION, "  %q+T has a non-trivial destructor", t);
+    inform (UNKNOWN_LOCATION,"  %q+T 有一个非平凡的析构函数", t);
   else if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (t)
 	   && !type_maybe_constexpr_destructor (t))
-    inform (UNKNOWN_LOCATION, "  %q+T does not have %<constexpr%> destructor",
+    inform (UNKNOWN_LOCATION,"  %q+T 没有一个 %<constexpr%> 析构函数",
 	    t);
   else if (CLASSTYPE_NON_AGGREGATE (t)
 	   && !TYPE_HAS_TRIVIAL_DFLT (t)
 	   && !LAMBDA_TYPE_P (t)
 	   && !TYPE_HAS_CONSTEXPR_CTOR (t))
     {
-      inform (UNKNOWN_LOCATION,
-	      "  %q+T is not an aggregate, does not have a trivial "
-	      "default constructor, and has no %<constexpr%> constructor that "
-	      "is not a copy or move constructor", t);
+      inform (UNKNOWN_LOCATION,"  %q+T 不是一个聚合类型，没有平凡的默认构造函数，并且没有非复制或移动构造的 %<constexpr%> 构造函数", t);
       if (type_has_non_user_provided_default_constructor (t))
 	/* Note that we can't simply call locate_ctor because when the
 	   constructor is deleted it just returns NULL_TREE.  */
@@ -6932,8 +6922,7 @@ maybe_warn_about_inaccessible_bases (tree t)
       basetype = BINFO_TYPE (base_binfo);
 
       if (!uniquely_derived_from_p (basetype, t))
-	warning (OPT_Winaccessible_base, "direct base %qT inaccessible "
-		 "in %qT due to ambiguity", basetype, t);
+	warning (OPT_Winaccessible_base,"由于存在歧义，直接基类%qT在%qT中无法访问", basetype, t);
     }
 
   /* Check for ambiguous virtual bases.  */
@@ -6944,8 +6933,7 @@ maybe_warn_about_inaccessible_bases (tree t)
 	basetype = BINFO_TYPE (binfo);
 
 	if (!uniquely_derived_from_p (basetype, t))
-	  warning (OPT_Winaccessible_base, "virtual base %qT inaccessible in "
-		   "%qT due to ambiguity", basetype, t);
+	  warning (OPT_Winaccessible_base,"由于存在歧义，虚基类%qT在%qT中无法访问", basetype, t);
       }
 }
 
@@ -7708,8 +7696,7 @@ diagnose_invalid_flexarray (const flexmems_t *fmem)
 			"in %q#T"),
 		   DECL_CONTEXT (fmem->array),
 		   DECL_CONTEXT (fmem->enclosing)))
-	inform (DECL_SOURCE_LOCATION (fmem->array),
-		"array member %q#D declared here", fmem->array);
+	inform (DECL_SOURCE_LOCATION (fmem->array),"数组成员%q#D已在此声明过", fmem->array);
     }
 }
 
@@ -7894,7 +7881,7 @@ finish_struct_1 (tree t)
   if (COMPLETE_TYPE_P (t))
     {
       gcc_assert (MAYBE_CLASS_TYPE_P (t));
-      error ("redefinition of %q#T", t);
+      error ("%q#T重定义", t);
       popclass ();
       return;
     }
@@ -8040,9 +8027,7 @@ finish_struct_1 (tree t)
   if (warn_nonvdtor
       && TYPE_POLYMORPHIC_P (t) && accessible_nvdtor_p (t)
       && !CLASSTYPE_FINAL (t))
-    warning (OPT_Wnon_virtual_dtor,
-	     "%q#T has virtual functions and accessible"
-	     " non-virtual destructor", t);
+    warning (OPT_Wnon_virtual_dtor,"%q#T有虚函数和可访问的非虚拟析构函数", t);
 
   complete_vars (t);
 
@@ -8267,7 +8252,7 @@ finish_struct (tree t, tree attributes)
   if (current_class_type)
     popclass ();
   else
-    error ("trying to finish struct, but kicked out due to previous parse errors");
+    error ("试图完成结构，但为先前的解析错误所中断");
 
   if (flag_openmp)
     for (tree decl = TYPE_FIELDS (t); decl; decl = DECL_CHAIN (decl))
@@ -8774,7 +8759,7 @@ push_lang_context (tree name)
   else if (name == lang_name_c)
     current_lang_name = name;
   else
-    error ("language string %<\"%E\"%> not recognized", name);
+    error ("语言字符串%<\"%E\"%>不可识别", name);
 }
 
 /* Get out of the current language scope.  */
@@ -8864,8 +8849,7 @@ resolve_address_of_overloaded_function (tree target_type,
   else
     {
       if (complain & tf_error)
-	error ("cannot resolve overloaded function %qD based on"
-	       " conversion to type %qT",
+	error ("无法解析重载函数%qD，基于向类型%qT的转换",
 	       OVL_NAME (overload), target_type);
       return error_mark_node;
     }
@@ -9030,7 +9014,7 @@ resolve_address_of_overloaded_function (tree target_type,
       if (complain & tf_error)
 	{
 	  auto_diagnostic_group d;
-	  error ("no matches converting function %qD to type %q#T",
+	  error ("没有可将函数%qD转换到类型%q#T的匹配项",
 		 OVL_NAME (overload), target_type);
 
 	  print_candidates (overload);
@@ -9058,7 +9042,7 @@ resolve_address_of_overloaded_function (tree target_type,
 	  if (complain & tf_error)
 	    {
 	      auto_diagnostic_group d;
-	      error ("converting overloaded function %qD to type %q#T is ambiguous",
+	      error ("将重载函数%qD转换为类型%q#T有歧义",
 		     OVL_NAME (overload), target_type);
 
 	      /* Since print_candidates expects the functions in the
@@ -9115,11 +9099,10 @@ resolve_address_of_overloaded_function (tree target_type,
 	  /* Is there a reason this error message doesn't match the one in
 	     typeck.cc:cp_build_addr_expr_1?  */
 	  auto_diagnostic_group d;
-	  if (permerror (input_location, "assuming pointer to member %qD", fn)
+	  if (permerror (input_location,"假定是成员指针%qD", fn)
 	      && !explained)
 	    {
-	      inform (input_location, "(a pointer to member can only be "
-				      "formed with %<&%E%>)", fn);
+	      inform (input_location,"(成员指针只能用%<&%E%>构成)", fn);
 	      explained = 1;
 	    }
 	}
@@ -9197,7 +9180,7 @@ instantiate_type (tree lhstype, tree rhs, tsubst_flags_t complain)
   if (lhstype == unknown_type_node)
     {
       if (complain & tf_error)
-	error ("not enough type information");
+	error ("类型信息不充分");
       return error_mark_node;
     }
 
@@ -9217,7 +9200,7 @@ instantiate_type (tree lhstype, tree rhs, tsubst_flags_t complain)
       else
 	{
 	  if (complain & tf_error)
-	    error ("cannot convert %qE from type %qT to type %qT",
+	    error ("无法将%qE从类型%qT转换到类型%qT",
 		   rhs, TREE_TYPE (rhs), fntype);
 	  return error_mark_node;
 	}
@@ -9522,7 +9505,7 @@ note_name_declared_in_class (tree name, tree decl)
 		   decl, OVL_NAME (decl)))
 	{
 	  inform (loc, "used here to mean %q#D", olddecl);
-	  inform (location_of (olddecl), "declared here" );
+	  inform (location_of (olddecl),"在此声明");
 	}
     }
 }

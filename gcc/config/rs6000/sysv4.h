@@ -746,9 +746,7 @@ GNU_USER_TARGET_CC1_SPEC
 #define LIB_FREEBSD_SPEC	FBSD_LIB_SPEC
 #define LINK_START_FREEBSD_SPEC	""
 
-#define LINK_OS_FREEBSD_SPEC "\
-  %{p:%nconsider using '-pg' instead of '-p' with gprof(1)} \
-  " FBSD_LINK_PG_NOTE " \
+#define LINK_OS_FREEBSD_SPEC"  %{p:%n与 gprof(1) 一起使用时请考虑使用‘-pg’以代替‘-p’}   "FBSD_LINK_PG_NOTE " \
   %{v:-V} \
   %{assert*} %{R*} %{rpath*} %{defsym*} \
   %{shared:-Bshareable %{h*} %{soname*}} \

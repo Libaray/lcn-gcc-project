@@ -542,7 +542,7 @@ check_asm_stack_operands (rtx_insn *insn)
       {
 	if (reg_class_size[(int) op_alt[i].cl] != 1)
 	  {
-	    error_for_asm (insn, "output constraint %d must specify a single register", i);
+	    error_for_asm (insn,"输出约束 %d 必须指定单个寄存器", i);
 	    malformed_asm = true;
 	  }
 	else
@@ -653,8 +653,7 @@ check_asm_stack_operands (rtx_insn *insn)
 	for (j = 0; j < n_outputs; j++)
 	  if (operands_match_p (recog_data.operand[j], recog_data.operand[i]))
 	    {
-	      error_for_asm (insn,
-			     "output operand %d must use %<&%> constraint", j);
+	      error_for_asm (insn,"输出操作数 %d 必须使用%<&%>约束", j);
 	      malformed_asm = true;
 	    }
       }

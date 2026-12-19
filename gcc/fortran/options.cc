@@ -289,7 +289,7 @@ gfc_post_options (const char **pfilename)
   if (flag_excess_precision == EXCESS_PRECISION_STANDARD)
     sorry ("%<-fexcess-precision=standard%> for Fortran");
   else if (flag_excess_precision == EXCESS_PRECISION_FLOAT16)
-    sorry ("%<-fexcess-precision=16%> for Fortran");
+    sorry ("对 Fortran 而言 %<-fexcess-precision=16%>");
 
   flag_excess_precision = EXCESS_PRECISION_FAST;
 
@@ -529,7 +529,7 @@ gfc_post_options (const char **pfilename)
     gfc_fatal_error ("Free line length must be at least three");
 
   if (flag_max_subrecord_length > MAX_SUBRECORD_LENGTH)
-    gfc_fatal_error ("Maximum subrecord length cannot exceed %d",
+    gfc_fatal_error ("子记录长度不能超过 %d",
 		     MAX_SUBRECORD_LENGTH);
 
   gfc_cpp_post_options (verbose_missing_dir_warn);
@@ -743,7 +743,7 @@ gfc_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
 
     case OPT_fmax_identifier_length_:
       if (value > GFC_MAX_SYMBOL_LEN)
-	gfc_fatal_error ("Maximum supported identifier length is %d",
+	gfc_fatal_error ("支持的标识符的最大长度为 %d",
 			 GFC_MAX_SYMBOL_LEN);
       gfc_option.max_identifier_length = value;
       break;
@@ -774,8 +774,7 @@ gfc_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
 	  gfc_option.flag_init_character_value = (char)value;
 	}
       else
-	gfc_fatal_error ("The value of n in %<-finit-character=n%> must be "
-			 "between 0 and 127");
+	gfc_fatal_error ("%<-finit-character=n%> 中 n 的值必须在 0 和 127 之间");
       break;
 
     case OPT_I:

@@ -48,12 +48,12 @@ Work around bug in multiplication instruction.
 ; (Just "lz".)
 metrax4
 Target Mask(ETRAX4_ADD)
-Compile for ETRAX 4 (CRIS v3).
+为 ETRAX 4 (CRIS v3) 编译。
 
 ; See cris_handle_option.
 metrax100
 Target RejectNegative
-Compile for ETRAX 100 (CRIS v8).
+为 ETRAX 100 (CRIS v8) 编译。
 
 ; See cris_handle_option.
 mno-etrax100
@@ -113,7 +113,7 @@ Target RejectNegative Undocumented
 ; See cris_handle_option.
 m32bit
 Target RejectNegative
-Align code and data to 32 bits.
+将代码和数据对齐到 32 位边界上。
 
 ; See cris_handle_option.
 m16-bit
@@ -130,7 +130,7 @@ Target RejectNegative Undocumented
 ; See cris_handle_option.
 m8bit
 Target RejectNegative
-Don't align items in code or data.
+不在代码或数据中对齐条目。
 
 ; TARGET_PROLOGUE_EPILOGUE: Whether or not to omit function
 ; prologue and epilogue.
@@ -162,15 +162,15 @@ Target RejectNegative Joined Undocumented Var(cris_cpu_str)
 
 march=
 Target RejectNegative Joined Var(cris_cpu_str)
--march=ARCH	Generate code for the specified chip or CPU version.
+-march=ARCH	为指定的芯片或 CPU 版本生成代码。
 
 mtune=
 Target RejectNegative Joined Var(cris_tune_str)
--mtune=ARCH	Tune alignment for the specified chip or CPU version.
+-mtune=ARCH	为指定的芯片或 CPU 版本调整对齐。
 
 mmax-stackframe=
 Target RejectNegative Joined Var(cris_max_stackframe_str)
--mmax-stackframe=SIZE	Warn when a stackframe is larger than the specified size.
+-mmax-stackframe=N	当栈帧大于指定值时给出警告。
 
 max-stackframe=
 Target RejectNegative Joined Undocumented Var(cris_max_stackframe_str)

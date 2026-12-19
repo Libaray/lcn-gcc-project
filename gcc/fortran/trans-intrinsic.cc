@@ -981,8 +981,7 @@ gfc_trans_same_strlen_check (const char* intr_name, locus* where,
   /* Output the runtime-check.  */
   name = gfc_build_cstring_const (intr_name);
   name = gfc_build_addr_expr (pchar_type_node, name);
-  gfc_trans_runtime_check (true, false, cond, target, where,
-			   "Unequal character lengths (%ld/%ld) in %s",
+  gfc_trans_runtime_check (true, false, cond, target, where,"%3$s 中字符长度不相等 (%1$ld/%2$ld)",
 			   fold_convert (long_integer_type_node, a),
 			   fold_convert (long_integer_type_node, b), name);
 }
@@ -8577,8 +8576,7 @@ gfc_conv_intrinsic_transfer (gfc_se * se, gfc_expr * expr)
 	  tmp = gfc_build_addr_expr (NULL_TREE, argse.expr);
 
 	  if (warn_array_temporaries)
-	    gfc_warning (OPT_Warray_temporaries,
-			 "Creating array temporary at %L", &expr->where);
+	    gfc_warning (OPT_Warray_temporaries,"在%L处建立临时数组", &expr->where);
 
 	  source = build_call_expr_loc (input_location,
 				    gfor_fndecl_in_pack, 1, tmp);
@@ -9420,8 +9418,7 @@ gfc_conv_intrinsic_repeat (gfc_se * se, gfc_expr * expr)
 			 size_zero_node);
   cond = fold_build3_loc (input_location, COND_EXPR, logical_type_node, tmp,
 			  logical_false_node, cond);
-  gfc_trans_runtime_check (true, false, cond, &se->pre, &expr->where,
-			   "Argument NCOPIES of REPEAT intrinsic is too large");
+  gfc_trans_runtime_check (true, false, cond, &se->pre, &expr->where,"内建函数 REPEAT 的 NCOPIES 参数太大");
 
   /* Compute the destination length.  */
   dlen = fold_build2_loc (input_location, MULT_EXPR, gfc_charlen_type_node,

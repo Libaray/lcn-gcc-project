@@ -190,7 +190,7 @@ read_counts_file (void)
 
   if (!gcov_magic (gcov_read_unsigned (), GCOV_DATA_MAGIC))
     {
-      warning (0, "%qs is not a gcov data file", da_file_name);
+      warning (0,"%qs不是一个 gcov 数据文件", da_file_name);
       gcov_close ();
       return;
     }
@@ -201,7 +201,7 @@ read_counts_file (void)
       GCOV_UNSIGNED2STRING (v, tag);
       GCOV_UNSIGNED2STRING (e, GCOV_VERSION);
 
-      warning (0, "%qs is version %q.*s, expected version %q.*s",
+      warning (0,"%qs的版本是%q.*s，需要的版本%q.*s",
  	       da_file_name, 4, v, 4, e);
       gcov_close ();
       return;
@@ -281,8 +281,8 @@ read_counts_file (void)
       if ((is_error = gcov_is_error ()))
 	{
 	  error (is_error < 0
-		 ? G_("%qs has overflowed")
-		 : G_("%qs is corrupted"),
+		 ? G_("%qs 已溢出")
+		 : G_("%qs 已损坏"),
 		 da_file_name);
 	  delete counts_hash;
 	  counts_hash = NULL;
@@ -686,7 +686,7 @@ coverage_end_function (unsigned lineno_checksum, unsigned cfg_checksum)
 
   if (bbg_file_name && gcov_is_error ())
     {
-      warning (0, "error writing %qs", bbg_file_name);
+      warning (0,"写入%qs时错误", bbg_file_name);
       unlink (bbg_file_name);
       bbg_file_name = NULL;
     }
@@ -1331,7 +1331,7 @@ coverage_init (const char *filename)
 
       if (!gcov_open (bbg_file_name, -1))
 	{
-	  error ("cannot open %s", bbg_file_name);
+	  error ("不能打开 %s", bbg_file_name);
 	  bbg_file_name = NULL;
 	}
       else

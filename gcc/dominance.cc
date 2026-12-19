@@ -1177,7 +1177,7 @@ verify_dominators (cdi_direction dir)
       basic_block imm_bb = get_immediate_dominator (dir, bb);
       if (!imm_bb)
 	{
-	  error ("dominator of %d status unknown", bb->index);
+	  error ("%d 的主导者状态未知", bb->index);
 	  err = true;
 	  continue;
 	}
@@ -1185,7 +1185,7 @@ verify_dominators (cdi_direction dir)
       basic_block imm_bb_correct = di.get_idom (bb);
       if (imm_bb != imm_bb_correct)
 	{
-	  error ("dominator of %d should be %d, not %d",
+	  error ("%d 的主导者应该为 %d，而不是 %d",
 		 bb->index, imm_bb_correct->index, imm_bb->index);
 	  err = true;
 	}

@@ -3346,8 +3346,7 @@ format_directive (const call_info &info,
 			dirlen,
 			target_to_host (hostdir, sizeof hostdir, dir.beg));
       if (warned && DECL_P (fmtres.nonstr))
-	inform (DECL_SOURCE_LOCATION (fmtres.nonstr),
-		"referenced argument declared here");
+	inform (DECL_SOURCE_LOCATION (fmtres.nonstr),"引用的参数在此声明");
       return false;
     }
 

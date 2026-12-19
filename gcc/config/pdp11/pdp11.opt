@@ -48,11 +48,11 @@ Use hardware floating point.
 
 mint16
 Target InverseMask(INT32, INT16)
-Use 16 bit int.
+使用 16 位整型。
 
 mint32
 Target Mask(INT32)
-Use 32 bit int.
+使用 32 位整型。
 
 msoft-float
 Target RejectNegative InverseMask(FPU, SOFT_FLOAT)

@@ -268,7 +268,7 @@ const_double_split (rtx x, HOST_WIDE_INT * p_high, HOST_WIDE_INT * p_low)
 	}
     }
 
-  fatal_insn ("const_double_split got a bad insn:", x);
+  fatal_insn ("const_double_split 得到一个错误的指令：", x);
 }
 
 
@@ -2007,7 +2007,7 @@ v850_handle_interrupt_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -2042,9 +2042,7 @@ v850_handle_data_area_attribute (tree *node, tree name,
     case VAR_DECL:
       if (current_function_decl != NULL_TREE)
 	{
-          error_at (DECL_SOURCE_LOCATION (decl),
-		    "data area attributes cannot be specified for "
-		    "local variables");
+          error_at (DECL_SOURCE_LOCATION (decl),"不能为局部变量指定地址区域属性");
 	  *no_add_attrs = true;
 	}
 
@@ -2054,7 +2052,7 @@ v850_handle_data_area_attribute (tree *node, tree name,
       area = v850_get_data_area (decl);
       if (area != DATA_AREA_NORMAL && data_area != area)
 	{
-	  error ("data area of %q+D conflicts with previous declaration",
+	  error ("%q+D的数据区域与先前的声明冲突",
                  decl);
 	  *no_add_attrs = true;
 	}
@@ -2185,7 +2183,7 @@ construct_restore_jr (rtx op)
 
   if (count <= 2)
     {
-      error ("bogus JR construction: %d", count);
+      error ("误判的 JR 构造：%d", count);
       return NULL;
     }
 
@@ -2203,7 +2201,7 @@ construct_restore_jr (rtx op)
   /* Make sure that the amount we are popping either 0 or 16 bytes.  */
   if (stack_bytes != 0)
     {
-      error ("bad amount of stack space removal: %d", stack_bytes);
+      error ("堆栈空间移除量错误：%d", stack_bytes);
       return NULL;
     }
 
@@ -2310,7 +2308,7 @@ construct_save_jarl (rtx op)
   /* Make sure that the amount we are popping either 0 or 16 bytes.  */
   if (stack_bytes != 0)
     {
-      error ("bad amount of stack space removal: %d", stack_bytes);
+      error ("堆栈空间移除量错误：%d", stack_bytes);
       return NULL;
     }
 
@@ -2588,7 +2586,7 @@ construct_dispose_instruction (rtx op)
 
   if (count <= 2)
     {
-      error ("bogus DISPOSE construction: %d", count);
+      error ("误判的 DISPOSE 构造：%d", count);
       return NULL;
     }
 
@@ -2607,7 +2605,7 @@ construct_dispose_instruction (rtx op)
      will fit into the DISPOSE instruction.  */
   if (stack_bytes > 128)
     {
-      error ("too much stack space to dispose of: %d", stack_bytes);
+      error ("要舍弃太多的堆栈空间：%d", stack_bytes);
       return NULL;
     }
 
@@ -2709,7 +2707,7 @@ construct_prepare_instruction (rtx op)
 
   if (XVECLEN (op, 0) <= 1)
     {
-      error ("bogus PREPEARE construction: %d", XVECLEN (op, 0));
+      error ("误判的 PREPEARE 构造：%d", XVECLEN (op, 0));
       return NULL;
     }
 
@@ -2726,7 +2724,7 @@ construct_prepare_instruction (rtx op)
      will fit into the DISPOSE instruction.  */
   if (stack_bytes < -128)
     {
-      error ("too much stack space to prepare: %d", stack_bytes);
+      error ("要准备太多的堆栈空间：%d", stack_bytes);
       return NULL;
     }
 

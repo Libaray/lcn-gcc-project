@@ -2178,15 +2178,13 @@ darwin_handle_kext_attribute (tree *node, tree name,
   /* APPLE KEXT stuff -- only applies with pure static C++ code.  */
   if (! TARGET_KEXTABI)
     {
-      warning (0, "%qE 2.95 vtable-compatibility attribute applies "
-	       "only when compiling a kext", name);
+      warning (0,"%qE 2.95 虚表兼容属性只在编译内核扩展时有效", name);
 
       *no_add_attrs = true;
     }
   else if (TREE_CODE (*node) != RECORD_TYPE)
     {
-      warning (0, "%qE 2.95 vtable-compatibility attribute applies "
-	       "only to C++ classes", name);
+      warning (0,"%qE 2.95 虚表兼容属性只对 C++ 类有效", name);
 
       *no_add_attrs = true;
     }
@@ -2205,7 +2203,7 @@ darwin_handle_weak_import_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL && TREE_CODE (*node) != VAR_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       *no_add_attrs = true;
     }
@@ -3537,9 +3535,7 @@ darwin_override_options (void)
   if (MACHO_DYNAMIC_NO_PIC_P)
     {
       if (flag_pic)
-	warning_at (UNKNOWN_LOCATION, 0,
-		 "%<-mdynamic-no-pic%> overrides %<-fpic%>, %<-fPIC%>,"
-		 " %<-fpie%> or %<-fPIE%>");
+	warning_at (UNKNOWN_LOCATION, 0,"%<-mdynamic-no-pic%> 覆盖了 %<-fpic%>, %<-fPIC%>, %<-fpie%> 及 %<-fPIE%>");
       flag_pic = 0;
     }
   else if (flag_pic == 1
@@ -3791,7 +3787,7 @@ darwin_fold_builtin (tree fndecl, int n_args, tree *argp,
 
       if (n_args != 1)
 	{
-	  error ("built-in function %qD takes one argument only", fndecl);
+	  error ("内建函数%qD只需要一个实参", fndecl);
 	  return error_mark_node;
 	}
 
@@ -3835,7 +3831,7 @@ darwin_build_constant_cfstring (tree str)
 
   if (!str)
     {
-      error ("CFString literal is missing");
+      error ("缺少 CFString 字面量");
       return error_mark_node;
     }
 
@@ -3846,7 +3842,7 @@ darwin_build_constant_cfstring (tree str)
 
   if (TREE_CODE (str) != STRING_CST)
     {
-      error ("CFString literal expression is not a string constant");
+      error ("CFString 字面表达式不是一个字符串常量");
       return error_mark_node;
     }
 

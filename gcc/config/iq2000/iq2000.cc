@@ -2584,7 +2584,7 @@ expand_one_builtin (enum insn_code icode, rtx target, tree exp,
       op[i] = expand_normal (arg[i]);
       mode[i] = insn_data[icode].operand[i].mode;
       if (code[i] == CONST_INT && GET_CODE (op[i]) != CONST_INT)
-	error ("argument %qd is not a constant", i + 1);
+	error ("实参%qd不是一个常数", i + 1);
       if (code[i] == REG
 	  && ! (*insn_data[icode].operand[i].predicate) (op[i], mode[i]))
 	op[i] = copy_to_mode_reg (mode[i], op[i]);
@@ -3120,7 +3120,7 @@ iq2000_print_operand (FILE *file, rtx op, int letter)
       if (code == LABEL_REF)
 	output_addr_const (file, op);
       else if (code != PC)
-	output_operand_lossage ("invalid %%P operand");
+	output_operand_lossage ("无效的 %%P 操作数");
     }
 
   else if (letter == 'p')
@@ -3128,7 +3128,7 @@ iq2000_print_operand (FILE *file, rtx op, int letter)
       int value;
       if (code != CONST_INT
 	  || (value = exact_log2 (UINTVAL (op) & 0xffffffff)) < 0)
-	output_operand_lossage ("invalid %%p value");
+	output_operand_lossage ("无效的 %%p 值");
       else
 	fprintf (file, "%d", value);
     }
@@ -3187,7 +3187,7 @@ iq2000_print_operand (FILE *file, rtx op, int letter)
     fputs (reg_names[GP_REG_FIRST], file);
 
   else if (letter == 'd' || letter == 'x' || letter == 'X')
-    output_operand_lossage ("invalid use of %%d, %%x, or %%X");
+    output_operand_lossage ("对 %%d、%%x 或 %%X 的使用无效");
 
   else if (letter == 'B')
     fputs (code == EQ ? "z" : "n", file);

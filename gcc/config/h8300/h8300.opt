@@ -20,46 +20,46 @@
 
 ms
 Target Mask(H8300S_1)
-Generate H8S code.
+生成 H8S 代码。
 
 msx
 Target Mask(H8300SX)
-Generate H8SX code.
+生成 H8SX 代码。
 
 ms2600
 Target Mask(MAC)
-Generate H8S/2600 code.
+生成 H8S/2600 代码。
 
 mint32
 Target RejectNegative Mask(INT32)
-Make integers 32 bits wide.
+让整数有 32 位宽。
 
 maddresses
 Target Undocumented RejectNegative Mask(ADDRESSES)
 
 mquickcall
 Target Mask(QUICKCALL)
-Use registers for argument passing.
+使用寄存器传递参数。
 
 mslowbyte
 Target RejectNegative Mask(SLOWBYTE)
-Consider access to byte sized memory slow.
+认为按字节访问内存速度较慢。
 
 mrelax
 Target RejectNegative Mask(RELAX)
-Enable linker relaxing.
+启用链接器松弛 (relax)。
 
 mh
 Target Mask(H8300H)
-Generate H8/300H code.
+生成 H8/300H 代码。
 
 mn
 Target Mask(NORMAL_MODE)
-Enable the normal mode.
+启用正常（normal）模式。
 
 malign-300
 Target RejectNegative Mask(ALIGN_300)
-Use H8/300 alignment rules.
+使用 H8/300 对齐规则。
 
 mexr
 Target Mask(EXR)

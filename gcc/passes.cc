@@ -81,7 +81,7 @@ opt_pass *current_pass;
 opt_pass *
 opt_pass::clone ()
 {
-  internal_error ("pass %s does not support cloning", name);
+  internal_error ("过程 %s 不支持克隆", name);
 }
 
 void
@@ -1505,15 +1505,14 @@ pass_manager::register_pass (struct register_pass_info *pass_info)
      passes should never fail these checks, so we mention plugin in
      the messages.  */
   if (!pass_info->pass)
-      fatal_error (input_location, "plugin cannot register a missing pass");
+      fatal_error (input_location,"插件无法注册一趟缺失的处理");
 
   if (!pass_info->pass->name)
-      fatal_error (input_location, "plugin cannot register an unnamed pass");
+      fatal_error (input_location,"插件不能注册一趟无名处理");
 
   if (!pass_info->reference_pass_name)
       fatal_error
-	(input_location,
-	 "plugin cannot register pass %qs without reference pass name",
+	(input_location,"插件不能不引用处理名就注册一趟处理%qs",
 	 pass_info->pass->name);
 
   /* Try to insert the new pass to the pass lists.  We need to check
@@ -1531,8 +1530,7 @@ pass_manager::register_pass (struct register_pass_info *pass_info)
     success |= position_pass (pass_info, &all_passes);
   if (!success)
     fatal_error
-      (input_location,
-       "pass %qs not found but is referenced by new pass %qs",
+      (input_location,"找不到趟处理%qs，但却被新的趟处理%qs所引用",
        pass_info->reference_pass_name, pass_info->pass->name);
 
   /* OK, we have successfully inserted the new pass. We need to register
@@ -1847,7 +1845,7 @@ emergency_dump_function ()
 	   current_pass->name);
   if (!dump_file || !cfun)
     return;
-  fnotice (stderr, "dump file: %s\n", dump_file_name);
+  fnotice (stderr,"转储文件：%s\n", dump_file_name);
   fprintf (dump_file, "\n\n\nEMERGENCY DUMP:\n\n");
   execute_function_dump (cfun, current_pass);
 

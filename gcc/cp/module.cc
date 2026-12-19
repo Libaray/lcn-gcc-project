@@ -15829,8 +15829,8 @@ module_state::check_not_purview (location_t from)
     {
       /* Cannot import the current module.  */
       auto_diagnostic_group d;
-      error_at (from, "cannot import module in its own purview");
-      inform (loc, "module %qs declared here", get_flatname ());
+      error_at (from, "不能在模块自己的范围内导入模块");
+      inform (loc, "模组%qs在此声明", get_flatname ());
       return false;
     }
   return true;
@@ -19651,7 +19651,7 @@ module_state::read_config (module_state_config &config)
 		  their_name[0] && our_name[0] ? G_("module %qs found")
 		  : their_name[0]
 		  ? G_("header module expected, module %qs found")
-		  : G_("module %qs expected, header module found"),
+		  : G_("需要模块 %qs，但找到了头模块"),
 		  their_name[0] ? their_name : our_name);
 	cfg.set_overrun ();
 	goto done;
@@ -19666,7 +19666,7 @@ module_state::read_config (module_state_config &config)
     dump () && dump ("Reading CRC=%x", crc);
     if (!is_direct () && crc != e_crc)
       {
-	error_at (loc, "module %qs CRC mismatch", get_flatname ());
+	error_at (loc, "模块 %qs CRC 不匹配", get_flatname ());
 	cfg.set_overrun ();
 	goto done;
       }
@@ -20432,9 +20432,7 @@ module_state::check_read (bool outermost, bool ok)
 	  || e == ENOMEM
 #endif
 	  || false)
-	inform (loc, "consider using %<-fno-module-lazy%>,"
-		" increasing %<-param-lazy-modules=%u%> value,"
-		" or increasing the per-process file descriptor limit",
+	inform (loc, "考虑使用 %<-fno-module-lazy%>，增加 %<-param-lazy-modules=%u%> 的值，或者提高每个进程的文件描述符限制",
 		param_lazy_modules);
       else if (e == ENOENT)
 	inform (loc, "imports must be built before being imported");
@@ -21462,7 +21460,7 @@ declare_module (module_state *module, location_t from_loc, bool exporting_p,
       if (module_purview_p ())
 	module = current;
       inform (module->loc, module_purview_p ()
-	      ? G_("module %qs declared here")
+	      ? G_("模组%qs在此声明")
 	      : G_("module %qs imported here"),
 	      module->get_flatname ());
       return;
@@ -22099,8 +22097,7 @@ init_modules (cpp_reader *reader)
   /* PCH should not be reachable because of lang-specs, but the
      user could have overriden that.  */
   if (pch_file)
-    fatal_error (input_location,
-		 "C++ modules are incompatible with precompiled headers");
+    fatal_error (input_location,"C++ 模块与预编译头文件不兼容");
 
   if (cpp_get_options (reader)->traditional)
     fatal_error (input_location,
@@ -22375,7 +22372,7 @@ finish_module_processing (cpp_reader *reader)
   if (!modules || !(*modules)[0]->name)
     {
       if (flag_module_only)
-	warning (0, "%<-fmodule-only%> used for non-interface");
+	warning (0,"%<-fmodule-only%> 用于非接口");
     }
   else if (!flag_syntax_only)
     {

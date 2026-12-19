@@ -315,7 +315,7 @@ crash_signal (int signo)
      graceful.  It's most likely the user's fault.  */
   if (this_is_asm_operands)
     {
-      output_operand_lossage ("unrecoverable error");
+      output_operand_lossage ("不可恢复错误");
       exit (FATAL_EXIT_CODE);
     }
 
@@ -608,17 +608,17 @@ print_version (FILE *file, const char *indent, bool show_global_state)
 {
   static const char fmt1[] =
 #ifdef __GNUC__
-    N_("%s%s%s %sversion %s (%s)\n%s\tcompiled by GNU C version %s, ")
+    N_("%s%s%s %s版本 %s (%s)\n%s\t由 GNU C 版本 %s 编译，")
 #else
-    N_("%s%s%s %sversion %s (%s) compiled by CC, ")
+    N_("%s%s%s %s版本 %s (%s)，由 CC 编译，")
 #endif
     ;
   static const char fmt2[] =
-    N_("GMP version %s, MPFR version %s, MPC version %s, isl version %s\n");
+    N_("GMP 版本 %s，MPFR 版本 %s，MPC 版本 %s，isl 版本 %s\n");
   static const char fmt3[] =
-    N_("%s%swarning: %s header version %s differs from library version %s.\n");
+    N_("%s%s警告：%s 头文件版本 %s 与库版本 %s 不同。\n");
   static const char fmt4[] =
-    N_("%s%sGGC heuristics: --param ggc-min-expand=%d --param ggc-min-heapsize=%d\n");
+    N_("%s%sGGC 准则：--param ggc-min-expand=%d --param ggc-min-heapsize=%d\n");
 #ifndef __VERSION__
 #define __VERSION__ "[?]"
 #endif
@@ -1294,8 +1294,7 @@ process_options ()
 
   if (flag_section_anchors && !target_supports_section_anchors_p ())
     {
-      warning_at (UNKNOWN_LOCATION, OPT_fsection_anchors,
-		  "this target does not support %qs",
+      warning_at (UNKNOWN_LOCATION, OPT_fsection_anchors,"此目标机不支持 %qs",
 		  "-fsection-anchors");
       flag_section_anchors = 0;
     }
@@ -1339,23 +1338,17 @@ process_options ()
     {
       if (flag_cf_protection == CF_FULL)
 	{
-	  error_at (UNKNOWN_LOCATION,
-		    "%<-fcf-protection=full%> is not supported for this "
-		    "target");
+	  error_at (UNKNOWN_LOCATION,"%<-fcf-protection=full%> 在此目标机上不受支持");
 	  flag_cf_protection = CF_NONE;
 	}
       if (flag_cf_protection == CF_BRANCH)
 	{
-	  error_at (UNKNOWN_LOCATION,
-		    "%<-fcf-protection=branch%> is not supported for this "
-		    "target");
+	  error_at (UNKNOWN_LOCATION,"%<-fcf-protection=branch%> 在此目标机上不受支持");
 	  flag_cf_protection = CF_NONE;
 	}
       if (flag_cf_protection == CF_RETURN)
 	{
-	  error_at (UNKNOWN_LOCATION,
-		    "%<-fcf-protection=return%> is not supported for this "
-		    "target");
+	  error_at (UNKNOWN_LOCATION,"%<-fcf-protection=return%> 在此目标机上不受支持");
 	  flag_cf_protection = CF_NONE;
 	}
     }
@@ -1368,8 +1361,7 @@ process_options ()
   if (!abi_version_at_least (2))
     {
       /* -fabi-version=1 support was removed after GCC 4.9.  */
-      error_at (UNKNOWN_LOCATION,
-		"%<-fabi-version=1%> is no longer supported");
+      error_at (UNKNOWN_LOCATION,"%<-fabi-version=1%> 不再被支持");
       flag_abi_version = 2;
     }
 
@@ -1384,12 +1376,10 @@ process_options ()
   /* Warn about options that are not supported on this machine.  */
 #ifndef INSN_SCHEDULING
   if (flag_schedule_insns || flag_schedule_insns_after_reload)
-    warning_at (UNKNOWN_LOCATION, 0,
-		"instruction scheduling not supported on this target machine");
+    warning_at (UNKNOWN_LOCATION, 0,"指令调度在此目标机上不受支持");
 #endif
   if (!DELAY_SLOTS && flag_delayed_branch)
-    warning_at (UNKNOWN_LOCATION, 0,
-		"this target machine does not have delayed branches");
+    warning_at (UNKNOWN_LOCATION, 0,"此目标机没有延迟转移指令");
 
   user_label_prefix = USER_LABEL_PREFIX;
   if (flag_leading_underscore != -1)
@@ -1491,8 +1481,7 @@ process_options ()
   else
     {
       gcc_assert (debug_set_count (write_symbols) <= 1);
-      error_at (UNKNOWN_LOCATION,
-		"target system does not support the %qs debug format",
+      error_at (UNKNOWN_LOCATION,"目标系统不支持 %qs 调试格式",
 		debug_type_names[debug_set_to_format (write_symbols)]);
     }
 
@@ -1572,8 +1561,7 @@ process_options ()
     {
       aux_info_file = fopen (aux_info_file_name, "w");
       if (aux_info_file == 0)
-	fatal_error (UNKNOWN_LOCATION,
-		     "cannot open %s: %m", aux_info_file_name);
+	fatal_error (UNKNOWN_LOCATION,"无法打开 %s：%m", aux_info_file_name);
     }
 
   if (!targetm_common.have_named_sections)
@@ -1586,8 +1574,7 @@ process_options ()
 	}
       if (flag_data_sections)
 	{
-	  warning_at (UNKNOWN_LOCATION, 0,
-		      "%<-fdata-sections%> not supported for this target");
+	  warning_at (UNKNOWN_LOCATION, 0,"%<-fdata-sections%> 在此目标机上不受支持");
 	  flag_data_sections = 0;
 	}
     }
@@ -1622,9 +1609,7 @@ process_options ()
   /* We cannot reassociate if we want traps or signed zeros.  */
   if (flag_associative_math && (flag_trapping_math || flag_signed_zeros))
     {
-      warning_at (UNKNOWN_LOCATION, 0,
-		  "%<-fassociative-math%> disabled; other options take "
-		  "precedence");
+      warning_at (UNKNOWN_LOCATION, 0,"%<-fassociative-math%> 为其他选项所禁用");
       flag_associative_math = 0;
     }
 
@@ -2063,9 +2048,9 @@ finalize ()
   if (asm_out_file)
     {
       if (ferror (asm_out_file) != 0)
-	fatal_error (input_location, "error writing to %s: %m", asm_file_name);
+	fatal_error (input_location,"写入 %s 时出错：%m", asm_file_name);
       if (fclose (asm_out_file) != 0)
-	fatal_error (input_location, "error closing %s: %m", asm_file_name);
+	fatal_error (input_location,"关闭 %s 时出错：%m", asm_file_name);
       asm_out_file = NULL;
     }
 

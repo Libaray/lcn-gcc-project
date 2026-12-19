@@ -1283,7 +1283,7 @@ maybe_complain_about_tail_call (tree call_expr, const char *reason)
     }
   if (CALL_EXPR_MUST_TAIL_CALL (call_expr))
     {
-      error_at (EXPR_LOCATION (call_expr), "cannot tail-call: %s", reason);
+      error_at (EXPR_LOCATION (call_expr),"无法尾调用：%s", reason);
       CALL_EXPR_MUST_TAIL_CALL (call_expr) = 0;
     }
 }
@@ -2816,7 +2816,7 @@ expand_call (tree exp, rtx target, int ignore)
   /* Warn if this value is an aggregate type,
      regardless of which calling convention we are using for it.  */
   if (AGGREGATE_TYPE_P (rettype))
-    warning (OPT_Waggregate_return, "function call has aggregate value");
+    warning (OPT_Waggregate_return,"函数调用有聚合类型");
 
   /* If the result of a non looping pure or const function call is
      ignored (or void), and none of its arguments are volatile, we can

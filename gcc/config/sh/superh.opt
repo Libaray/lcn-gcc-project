@@ -3,8 +3,8 @@
 
 mboard=
 Target RejectNegative Joined
-Board name [and memory region].
+板名字[和内存区域]。
 
 mruntime=
 Target RejectNegative Joined
-Runtime name.
+运行时名称。

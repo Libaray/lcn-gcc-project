@@ -342,7 +342,7 @@ c_pretty_printer::simple_type_specifier (tree t)
   switch (code)
     {
     case ERROR_MARK:
-      translate_string ("<type-error>");
+      translate_string ("<类型错误>");
       break;
 
     case IDENTIFIER_NODE:
@@ -385,14 +385,13 @@ c_pretty_printer::simple_type_specifier (tree t)
 		{
 		case INTEGER_TYPE:
 		  translate_string (TYPE_UNSIGNED (t)
-                                    ? "<unnamed-unsigned:"
-                                    : "<unnamed-signed:");
+                                    ?"<无名无符号：": "<unnamed-signed:");
 		  break;
 		case REAL_TYPE:
-		  translate_string ("<unnamed-float:");
+		  translate_string ("<无名浮点数：");
 		  break;
 		case FIXED_POINT_TYPE:
-		  translate_string ("<unnamed-fixed:");
+		  translate_string ("<无名定点数：");
 		  break;
 		default:
 		  gcc_unreachable ();
@@ -424,7 +423,7 @@ c_pretty_printer::simple_type_specifier (tree t)
       if (DECL_NAME (t))
 	id_expression (t);
       else
-	translate_string ("<typedef-error>");
+	translate_string ("<typedef 错误>");
       break;
 
     case UNION_TYPE:
@@ -439,12 +438,12 @@ c_pretty_printer::simple_type_specifier (tree t)
       else if (code == ENUMERAL_TYPE)
 	pp_c_ws_string (this, "enum");
       else
-	translate_string ("<tag-error>");
+	translate_string ("<tag 错误>");
 
       if (TYPE_NAME (t))
 	id_expression (TYPE_NAME (t));
       else
-	translate_string ("<anonymous>");
+	translate_string ("<匿名>");
       break;
     case NULLPTR_TYPE:
       pp_c_ws_string (this, "nullptr_t");
@@ -1365,11 +1364,11 @@ c_pretty_printer::primary_expression (tree e)
       break;
 
     case ERROR_MARK:
-      translate_string ("<erroneous-expression>");
+      translate_string ("<错误表达式>");
       break;
 
     case RESULT_DECL:
-      translate_string ("<return-value>");
+      translate_string ("<返回值>");
       break;
 
     case VOID_CST:
@@ -2691,7 +2690,7 @@ c_pretty_printer::expression (tree e)
 	  && !DECL_ARTIFICIAL (SSA_NAME_VAR (e)))
 	expression (SSA_NAME_VAR (e));
       else
-	translate_string ("<unknown>");
+	translate_string ("<未知>");
       break;
 
     case POSTINCREMENT_EXPR:

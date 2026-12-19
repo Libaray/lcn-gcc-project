@@ -1781,8 +1781,7 @@ maybe_diag_access_bounds (gimple *call, tree func, int strict,
 			  "and size %s accessing array %qD with type %qT",
 			  func, rangestr[0], rangestr[1], ref.base, type))
 	    {
-	      inform (DECL_SOURCE_LOCATION (ref.base),
-		      "array %qD declared here", ref.base);
+	      inform (DECL_SOURCE_LOCATION (ref.base),"数组%qD在此声明", ref.base);
 	      warned = true;
 	    }
 	  else
@@ -1826,8 +1825,7 @@ maybe_diag_access_bounds (gimple *call, tree func, int strict,
 			     func, rangestr[0],
 			     ref.base, TREE_TYPE (ref.base)))
 	    {
-	      inform (DECL_SOURCE_LOCATION (ref.base),
-		      "%qD declared here", ref.base);
+	      inform (DECL_SOURCE_LOCATION (ref.base),"%qD在此声明", ref.base);
 	      warned = true;
 	    }
 	}
@@ -1862,8 +1860,7 @@ maybe_diag_access_bounds (gimple *call, tree func, int strict,
 	  if (TREE_CODE (ref.ref) == COMPONENT_REF)
 	    refop = TREE_OPERAND (ref.ref, 1);
 	  if (DECL_P (refop))
-	    inform (DECL_SOURCE_LOCATION (refop),
-		    "subobject %qD declared here", refop);
+	    inform (DECL_SOURCE_LOCATION (refop),"子对象%qD在此声明", refop);
 	  warned = true;
 	}
     }
@@ -1883,8 +1880,7 @@ maybe_diag_access_bounds (gimple *call, tree func, int strict,
 	  if (TREE_CODE (ref.ref) == COMPONENT_REF)
 	    refop = TREE_OPERAND (ref.ref, 1);
 	  if (DECL_P (refop))
-	    inform (DECL_SOURCE_LOCATION (refop),
-		    "subobject %qD declared here", refop);
+	    inform (DECL_SOURCE_LOCATION (refop),"子对象%qD在此声明", refop);
 	  warned = true;
 	}
     }

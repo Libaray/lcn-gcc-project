@@ -825,8 +825,7 @@ resolve_entries (gfc_namespace *ns)
 	    break;
 	  else if (as && fas && ns->entries->sym->result != el->sym->result
 		      && gfc_compare_array_spec (as, fas) == 0)
-	    gfc_error ("Function %s at %L has entries with mismatched "
-		       "array specifications", ns->entries->sym->name,
+	    gfc_error ("%2$L处函数‘%1$s’有不匹配的数组规格说明", ns->entries->sym->name,
 		       &ns->entries->sym->declared_at);
 	  /* The characteristics need to match and thus both need to have
 	     the same string length, i.e. both len=*, or both len=4.
@@ -1961,7 +1960,7 @@ gfc_resolve_intrinsic (gfc_symbol *sym, locus *loc)
     }
   else
     {
-      gfc_error ("%qs declared INTRINSIC at %L does not exist", sym->name,
+      gfc_error ("在 %2$L 声明的内联函数 %1$qs 不存在", sym->name,
 		 &sym->declared_at);
       return false;
     }
@@ -2076,7 +2075,7 @@ resolve_actual_arglist (gfc_actual_arglist *arg, procedure_type ptype,
 	    {
 	      if (arg->label->defined == ST_LABEL_UNKNOWN)
 		{
-		  gfc_error ("Label %d referenced at %L is never defined",
+		  gfc_error ("标号 %d(引用自 %L)从未被定义",
 			     arg->label->value, &arg->label->where);
 		  goto cleanup;
 		}
@@ -2262,15 +2261,13 @@ resolve_actual_arglist (gfc_actual_arglist *arg, procedure_type ptype,
 	    {
 	      if (e->ts.type == BT_CHARACTER || e->ts.type == BT_DERIVED)
 		{
-		  gfc_error ("By-value argument at %L is not of numeric "
-			     "type", &e->where);
+		  gfc_error ("%L处按值传递的实参不具有数字类型", &e->where);
 		  goto cleanup;
 		}
 
 	      if (e->rank)
 		{
-		  gfc_error ("By-value argument at %L cannot be an array or "
-			     "an array section", &e->where);
+		  gfc_error ("%L处按值传递的实参不能是数组或数组段", &e->where);
 		  goto cleanup;
 		}
 
@@ -2283,8 +2280,7 @@ resolve_actual_arglist (gfc_actual_arglist *arg, procedure_type ptype,
 		  && ptype != PROC_EXTERNAL
 		  && ptype != PROC_MODULE)
 		{
-		  gfc_error ("By-value argument at %L is not allowed "
-			     "in this context", &e->where);
+		  gfc_error ("%L处上下文中不允许使用按值传递的实参", &e->where);
 		  goto cleanup;
 		}
 	    }
@@ -2295,8 +2291,7 @@ resolve_actual_arglist (gfc_actual_arglist *arg, procedure_type ptype,
 	    {
 	      if (e->symtree->n.sym->attr.proc == PROC_INTERNAL)
 		{
-		  gfc_error ("Passing internal procedure at %L by location "
-			     "not allowed", &e->where);
+		  gfc_error ("不允许按位置传递%L处的内部过程", &e->where);
 		  goto cleanup;
 		}
 	    }
@@ -2487,7 +2482,7 @@ resolve_elemental_actual (gfc_expr *expr, gfc_code *c)
       /* Elemental procedure's array actual arguments must conform.  */
       if (e != NULL)
 	{
-	  if (!gfc_check_conformance (arg->expr, e, _("elemental procedure")))
+	  if (!gfc_check_conformance (arg->expr, e, _("基本过程")))
 	    return false;
 	}
       else
@@ -2595,7 +2590,7 @@ gfc_explicit_interface_required (gfc_symbol *sym, char *errmsg, int err_len)
 	}
       else if (arg->sym->attr.optional)
 	{
-	  strncpy (errmsg, _("optional argument"), err_len);
+	  strncpy (errmsg, _("可选参数"), err_len);
 	  return true;
 	}
       else if (arg->sym->attr.pointer)
@@ -2645,7 +2640,7 @@ gfc_explicit_interface_required (gfc_symbol *sym, char *errmsg, int err_len)
 	}
       else if (arg->sym->attr.ext_attr & (1 << EXT_ATTR_NO_ARG_CHECK))
 	{
-	  strncpy (errmsg, _("NO_ARG_CHECK attribute"), err_len);
+	  strncpy (errmsg, _("NO_ARG_CHECK 属性"), err_len);
 	  return true;
 	}
       else if (arg->sym->ts.type == BT_ASSUMED)
@@ -2663,7 +2658,7 @@ gfc_explicit_interface_required (gfc_symbol *sym, char *errmsg, int err_len)
 
       if (res->attr.dimension)  /* (3a)  */
 	{
-	  strncpy (errmsg, _("array result"), err_len);
+	  strncpy (errmsg, _("数组结果"), err_len);
 	  return true;
 	}
       else if (res->attr.pointer || res->attr.allocatable)  /* (3b)  */
@@ -2682,7 +2677,7 @@ gfc_explicit_interface_required (gfc_symbol *sym, char *errmsg, int err_len)
 
   if (sym->attr.elemental && !sym->attr.intrinsic)  /* (4)  */
     {
-      strncpy (errmsg, _("elemental procedure"), err_len);
+      strncpy (errmsg, _("基本过程"), err_len);
       return true;
     }
   else if (sym->attr.is_bind_c)  /* (5)  */
@@ -2918,8 +2913,7 @@ generic:
   if (sym  && !intr && !gfc_is_intrinsic (sym, 0, expr->where))
     {
       if (gfc_init_expr_flag)
-	gfc_error ("Function %qs in initialization expression at %L "
-		   "must be an intrinsic function",
+	gfc_error ("%2$L 处初始化表达式中的函数 ‘%1$qs’ 必须是一个内建函数",
 		   expr->symtree->n.sym->name, &expr->where);
       else
 	gfc_error ("There is no specific function for the generic %qs "
@@ -4134,7 +4128,7 @@ compare_shapes (gfc_expr *op1, gfc_expr *op2)
 	{
 	  if (mpz_cmp (op1->shape[i], op2->shape[i]) != 0)
 	   {
-	     gfc_error ("Shapes for operands at %L and %L are not conformable",
+	     gfc_error ("%L和%L处的操作数外形不相容",
 			&op1->where, &op2->where);
 	     t = false;
 	     break;
@@ -4591,7 +4585,7 @@ resolve_operator (gfc_expr *e)
       if (op1->ts.type == BT_COMPLEX || op2->ts.type == BT_COMPLEX)
 	{
 	  CHECK_INTERFACES
-	  gfc_error ("COMPLEX quantities cannot be compared at %L", &e->where);
+	  gfc_error ("%L处复数不能比较大小", &e->where);
 	  return false;
 	}
 
@@ -5031,8 +5025,7 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
       if (compare_bound (ar->start[i], as->lower[i]) == CMP_LT)
 	{
 	  if (i < as->rank)
-	    gfc_warning (0, "Array reference at %L is out of bounds "
-			 "(%ld < %ld) in dimension %d", &ar->c_where[i],
+	    gfc_warning (0,"%1$L处数组引用在第 %4$d 维中越界(%2$ld < %3$ld)", &ar->c_where[i],
 			 mpz_get_si (ar->start[i]->value.integer),
 			 mpz_get_si (as->lower[i]->value.integer), i+1);
 	  else
@@ -5046,8 +5039,7 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
       if (compare_bound (ar->start[i], as->upper[i]) == CMP_GT)
 	{
 	  if (i < as->rank)
-	    gfc_warning (0, "Array reference at %L is out of bounds "
-			 "(%ld > %ld) in dimension %d", &ar->c_where[i],
+	    gfc_warning (0,"%1$L处数组引用在第 %4$d 维中越界(%2$ld > %3$ld)", &ar->c_where[i],
 			 mpz_get_si (ar->start[i]->value.integer),
 			 mpz_get_si (as->upper[i]->value.integer), i+1);
 	  else
@@ -5072,7 +5064,7 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
 	/* Check for zero stride, which is not allowed.  */
 	if (comp_stride_zero == CMP_EQ)
 	  {
-	    gfc_error ("Illegal stride of zero at %L", &ar->c_where[i]);
+	    gfc_error ("%L 零间隔非法", &ar->c_where[i]);
 	    return false;
 	  }
 
@@ -5089,16 +5081,14 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
 	  {
 	    if (compare_bound (AR_START, as->lower[i]) == CMP_LT)
 	      {
-		gfc_warning (0, "Lower array reference at %L is out of bounds "
-		       "(%ld < %ld) in dimension %d", &ar->c_where[i],
+		gfc_warning (0,"%1$L处数组下限引用在第 %4$d 维中越界(%2$ld < %3$ld)", &ar->c_where[i],
 		       mpz_get_si (AR_START->value.integer),
 		       mpz_get_si (as->lower[i]->value.integer), i+1);
 		return true;
 	      }
 	    if (compare_bound (AR_START, as->upper[i]) == CMP_GT)
 	      {
-		gfc_warning (0, "Lower array reference at %L is out of bounds "
-		       "(%ld > %ld) in dimension %d", &ar->c_where[i],
+		gfc_warning (0,"%1$L处数组下限引用在第 %4$d 维中越界(%2$ld > %3$ld)", &ar->c_where[i],
 		       mpz_get_si (AR_START->value.integer),
 		       mpz_get_si (as->upper[i]->value.integer), i+1);
 		return true;
@@ -5113,8 +5103,7 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
 	  {
 	    if (compare_bound_mpz_t (as->lower[i], last_value) == CMP_GT)
 	      {
-		gfc_warning (0, "Upper array reference at %L is out of bounds "
-		       "(%ld < %ld) in dimension %d", &ar->c_where[i],
+		gfc_warning (0,"%1$L处数组上限引用在第 %4$d 维中越界(%2$ld < %3$ld)", &ar->c_where[i],
 		       mpz_get_si (last_value),
 		       mpz_get_si (as->lower[i]->value.integer), i+1);
 	        mpz_clear (last_value);
@@ -5122,8 +5111,7 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
 	      }
 	    if (compare_bound_mpz_t (as->upper[i], last_value) == CMP_LT)
 	      {
-		gfc_warning (0, "Upper array reference at %L is out of bounds "
-		       "(%ld > %ld) in dimension %d", &ar->c_where[i],
+		gfc_warning (0,"%1$L处数组上限引用在第 %4$d 维中越界(%2$ld > %3$ld)", &ar->c_where[i],
 		       mpz_get_si (last_value),
 		       mpz_get_si (as->upper[i]->value.integer), i+1);
 	        mpz_clear (last_value);
@@ -5138,7 +5126,7 @@ check_dimension (int i, gfc_array_ref *ar, gfc_array_spec *as)
       break;
 
     default:
-      gfc_internal_error ("check_dimension(): Bad array reference");
+      gfc_internal_error ("check_dimension()：不当的数组引用");
     }
 
   return true;
@@ -5161,8 +5149,7 @@ compare_spec_to_ref (gfc_array_ref *ar)
 	  ||*/ (ar->type == AR_SECTION
 	      && ar->dimen_type[i] == DIMEN_RANGE && ar->end[i] == NULL)))
     {
-      gfc_error ("Rightmost upper bound of assumed size array section "
-		 "not specified at %L", &ar->where);
+      gfc_error ("%L处未指定假定大小数组段的最右端上限", &ar->where);
       return false;
     }
 
@@ -5171,7 +5158,7 @@ compare_spec_to_ref (gfc_array_ref *ar)
 
   if (as->rank != ar->dimen)
     {
-      gfc_error ("Rank mismatch in array reference at %L (%d/%d)",
+      gfc_error ("%L处数组引用中秩不匹配(%d/%d)",
 		 &ar->where, ar->dimen, as->rank);
       return false;
     }
@@ -5223,13 +5210,13 @@ gfc_resolve_index_1 (gfc_expr *index, int check_scalar,
 
   if (check_scalar && index->rank != 0)
     {
-      gfc_error ("Array index at %L must be scalar", &index->where);
+      gfc_error ("%L处数组索引必须是标量", &index->where);
       return false;
     }
 
   if (index->ts.type != BT_INTEGER && index->ts.type != BT_REAL)
     {
-      gfc_error ("Array index at %L must be of INTEGER type, found %s",
+      gfc_error ("%L处数组索引必须具有 INTEGER 类型而不是 %s",
 		 &index->where, gfc_basic_typename (index->ts.type));
       return false;
     }
@@ -5275,14 +5262,14 @@ gfc_resolve_dim_arg (gfc_expr *dim)
 
   if (dim->rank != 0)
     {
-      gfc_error ("Argument dim at %L must be scalar", &dim->where);
+      gfc_error ("%L 实参维数必须是标量", &dim->where);
       return false;
 
     }
 
   if (dim->ts.type != BT_INTEGER)
     {
-      gfc_error ("Argument dim at %L must be of INTEGER type", &dim->where);
+      gfc_error ("%L处实参维数必须具有 INTEGER 类型", &dim->where);
       return false;
     }
 
@@ -5415,7 +5402,7 @@ resolve_array_ref (gfc_array_ref *ar)
 	    break;
 
 	  default:
-	    gfc_error ("Array index at %L is an array of rank %d",
+	    gfc_error ("%L处数组索引是一个秩为 %d 的数组",
 		       &ar->c_where[i], e->rank);
 	    return false;
 	  }
@@ -5588,14 +5575,14 @@ gfc_resolve_substring (gfc_ref *ref, bool *equal_length)
 
       if (ref->u.ss.start->ts.type != BT_INTEGER)
 	{
-	  gfc_error ("Substring start index at %L must be of type INTEGER",
+	  gfc_error ("%L处的子字符串起始索引类型必须为 INTEGER",
 		     &ref->u.ss.start->where);
 	  return false;
 	}
 
       if (ref->u.ss.start->rank != 0)
 	{
-	  gfc_error ("Substring start index at %L must be scalar",
+	  gfc_error ("%L处的子字符串起始索引必须是标量",
 		     &ref->u.ss.start->where);
 	  return false;
 	}
@@ -5604,7 +5591,7 @@ gfc_resolve_substring (gfc_ref *ref, bool *equal_length)
 	  && (compare_bound (ref->u.ss.end, ref->u.ss.start) == CMP_EQ
 	      || compare_bound (ref->u.ss.end, ref->u.ss.start) == CMP_GT))
 	{
-	  gfc_error ("Substring start index at %L is less than one",
+	  gfc_error ("%L处的子字符串起始索引小于 1",
 		     &ref->u.ss.start->where);
 	  return false;
 	}
@@ -5617,14 +5604,14 @@ gfc_resolve_substring (gfc_ref *ref, bool *equal_length)
 
       if (ref->u.ss.end->ts.type != BT_INTEGER)
 	{
-	  gfc_error ("Substring end index at %L must be of type INTEGER",
+	  gfc_error ("%L处的子字符串终止索引类型必须为 INTEGER",
 		     &ref->u.ss.end->where);
 	  return false;
 	}
 
       if (ref->u.ss.end->rank != 0)
 	{
-	  gfc_error ("Substring end index at %L must be scalar",
+	  gfc_error ("%L处的子字符串终止索引必须是标量",
 		     &ref->u.ss.end->where);
 	  return false;
 	}
@@ -5634,7 +5621,7 @@ gfc_resolve_substring (gfc_ref *ref, bool *equal_length)
 	  && (compare_bound (ref->u.ss.end, ref->u.ss.start) == CMP_EQ
 	      || compare_bound (ref->u.ss.end, ref->u.ss.start) == CMP_GT))
 	{
-	  gfc_error ("Substring end index at %L exceeds the string length",
+	  gfc_error ("%L处的子字符串终止索引超过了字符串长度",
 		     &ref->u.ss.start->where);
 	  return false;
 	}
@@ -5644,7 +5631,7 @@ gfc_resolve_substring (gfc_ref *ref, bool *equal_length)
 	  && (compare_bound (ref->u.ss.end, ref->u.ss.start) == CMP_EQ
 	      || compare_bound (ref->u.ss.end, ref->u.ss.start) == CMP_GT))
 	{
-	  gfc_error ("Substring end index at %L is too large",
+	  gfc_error ("%L处子串结束索引太大",
 		     &ref->u.ss.end->where);
 	  return false;
 	}
@@ -5849,9 +5836,7 @@ gfc_resolve_ref (gfc_expr *expr)
 		  || (ref->u.c.component->ts.type == BT_CLASS
 			&& CLASS_DATA (ref->u.c.component)->attr.pointer))
 		{
-		  gfc_error ("Component to the right of a part reference "
-			     "with nonzero rank must not have the POINTER "
-			     "attribute at %L", &expr->where);
+		  gfc_error ("%L处对有非零秩的部分引用的右侧的组件不能有 POINTER 属性", &expr->where);
 		  return false;
 		}
 	      else if (ref->u.c.component->attr.allocatable
@@ -5859,9 +5844,7 @@ gfc_resolve_ref (gfc_expr *expr)
 			    && CLASS_DATA (ref->u.c.component)->attr.allocatable))
 
 		{
-		  gfc_error ("Component to the right of a part reference "
-			     "with nonzero rank must not have the ALLOCATABLE "
-			     "attribute at %L", &expr->where);
+		  gfc_error ("%L处对有非零秩的部分引用的右侧的组件不能有 ALLOCATABLE 属性", &expr->where);
 		  return false;
 		}
 	    }
@@ -5907,8 +5890,7 @@ gfc_resolve_ref (gfc_expr *expr)
 	  && current_part_dimension
 	  && seen_part_dimension)
 	{
-	  gfc_error ("Two or more part references with nonzero rank must "
-		     "not be specified at %L", &expr->where);
+	  gfc_error ("%L处不能指定两个或以上秩不为零的部分引用", &expr->where);
 	  return false;
 	}
 
@@ -7048,7 +7030,7 @@ update_ppc_arglist (gfc_expr* e)
   /* F08:R739.  */
   if (po->rank != 0)
     {
-      gfc_error ("Passed-object at %L must be scalar", &e->where);
+      gfc_error ("%L处传递的对象必须是标量", &e->where);
       return false;
     }
 
@@ -7103,8 +7085,7 @@ check_typebound_baseobject (gfc_expr* e)
      the base object must be scalar.  */
   if (e->value.compcall.tbp->nopass && base->rank != 0)
     {
-      gfc_error ("Base object for NOPASS type-bound procedure call at %L must"
-		 " be scalar", &e->where);
+      gfc_error ("%L处 NOPASS 类型限定过程调用的基对象必须是标量", &e->where);
       goto cleanup;
     }
 
@@ -7959,7 +7940,7 @@ gfc_resolve_iterator_expr (gfc_expr *expr, bool real_ok,
 
   if (expr->rank != 0)
     {
-      gfc_error ("%s at %L must be a scalar", _(name_msgid), &expr->where);
+      gfc_error ("%s (%L处)必须是一个标量", _(name_msgid), &expr->where);
       return false;
     }
 
@@ -7973,14 +7954,14 @@ gfc_resolve_iterator_expr (gfc_expr *expr, bool real_ok,
 				   _(name_msgid), &expr->where);
 	  else
 	    {
-	      gfc_error ("%s at %L must be INTEGER", _(name_msgid),
+	      gfc_error ("%s (%L处)必须是 INTEGER", _(name_msgid),
 			 &expr->where);
 	      return false;
 	    }
 	}
       else
 	{
-	  gfc_error ("%s at %L must be INTEGER", _(name_msgid), &expr->where);
+	  gfc_error ("%s (%L处)必须是 INTEGER", _(name_msgid), &expr->where);
 	  return false;
 	}
     }
@@ -7996,23 +7977,20 @@ gfc_resolve_iterator_expr (gfc_expr *expr, bool real_ok,
 bool
 gfc_resolve_iterator (gfc_iterator *iter, bool real_ok, bool own_scope)
 {
-  if (!gfc_resolve_iterator_expr (iter->var, real_ok, "Loop variable"))
+  if (!gfc_resolve_iterator_expr (iter->var, real_ok,"循环变量"))
     return false;
 
   if (!gfc_check_vardef_context (iter->var, false, false, own_scope,
 				 _("iterator variable")))
     return false;
 
-  if (!gfc_resolve_iterator_expr (iter->start, real_ok,
-				  "Start expression in DO loop"))
+  if (!gfc_resolve_iterator_expr (iter->start, real_ok,"DO 循环中的开始表达式"))
     return false;
 
-  if (!gfc_resolve_iterator_expr (iter->end, real_ok,
-				  "End expression in DO loop"))
+  if (!gfc_resolve_iterator_expr (iter->end, real_ok,"DO 循环中结束表达式"))
     return false;
 
-  if (!gfc_resolve_iterator_expr (iter->step, real_ok,
-				  "Step expression in DO loop"))
+  if (!gfc_resolve_iterator_expr (iter->step, real_ok,"DO 循环中的步进表达式"))
     return false;
 
   /* Convert start, end, and step to the same type as var.  */
@@ -8035,7 +8013,7 @@ gfc_resolve_iterator (gfc_iterator *iter, bool real_ok, bool own_scope)
 	  || (iter->step->ts.type == BT_REAL
 	      && mpfr_sgn (iter->step->value.real) == 0))
 	{
-	  gfc_error ("Step expression in DO loop at %L cannot be zero",
+	  gfc_error ("%L处的 DO 循环中的步进表达式不能为零",
 		     &iter->step->where);
 	  return false;
 	}
@@ -8473,19 +8451,19 @@ resolve_forall_iterators (gfc_forall_iterator *it)
     {
       if (gfc_resolve_expr (iter->var)
 	  && (iter->var->ts.type != BT_INTEGER || iter->var->rank != 0))
-	gfc_error ("FORALL index-name at %L must be a scalar INTEGER",
+	gfc_error ("%L处 FORALL 索引名必须是一个标量整数",
 		   &iter->var->where);
 
       if (gfc_resolve_expr (iter->start)
 	  && (iter->start->ts.type != BT_INTEGER || iter->start->rank != 0))
-	gfc_error ("FORALL start expression at %L must be a scalar INTEGER",
+	gfc_error ("%L处 FORALL 起始表达式必须是一个标量整数",
 		   &iter->start->where);
       if (iter->var->ts.kind != iter->start->ts.kind)
 	gfc_convert_type (iter->start, &iter->var->ts, 1);
 
       if (gfc_resolve_expr (iter->end)
 	  && (iter->end->ts.type != BT_INTEGER || iter->end->rank != 0))
-	gfc_error ("FORALL end expression at %L must be a scalar INTEGER",
+	gfc_error ("%L处 FORALL 结束表达式必须是一个标量整数",
 		   &iter->end->where);
       if (iter->var->ts.kind != iter->end->ts.kind)
 	gfc_convert_type (iter->end, &iter->var->ts, 1);
@@ -8493,12 +8471,12 @@ resolve_forall_iterators (gfc_forall_iterator *it)
       if (gfc_resolve_expr (iter->stride))
 	{
 	  if (iter->stride->ts.type != BT_INTEGER || iter->stride->rank != 0)
-	    gfc_error ("FORALL stride expression at %L must be a scalar %s",
+	    gfc_error ("%L处 FORALL 间隔表达式必须是一个标量 %s",
 		       &iter->stride->where, "INTEGER");
 
 	  if (iter->stride->expr_type == EXPR_CONSTANT
 	      && mpz_cmp_ui (iter->stride->value.integer, 0) == 0)
-	    gfc_error ("FORALL stride expression at %L cannot be zero",
+	    gfc_error ("%L处 FORALL 间隔表达式不能是零",
 		       &iter->stride->where);
 	}
       if (iter->var->ts.kind != iter->stride->ts.kind)
@@ -8616,7 +8594,7 @@ resolve_deallocate_expr (gfc_expr *e)
   if (allocatable == 0 && attr.pointer == 0 && !unlimited)
     {
     bad:
-      gfc_error ("Allocate-object at %L must be ALLOCATABLE or a POINTER",
+      gfc_error ("%L处的分配对象必须是 ALLOCATABLE 或 POINTER",
 		 &e->where);
       return false;
     }
@@ -8759,8 +8737,7 @@ conformable_arrays (gfc_expr *e1, gfc_expr *e2)
   if ((tail && (!tail->u.ar.as || e1->rank != tail->u.ar.as->rank))
       || (!tail && e1->rank != e2->rank))
     {
-      gfc_error ("Source-expr at %L must be scalar or have the "
-		 "same rank as the allocate-object at %L",
+      gfc_error ("%L处的源表达式必须是标量或者与%L处的分配对象有相同的秩",
 		 &e1->where, &e2->where);
       return false;
     }
@@ -8790,8 +8767,7 @@ conformable_arrays (gfc_expr *e1, gfc_expr *e2)
 
 	  if (mpz_cmp (e1->shape[i], s) != 0)
 	    {
-	      gfc_error ("Source-expr at %L and allocate-object at %L must "
-			 "have the same shape", &e1->where, &e2->where);
+	      gfc_error ("%L处的源表达式和%L处的分配对象必须有相同的外形", &e1->where, &e2->where);
 	      mpz_clear (s);
    	      return false;
 	    }
@@ -8939,7 +8915,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
      pointer or an allocatable variable.  */
   if (allocatable == 0 && pointer == 0)
     {
-      gfc_error ("Allocate-object at %L must be ALLOCATABLE or a POINTER",
+      gfc_error ("%L处的分配对象必须是 ALLOCATABLE 或 POINTER",
 		 &e->where);
       goto failure;
     }
@@ -8962,8 +8938,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
       /* Check F03:C631.  */
       if (!gfc_type_compatible (&e->ts, &code->expr3->ts))
 	{
-	  gfc_error ("Type of entity at %L is type incompatible with "
-		     "source-expr at %L", &e->where, &code->expr3->where);
+	  gfc_error ("%L处实体的类型与%L处的源表达式类型不兼容", &e->where, &code->expr3->where);
 	  goto failure;
 	}
 
@@ -8974,8 +8949,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
       /* Check F03:C633.  */
       if (code->expr3->ts.kind != e->ts.kind && !unlimited)
 	{
-	  gfc_error ("The allocate-object at %L and the source-expr at %L "
-		     "shall have the same kind type parameter",
+	  gfc_error ("%L处的分配对象和%L处的源表达式应该有相同的种别类型参数",
 		     &e->where, &code->expr3->where);
 	  goto failure;
 	}
@@ -9144,8 +9118,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
       /* F08:C633.  */
       if (code->expr3)
 	{
-	  if (!gfc_notify_std (GFC_STD_F2008, "Array specification required "
-			       "in ALLOCATE statement at %L", &e->where))
+	  if (!gfc_notify_std (GFC_STD_F2008,"%L处的 ALLOCATE 语句中需要数组规格说明", &e->where))
 	    goto failure;
 	  if (code->expr3->rank != 0)
 	    *array_alloc_wo_spec = true;
@@ -9159,8 +9132,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
 	}
       else
 	{
-	  gfc_error ("Array specification required in ALLOCATE statement "
-		     "at %L", &e->where);
+	  gfc_error ("%L处的 ALLOCATE 语句中需要数组规格说明", &e->where);
 	  goto failure;
 	}
     }
@@ -9215,7 +9187,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
 	    break;
 
 	  default:
-	    gfc_error ("Bad array specification in ALLOCATE statement at %L",
+	    gfc_error ("%L处的 ALLOCATE 语句中有错误的数组规格",
 		       &e->where);
 	    goto failure;
 
@@ -9243,7 +9215,7 @@ resolve_allocate_expr (gfc_expr *e, gfc_code *code, bool *array_alloc_wo_spec)
 	case DIMEN_VECTOR:
 	case DIMEN_STAR:
 	case DIMEN_THIS_IMAGE:
-	  gfc_error ("Bad array specification in ALLOCATE statement at %L",
+	  gfc_error ("%L处的 ALLOCATE 语句中有错误的数组规格",
 		     &e->where);
 	  goto failure;
 	}
@@ -9319,8 +9291,7 @@ resolve_allocate_deallocate (gfc_code *code, const char *fcn)
 
       if (stat->ts.type != BT_INTEGER
 	  || stat->rank > 0)
-	gfc_error ("Stat-variable at %L must be a scalar INTEGER "
-		   "variable", &stat->where);
+	gfc_error ("%L处 stat 变量必须是一个标量 INTEGER 变量", &stat->where);
 
       if (stat->expr_type == EXPR_CONSTANT || stat->symtree == NULL)
 	goto done_stat;
@@ -9348,8 +9319,7 @@ resolve_allocate_deallocate (gfc_code *code, const char *fcn)
 
 	    if (found)
 	      {
-		gfc_error ("Stat-variable at %L shall not be %sd within "
-			   "the same %s statement", &stat->where, fcn, fcn);
+		gfc_error ("%1$L处的统计变量不能在同一个 %3$s 语句中被 %2$s", &stat->where, fcn, fcn);
 		break;
 	      }
 	  }
@@ -9361,7 +9331,7 @@ done_stat:
   if (errmsg)
     {
       if (!stat)
-	gfc_warning (0, "ERRMSG at %L is useless without a STAT tag",
+	gfc_warning (0,"%L处的 ERRMSG 没有 STAT 标记所以不起作用",
 		     &errmsg->where);
 
       if (!gfc_check_vardef_context (errmsg, false, false, false,
@@ -9404,8 +9374,7 @@ done_stat:
 
 	    if (found)
 	      {
-		gfc_error ("Errmsg-variable at %L shall not be %sd within "
-			   "the same %s statement", &errmsg->where, fcn, fcn);
+		gfc_error ("%1$L处的错误信息变量不能在同一 %3$s 语句中被 %2$s", &errmsg->where, fcn, fcn);
 		break;
 	      }
 	  }
@@ -9436,7 +9405,7 @@ done_errmsg:
 		{
 		  if (pr == NULL && qr == NULL)
 		    {
-		      gfc_error ("Allocate-object at %L also appears at %L",
+		      gfc_error ("%L处分配的对象也出现在%L处",
 				 &pe->where, &qe->where);
 		      break;
 		    }
@@ -9676,8 +9645,7 @@ check_case_overlap (gfc_case *list)
 			 element in the list.  Either way, we must
 			 issue an error and get the next case from P.  */
 		      /* FIXME: Sort P and Q by line number.  */
-		      gfc_error ("CASE label at %L overlaps with CASE "
-				 "label at %L", &p->where, &q->where);
+		      gfc_error ("%L处的 CASE 标号与%L处的 CASE 标号重叠", &p->where, &q->where);
 		      overlap_seen = 1;
 		      e = p;
 		      p = p->right;
@@ -9727,7 +9695,7 @@ validate_case_label_expr (gfc_expr *e, gfc_expr *case_expr)
 
   if (e->ts.type != case_expr->ts.type)
     {
-      gfc_error ("Expression in CASE statement at %L must be of type %s",
+      gfc_error ("%L处 CASE 语句中的表达式必须具有 %s 类型",
 		 &e->where, gfc_basic_typename (case_expr->ts.type));
       return false;
     }
@@ -9738,7 +9706,7 @@ validate_case_label_expr (gfc_expr *e, gfc_expr *case_expr)
 
   if (case_expr->ts.type == BT_CHARACTER && e->ts.kind != case_expr->ts.kind)
     {
-      gfc_error ("Expression in CASE statement at %L must be of kind %d",
+      gfc_error ("%L 处 CASE 语句中的表达式种别必须为 %d",
 		 &e->where, case_expr->ts.kind);
       return false;
     }
@@ -9751,7 +9719,7 @@ validate_case_label_expr (gfc_expr *e, gfc_expr *case_expr)
 
   if (e->rank != 0)
     {
-      gfc_error ("Expression in CASE statement at %L must be scalar",
+      gfc_error ("%L处 CASE 语句中的表达式必须为标量",
 		 &e->where);
       return false;
     }
@@ -9797,8 +9765,7 @@ resolve_select (gfc_code *code, bool select_type)
       /* This was actually a computed GOTO statement.  */
       case_expr = code->expr2;
       if (case_expr->ts.type != BT_INTEGER|| case_expr->rank != 0)
-	gfc_error ("Selection expression in computed GOTO statement "
-		   "at %L must be a scalar integer expression",
+	gfc_error ("%L处计算转移 GOTO 语句的选择表达式必须是一个标量整数表达式",
 		   &case_expr->where);
 
       /* Further checking is not necessary because this SELECT was built
@@ -9818,7 +9785,7 @@ resolve_select (gfc_code *code, bool select_type)
       && (!flag_unsigned || (flag_unsigned && type != BT_UNSIGNED)))
 
     {
-      gfc_error ("Argument of SELECT statement at %L cannot be %s",
+      gfc_error ("%L处 SELECT 语句的实参不能是 %s",
 		 &case_expr->where, gfc_typename (case_expr));
 
       /* Punt. Going on here just produce more garbage error messages.  */
@@ -9828,8 +9795,7 @@ resolve_select (gfc_code *code, bool select_type)
   /* F08:R842.  */
   if (!select_type && case_expr->rank != 0)
     {
-      gfc_error ("Argument of SELECT statement at %L must be a scalar "
-		 "expression", &case_expr->where);
+      gfc_error ("%L处 SELECT 语句中的实参必须为标量", &case_expr->where);
 
       /* Punt.  */
       return;
@@ -9916,8 +9882,7 @@ resolve_select (gfc_code *code, bool select_type)
 	    {
 	      if (default_case != NULL)
 		{
-		  gfc_error ("The DEFAULT CASE at %L cannot be followed "
-			     "by a second DEFAULT CASE at %L",
+		  gfc_error ("%L处的 DEFAULT CASE 为%L处的第二个 DEFAULT CASE 所跟随",
 			     &default_case->where, &cp->where);
 		  t = false;
 		  break;
@@ -9942,8 +9907,7 @@ resolve_select (gfc_code *code, bool select_type)
 	      && ((cp->low == NULL || cp->high == NULL)
 		  || cp->low != cp->high))
 	    {
-	      gfc_error ("Logical range in CASE statement at %L is not "
-			 "allowed",
+	      gfc_error ("%L处 CASE 语句中的逻辑范围是不被允许的",
 			 cp->low ? &cp->low->where : &cp->high->where);
 	      t = false;
 	      break;
@@ -9969,8 +9933,7 @@ resolve_select (gfc_code *code, bool select_type)
 	      && gfc_compare_expr (cp->low, cp->high, INTRINSIC_GT) > 0)
 	    {
 	      if (warn_surprising)
-		gfc_warning (OPT_Wsurprising,
-			     "Range specification at %L can never be matched",
+		gfc_warning (OPT_Wsurprising,"%L处范围规格无法匹配",
 			     &cp->where);
 
 	      cp->unreachable = 1;
@@ -10072,8 +10035,7 @@ resolve_select (gfc_code *code, bool select_type)
   /* More than two cases is legal but insane for logical selects.
      Issue a warning for it.  */
   if (warn_surprising && type == BT_LOGICAL && ncases > 2)
-    gfc_warning (OPT_Wsurprising,
-		 "Logical SELECT CASE block at %L has more that two cases",
+    gfc_warning (OPT_Wsurprising,"%L处逻辑 SELECT CASE 块有多于两个的情况",
 		 &code->loc);
 }
 
@@ -10754,8 +10716,7 @@ resolve_select_type (gfc_code *code, gfc_namespace *old_ns)
 	  /* Check F03:C818.  */
 	  if (default_case)
 	    {
-	      gfc_error ("The DEFAULT CASE at %L cannot be followed "
-			 "by a second DEFAULT CASE at %L",
+	      gfc_error ("%L处的 DEFAULT CASE 为%L处的第二个 DEFAULT CASE 所跟随",
 			 &default_case->ext.block.case_list->where, &c->where);
 	      error++;
 	      continue;
@@ -10993,8 +10954,7 @@ resolve_select_type (gfc_code *code, gfc_namespace *old_ns)
 		  if ((*c1)->ext.block.case_list->ts.u.derived->hash_value
 		      == c2->ext.block.case_list->ts.u.derived->hash_value)
 		    {
-		      gfc_error ("Double CLASS IS block in SELECT TYPE "
-				 "statement at %L",
+		      gfc_error ("%L处 SELECT TYPE 语句中有双重的 CLASS IS 块",
 				 &c2->ext.block.case_list->where);
 		      return;
 		    }
@@ -11361,14 +11321,12 @@ resolve_transfer (gfc_code *code)
          the component to be printed to help debugging.  */
       if (ts->u.derived->ts.f90_type == BT_VOID)
 	{
-	  gfc_error ("Data transfer element at %L "
-		     "cannot have PRIVATE components", &code->loc);
+	  gfc_error ("%L处数据传输元素不能有 PRIVATE 组件", &code->loc);
 	    return;
 	}
       else if (derived_inaccessible (ts->u.derived) && dtio_sub == NULL)
 	{
-	  gfc_error ("Data transfer element at %L cannot have "
-		     "PRIVATE components unless it is processed by "
+	  gfc_error ("%L处数据传输元素不能有 PRIVATE 组件 unless it is processed by "
 		     "a defined input/output procedure", &code->loc);
 	  return;
 	}
@@ -11385,8 +11343,7 @@ resolve_transfer (gfc_code *code)
   if (sym->as != NULL && sym->as->type == AS_ASSUMED_SIZE && exp->ref
       && exp->ref->type == REF_ARRAY && exp->ref->u.ar.type == AR_FULL)
     {
-      gfc_error ("Data transfer element at %L cannot be a full reference to "
-		 "an assumed-size array", &code->loc);
+      gfc_error ("%L处数据传输元素不能是对一个假定大小数组的全引用", &code->loc);
       return;
     }
 }
@@ -11625,8 +11582,7 @@ resolve_branch (gfc_st_label *label, gfc_code *code)
 
   if (label->defined != ST_LABEL_TARGET && label->defined != ST_LABEL_DO_TARGET)
     {
-      gfc_error ("Statement at %L is not a valid branch target statement "
-		 "for the branch statement at %L", &label->where, &code->loc);
+      gfc_error ("%L处的语句对%L处的分支语句而言不是一个有效的分支目标语句", &label->where, &code->loc);
       return;
     }
 
@@ -11635,7 +11591,7 @@ resolve_branch (gfc_st_label *label, gfc_code *code)
   if (code->here == label)
     {
       gfc_warning (0,
-		   "Branch at %L may result in an infinite loop", &code->loc);
+		   "%L处的分支可能导致无穷循环", &code->loc);
       return;
     }
 
@@ -11696,8 +11652,7 @@ resolve_branch (gfc_st_label *label, gfc_code *code)
   /* The label is not in an enclosing block, so illegal.  This was
      allowed in Fortran 66, so we allow it as extension.  No
      further checks are necessary in this case.  */
-  gfc_notify_std (GFC_STD_LEGACY, "Label at %L is not in the same block "
-		  "as the GOTO statement at %L", &label->where,
+  gfc_notify_std (GFC_STD_LEGACY, "%L处的标号与%L处 GOTO 语句不在相同的块中", &label->where,
 		  &code->loc);
   return;
 }
@@ -11768,7 +11723,7 @@ resolve_where (gfc_code *code, gfc_expr *mask)
 	  /* Check if the mask-expr has a consistent shape with the
 	     outmost WHERE mask-expr.  */
 	  if (!resolve_where_shape (cblock->expr1, e))
-	    gfc_error ("WHERE mask at %L has inconsistent shape",
+	    gfc_error ("%L处的 WHERE 掩码外形不一致",
 		       &cblock->expr1->where);
 	 }
 
@@ -11784,8 +11739,7 @@ resolve_where (gfc_code *code, gfc_expr *mask)
 
 	      /* Check shape consistent for WHERE assignment target.  */
 	      if (e && !resolve_where_shape (cnext->expr1, e))
-	       gfc_error ("WHERE assignment target at %L has "
-			  "inconsistent shape", &cnext->expr1->where);
+	       gfc_error ("%L处 WHERE 赋值目标外形不一致", &cnext->expr1->where);
 
 	      if (cnext->op == EXEC_ASSIGN
 		  && gfc_may_be_finalized (cnext->expr1->ts))
@@ -11797,7 +11751,7 @@ resolve_where (gfc_code *code, gfc_expr *mask)
 	    case EXEC_ASSIGN_CALL:
 	      resolve_call (cnext);
 	      if (!cnext->resolved_sym->attr.elemental)
-		gfc_error("Non-ELEMENTAL user-defined assignment in WHERE at %L",
+		gfc_error("%L处 WHERE 中用户定义的非 ELEMENTAL 用户赋值",
 			  &cnext->ext.actual->expr->where);
 	      break;
 
@@ -11807,7 +11761,7 @@ resolve_where (gfc_code *code, gfc_expr *mask)
 	      break;
 
 	    default:
-	      gfc_error ("Unsupported statement inside WHERE at %L",
+	      gfc_error ("%L处在 WHERE 内不支持的语句",
 			 &cnext->loc);
 	    }
 	 /* the next statement within the same where-body-construct */
@@ -11838,7 +11792,7 @@ gfc_resolve_assign_in_forall (gfc_code *code, int nvar, gfc_expr **var_expr)
 	 variable.  */
       if ((code->expr1->expr_type == EXPR_VARIABLE)
 	  && (code->expr1->symtree->n.sym == forall_index))
-	gfc_error ("Assignment to a FORALL index variable at %L",
+	gfc_error ("%L处向 FORALL 索引变量赋值",
 		   &code->expr1->where);
       else
 	{
@@ -11889,7 +11843,7 @@ gfc_resolve_where_code_in_forall (gfc_code *code, int nvar,
 	    case EXEC_ASSIGN_CALL:
 	      resolve_call (cnext);
 	      if (!cnext->resolved_sym->attr.elemental)
-		gfc_error("Non-ELEMENTAL user-defined assignment in WHERE at %L",
+		gfc_error("%L处 WHERE 中用户定义的非 ELEMENTAL 用户赋值",
 			  &cnext->ext.actual->expr->where);
 	      break;
 
@@ -11899,7 +11853,7 @@ gfc_resolve_where_code_in_forall (gfc_code *code, int nvar,
 	      break;
 
 	    default:
-	      gfc_error ("Unsupported statement inside WHERE at %L",
+	      gfc_error ("%L处在 WHERE 内不支持的语句",
 			 &cnext->loc);
 	    }
 	  /* the next statement within the same where-body-construct */
@@ -12035,8 +11989,7 @@ gfc_resolve_forall (gfc_code *code, gfc_namespace *ns, int forall_save)
       for (i = 0; i < nvar; i++)
 	{
 	  if (fa->var->symtree->n.sym == var_expr[i]->symtree->n.sym)
-	    gfc_error ("An outer FORALL construct already has an index "
-			"with this name %L", &fa->var->where);
+	    gfc_error ("%L处外部 FORALL 构造已经有一个同名的索引", &fa->var->where);
 	}
 
       /* Record the current FORALL index.  */
@@ -12105,7 +12058,7 @@ gfc_resolve_blocks (gfc_code *b, gfc_namespace *ns)
 	case EXEC_IF:
 	  if (t && b->expr1 != NULL
 	      && (b->expr1->ts.type != BT_LOGICAL || b->expr1->rank != 0))
-	    gfc_error ("IF clause at %L requires a scalar LOGICAL expression",
+	    gfc_error ("%L处的 IF 分句需要一个标量 LOGICAL 表达式",
 		       &b->expr1->where);
 	  break;
 
@@ -12113,7 +12066,7 @@ gfc_resolve_blocks (gfc_code *b, gfc_namespace *ns)
 	  if (t
 	      && b->expr1 != NULL
 	      && (b->expr1->ts.type != BT_LOGICAL || b->expr1->rank == 0))
-	    gfc_error ("WHERE/ELSEWHERE clause at %L requires a LOGICAL array",
+	    gfc_error ("%L处的 WHERE/ELSEWHERE 子句需要一个 LOGICAL 数组",
 		       &b->expr1->where);
 	  break;
 
@@ -13650,8 +13603,7 @@ start:
 		     != gfc_default_integer_kind
 		  || code->expr1->symtree->n.sym->attr.flavor == FL_PARAMETER
 		  || code->expr1->symtree->n.sym->as != NULL))
-	    gfc_error ("ASSIGN statement at %L requires a scalar "
-		       "default INTEGER variable", &code->expr1->where);
+	    gfc_error ("%L处的 ASSIGN 语句需要一个默认标量 INTEGER 变量", &code->expr1->where);
 	  break;
 
 	case EXEC_POINTER_ASSIGN:
@@ -13667,10 +13619,10 @@ start:
 	       used in gfc_check_vardef_context.  Remove it.  */
 	    e = remove_last_array_ref (code->expr1);
 	    t = gfc_check_vardef_context (e, true, false, false,
-					  _("pointer assignment"));
+					  _("指针赋值"));
 	    if (t)
 	      t = gfc_check_vardef_context (e, false, false, false,
-					    _("pointer assignment"));
+					    _("指针赋值"));
 	    gfc_free_expr (e);
 
 	    t = gfc_check_pointer_assign (code->expr1, code->expr2, !t) && t;
@@ -13714,7 +13666,7 @@ start:
 	  if (t && code->expr1 != NULL
 	      && (code->expr1->ts.type != BT_LOGICAL
 		  || code->expr1->rank != 0))
-	    gfc_error ("IF clause at %L requires a scalar LOGICAL expression",
+	    gfc_error ("%L处的 IF 分句需要一个标量 LOGICAL 表达式",
 		       &code->expr1->where);
 	  break;
 
@@ -13767,8 +13719,7 @@ start:
 	  if (t
 	      && (code->expr1->rank != 0
 		  || code->expr1->ts.type != BT_LOGICAL))
-	    gfc_error ("Exit condition of DO WHILE loop at %L must be "
-		       "a scalar LOGICAL expression", &code->expr1->where);
+	    gfc_error ("%L处 DO WHILE 循环的退出条件必须是一个标量 LOGICAL 表达式", &code->expr1->where);
 	  break;
 
 	case EXEC_ALLOCATE:
@@ -14199,7 +14150,7 @@ resolve_charlen (gfc_charlen *cl)
       && cl->length->ts.type == BT_INTEGER
       && mpz_cmp (cl->length->value.integer, gfc_integer_kinds[k].huge) > 0)
     {
-      gfc_error ("String length at %L is too large", &cl->length->where);
+      gfc_error ("%L处字符串太长", &cl->length->where);
       specification_expr = saved_specification_expr;
       return false;
     }
@@ -14644,8 +14595,7 @@ resolve_fl_variable (gfc_symbol *sym, int mp_flag)
 	  && !sym->ts.deferred && !sym->attr.select_type_temporary
 	  && !sym->attr.omp_udr_artificial_var)
 	{
-	  gfc_error ("Entity with assumed character length at %L must be a "
-		     "dummy argument or a PARAMETER", &sym->declared_at);
+	  gfc_error ("%L处假定字符长度的实体必须是个虚参或是个 PARAMETER", &sym->declared_at);
 	  specification_expr = saved_specification_expr;
 	  specification_expr_symbol = saved_specification_expr_symbol;
 	  return false;
@@ -14785,7 +14735,7 @@ compare_fsyms (gfc_symbol *sym)
   if (strcmp (sym->name, fsym->name) == 0)
     {
       if (!gfc_check_dummy_characteristics (fsym, sym, true, errmsg, 200))
-	gfc_error ("%s at %L", errmsg, &fsym->declared_at);
+	gfc_error ("%s 于 %L", errmsg, &fsym->declared_at);
     }
 }
 
@@ -15144,9 +15094,7 @@ resolve_fl_procedure (gfc_symbol *sym, int mp_flag)
       /* Check the result characteristics.  */
       if (!gfc_check_result_characteristics (sym, iface, errmsg, 200))
 	{
-	  gfc_error ("%s between the MODULE PROCEDURE declaration "
-		     "in MODULE %qs and the declaration at %L in "
-		     "(SUB)MODULE %qs",
+	  gfc_error ("%1$s 在 MODULE %4$qs 中的 MODULE PROCEDURE 声明与在 (SUB)MODULE %2$qs 中的 %3$L 处的声明之间",
 		     errmsg, module_name, &sym->declared_at,
 		     submodule_name ? submodule_name : module_name);
 	  return false;
@@ -15247,7 +15195,7 @@ gfc_resolve_finalizers (gfc_symbol* derived, bool *finalizable)
       dummy_args = gfc_sym_get_dummy_args (list->proc_sym);
       if (!dummy_args || dummy_args->next)
 	{
-	  gfc_error ("FINAL procedure at %L must have exactly one argument",
+	  gfc_error ("%L处的 FINAL 过程有且只有一个参数",
 		     &list->where);
 	  goto error;
 	}
@@ -15280,19 +15228,18 @@ gfc_resolve_finalizers (gfc_symbol* derived, bool *finalizable)
       /* It must neither be a pointer nor allocatable nor optional.  */
       if (arg->attr.pointer)
 	{
-	  gfc_error ("Argument of FINAL procedure at %L must not be a POINTER",
+	  gfc_error ("%L处 FINAL 过程的参数必须不是 POINTER",
 		     &arg->declared_at);
 	  goto error;
 	}
       if (arg->attr.allocatable)
 	{
-	  gfc_error ("Argument of FINAL procedure at %L must not be"
-		     " ALLOCATABLE", &arg->declared_at);
+	  gfc_error ("%L处 FINAL 过程的参数必须不是 ALLOCATABLE", &arg->declared_at);
 	  goto error;
 	}
       if (arg->attr.optional)
 	{
-	  gfc_error ("Argument of FINAL procedure at %L must not be OPTIONAL",
+	  gfc_error ("%L处 FINAL 过程的参数必须不是 OPTIONAL",
 		     &arg->declared_at);
 	  goto error;
 	}
@@ -15300,8 +15247,7 @@ gfc_resolve_finalizers (gfc_symbol* derived, bool *finalizable)
       /* It must not be INTENT(OUT).  */
       if (arg->attr.intent == INTENT_OUT)
 	{
-	  gfc_error ("Argument of FINAL procedure at %L must not be"
-		     " INTENT(OUT)", &arg->declared_at);
+	  gfc_error ("%L处 FINAL 过程的参数必须不是 INTENT(OUT)", &arg->declared_at);
 	  goto error;
 	}
 
@@ -15309,8 +15255,7 @@ gfc_resolve_finalizers (gfc_symbol* derived, bool *finalizable)
       if (warn_surprising && arg->as && arg->as->rank != 0
 	  && arg->as->type != AS_ASSUMED_SHAPE)
 	gfc_warning (OPT_Wsurprising,
-		     "Non-scalar FINAL procedure at %L should have assumed"
-		     " shape argument", &arg->declared_at);
+		     "%L处的非标量 FINAL 过程应当有假定外形的参数", &arg->declared_at);
 
       /* Check that it does not match in kind and rank with a FINAL procedure
 	 defined earlier.  To really loop over the *earlier* declarations,
@@ -16545,8 +16490,7 @@ resolve_component (gfc_component *c, gfc_symbol *sym)
     {
       if (c->ts.type == BT_DERIVED && c->ts.u.derived->attr.sequence == 0)
         {
-          gfc_error ("Component %s of SEQUENCE type declared at %L does "
-                     "not have the SEQUENCE attribute",
+          gfc_error ("%2$L处声明的有 SEQUENCE 类型的组件 %1$s 没有 SEQUENCE 属性",
                      c->ts.u.derived->name, &sym->declared_at);
           return false;
         }
@@ -17063,7 +17007,7 @@ resolve_fl_parameter (gfc_symbol *sym)
   if (sym->ts.type == BT_DERIVED
       && !gfc_compare_types (&sym->ts, &sym->value->ts))
     {
-      gfc_error ("Incompatible derived type in PARAMETER at %L",
+      gfc_error ("%L处 PARAMETER 中派生类型不兼容",
 		 &sym->value->where);
       return false;
     }
@@ -17427,10 +17371,10 @@ skip_interfaces:
 	  && !sym->attr.associate_var)
 	{
 	  if (as->type == AS_ASSUMED_SIZE)
-	    gfc_error ("Assumed size array at %L must be a dummy argument",
+	    gfc_error ("%L处假定大小的数组必须是一个虚参",
 		       &sym->declared_at);
 	  else
-	    gfc_error ("Assumed shape array at %L must be a dummy argument",
+	    gfc_error ("%L处假定外形的数组必须是一个虚参",
 		       &sym->declared_at);
 	  return;
 	}
@@ -17462,7 +17406,7 @@ skip_interfaces:
   if (!sym->attr.dummy
       && (sym->attr.optional || sym->attr.intent != INTENT_UNKNOWN))
     {
-      gfc_error ("Symbol at %L is not a DUMMY variable", &sym->declared_at);
+      gfc_error ("%L处的符号不是一个 DUMMY 变量", &sym->declared_at);
       return;
     }
 
@@ -17966,7 +17910,7 @@ skip_interfaces:
       && (sym->ns->proc_name == NULL
 	  || (sym->ns->proc_name->attr.flavor != FL_MODULE
 	      && !sym->ns->proc_name->attr.is_main_program)))
-    gfc_error ("Threadprivate at %L isn't SAVEd", &sym->declared_at);
+    gfc_error ("%L处的线程私有变量未被保存", &sym->declared_at);
 
   /* Check omp declare target restrictions.  */
   if (sym->attr.omp_declare_target
@@ -18205,7 +18149,7 @@ check_data_variable (gfc_data_variable *var, locus *where)
 
       if (!gfc_array_size (e, &size))
 	{
-	  gfc_error ("Nonconstant array section at %L in DATA statement",
+	  gfc_error ("%L处 DATA 语句中有非常量数组段",
 		     where);
 	  mpz_clear (offset);
 	  return false;
@@ -18218,7 +18162,7 @@ check_data_variable (gfc_data_variable *var, locus *where)
     {
       if (!next_data_value ())
 	{
-	  gfc_error ("DATA statement at %L has more variables than values",
+	  gfc_error ("%L处的 DATA 语名中变量比值多",
 		     where);
 	  t = false;
 	  break;
@@ -18470,7 +18414,7 @@ resolve_data (gfc_data *d)
   /* At this point, we better not have any values left.  */
 
   if (next_data_value ())
-    gfc_error ("DATA statement at %L has more values than variables",
+    gfc_error ("%L处的 DATA 语句中值比变量多",
 	       &d->where);
 }
 
@@ -18646,13 +18590,13 @@ warn_unused_fortran_label (gfc_st_label *label)
   switch (label->referenced)
     {
     case ST_LABEL_UNKNOWN:
-      gfc_warning (OPT_Wunused_label, "Label %d at %L defined but not used",
+      gfc_warning (OPT_Wunused_label, "标号 %d 于 %L 经定义但未被使用",
 		   label->value, &label->where);
       break;
 
     case ST_LABEL_BAD_TARGET:
       gfc_warning (OPT_Wunused_label,
-		   "Label %d at %L defined but cannot be used",
+		   "标号 %d 于 %L 经定义但无法被使用",
 		   label->value, &label->where);
       break;
 
@@ -18872,7 +18816,7 @@ resolve_equivalence (gfc_equiv *eq)
 	  if (ref)
 	    {
 	      gcc_assert (ref->type == REF_ARRAY);
-	      gfc_error ("Syntax error in EQUIVALENCE statement at %L",
+	      gfc_error ("%L处 EQUIVALENCE 语句语法错误",
 			 &ref->u.ar.where);
 	      continue;
 	    }
@@ -18887,9 +18831,7 @@ resolve_equivalence (gfc_equiv *eq)
 	cnt_protected++;
       if (cnt_protected > 0 && cnt_protected != object)
        	{
-	      gfc_error ("Either all or none of the objects in the "
-			 "EQUIVALENCE set at %L shall have the "
-			 "PROTECTED attribute",
+	      gfc_error ("%L处 EQUIVALENCE 集中的对象必须都带有或者都不带有 PROTECTED 属性",
 			 &e->where);
 	      break;
 	}
@@ -19018,7 +18960,7 @@ identical_types:
 	    {
 	      if (compare_bound (r->u.ss.start, r->u.ss.end) == CMP_GT)
 		{
-		  gfc_error ("Substring at %L has length zero",
+		  gfc_error ("%L 的子字符串长度为零",
 			     &r->u.ss.start->where);
 		  break;
 		}
@@ -19176,15 +19118,13 @@ check_uop_procedure (gfc_symbol *sym, locus where)
 
   if (formal->sym->attr.intent != INTENT_IN)
     {
-      gfc_error ("First argument of operator interface at %L must be "
-		 "INTENT(IN)", &where);
+      gfc_error ("%L处运算符接口的第一个参数必须是 INTENT(IN)", &where);
       return false;
     }
 
   if (formal->sym->attr.optional)
     {
-      gfc_error ("First argument of operator interface at %L cannot be "
-		 "optional", &where);
+      gfc_error ("%L处运算符接口的第一个参数不能是可选的", &where);
       return false;
     }
 
@@ -19194,22 +19134,19 @@ check_uop_procedure (gfc_symbol *sym, locus where)
 
   if (formal->sym->attr.intent != INTENT_IN)
     {
-      gfc_error ("Second argument of operator interface at %L must be "
-		 "INTENT(IN)", &where);
+      gfc_error ("%L处运算符接口的第二个参数必须是 INTENT(IN)", &where);
       return false;
     }
 
   if (formal->sym->attr.optional)
     {
-      gfc_error ("Second argument of operator interface at %L cannot be "
-		 "optional", &where);
+      gfc_error ("%L处运算符接口的第二个参数不能是可选的", &where);
       return false;
     }
 
   if (formal->next)
     {
-      gfc_error ("Operator interface at %L must have, at most, two "
-		 "arguments", &where);
+      gfc_error ("%L处的运算符接口必须有至多两个实参", &where);
       return false;
     }
 

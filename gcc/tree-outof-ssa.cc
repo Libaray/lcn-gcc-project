@@ -904,7 +904,7 @@ rewrite_trees (var_map map)
 		      print_generic_expr (stderr, arg, TDF_SLIM);
 		      fprintf (stderr, "), but the result is not :");
 		      print_gimple_stmt (stderr, phi, 0, TDF_SLIM);
-		      internal_error ("SSA corruption");
+		      internal_error ("SSA 损坏");
 		    }
 		}
 	    }

@@ -20,11 +20,11 @@
 
 meb
 Target RejectNegative InverseMask(LITTLE_ENDIAN)
-Generate big-endian code.
+生成大端在前的代码。
 
 mel
 Target RejectNegative Mask(LITTLE_ENDIAN)
-Generate little-endian code.
+生成小端在前的代码。
 
 mmul.x
 Target Mask(HAS_MULX)

@@ -5898,7 +5898,7 @@ nvptx_handle_kernel_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 
   if (TREE_CODE (decl) != FUNCTION_DECL)
     {
-      error ("%qE attribute only applies to functions", name);
+      error ("%qE属性只能用于函数", name);
       *no_add_attrs = true;
     }
   else if (!VOID_TYPE_P (TREE_TYPE (TREE_TYPE (decl))))
@@ -5921,7 +5921,7 @@ nvptx_handle_shared_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 
   if (TREE_CODE (decl) != VAR_DECL)
     {
-      error ("%qE attribute only applies to variables", name);
+      error ("属性%qE只能用于变量", name);
       *no_add_attrs = true;
     }
   else if (!(TREE_PUBLIC (decl) || TREE_STATIC (decl)))
@@ -7760,8 +7760,7 @@ nvptx_asm_output_def_from_decls (FILE *stream, tree name,
 #endif
 
       /* Copied from assemble_alias.  */
-      error_at (DECL_SOURCE_LOCATION (name),
-		"alias definitions not supported in this configuration");
+      error_at (DECL_SOURCE_LOCATION (name),"别名定义在此配置下不受支持");
       TREE_ASM_WRITTEN (name) = 1;
       return;
     }

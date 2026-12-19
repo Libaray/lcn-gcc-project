@@ -31,15 +31,15 @@ enum m32r_sdata m32r_sdata_selected = M32R_SDATA_DEFAULT
 
 m32rx
 Target RejectNegative Mask(M32RX)
-Compile for the m32rx.
+为 m32rx 编译。
 
 m32r2
 Target RejectNegative Mask(M32R2)
-Compile for the m32r2.
+为 m32r2 编译。
 
 m32r
 Target RejectNegative
-Compile for the m32r.
+为 m32r 编译。
 
 malign-loops
 Target Mask(ALIGN_LOOPS)

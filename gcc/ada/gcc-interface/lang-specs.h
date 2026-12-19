@@ -34,8 +34,8 @@
   {".adb", "@ada", 0, 0, 0},
   {"@ada",
    "\
- %{pg:%{fomit-frame-pointer:%e-pg and -fomit-frame-pointer are incompatible}}\
- %{!S:%{!c:%e-c or -S required for Ada}}\
+ %{pg:%{fomit-frame-pointer:%e-pg 和 -fomit-frame-pointer 互不兼容}}\
+ %{!S:%{!c:%eAda 需要指定 -c 或 -S}}\
  gnat1 %{I*} %{k8:-gnatk8} %{!Q:-quiet}\
     %{nostdinc} %{nostdlib}\
     %{fcompare-debug-second:-gnatd_A} \
@@ -53,7 +53,7 @@
 
   {"@adawhy",
    "\
- %{!c:%e-c required for gnat2why}\
+ %{!c:%egnat2why 需要 -c}\
  gnat1why %{I*} %{k8:-gnatk8} %{!Q:-quiet}\
     %{nostdinc} %{nostdlib}\
     %{a} " ADA_DUMPS_OPTIONS " \
@@ -64,7 +64,7 @@
 
   {"@adascil",
    "\
- %{!c:%e-c required for gnat2scil}\
+ %{!c:%egnat2scil 需要 -c}\
  gnat1scil %{I*} %{k8:-gnatk8} %{!Q:-quiet}\
     %{nostdinc} %{nostdlib}\
     %{a} " ADA_DUMPS_OPTIONS " \

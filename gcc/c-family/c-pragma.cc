@@ -141,7 +141,7 @@ handle_pragma_pack (cpp_reader *)
   enum { set, push, pop } action;
 
   if (pragma_lex (&x) != CPP_OPEN_PAREN)
-    GCC_BAD ("missing %<(%> after %<#pragma pack%> - ignored");
+    GCC_BAD ("%<#pragma pack%>后缺少%<(%>，忽略");
 
   token = pragma_lex (&x, &loc);
   if (token == CPP_CLOSE_PAREN)
@@ -152,18 +152,18 @@ handle_pragma_pack (cpp_reader *)
   else if (token == CPP_NUMBER)
     {
       if (TREE_CODE (x) != INTEGER_CST)
-	GCC_BAD_AT (loc, "invalid constant in %<#pragma pack%> - ignored");
+	GCC_BAD_AT (loc,"%<#pragma pack%>中有无效常量 - 已忽略");
       align = TREE_INT_CST_LOW (x);
       action = set;
       if (pragma_lex (&x) != CPP_CLOSE_PAREN)
-	GCC_BAD ("malformed %<#pragma pack%> - ignored");
+	GCC_BAD ("%<#pragma pack%>格式错误 - 已忽略");
     }
   else if (token == CPP_NAME)
     {
 #define GCC_BAD_ACTION do { if (action != pop) \
-	  GCC_BAD ("malformed %<#pragma pack(push[, id][, <n>])%> - ignored"); \
+	  GCC_BAD ("%<#pragma pack(push[, id][, <n>])%>格式错误 - 已忽略"); \
 	else \
-	  GCC_BAD ("malformed %<#pragma pack(pop[, id])%> - ignored"); \
+	  GCC_BAD ("%<#pragma pack(pop[, id])%>格式错误 - 已忽略"); \
 	} while (0)
 
       const char *op = IDENTIFIER_POINTER (x);
@@ -172,7 +172,7 @@ handle_pragma_pack (cpp_reader *)
       else if (!strcmp (op, "pop"))
 	action = pop;
       else
-	GCC_BAD2_AT (loc, "unknown action %qE for %<#pragma pack%> - ignored",
+	GCC_BAD2_AT (loc,"%<#pragma pack%>动作%qE无效 - 已忽略",
 		     x);
 
       while ((token = pragma_lex (&x)) == CPP_COMMA)
@@ -185,8 +185,7 @@ handle_pragma_pack (cpp_reader *)
 	  else if (token == CPP_NUMBER && action == push && align == -1)
 	    {
 	      if (TREE_CODE (x) != INTEGER_CST)
-		GCC_BAD_AT (loc,
-			    "invalid constant in %<#pragma pack%> - ignored");
+		GCC_BAD_AT (loc,"%<#pragma pack%>中有无效常量 - 已忽略");
 	      align = TREE_INT_CST_LOW (x);
 	      if (align == -1)
 		action = set;
@@ -200,10 +199,10 @@ handle_pragma_pack (cpp_reader *)
 #undef GCC_BAD_ACTION
     }
   else
-    GCC_BAD ("malformed %<#pragma pack%> - ignored");
+    GCC_BAD ("%<#pragma pack%>格式错误 - 已忽略");
 
   if (pragma_lex (&x, &loc) != CPP_EOF)
-    warning_at (loc, OPT_Wpragmas, "junk at end of %<#pragma pack%>");
+    warning_at (loc, OPT_Wpragmas,"%<#pragma pack%>末尾有垃圾字符");
 
   if (flag_pack_struct)
     GCC_BAD ("%<#pragma pack%> has no effect with %<-fpack-struct%> - ignored");
@@ -227,7 +226,7 @@ handle_pragma_pack (cpp_reader *)
 	  }
 	/* FALLTHRU */
       default:
-	GCC_BAD2 ("alignment must be a small power of two, not %d", align);
+	GCC_BAD2 ("对齐边界必须是 2 的较小次方，而不是 %d", align);
       }
 
   switch (action)
@@ -344,7 +343,7 @@ maybe_apply_pending_pragma_weaks (void)
 	TREE_STATIC (decl) = 1;
       if (!target)
 	{
-	  error ("%q+D aliased to undefined symbol %qE",
+	  error ("%q+D是未定义符号%qE的别名",
 		 decl, id);
 	  continue;
 	}
@@ -372,7 +371,7 @@ handle_pragma_weak (cpp_reader *)
       t = pragma_lex (&x);
     }
   if (t != CPP_EOF)
-    warning (OPT_Wpragmas, "junk at end of %<#pragma weak%>");
+    warning (OPT_Wpragmas,"%<#pragma weak%>末尾有垃圾字符");
 
   decl = identifier_global_value (name);
   if (decl && DECL_P (decl))
@@ -511,7 +510,7 @@ handle_pragma_redefine_extname (cpp_reader *)
     GCC_BAD ("malformed %<#pragma redefine_extname%>, ignored");
   t = pragma_lex (&x);
   if (t != CPP_EOF)
-    warning (OPT_Wpragmas, "junk at end of %<#pragma redefine_extname%>");
+    warning (OPT_Wpragmas,"%<#pragma redefine_extname%>末尾有垃圾字符");
 
   found = false;
   for (decls = c_linkage_bindings (oldname);
@@ -745,23 +744,23 @@ handle_pragma_visibility (cpp_reader *)
       if (pop == action)
 	{
 	  if (! pop_visibility (0))
-	    GCC_BAD ("no matching push for %<#pragma GCC visibility pop%>");
+	    GCC_BAD ("没有与%<#pragma GCC visibility pop%>对应的 push");
 	}
       else
 	{
 	  if (pragma_lex (&x) != CPP_OPEN_PAREN)
-	    GCC_BAD ("missing %<(%> after %<#pragma GCC visibility push%> - ignored");
+	    GCC_BAD ("%<#pragma GCC visibility push%>缺少%<(%>- 已忽略");
 	  token = pragma_lex (&x);
 	  if (token != CPP_NAME)
 	    GCC_BAD ("malformed %<#pragma GCC visibility push%>");
 	  else
 	    push_visibility (IDENTIFIER_POINTER (x), 0);
 	  if (pragma_lex (&x) != CPP_CLOSE_PAREN)
-	    GCC_BAD ("missing %<(%> after %<#pragma GCC visibility push%> - ignored");
+	    GCC_BAD ("%<#pragma GCC visibility push%>缺少%<(%>- 已忽略");
 	}
     }
   if (pragma_lex (&x) != CPP_EOF)
-    warning (OPT_Wpragmas, "junk at end of %<#pragma GCC visibility%>");
+    warning (OPT_Wpragmas,"%<#pragma GCC visibility%>末尾有垃圾字符");
 }
 
 /* Helper routines for parsing #pragma GCC diagnostic.  */
@@ -940,8 +939,7 @@ handle_pragma_diagnostic_impl ()
       if (!data.option_str)
 	{
 	  if (want_diagnostics)
-	    warning_at (data.loc_option, OPT_Wpragmas,
-			"missing option after %<#pragma GCC diagnostic%> kind");
+	    warning_at (data.loc_option, OPT_Wpragmas,"%<#pragma GCC diagnostic%>后选项缺失");
 	  return;
 	}
       break;
@@ -972,8 +970,7 @@ handle_pragma_diagnostic_impl ()
       if (want_diagnostics)
 	{
 	  auto_diagnostic_group d;
-	  if (warning_at (data.loc_option, OPT_Wpragmas,
-			"unknown option after %<#pragma GCC diagnostic%> kind"))
+	  if (warning_at (data.loc_option, OPT_Wpragmas,"%<#pragma GCC diagnostic%>后选项未知"))
 	    {
 	      option_proposer op;
 	      const char *hint = op.suggest_option (data.option_str + 1);
@@ -986,8 +983,7 @@ handle_pragma_diagnostic_impl ()
   else if (!(cl_options[option_index].flags & CL_WARNING))
     {
       if (want_diagnostics)
-	warning_at (data.loc_option, OPT_Wpragmas,
-		    "%qs is not an option that controls warnings",
+	warning_at (data.loc_option, OPT_Wpragmas,"%qs 不是一个控制警告的选项",
 		    data.option_str);
       return;
     }
@@ -1063,7 +1059,7 @@ handle_pragma_target(cpp_reader *)
     }
 
   if (token != CPP_STRING)
-    GCC_BAD_AT (loc, "%<#pragma GCC option%> is not a string");
+    GCC_BAD_AT (loc,"%<#pragma GCC option%>不是个字符串");
 
   /* Strings are user options.  */
   else
@@ -1135,7 +1131,7 @@ handle_pragma_optimize (cpp_reader *)
     }
 
   if (token != CPP_STRING && token != CPP_NUMBER)
-    GCC_BAD ("%<#pragma GCC optimize%> is not a string or number");
+    GCC_BAD ("%<#pragma GCC optimize%>不是字符串或数字");
 
   /* Strings/numbers are user options.  */
   else
@@ -1251,9 +1247,7 @@ handle_pragma_pop_options (cpp_reader *)
 
   if (! options_stack)
     {
-      warning (OPT_Wpragmas,
-	       "%<#pragma GCC pop_options%> without a corresponding "
-	       "%<#pragma GCC push_options%>");
+      warning (OPT_Wpragmas,"%<#pragma GCC pop_options%>缺少相应的%<#pragma GCC push_options%>");
       return;
     }
 
@@ -1326,7 +1320,7 @@ handle_pragma_reset_options (cpp_reader *)
 {
   tree x;
   if (pragma_lex (&x) != CPP_EOF)
-    warning (OPT_Wpragmas, "junk at end of %<#pragma reset_options%>");
+    warning (OPT_Wpragmas,"%<#pragma reset_options%>末尾有垃圾字符");
   else
     c_reset_target_pragmas ();
 }
@@ -1347,9 +1341,9 @@ handle_pragma_message (cpp_reader *)
       if (token == CPP_STRING)
         message = x;
       else
-        GCC_BAD ("expected a string after %<#pragma message%>");
+        GCC_BAD ("%<#pragma message%>后需要一个字符串");
       if (pragma_lex (&x) != CPP_CLOSE_PAREN)
-        GCC_BAD ("malformed %<#pragma message%>, ignored");
+        GCC_BAD ("%<#pragma message%>格式错误，已忽略");
     }
   else if (token == CPP_STRING)
     message = x;
@@ -1357,12 +1351,12 @@ handle_pragma_message (cpp_reader *)
     GCC_BAD ("string literal with user-defined suffix is invalid in this "
 	     "context");
   else
-    GCC_BAD ("expected a string after %<#pragma message%>");
+    GCC_BAD ("%<#pragma message%>后需要一个字符串");
 
   gcc_assert (message);
 
   if (pragma_lex (&x, &loc) != CPP_EOF)
-    warning_at (loc, OPT_Wpragmas, "junk at end of %<#pragma message%>");
+    warning_at (loc, OPT_Wpragmas,"%<#pragma message%>末尾有垃圾字符");
 
   if (TREE_STRING_LENGTH (message) > 1)
     inform (input_location, "%<#pragma message: %s%>",
@@ -1409,14 +1403,14 @@ handle_stdc_pragma (const char *pname)
 
   if (!valid_location_for_stdc_pragma_p ())
     {
-      warning (OPT_Wpragmas, "invalid location for %<pragma %s%>, ignored",
+      warning (OPT_Wpragmas,"%<pragma %s%>位置错误，已忽略",
 	       pname);
       return PRAGMA_BAD;
     }
 
   if (pragma_lex (&t) != CPP_NAME)
     {
-      warning (OPT_Wpragmas, "malformed %<#pragma %s%>, ignored", pname);
+      warning (OPT_Wpragmas,"%<#pragma %s%>格式错误，已忽略", pname);
       return PRAGMA_BAD;
     }
 
@@ -1430,13 +1424,13 @@ handle_stdc_pragma (const char *pname)
     ret = PRAGMA_DEFAULT;
   else
     {
-      warning (OPT_Wpragmas, "malformed %<#pragma %s%>, ignored", pname);
+      warning (OPT_Wpragmas,"%<#pragma %s%>格式错误，已忽略", pname);
       return PRAGMA_BAD;
     }
 
   if (pragma_lex (&t) != CPP_EOF)
     {
-      warning (OPT_Wpragmas, "junk at end of %<#pragma %s%>", pname);
+      warning (OPT_Wpragmas,"%<#pragma %s%>末尾有垃圾", pname);
       return PRAGMA_BAD;
     }
 
@@ -1453,23 +1447,18 @@ handle_pragma_float_const_decimal64 (cpp_reader *)
   if (c_dialect_cxx ())
     {
       if (warn_unknown_pragmas > in_system_header_at (input_location))
-	warning (OPT_Wunknown_pragmas,
-		 "%<#pragma STDC FLOAT_CONST_DECIMAL64%> is not supported"
-		 " for C++");
+	warning (OPT_Wunknown_pragmas,"%<#pragma STDC FLOAT_CONST_DECIMAL64%>不为 C++ 所支持");
       return;
     }
 
   if (!targetm.decimal_float_supported_p ())
     {
       if (warn_unknown_pragmas > in_system_header_at (input_location))
-	warning (OPT_Wunknown_pragmas,
-		 "%<#pragma STDC FLOAT_CONST_DECIMAL64%> is not supported"
-		 " on this target");
+	warning (OPT_Wunknown_pragmas,"%<#pragma STDC FLOAT_CONST_DECIMAL64%>在此目标机上不受支持");
       return;
     }
 
-  pedwarn (input_location, OPT_Wpedantic,
-	   "ISO C does not support %<#pragma STDC FLOAT_CONST_DECIMAL64%>");
+  pedwarn (input_location, OPT_Wpedantic,"ISO C 不支持%<#pragma STDC FLOAT_CONST_DECIMAL64%>");
 
   switch (handle_stdc_pragma ("STDC FLOAT_CONST_DECIMAL64"))
     {

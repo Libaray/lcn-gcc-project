@@ -64,7 +64,7 @@ get_array_index (gfc_array_ref *ar, mpz_t *offset)
 	  || !gfc_is_constant_expr (ar->as->upper[i])
 	  || !gfc_is_constant_expr (e))
 	{
-	  gfc_error ("non-constant array in DATA statement %L", &ar->where);
+	  gfc_error ("%L处 DATA 语句中有非常量数组", &ar->where);
 	  ok = false;
 	  break;
 	}
@@ -169,8 +169,7 @@ create_character_initializer (gfc_expr *init, gfc_typespec *ts,
       if ((!gfc_simplify_expr(start_expr, 1))
 	  || !(gfc_simplify_expr(end_expr, 1)))
 	{
-	  gfc_error ("failure to simplify substring reference in DATA "
-		     "statement at %L", &ref->u.ss.start->where);
+	  gfc_error ("%L处 DATA 语句简化子串引用时失败", &ref->u.ss.start->where);
 	  gfc_free_expr (start_expr);
 	  gfc_free_expr (end_expr);
 	  if (alloced_init)
@@ -217,13 +216,13 @@ create_character_initializer (gfc_expr *init, gfc_typespec *ts,
 
   if (start < 0)
     {
-      gfc_error ("Substring start index at %L is less than one",
+      gfc_error ("%L处的子字符串起始索引小于 1",
 		 &ref->u.ss.start->where);
       return NULL;
     }
   if (end > init->value.character.length)
     {
-      gfc_error ("Substring end index at %L exceeds the string length",
+      gfc_error ("%L处的子字符串终止索引超过了字符串长度",
 		 &ref->u.ss.end->where);
       return NULL;
     }
@@ -339,7 +338,7 @@ gfc_assign_data_value (gfc_expr *lvalue, gfc_expr *rvalue, mpz_t index,
 	  /* Check the bounds.  */
 	  if (mpz_cmp_si (offset, 0) < 0)
 	    {
-	      gfc_error ("Data element below array lower bound at %L",
+	      gfc_error ("%L处数据元素低于数组下限",
 			 &lvalue->where);
 	      goto abort;
 	    }
@@ -356,7 +355,7 @@ gfc_assign_data_value (gfc_expr *lvalue, gfc_expr *rvalue, mpz_t index,
 		  if (mpz_cmp (end, size) > 0)
 		    {
 		      mpz_clear (size);
-		      gfc_error ("Data element above array upper bound at %L",
+		      gfc_error ("%L处数据元素高于数组上限",
 				 &lvalue->where);
 		      goto abort;
 		    }
@@ -446,7 +445,7 @@ gfc_assign_data_value (gfc_expr *lvalue, gfc_expr *rvalue, mpz_t index,
 		  if (mpz_cmp (offset, size) >= 0)
 		    {
 		      mpz_clear (size);
-		      gfc_error ("Data element above array upper bound at %L",
+		      gfc_error ("%L处数据元素高于数组上限",
 		                 &lvalue->where);
 		      goto abort;
 		    }

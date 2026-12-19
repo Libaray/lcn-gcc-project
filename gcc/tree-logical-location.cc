@@ -89,7 +89,7 @@ compiler_logical_location::get_name_for_tree_for_path_output (tree decl)
   gcc_assert (decl);
   const char *n = DECL_NAME (decl)
     ? identifier_to_locale (lang_hooks.decl_printable_name (decl, 2))
-    : _("<anonymous>");
+    : _("<匿名>");
   return label_text::borrow (n);
 }
 

@@ -107,16 +107,12 @@ unsafe_conversion_p (location_t loc, tree type, tree expr, bool produce_warns)
               && tree_int_cst_sgn (expr) < 0)
             {
               if (produce_warns)
-                warning_at (loc, OPT_Wsign_conversion,
-                            "negative integer"
-                            " implicitly converted to unsigned type");
+                warning_at (loc, OPT_Wsign_conversion,"负整数隐式转换为无符号类型");
             }
           else if (!TYPE_UNSIGNED (type) && TYPE_UNSIGNED (expr_type))
             {
               if (produce_warns)
-                warning_at (loc, OPT_Wsign_conversion,
-                            "conversion of unsigned"
-                            " constant value to negative integer");
+                warning_at (loc, OPT_Wsign_conversion,"将无符号常量转换为负整数");
             }
           else
             give_warning = UNSAFE_OTHER;
@@ -187,20 +183,17 @@ conversion_warning (location_t loc, tree type, tree expr)
 	 hold the values 0 and -1) doesn't lose information - but it does
 	 change the value.  */
       if (TYPE_PRECISION (type) == 1 && !TYPE_UNSIGNED (type))
-        warning_at (loc, OPT_Wconversion,
-                    "conversion to %qT from boolean expression", type);
+        warning_at (loc, OPT_Wconversion,"将布尔表达式转化为%qT", type);
       return;
 
     case REAL_CST:
     case INTEGER_CST:
       conversion_kind = unsafe_conversion_p (loc, type, expr, true);
       if (conversion_kind == UNSAFE_REAL)
-        warning_at (loc, OPT_Wfloat_conversion,
-                    "conversion to %qT alters %qT constant value", type,
+        warning_at (loc, OPT_Wfloat_conversion,"向%qT的转换改变了%qT常量值", type,
                     expr_type);
       else if (conversion_kind)
-        warning_at (loc, OPT_Wconversion,
-                    "conversion to %qT alters %qT constant value", type,
+        warning_at (loc, OPT_Wconversion,"向%qT的转换改变了%qT常量值", type,
                     expr_type);
       return;
 
@@ -256,20 +249,17 @@ warnings_for_convert_and_check (location_t loc, tree type, tree expr,
           /* This detects cases like converting -129 or 256 to unsigned
 	     char.  */
           if (!int_fits_type_p (expr, m2type_gm2_signed_type (type)))
-            warning_at (loc, OPT_Woverflow,
-                        "large integer implicitly truncated to unsigned type");
+            warning_at (loc, OPT_Woverflow,"大整数隐式截断为无符号类型");
           else
             conversion_warning (loc, type, expr);
         }
       else if (!int_fits_type_p (expr, m2type_gm2_unsigned_type (type)))
-        warning_at (loc, OPT_Woverflow,
-                    "overflow in implicit constant conversion");
+        warning_at (loc, OPT_Woverflow,"隐式常量转换溢出");
       /* No warning for converting 0x80000000 to int.  */
       else if (pedantic && (TREE_CODE (TREE_TYPE (expr)) != INTEGER_TYPE
                             || TYPE_PRECISION (TREE_TYPE (expr))
                                    != TYPE_PRECISION (type)))
-        warning_at (loc, OPT_Woverflow,
-                    "overflow in implicit constant conversion");
+        warning_at (loc, OPT_Woverflow,"隐式常量转换溢出");
 
       else
         conversion_warning (loc, type, expr);
@@ -277,8 +267,7 @@ warnings_for_convert_and_check (location_t loc, tree type, tree expr,
   else if ((TREE_CODE (result) == INTEGER_CST
             || TREE_CODE (result) == FIXED_CST)
            && TREE_OVERFLOW (result))
-    warning_at (loc, OPT_Woverflow,
-                "overflow in implicit constant conversion");
+    warning_at (loc, OPT_Woverflow,"隐式常量转换溢出");
   else
     conversion_warning (loc, type, expr);
 }

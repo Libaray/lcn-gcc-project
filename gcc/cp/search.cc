@@ -308,7 +308,7 @@ lookup_base (tree t, tree base, base_access access,
 
       case bk_ambig:
 	if (complain & tf_error)
-	  error ("%qT is an ambiguous base of %qT", base, t);
+	  error ("%qT是%qT的有歧义的基类", base, t);
 	binfo = error_mark_node;
 	break;
 
@@ -324,7 +324,7 @@ lookup_base (tree t, tree base, base_access access,
 	    && !accessible_base_p (t, base, !(access & ba_ignore_scope)))
 	  {
 	    if (complain & tf_error)
-	      error ("%qT is an inaccessible base of %qT", base, t);
+	      error ("%qT是%qT不可访问的基类", base, t);
 	    binfo = error_mark_node;
 	    bk = bk_inaccessible;
 	  }
@@ -1241,7 +1241,7 @@ lookup_member (tree xbasetype, tree name, int protect, bool want_type,
 	  if (complain & tf_error)
 	    {
 	      auto_diagnostic_group d;
-	      error ("request for member %qD is ambiguous", name);
+	      error ("对成员%qD的请求有歧义", name);
 	      print_candidates (lfi.ambiguous);
 	    }
 	  return error_mark_node;
@@ -2096,9 +2096,9 @@ check_final_overrider (tree overrider, tree basefn)
     {
       auto_diagnostic_group d;
       if (fail == 1)
-	error ("invalid covariant return type for %q+#D", overrider);
+	error ("%q+#D的协变返回类型无效", overrider);
       else
-	error ("conflicting return type specified for %q+#D", overrider);
+	error ("为%q+#D指定了冲突的返回类型", overrider);
       inform (DECL_SOURCE_LOCATION (basefn),
 	      "overridden function is %q#D", basefn);
       DECL_INVALID_OVERRIDER_P (overrider) = 1;
@@ -2115,7 +2115,7 @@ check_final_overrider (tree overrider, tree basefn)
       && !tx_safe_fn_type_p (over_type))
     {
       auto_diagnostic_group d;
-      error ("conflicting type attributes specified for %q+#D", overrider);
+      error ("为%q+#D指定了冲突的属性", overrider);
       inform (DECL_SOURCE_LOCATION (basefn),
 	      "overridden function is %q#D", basefn);
       DECL_INVALID_OVERRIDER_P (overrider) = 1;
@@ -2296,8 +2296,8 @@ look_for_overrides_r (tree type, tree fndecl)
 	  /* A static member function cannot match an inherited
 	     virtual member function.  */
 	  auto_diagnostic_group d;
-	  error ("%q+#D cannot be declared", fndecl);
-	  error ("  since %q+#D declared in base class", fn);
+	  error ("无法声明%q+#D", fndecl);
+	  error ("因为%q+#D已在基类中声明过", fn);
 	}
       else if (DECL_XOBJ_MEMBER_FUNCTION_P (fndecl))
 	{
@@ -2305,8 +2305,7 @@ look_for_overrides_r (tree type, tree fndecl)
 	  error_at (DECL_SOURCE_LOCATION (fndecl),
 		    "explicit object member function "
 		    "overrides virtual function");
-	  inform (DECL_SOURCE_LOCATION (fn),
-		  "virtual function declared here");
+	  inform (DECL_SOURCE_LOCATION (fn),"虚函数在此声明");
 	}
       else
 	{

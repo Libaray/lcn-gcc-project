@@ -32,7 +32,7 @@ unsigned aarch_enable_bti = 0
 
 Enum
 Name(tls_type) Type(enum arm_tls_type)
-TLS dialect to use:
+要使用的 TLS 方言：
 
 EnumValue
 Enum(tls_type) String(gnu) Value(TLS_GNU)
@@ -42,11 +42,11 @@ Enum(tls_type) String(gnu2) Value(TLS_GNU2)
 
 mabi=
 Target RejectNegative Joined Enum(arm_abi_type) Var(arm_abi) Init(ARM_DEFAULT_ABI)
-Specify an ABI.
+指定一个 ABI。
 
 Enum
 Name(arm_abi_type) Type(enum arm_abi_type)
-Known ARM ABIs (for use with the -mabi= option):
+已知 ARM ABI (用于 -mabi= 选项)：
 
 EnumValue
 Enum(arm_abi_type) String(apcs-gnu) Value(ARM_ABI_APCS)
@@ -114,7 +114,7 @@ Thumb: Assume function pointers may go to non-Thumb aware code.
 
 mcpu=
 Target Save RejectNegative Negative(mcpu=) ToLower Joined Var(arm_cpu_string)
-Specify the name of the target CPU.
+指定目标 CPU 的名称。
 
 mfloat-abi=
 Target RejectNegative Joined Enum(float_abi_type) Var(arm_float_abi) Init(TARGET_DEFAULT_FLOAT_ABI)
@@ -126,7 +126,7 @@ Specify that the compiler should target secure code as per ARMv8-M Security Exte
 
 Enum
 Name(float_abi_type) Type(enum float_abi_type)
-Known floating-point ABIs (for use with the -mfloat-abi= option):
+已知浮点 ABI (用于 -mfloat-abi= 选项)：
 
 EnumValue
 Enum(float_abi_type) String(soft) Value(ARM_FLOAT_ABI_SOFT)
@@ -218,7 +218,7 @@ Specify how to access the thread pointer.
 
 Enum
 Name(arm_tp_type) Type(enum arm_tp_type)
-Valid arguments to -mtp=:
+-mtp= 的有效参数为：
 
 EnumValue
 Enum(arm_tp_type) String(soft) Value(TP_SOFT)
@@ -275,7 +275,7 @@ Enable more verbose RTX cost dumps during debug.  For GCC developers use only.
 
 mword-relocations
 Target Var(target_word_relocations) Init(TARGET_DEFAULT_WORD_RELOCATIONS)
-Only generate absolute relocations on word sized values.
+对字大小的值仅产生绝对重定位。
 
 mrestrict-it
 Target Var(arm_restrict_it) Init(2) Save
@@ -306,7 +306,7 @@ Enable unaligned word and halfword accesses to packed data.
 
 mneon-for-64bits
 Target WarnRemoved
-This option is deprecated and has no effect.
+该选项已被弃用，且无任何效果。
 
 mslow-flash-data
 Target Var(target_slow_flash_data) Init(0)

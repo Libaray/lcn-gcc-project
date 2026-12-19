@@ -485,7 +485,7 @@ epiphany_handle_interrupt_attribute (tree *node, tree name, tree args,
       gcc_assert (DECL_P (*node));
       tree t = TREE_TYPE (*node);
       if (TREE_CODE (t) != FUNCTION_TYPE)
-	warning (OPT_Wattributes, "%qE attribute only applies to functions",
+	warning (OPT_Wattributes,"%qE属性只能用于函数",
 		 name);
       /* Argument handling and the stack layout for interrupt handlers
 	 don't mix.  It makes no sense in the first place, so emit an
@@ -501,8 +501,7 @@ epiphany_handle_interrupt_attribute (tree *node, tree name, tree args,
 
   if (TREE_CODE (value) != STRING_CST)
     {
-      warning (OPT_Wattributes,
-	       "argument of %qE attribute is not a string constant", name);
+      warning (OPT_Wattributes,"%qE属性的实参不是一个字符串常量", name);
       *no_add_attrs = true;
     }
   else if (strcmp (TREE_STRING_POINTER (value), "reset")
@@ -543,8 +542,7 @@ epiphany_handle_forwarder_attribute (tree *node ATTRIBUTE_UNUSED,
 
   if (TREE_CODE (value) != STRING_CST)
     {
-      warning (OPT_Wattributes,
-	       "argument of %qE attribute is not a string constant", name);
+      warning (OPT_Wattributes,"%qE属性的实参不是一个字符串常量", name);
       *no_add_attrs = true;
     }
   return NULL_TREE;
@@ -1306,7 +1304,7 @@ epiphany_print_operand (FILE *file, rtx x, int code)
       break;
     default :
       /* Unknown flag.  */
-      output_operand_lossage ("invalid operand output code");
+      output_operand_lossage ("无效的操作数输出代码");
     }
 
   switch (GET_CODE (x))

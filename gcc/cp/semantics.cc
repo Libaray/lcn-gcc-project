@@ -1026,8 +1026,7 @@ maybe_warn_unparenthesized_assignment (tree t, bool nested_p,
 	  || (TREE_CODE (type) != BOOLEAN_TYPE
 	      && !boolish_class_type_p (type))))
     {
-      warning_at (cp_expr_loc_or_input_loc (t), OPT_Wparentheses,
-		  "suggest parentheses around assignment used as truth value");
+      warning_at (cp_expr_loc_or_input_loc (t), OPT_Wparentheses,"建议在用作真值的赋值语句前后加上括号");
       suppress_warning (t, OPT_Wparentheses);
     }
 }
@@ -1287,9 +1286,7 @@ maybe_warn_for_constant_evaluated (tree cond, bool constexpr_if,
   if (cond)
     {
       if (constexpr_if)
-	warning_at (EXPR_LOCATION (cond), OPT_Wtautological_compare,
-		    "%<std::is_constant_evaluated%> always evaluates to "
-		    "true in %<if constexpr%>");
+	warning_at (EXPR_LOCATION (cond), OPT_Wtautological_compare,"%<std::is_constant_evaluated%> 在 %<if constexpr%> 中总是评估为真");
       else if (trivial_infinite)
 	{
 	  auto_diagnostic_group d;
@@ -1303,13 +1300,9 @@ maybe_warn_for_constant_evaluated (tree cond, bool constexpr_if,
 		    "the condition in non-%<constexpr%> function");
 	}
       else if (!maybe_constexpr_fn (current_function_decl))
-	warning_at (EXPR_LOCATION (cond), OPT_Wtautological_compare,
-		    "%<std::is_constant_evaluated%> always evaluates to "
-		    "false in a non-%<constexpr%> function");
+	warning_at (EXPR_LOCATION (cond), OPT_Wtautological_compare,"%<std::is_constant_evaluated%> 在一个非 %<constexpr%> 函数中总是评估为假");
       else if (DECL_IMMEDIATE_FUNCTION_P (current_function_decl))
-	warning_at (EXPR_LOCATION (cond), OPT_Wtautological_compare,
-		    "%<std::is_constant_evaluated%> always evaluates to "
-		    "true in a %<consteval%> function");
+	warning_at (EXPR_LOCATION (cond), OPT_Wtautological_compare,"%<std::is_constant_evaluated%> 在一个 %<consteval%> 函数中总是评估为真");
     }
 }
 
@@ -1533,8 +1526,7 @@ finish_do_body (tree do_stmt)
     body = STATEMENT_LIST_TAIL (body)->stmt;
 
   if (IS_EMPTY_STMT (body))
-    warning (OPT_Wempty_body,
-            "suggest explicit braces around empty body in %<do%> statement");
+    warning (OPT_Wempty_body,"建议在%<do%>的空语句体周围显式地加上花括号");
 }
 
 /* Finish a do-statement, which may be given by DO_STMT, and whose
@@ -1917,8 +1909,7 @@ finish_switch_cond (tree cond, tree switch_stmt)
       cond = build_expr_type_conversion (WANT_INT | WANT_ENUM, cond, true);
       if (cond == NULL_TREE)
 	{
-	  error_at (cp_expr_loc_or_input_loc (orig_cond),
-		    "switch quantity not an integer");
+	  error_at (cp_expr_loc_or_input_loc (orig_cond),"switch 语句中的值不是一个整数");
 	  cond = error_mark_node;
 	}
       /* We want unlowered type here to handle enum bit-fields.  */
@@ -2749,8 +2740,8 @@ finish_non_static_data_member (tree decl, tree object, tree qualifying_scope,
 		   && DECL_DESTRUCTOR_P (current_function_decl))
 	    error ("invalid use of member %qD in destructor %<post%> contract", decl);
 	  else
-	    error ("invalid use of non-static data member %qD", decl);
-	  inform (DECL_SOURCE_LOCATION (decl), "declared here");
+	    error ("对非静态数据成员%qD的无效使用", decl);
+	  inform (DECL_SOURCE_LOCATION (decl),"在此声明");
 	}
 
       return error_mark_node;
@@ -3507,7 +3498,7 @@ finish_call_expr (tree fn, vec<tree, va_gc> **args, bool disallow_virtual,
   else if (TREE_CODE (fn) == PSEUDO_DTOR_EXPR)
     {
       if (!vec_safe_is_empty (*args))
-	error ("arguments to destructor are not allowed");
+	error ("析构函数不能有参数");
       /* C++20/DR: If the postfix-expression names a pseudo-destructor (in
 	 which case the postfix-expression is a possibly-parenthesized class
 	 member access), the function call destroys the object of scalar type
@@ -3633,15 +3624,15 @@ finish_this_expr (void)
       remembered_fn = fn;
     }
   else if (fn && DECL_STATIC_FUNCTION_P (fn))
-    error ("%<this%> is unavailable for static member functions");
+    error ("静态成员函数中不能使用%<this%>");
   else if (fn && processing_contract_condition && DECL_CONSTRUCTOR_P (fn))
     error ("invalid use of %<this%> before it is valid");
   else if (fn && processing_contract_condition && DECL_DESTRUCTOR_P (fn))
     error ("invalid use of %<this%> after it is valid");
   else if (fn)
-    error ("invalid use of %<this%> in non-member function");
+    error ("在非成员函数中使用%<this%>无效");
   else
-    error ("invalid use of %<this%> at top level");
+    error ("在文件作用域使用%<this%>无效");
   return error_mark_node;
 }
 
@@ -3664,7 +3655,7 @@ finish_pseudo_destructor_expr (tree object, tree scope, tree destructor,
       if (scope == error_mark_node)
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "invalid qualifying scope in pseudo-destructor name");
+	    error_at (loc,"伪析构函数名的限定作用域无效");
 	  return error_mark_node;
 	}
       if (is_auto (destructor))
@@ -3672,8 +3663,7 @@ finish_pseudo_destructor_expr (tree object, tree scope, tree destructor,
       if (scope && TYPE_P (scope) && !check_dtor_name (scope, destructor))
 	{
 	  if (complain & tf_error)
-	    error_at (loc,
-		      "qualified type %qT does not match destructor name ~%qT",
+	    error_at (loc,"限定的类型%qT不匹配析构函数名 ~%qT",
 		      scope, destructor);
 	  return error_mark_node;
 	}
@@ -3696,7 +3686,7 @@ finish_pseudo_destructor_expr (tree object, tree scope, tree destructor,
 						      destructor))
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "%qE is not of type %qT", object, destructor);
+	    error_at (loc,"%qE的类型不是%qT", object, destructor);
 	  return error_mark_node;
 	}
     }
@@ -3810,7 +3800,7 @@ finish_compound_literal (tree type, tree compound_literal,
       else
 	{
 	  if (complain & tf_error)
-	    error ("compound literal of non-object type %qT", type);
+	    error ("非对象类型%qT的复合字面常量", type);
 	  return error_mark_node;
 	}
     }
@@ -4030,7 +4020,7 @@ finish_template_type_parm (tree aggr, tree identifier)
 {
   if (aggr != class_type_node)
     {
-      permerror (input_location, "template type parameters must use the keyword %<class%> or %<typename%>");
+      permerror (input_location,"模板形参必须使用%<class%>或%<typename%>关键字");
       aggr = class_type_node;
     }
 
@@ -4083,11 +4073,10 @@ check_template_template_default_arg (tree argument)
 	  if (tree t = maybe_get_template_decl_from_type_decl (argument))
 	    if (TREE_CODE (t) == TEMPLATE_DECL)
 	      return t;
-	  error ("invalid use of type %qT as a default value for a template "
-		 "template-parameter", TREE_TYPE (argument));
+	  error ("将类型%qT用作模板的模板参数的默认值无效", TREE_TYPE (argument));
 	}
       else
-	error ("invalid default argument for a template template parameter");
+	error ("模板的模板形参的默认实参无效");
       return error_mark_node;
     }
 
@@ -4104,7 +4093,7 @@ begin_class_definition (tree t)
 
   if (processing_template_parmlist && !LAMBDA_TYPE_P (t))
     {
-      error ("definition of %q#T inside template parameter list", t);
+      error ("在模板参数列表中定义了%q#T", t);
       return error_mark_node;
     }
 
@@ -4135,7 +4124,7 @@ begin_class_definition (tree t)
      This is erroneous.  */
   else if (TREE_CODE (t) == TYPENAME_TYPE)
     {
-      error ("invalid definition of qualified type %qT", t);
+      error ("对限定类型%qT的定义无效", t);
       t = error_mark_node;
     }
 
@@ -4425,12 +4414,12 @@ finish_base_specifier (tree base, tree access, bool virtual_p)
 
   if (base == error_mark_node)
     {
-      error ("invalid base-class specification");
+      error ("无效的基类");
       result = NULL_TREE;
     }
   else if (! MAYBE_CLASS_TYPE_P (base))
     {
-      error ("%qT is not a class type", base);
+      error ("%qT不是一个类", base);
       result = NULL_TREE;
     }
   else
@@ -4609,7 +4598,7 @@ process_outer_var_ref (tree decl, tsubst_flags_t complain, bool odr_use)
       if (complain & tf_error)
 	{
 	  auto_diagnostic_group d;
-	  error ("%qD is not captured", decl);
+	  error ("%qD未被捕获", decl);
 	  tree closure = LAMBDA_EXPR_CLOSURE (lambda_expr);
 	  if (LAMBDA_EXPR_DEFAULT_CAPTURE_MODE (lambda_expr) == CPLD_NONE)
 	    inform (location_of (closure),
@@ -4618,7 +4607,7 @@ process_outer_var_ref (tree decl, tsubst_flags_t complain, bool odr_use)
 	    inform (UNKNOWN_LOCATION, "lambda in local class %q+T cannot "
 		    "capture variables from the enclosing context",
 		    TYPE_CONTEXT (closure));
-	  inform (DECL_SOURCE_LOCATION (decl), "%q#D declared here", decl);
+	  inform (DECL_SOURCE_LOCATION (decl),"%q#D在此声明", decl);
 	}
       return error_mark_node;
     }
@@ -4634,7 +4623,7 @@ process_outer_var_ref (tree decl, tsubst_flags_t complain, bool odr_use)
 		 ? G_("use of local variable with automatic storage from "
 		      "containing function")
 		 : G_("use of parameter from containing function"));
-	  inform (DECL_SOURCE_LOCATION (decl), "%q#D declared here", decl);
+	  inform (DECL_SOURCE_LOCATION (decl),"%q#D在此声明", decl);
 	}
       return error_mark_node;
     }
@@ -4779,7 +4768,7 @@ finish_id_expression_1 (tree id_expression,
   else if (TREE_CODE (decl) == TYPE_DECL
 	   || TREE_CODE (decl) == NAMESPACE_DECL)
     {
-      *error_msg = G_("expected primary-expression");
+      *error_msg = G_("需要元表达式");
       return error_mark_node;
     }
 
@@ -4809,9 +4798,7 @@ finish_id_expression_1 (tree id_expression,
 	  && !(INTEGRAL_OR_ENUMERATION_TYPE_P (TREE_TYPE (r))))
 	{
 	  if (!allow_non_integral_constant_expression_p)
-	    error ("template parameter %qD of type %qT is not allowed in "
-		   "an integral constant expression because it is not of "
-		   "integral or enumeration type", decl, TREE_TYPE (decl));
+	    error ("模板参数%qD(类型为%qT)不允许出现在整数表达式中，因为它的类型不是整数或枚举", decl, TREE_TYPE (decl));
 	  *non_integral_constant_expression_p = true;
 	}
       return r;
@@ -4860,7 +4847,7 @@ finish_id_expression_1 (tree id_expression,
 
       if (DECL_CLASS_TEMPLATE_P (decl))
 	{
-	  error ("use of class template %qT as expression", decl);
+	  error ("将类模板%qT用作表达式", decl);
 	  return error_mark_node;
 	}
 
@@ -4868,8 +4855,7 @@ finish_id_expression_1 (tree id_expression,
 	{
 	  /* Ambiguous reference to base members.  */
 	  auto_diagnostic_group d;
-	  error ("request for member %qD is ambiguous in "
-		 "multiple inheritance lattice", id_expression);
+	  error ("在多继承网格中对%qD的访问有歧义", id_expression);
 	  print_candidates (decl);
 	  return error_mark_node;
 	}
@@ -4896,7 +4882,7 @@ finish_id_expression_1 (tree id_expression,
 	{
 	  if (!allow_non_integral_constant_expression_p)
 	    {
-	      error ("%qD cannot appear in a constant-expression", decl);
+	      error ("%qD不能出现在常量表达式中", decl);
 	      return error_mark_node;
 	    }
 	  *non_integral_constant_expression_p = true;
@@ -5049,7 +5035,7 @@ finish_typeof (tree expr)
 
   if (!type || type == unknown_type_node)
     {
-      error ("type of %qE is unknown", expr);
+      error ("%qE的类型未知", expr);
       return error_mark_node;
     }
 
@@ -5275,7 +5261,7 @@ finish_offsetof (tree object_ptr, tree expr, location_t loc)
 
   if (TREE_CODE (expr) == PSEUDO_DTOR_EXPR)
     {
-      error ("cannot apply %<offsetof%> to destructor %<~%T%>",
+      error ("不能为析构函数%<~%T%>使用%<offsetof%>",
 	      TREE_OPERAND (expr, 2));
       return error_mark_node;
     }
@@ -5289,8 +5275,8 @@ finish_offsetof (tree object_ptr, tree expr, location_t loc)
       if (DECL_P (expr))
 	{
 	  auto_diagnostic_group d;
-	  error ("cannot apply %<offsetof%> to member function %qD", expr);
-	  inform (DECL_SOURCE_LOCATION (expr), "declared here");
+	  error ("不能为成员函数%qD应用%<offsetof%>", expr);
+	  inform (DECL_SOURCE_LOCATION (expr),"在此声明");
 	}
       else
 	error ("cannot apply %<offsetof%> to member function");
@@ -5947,8 +5933,7 @@ handle_omp_array_sections_1 (tree c, tree t, vec<tree> &types,
 	  if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 	    return NULL_TREE;
 	  if (DECL_P (t))
-	    error_at (OMP_CLAUSE_LOCATION (c),
-		      "%qD is not a variable in %qs clause", t,
+	    error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %qs 子句中的变量", t,
 		      omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	  else
 	    error_at (OMP_CLAUSE_LOCATION (c),
@@ -6705,7 +6690,7 @@ omp_reduction_lookup (location_t loc, tree id, tree type, tree *baselinkp,
       if (!ambiguous.is_empty ())
 	{
 	  auto_diagnostic_group d;
-	  const char *str = _("candidates are:");
+	  const char *str = _("备选为:");
 	  unsigned int idx;
 	  tree udr;
 	  error_at (loc, "user defined reduction lookup is ambiguous");
@@ -7853,12 +7838,10 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in clause %qs", t,
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在子句%qs中不是一个变量", t,
 			  omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	      else
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qE is not a variable in clause %qs", t,
+		error_at (OMP_CLAUSE_LOCATION (c),"%qE在子句%qs中不是一个变量", t,
 			  omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	      remove = true;
 	    }
@@ -7888,7 +7871,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		  error_at (OMP_CLAUSE_LOCATION (c),
 			    openacc
 			    ? "%qD appears more than once in reduction clauses"
-			    : "%qD appears more than once in data clauses",
+			    :"%qD在数据子句中多次出现",
 			    t);
 		  remove = true;
 		}
@@ -7900,8 +7883,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		   || bitmap_bit_p (&lastprivate_head, DECL_UID (t))
 		   || bitmap_bit_p (&map_firstprivate_head, DECL_UID (t)))
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qD appears more than once in data clauses", t);
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 	      remove = true;
 	    }
 	  else if ((OMP_CLAUSE_CODE (c) == OMP_CLAUSE_PRIVATE
@@ -7910,8 +7892,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		   && bitmap_bit_p (&map_head, DECL_UID (t)))
 	    {
 	      if (openacc)
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD appears more than once in data clauses", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 	      else
 		error_at (OMP_CLAUSE_LOCATION (c),
 			  "%qD appears both in data and map clauses", t);
@@ -7986,12 +7967,10 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in clause %<firstprivate%>",
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在%<firstprivate%>子句中不是一个变量",
 			  t);
 	      else
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qE is not a variable in clause %<firstprivate%>",
+		error_at (OMP_CLAUSE_LOCATION (c),"%qE在子句%<firstprivate%>中不是一个变量",
 			  t);
 	      remove = true;
 	    }
@@ -8003,16 +7982,14 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		   || bitmap_bit_p (&firstprivate_head, DECL_UID (t))
 		   || bitmap_bit_p (&map_firstprivate_head, DECL_UID (t)))
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qD appears more than once in data clauses", t);
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 	      remove = true;
 	    }
 	  else if (bitmap_bit_p (&map_head, DECL_UID (t))
 		   || bitmap_bit_p (&map_field_head, DECL_UID (t)))
 	    {
 	      if (openacc)
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD appears more than once in data clauses", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 	      else if (OMP_CLAUSE_FIRSTPRIVATE_IMPLICIT (c)
 		       && !OMP_CLAUSE_FIRSTPRIVATE_IMPLICIT_TARGET (c))
 		/* Silently drop the clause.  */;
@@ -8046,20 +8023,17 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in clause %<lastprivate%>",
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在%<lastprivate%>子句中不是一个变量",
 			  t);
 	      else
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qE is not a variable in clause %<lastprivate%>",
+		error_at (OMP_CLAUSE_LOCATION (c),"%qE在子句%<lastprivate%>中不是一个变量",
 			  t);
 	      remove = true;
 	    }
 	  else if (bitmap_bit_p (&generic_head, DECL_UID (t))
 		   || bitmap_bit_p (&lastprivate_head, DECL_UID (t)))
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qD appears more than once in data clauses", t);
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 	      remove = true;
 	    }
 	  else
@@ -8180,8 +8154,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 			    "%<worker%> num expression must be integral");
 		  break;
 		default:
-		  error_at (OMP_CLAUSE_LOCATION (c),
-			    "%qs expression must be integral",
+		  error_at (OMP_CLAUSE_LOCATION (c),"%qs 表达式必须是整型",
 			    omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 		}
 	      remove = true;
@@ -8235,8 +8208,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      else if (!type_dependent_expression_p (t)
 		       && !INTEGRAL_TYPE_P (TREE_TYPE (t)))
 		{
-		  error_at (OMP_CLAUSE_LOCATION (c),
-			    "%qs expression must be integral",
+		  error_at (OMP_CLAUSE_LOCATION (c),"%qs 表达式必须是整型",
 			    omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 		  remove = true;
 		}
@@ -8283,8 +8255,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	  else if (!type_dependent_expression_p (t)
 		   && !INTEGRAL_TYPE_P (TREE_TYPE (t)))
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"schedule chunk size expression must be integral");
+	      error_at (OMP_CLAUSE_LOCATION (c),"调度块大小表达式必须为整型");
 	      remove = true;
 	    }
 	  else
@@ -8469,8 +8440,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in %<aligned%> clause", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %<aligned%> 子句中的变量", t);
 	      else
 		error_at (OMP_CLAUSE_LOCATION (c),
 			  "%qE is not a variable in %<aligned%> clause", t);
@@ -8537,8 +8507,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in %<nontemporal%> clause",
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %<nontemporal%> 子句中的变量",
 			  t);
 	      else
 		error_at (OMP_CLAUSE_LOCATION (c),
@@ -8577,8 +8546,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in %<allocate%> clause", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %<allocate%> 子句中的变量", t);
 	      else
 		error_at (OMP_CLAUSE_LOCATION (c),
 			  "%qE is not a variable in %<allocate%> clause", t);
@@ -8736,9 +8704,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	  else if (!lvalue_p (t))
 	    {
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not lvalue expression nor array section "
-			  "in %qs clause", t,
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %qs 子句中的左值表达式或数组段", t,
 			  omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	      else
 		error_at (OMP_CLAUSE_LOCATION (c),
@@ -8940,9 +8906,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 					"%qD appears more than once in motion"
 					" clauses", rt);
 			    else if (openacc)
-			      error_at (OMP_CLAUSE_LOCATION (c),
-					"%qD appears more than once in data"
-					" clauses", rt);
+			      error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", rt);
 			    else
 			      error_at (OMP_CLAUSE_LOCATION (c),
 					"%qD appears more than once in map"
@@ -9058,8 +9022,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 			|| (!openacc && EXPR_P (t))))
 		  break;
 		if (DECL_P (t))
-		  error_at (OMP_CLAUSE_LOCATION (c),
-			    "%qD is not a variable in %qs clause", t,
+		  error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %qs 子句中的变量", t,
 			    omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 		else
 		  error_at (OMP_CLAUSE_LOCATION (c),
@@ -9098,8 +9061,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 					    : TREE_TYPE (t)))
 	      {
 		auto_diagnostic_group d;
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD does not have a mappable type in %qs clause", t,
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 在 %qs 子句中没有可映射的类型", t,
 			  omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 		if (TREE_TYPE (t) != error_mark_node
 		    && !COMPLETE_TYPE_P (TREE_TYPE (t)))
@@ -9111,8 +9073,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		     && !type_dependent_expression_p (t)
 		     && !INDIRECT_TYPE_P (TREE_TYPE (t)))
 	      {
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a pointer variable", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是一个指针变量", t);
 		remove = true;
 	      }
 	    else if (OMP_CLAUSE_CODE (c) == OMP_CLAUSE_MAP
@@ -9130,16 +9091,14 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		    || bitmap_bit_p (&firstprivate_head, DECL_UID (t))
 		    || bitmap_bit_p (&map_firstprivate_head, DECL_UID (t)))
 		  {
-		    error_at (OMP_CLAUSE_LOCATION (c),
-			      "%qD appears more than once in data clauses", t);
+		    error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 		    remove = true;
 		  }
 		else if (bitmap_bit_p (&map_head, DECL_UID (t))
 			 && !bitmap_bit_p (&map_field_head, DECL_UID (t))
 			 && openacc)
 		  {
-		    error_at (OMP_CLAUSE_LOCATION (c),
-			      "%qD appears more than once in data clauses", t);
+		    error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 		    remove = true;
 		  }
 		else
@@ -9158,8 +9117,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 		  error_at (OMP_CLAUSE_LOCATION (c),
 			    "%qD appears more than once in motion clauses", t);
 		else if (openacc)
-		  error_at (OMP_CLAUSE_LOCATION (c),
-			    "%qD appears more than once in data clauses", t);
+		  error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 		else
 		  error_at (OMP_CLAUSE_LOCATION (c),
 			    "%qD appears more than once in map clauses", t);
@@ -9167,16 +9125,14 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      }
 	    else if (openacc && bitmap_bit_p (&generic_head, DECL_UID (t)))
 	      {
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD appears more than once in data clauses", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 		remove = true;
 	      }
 	    else if (bitmap_bit_p (&firstprivate_head, DECL_UID (t))
 		     || bitmap_bit_p (&is_on_device_head, DECL_UID (t)))
 	      {
 		if (openacc)
-		  error_at (OMP_CLAUSE_LOCATION (c),
-			    "%qD appears more than once in data clauses", t);
+		  error_at (OMP_CLAUSE_LOCATION (c),"%qD在数据子句中多次出现", t);
 		else
 		  error_at (OMP_CLAUSE_LOCATION (c),
 			    "%qD appears both in data and map clauses", t);
@@ -9252,8 +9208,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 			      "in clause %qs", t, cname);
 		}
 	      else
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qE is not a variable in clause %qs", t, cname);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qE在子句%qs中不是一个变量", t, cname);
 	      remove = true;
 	    }
 	  else if (DECL_THREAD_LOCAL_P (t))
@@ -9266,8 +9221,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	  else if (!omp_mappable_type (TREE_TYPE (t)))
 	    {
 	      auto_diagnostic_group d;
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qD does not have a mappable type in %qs clause", t,
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qD 在 %qs 子句中没有可映射的类型", t,
 			cname);
 	      if (TREE_TYPE (t) != error_mark_node
 		  && !COMPLETE_TYPE_P (TREE_TYPE (t)))
@@ -9294,8 +9248,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not an argument in %<uniform%> clause", t);
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是 %<uniform%> 子句中的参数", t);
 	      else
 		error_at (OMP_CLAUSE_LOCATION (c),
 			  "%qE is not an argument in %<uniform%> clause", t);
@@ -9639,12 +9592,10 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	      if (processing_template_decl && TREE_CODE (t) != OVERLOAD)
 		break;
 	      if (DECL_P (t))
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qD is not a variable in clause %qs", t,
+		error_at (OMP_CLAUSE_LOCATION (c),"%qD在子句%qs中不是一个变量", t,
 			  omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	      else
-		error_at (OMP_CLAUSE_LOCATION (c),
-			  "%qE is not a variable in clause %qs", t,
+		error_at (OMP_CLAUSE_LOCATION (c),"%qE在子句%qs中不是一个变量", t,
 			  omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	      remove = true;
 	    }
@@ -10010,8 +9961,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	    break;
 	  if (!VAR_P (t) || !CP_DECL_THREAD_LOCAL_P (t))
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qE must be %<threadprivate%> for %<copyin%>", t);
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qE必须是%<threadprivate%>方可%<copyin%>", t);
 	      remove = true;
 	    }
 	  break;
@@ -10081,8 +10031,7 @@ finish_omp_clauses (tree clauses, enum c_omp_region_type ort)
 	    }
 	  if (share_name)
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qE is predetermined %qs for %qs",
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qE可被预先确定为%qs，为%qs",
 			omp_clause_printable_decl (t), share_name,
 			omp_clause_code_name[OMP_CLAUSE_CODE (c)]);
 	      remove = true;
@@ -10333,22 +10282,20 @@ finish_omp_threadprivate (tree vars)
       if (error_operand_p (v))
 	;
       else if (!VAR_P (v))
-	error_at (loc, "%<threadprivate%> %qD is not file, namespace "
-		       "or block scope variable", v);
+	error_at (loc,"%<threadprivate%>%qD不是一个文件、命名空间或块作用域变量", v);
       /* If V had already been marked threadprivate, it doesn't matter
 	 whether it had been used prior to this point.  */
       else if (TREE_USED (v)
 	  && (DECL_LANG_SPECIFIC (v) == NULL
 	      || !CP_DECL_THREADPRIVATE_P (v)))
-	error_at (loc, "%qE declared %<threadprivate%> after first use", v);
+	error_at (loc,"%qE在其首次使用后被声明为%<threadprivate%>", v);
       else if (! TREE_STATIC (v) && ! DECL_EXTERNAL (v))
-	error_at (loc, "automatic variable %qE cannot be %<threadprivate%>", v);
+	error_at (loc,"自动变量%qE不能是%<threadprivate%>", v);
       else if (! COMPLETE_TYPE_P (complete_type (TREE_TYPE (v))))
-	error_at (loc, "%<threadprivate%> %qE has incomplete type", v);
+	error_at (loc,"%<threadprivate%>%qE的类型不完全", v);
       else if (TREE_STATIC (v) && TYPE_P (CP_DECL_CONTEXT (v))
 	       && CP_DECL_CONTEXT (v) != current_class_type)
-	error_at (loc, "%<threadprivate%> %qE directive not "
-		       "in %qT definition", v, CP_DECL_CONTEXT (v));
+	error_at (loc,"%<threadprivate%>%qE指示不在%qT定义中", v, CP_DECL_CONTEXT (v));
       else
 	{
 	  /* Allocate a LANG_SPECIFIC structure for V, if needed.  */
@@ -11072,7 +11019,7 @@ handle_omp_for_class_iterator (int i, location_t locus, enum tree_code code,
     }
   if (cond == error_mark_node)
     {
-      error_at (elocus, "invalid controlling predicate");
+      error_at (elocus,"无效的控制谓词");
       return true;
     }
   diff = build_x_binary_op (elocus, MINUS_EXPR,
@@ -11084,7 +11031,7 @@ handle_omp_for_class_iterator (int i, location_t locus, enum tree_code code,
     return true;
   if (TREE_CODE (TREE_TYPE (diff)) != INTEGER_TYPE)
     {
-      error_at (elocus, "difference between %qE and %qD does not have integer type",
+      error_at (elocus,"%qE和%qD之间的差不具有整数类型",
 		TREE_OPERAND (cond, 1), iter);
       return true;
     }
@@ -11189,7 +11136,7 @@ handle_omp_for_class_iterator (int i, location_t locus, enum tree_code code,
 
   if (incr == error_mark_node)
     {
-      error_at (elocus, "invalid increment expression");
+      error_at (elocus,"无效的自增语句");
       return true;
     }
 
@@ -11470,8 +11417,7 @@ finish_omp_for (location_t locus, enum tree_code code, tree declv,
 
 	  if (decl == NULL)
 	    {
-	      error_at (locus,
-			"expected iteration declaration or initialization");
+	      error_at (locus,"需要迭代声明或初始化");
 	      return NULL;
 	    }
 	}
@@ -11481,13 +11427,13 @@ finish_omp_for (location_t locus, enum tree_code code, tree declv,
 
       if (cond == NULL)
 	{
-	  error_at (elocus, "missing controlling predicate");
+	  error_at (elocus,"缺少控制谓词");
 	  return NULL;
 	}
 
       if (incr == NULL)
 	{
-	  error_at (elocus, "missing increment expression");
+	  error_at (elocus,"缺少自增语句");
 	  return NULL;
 	}
 
@@ -11564,7 +11510,7 @@ finish_omp_for (location_t locus, enum tree_code code, tree declv,
 
       if (!DECL_P (decl))
 	{
-	  error_at (elocus, "expected iteration declaration or initialization");
+	  error_at (elocus,"需要迭代声明或初始化");
 	  return NULL;
 	}
 
@@ -11597,7 +11543,7 @@ finish_omp_for (location_t locus, enum tree_code code, tree declv,
       if (!INTEGRAL_TYPE_P (TREE_TYPE (decl))
 	  && !TYPE_PTR_P (TREE_TYPE (decl)))
 	{
-	  error_at (elocus, "invalid type for iteration variable %qE", decl);
+	  error_at (elocus,"迭代变量%qE类型无效", decl);
 	  return NULL;
 	}
 
@@ -12469,9 +12415,9 @@ finish_static_assert (tree condition, tree message, location_t location,
 
 	  /* Report the error. */
 	  if (len == 0)
-	    error_at (cloc, "static assertion failed");
+	    error_at (cloc,"静态断言错误");
 	  else
-	    error_at (cloc, "static assertion failed: %.*s", len, msg);
+	    error_at (cloc,"静态断言错误：%.*s", len, msg);
 
 	  diagnose_failing_condition (bad, cloc, show_expr_p);
 
@@ -12487,7 +12433,7 @@ finish_static_assert (tree condition, tree message, location_t location,
 	}
       else if (condition && condition != error_mark_node)
 	{
-	  error ("non-constant condition for static assertion");
+	  error ("静态断言中出现非常量条件");
 	  if (require_rvalue_constant_expression (condition))
 	    cxx_constant_value (condition);
 	}
@@ -13642,7 +13588,7 @@ finish_trait_expr (location_t loc, cp_trait_kind kind, tree type1, tree type2)
     case CPTK_IS_DEDUCIBLE:
       if (!DECL_TYPE_TEMPLATE_P (type1))
 	{
-	  error ("%qD is not a class or alias template", type1);
+	  error ("%qD 不是一个类模板或别名模板", type1);
 	  return error_mark_node;
 	}
       break;

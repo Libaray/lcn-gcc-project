@@ -160,11 +160,11 @@ D
 
 X
 D
-Generate JSON file.
+生成 JSON 文件。
 
 Xf
 D Joined Separate
--Xf <file>	Write JSON output to the given <file>.
+-Xf <file>	将 JSON 输出到给定<文件>。
 
 debuglib=
 Driver Joined
@@ -253,7 +253,7 @@ Enum(check_action) String(context) Value(2)
 
 fdebug
 D
-Compile in debug code.
+编译为调试代码。
 
 fdebug=
 D Joined RejectNegative
@@ -261,15 +261,15 @@ D Joined RejectNegative
 
 fdoc
 D
-Generate documentation.
+生成文档。
 
 fdoc-dir=
 D Joined RejectNegative
--fdoc-dir=<dir>	Write documentation file to directory <dir>.
+-fdoc-dir=<dir>	将文档写入指定目录 <dir> 中。
 
 fdoc-file=
 D Joined RejectNegative
--fdoc-file=<file>	Write documentation to <file>.
+-fdoc-file=<file>	将文档写入指定 <文件>。
 
 fdoc-inc=
 D Joined RejectNegative
@@ -300,7 +300,7 @@ D Joined RejectNegative Enum(extern_stdcpp) Var(flag_extern_stdcpp)
 -fextern-std=<standard>	Set C++ name mangling compatibility with <standard>.
 
 Enum
-Name(extern_stdcpp) Type(int) UnknownError(unknown C++ standard %qs)
+Name(extern_stdcpp) Type(int) UnknownError(未知的 C++ 标准 %qs)
 
 EnumValue
 Enum(extern_stdcpp) String(c++98) Value(199711)
@@ -325,7 +325,7 @@ Enum(extern_stdcpp) String(c++23) Value(202302)
 
 fignore-unknown-pragmas
 D
-Ignore unsupported pragmas.
+忽略不支持的 pragma。
 
 finclude-imports
 D RejectNegative
@@ -341,7 +341,7 @@ Generate a default D main() function when compiling.
 
 fmodule-file=
 D Joined RejectNegative
--fmodule-file=<package.module>=<filespec>	use <filespec> as source file for <package.module>.
+-fmodule-file=<package.module>=<filespec>	使用 <filespec> 作为 <package.module> 的源文件。
 
 fmoduleinfo
 D Var(flag_moduleinfo)
@@ -405,7 +405,7 @@ Implement 'in' contracts of overridden methods to be a superset of parent contra
 
 fpreview=nosharedaccess
 D RejectNegative
-Disable access to shared memory objects.
+禁用对共享内存对象的访问。
 
 fpreview=safer
 D RejectNegative
@@ -421,7 +421,7 @@ Disable access to variables marked `@system' from @safe code.
 
 frelease
 D
-Compile release version.
+编译发布版本。
 
 frevert=all
 D RejectNegative

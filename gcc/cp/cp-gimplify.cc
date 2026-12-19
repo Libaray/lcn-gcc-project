@@ -274,7 +274,7 @@ gimplify_expr_stmt (tree *stmt_p)
 	  if (!IS_EMPTY_STMT (stmt)
 	      && !VOID_TYPE_P (TREE_TYPE (stmt))
 	      && !warning_suppressed_p (stmt, OPT_Wunused_value))
-	    warning (OPT_Wunused_value, "statement with no effect");
+	    warning (OPT_Wunused_value,"语句不起作用");
 	}
       else
 	warn_if_unused_value (stmt, input_location);
@@ -3714,8 +3714,7 @@ process_stmt_assume_attribute (tree std_attrs, tree statement,
       if (nargs != 1)
 	{
 	  auto_diagnostic_group d;
-	  error_at (attrs_loc, "wrong number of arguments specified for "
-			       "%qE attribute", get_attribute_name (attr));
+	  error_at (attrs_loc,"为%qE属性给定的实参数目错误", get_attribute_name (attr));
 	  inform (attrs_loc, "expected %i, found %i", 1, nargs);
 	}
       else
@@ -3745,7 +3744,7 @@ get_source_location_impl_type ()
       if (decl == error_mark_node || TREE_CODE (decl) == TREE_LIST)
 	qualified_name_lookup_error (std_node, name, decl, input_location);
       else
-	error ("%qD is not a type", decl);
+	error ("%qD不是一个类型", decl);
       return error_mark_node;
     }
   name = get_identifier ("__impl");
@@ -3757,13 +3756,13 @@ get_source_location_impl_type ()
       if (decl == error_mark_node || TREE_CODE (decl) == TREE_LIST)
 	qualified_name_lookup_error (type, name, decl, input_location);
       else
-	error ("%qD is not a type", decl);
+	error ("%qD不是一个类型", decl);
       return error_mark_node;
     }
   type = TREE_TYPE (decl);
   if (TREE_CODE (type) != RECORD_TYPE)
     {
-      error ("%qD is not a class type", decl);
+      error ("%qD 不是一个类", decl);
       return error_mark_node;
     }
 
@@ -3780,7 +3779,7 @@ get_source_location_impl_type ()
 	    {
 	      if (TREE_TYPE (field) != const_string_type_node)
 		{
-		  error ("%qD does not have %<const char *%> type", field);
+		  error ("%qD 不是 %<const char *%> 类型", field);
 		  return error_mark_node;
 		}
 	      cnt++;
@@ -3790,7 +3789,7 @@ get_source_location_impl_type ()
 	    {
 	      if (TREE_CODE (TREE_TYPE (field)) != INTEGER_TYPE)
 		{
-		  error ("%qD does not have integral type", field);
+		  error ("%qD 不是整型", field);
 		  return error_mark_node;
 		}
 	      cnt++;

@@ -51,11 +51,11 @@ Set linker output type (used internally during LTO optimization).
 
 fltrans
 LTO Var(flag_ltrans)
-Run the link-time optimizer in local transformation (LTRANS) mode.
+在局部转化(LTRANS)模式下运行链接时优化器。
 
 fltrans-output-list=
 LTO Joined Var(ltrans_output_list)
-Specify a file to which a list of files output by LTRANS is written.
+指定存放 LTRANS 输出的文件列表的文件。
 
 fresolution=
 LTO Joined
@@ -63,7 +63,7 @@ The resolution file.
 
 fwpa
 LTO Driver
-Run the link-time optimizer in whole program analysis (WPA) mode.
+在全程序分析(WPA)模式下运行链接时优化器。
 
 fwpa=
 LTO Driver RejectNegative Joined Var(flag_wpa)
@@ -91,22 +91,22 @@ Print the initial values of the variables.
 
 name-sort
 LTODump Var(flag_lto_name_sort)
-Sort the symbols alphabetically.
+按字母顺序对符号进行排序。
 
 size-sort
 LTODump Var(flag_lto_size_sort)
-Sort the symbols according to size.
+根据大小对符号进行排序。
 
 reverse-sort
 LTODump Var(flag_lto_reverse_sort)
-Display the symbols in reverse order.
+以逆序显示符号。
 
 symbol=
 LTODump RejectNegative Joined Var(flag_lto_dump_symbol)
 
 objects
 LTODump Var(flag_lto_dump_objects)
-Dump the details of LTO objects.
+转储 LTO 对象的详细信息。
 
 type-stats
 LTODump Var(flag_lto_dump_type_stats)

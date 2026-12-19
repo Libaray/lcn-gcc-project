@@ -20,27 +20,27 @@
 
 mconsole
 Target RejectNegative
-Create console application.
+创建控制台程序。
 
 mdll
 Target RejectNegative
-Generate code for a DLL.
+生成动态链接库的代码。
 
 mnop-fun-dllimport
 Target Var(TARGET_NOP_FUN_DLLIMPORT)
-Ignore dllimport for functions.
+忽略函数的 dllimport 属性。
 
 mthreads
 Target RejectNegative
-Use Mingw-specific thread support.
+使用 Mingw 特定的线程支持。
 
 mwin32
 Target
-Set Windows defines.
+设定 Windows 定义。
 
 mwindows
 Target
-Create GUI application.
+创建图形界面应用程序。
 
 mpe-aligned-commons
 Target Var(use_pe_aligned_common) Init(HAVE_GAS_ALIGNED_COMM)
@@ -52,7 +52,7 @@ Compile code that relies on Cygwin DLL wrappers to support C++ operator new/dele
 
 fset-stack-executable
 Common Var(flag_setstackexecutable) Init(1) Optimization
-For nested functions on stack executable permission is set.
+为嵌套函数设定可执行堆栈权限。
 
 posix
 Driver

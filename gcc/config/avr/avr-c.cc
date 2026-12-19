@@ -98,7 +98,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
     case AVR_BUILTIN_ABSFX:
       if (args.length () != 1)
 	{
-	  error_at (loc, "%qs expects 1 argument but %d given",
+	  error_at (loc,"%qs 需要 1 个参数，但给出了 %d 个",
 		    "absfx", (int) args.length ());
 
 	  fold = error_mark_node;
@@ -109,7 +109,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
 
       if (!FIXED_POINT_TYPE_P (type0))
 	{
-	  error_at (loc, "%qs expects a fixed-point value as argument",
+	  error_at (loc,"%qs 需要一个定点值作为参数",
 		    "absfx");
 
 	  fold = error_mark_node;
@@ -157,7 +157,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
     case AVR_BUILTIN_ROUNDFX:
       if (args.length () != 2)
 	{
-	  error_at (loc, "%qs expects 2 arguments but %d given",
+	  error_at (loc,"%qs 需要 2 个参数，但给出了 %d 个",
 		    "roundfx", (int) args.length ());
 
 	  fold = error_mark_node;
@@ -169,7 +169,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
 
       if (!FIXED_POINT_TYPE_P (type0))
 	{
-	  error_at (loc, "%qs expects a fixed-point value as first argument",
+	  error_at (loc,"%qs 需要一个定点值作为第一个参数",
 		    "roundfx");
 
 	  fold = error_mark_node;
@@ -177,7 +177,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
 
       if (!INTEGRAL_TYPE_P (type1))
 	{
-	  error_at (loc, "%qs expects an integer value as second argument",
+	  error_at (loc,"%qs 需要一个整数值作为第二个参数",
 		    "roundfx");
 
 	  fold = error_mark_node;
@@ -223,7 +223,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
     case AVR_BUILTIN_COUNTLSFX:
       if (args.length () != 1)
 	{
-	  error_at (loc, "%qs expects 1 argument but %d given",
+	  error_at (loc,"%qs 需要 1 个参数，但给出了 %d 个",
 		    "countlsfx", (int) args.length ());
 
 	  fold = error_mark_node;
@@ -234,7 +234,7 @@ avr_resolve_overloaded_builtin (location_t loc, tree fndecl, void *vargs, bool)
 
       if (!FIXED_POINT_TYPE_P (type0))
 	{
-	  error_at (loc, "%qs expects a fixed-point value as first argument",
+	  error_at (loc,"%qs 需要一个定点值作为第一个参数",
 		    "countlsfx");
 
 	  fold = error_mark_node;

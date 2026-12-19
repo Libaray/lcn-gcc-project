@@ -575,7 +575,7 @@ Type::are_compatible_for_comparison(bool is_equality_op, const Type *t1,
 	      if (t1->interface_type() != NULL || t2->interface_type() != NULL)
 		{
 		  char buf[200];
-		  snprintf(buf, sizeof buf, _("invalid operation (%s)"),
+		  snprintf(buf, sizeof buf, _("无效的操作（%s）"),
 			   reason->c_str());
 		  *reason = buf;
 		}
@@ -751,14 +751,14 @@ Type::are_assignable(const Type* lhs, const Type* rhs, std::string* reason)
   if (reason != NULL && reason->empty())
     {
       if (rhs->interface_type() != NULL)
-	reason->assign(_("need explicit conversion"));
+	reason->assign(_("需要显式转换"));
       else
 	{
 	  const std::string& lhs_name(lhs_orig->message_name());
 	  const std::string& rhs_name(rhs_orig->message_name());
 	  size_t len = lhs_name.length() + rhs_name.length() + 100;
 	  char* buf = new char[len];
-	  snprintf(buf, len, _("cannot use type %s as type %s"),
+	  snprintf(buf, len, _("不能将类型 %s 用作 %s"),
 		   rhs_name.c_str(), lhs_name.c_str());
 	  reason->assign(buf);
 	  delete[] buf;
@@ -4944,7 +4944,7 @@ Function_type::is_identical(const Function_type* t, bool ignore_receiver,
       if ((r1 != NULL) != (r2 != NULL))
 	{
 	  if (reason != NULL)
-	    *reason = _("different receiver types");
+	    *reason = _("不同的接收器类型");
 	  return false;
 	}
       if (r1 != NULL)
@@ -4967,7 +4967,7 @@ Function_type::is_identical(const Function_type* t, bool ignore_receiver,
   if ((parms1 != NULL) != (parms2 != NULL))
     {
       if (reason != NULL)
-	*reason = _("different number of parameters");
+	*reason = _("形参数量不同");
       return false;
     }
   if (parms1 != NULL)
@@ -4980,21 +4980,21 @@ Function_type::is_identical(const Function_type* t, bool ignore_receiver,
 	  if (p1 == parms1->end())
 	    {
 	      if (reason != NULL)
-		*reason = _("different number of parameters");
+		*reason = _("形参数量不同");
 	      return false;
 	    }
 
 	  if (!Type::are_identical(p1->type(), p2->type(), flags, NULL))
 	    {
 	      if (reason != NULL)
-		*reason = _("different parameter types");
+		*reason = _("形参类型不同");
 	      return false;
 	    }
 	}
       if (p1 != parms1->end())
 	{
 	  if (reason != NULL)
-	    *reason = _("different number of parameters");
+	    *reason = _("形参数量不同");
 	return false;
 	}
     }
@@ -5002,7 +5002,7 @@ Function_type::is_identical(const Function_type* t, bool ignore_receiver,
   if (this->is_varargs() != t->is_varargs())
     {
       if (reason != NULL)
-	*reason = _("different varargs");
+	*reason = _("不同的可变参数");
       return false;
     }
 
@@ -9608,7 +9608,7 @@ Interface_type::is_compatible_for_assign(const Interface_type* t,
 	    {
 	      char buf[200];
 	      snprintf(buf, sizeof buf,
-		       _("need explicit conversion; missing method %s%s%s"),
+		       _("需要显式转换；缺少方法%s%s%s"),
 		       go_open_quote(), Gogo::message_name(p->name()).c_str(),
 		       go_close_quote());
 	      reason->assign(buf);
@@ -9626,11 +9626,11 @@ Interface_type::is_compatible_for_assign(const Interface_type* t,
 	      size_t len = 100 + n.length() + subreason.length();
 	      char* buf = new char[len];
 	      if (subreason.empty())
-		snprintf(buf, len, _("incompatible type for method %s%s%s"),
+		snprintf(buf, len, _("方法%s%s%s类型不兼容"),
 			 go_open_quote(), n.c_str(), go_close_quote());
 	      else
 		snprintf(buf, len,
-			 _("incompatible type for method %s%s%s (%s)"),
+			 _("方法%s%s%s类型不兼容 (%s)"),
 			 go_open_quote(), n.c_str(), go_close_quote(),
 			 subreason.c_str());
 	      reason->assign(buf);
@@ -9715,7 +9715,7 @@ Interface_type::implements_interface(const Type* t, std::string* reason) const
 	      && t->points_to()->interface_type() != NULL)
 	    reason->assign(_("pointer to interface type has no methods"));
 	  else
-	    reason->assign(_("type has no methods"));
+	    reason->assign(_("类型没有方法"));
 	}
       return false;
     }
@@ -9728,7 +9728,7 @@ Interface_type::implements_interface(const Type* t, std::string* reason) const
 	      && t->points_to()->interface_type() != NULL)
 	    reason->assign(_("pointer to interface type has no methods"));
 	  else
-	    reason->assign(_("type has no methods"));
+	    reason->assign(_("类型没有方法"));
 	}
       return false;
     }
@@ -9749,10 +9749,10 @@ Interface_type::implements_interface(const Type* t, std::string* reason) const
 	      size_t len = n.length() + 100;
 	      char* buf = new char[len];
 	      if (is_ambiguous)
-		snprintf(buf, len, _("ambiguous method %s%s%s"),
+		snprintf(buf, len, _("有歧义的方法%s%s%s"),
 			 go_open_quote(), n.c_str(), go_close_quote());
 	      else
-		snprintf(buf, len, _("missing method %s%s%s"),
+		snprintf(buf, len, _("缺少方法%s%s%s"),
 			 go_open_quote(), n.c_str(), go_close_quote());
 	      reason->assign(buf);
 	      delete[] buf;
@@ -9773,11 +9773,11 @@ Interface_type::implements_interface(const Type* t, std::string* reason) const
 	      size_t len = 100 + n.length() + subreason.length();
 	      char* buf = new char[len];
 	      if (subreason.empty())
-		snprintf(buf, len, _("incompatible type for method %s%s%s"),
+		snprintf(buf, len, _("方法%s%s%s类型不兼容"),
 			 go_open_quote(), n.c_str(), go_close_quote());
 	      else
 		snprintf(buf, len,
-			 _("incompatible type for method %s%s%s (%s)"),
+			 _("方法%s%s%s类型不兼容 (%s)"),
 			 go_open_quote(), n.c_str(), go_close_quote(),
 			 subreason.c_str());
 	      reason->assign(buf);

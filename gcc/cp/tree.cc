@@ -1605,7 +1605,7 @@ cp_build_qualified_type (tree type, int type_quals,
   else
     {
       tree bad_type = build_qualified_type (ptr_type_node, bad_quals);
-      error ("%qV qualifiers cannot be applied to %qT",
+      error ("%qV限定符不能应用到%qT上",
 	     bad_type, type);
     }
 
@@ -4669,7 +4669,7 @@ maybe_warn_parm_abi (tree t, location_t loc)
 			"accidentally changes the calling convention for %qT",
 			t);
       if (w)
-	inform (location_of (t), " declared here");
+	inform (location_of (t),"在此声明");
       return;
     }
 
@@ -5115,7 +5115,7 @@ structural_type_p (tree t, bool explain)
       if (DECL_MUTABLE_P (m))
 	{
 	  if (explain)
-	    inform (location_of (m), "%qD is mutable", m);
+	    inform (location_of (m),"%qD 是可变的", m);
 	  return false;
 	}
       tree mtype = strip_array_types (TREE_TYPE (m));
@@ -5152,7 +5152,7 @@ handle_carries_dependency_attribute (tree *node, tree name,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   return NULL_TREE;
@@ -5426,8 +5426,7 @@ handle_init_priority_attribute (tree* node,
 	 init_priority value, so don't allow it.  */
       || current_function_decl)
     {
-      error ("can only use %qE attribute on file-scope definitions "
-	     "of objects of class type", name);
+      error ("只能将%qE属性用于某个类的对象的文件作用域定义", name);
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -5651,7 +5650,7 @@ handle_no_dangling_attribute (tree *node, tree name, tree args, int,
   else if (!FUNC_OR_METHOD_TYPE_P (*node)
 	   && !RECORD_OR_UNION_TYPE_P (*node))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 

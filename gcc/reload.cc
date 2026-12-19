@@ -1309,8 +1309,7 @@ push_reload (rtx in, rtx out, rtx *inloc, rtx *outloc,
 	mode = outmode;
       if (mode == VOIDmode)
 	{
-	  error_for_asm (this_insn, "cannot reload integer constant "
-			 "operand in %<asm%>");
+	  error_for_asm (this_insn,"不能在%<asm%>中重新加载整数常量操作数");
 	  mode = word_mode;
 	  if (in != 0)
 	    inmode = word_mode;
@@ -1323,8 +1322,7 @@ push_reload (rtx in, rtx out, rtx *inloc, rtx *outloc,
 	  break;
       if (i == FIRST_PSEUDO_REGISTER)
 	{
-	  error_for_asm (this_insn, "impossible register constraint "
-			 "in %<asm%>");
+	  error_for_asm (this_insn,"%<asm%>中不可能的寄存器约束");
 	  /* Avoid further trouble with this insn.  */
 	  PATTERN (this_insn) = gen_rtx_USE (VOIDmode, const0_rtx);
 	  /* We used to continue here setting class to ALL_REGS, but it triggers
@@ -3706,8 +3704,7 @@ find_reloads (rtx_insn *insn, int replace, int ind_levels, int live_known,
 		  {
 		    this_alternative_earlyclobber[i] = 0;
 		    gcc_assert (this_insn_is_asm);
-		    error_for_asm (this_insn,
-			      "%<&%> constraint used with no register class");
+		    error_for_asm (this_insn,"%<&%>约束未与寄存器类型一起使用");
 		  }
 
 		for (j = 0; j < noperands; j++)
@@ -3849,8 +3846,8 @@ find_reloads (rtx_insn *insn, int replace, int ind_levels, int live_known,
     {
       /* No alternative works with reloads??  */
       if (insn_code_number >= 0)
-	fatal_insn ("unable to generate reloads for:", insn);
-      error_for_asm (insn, "inconsistent operand constraints in an %<asm%>");
+	fatal_insn ("无法生成重新载入，为：", insn);
+      error_for_asm (insn,"%<asm%>中操作数约束不一致");
       /* Avoid further trouble with this insn.  */
       PATTERN (insn) = gen_rtx_USE (VOIDmode, const0_rtx);
       n_reloads = 0;
@@ -4105,8 +4102,7 @@ find_reloads (rtx_insn *insn, int replace, int ind_levels, int live_known,
 	else
 	  {
 	    gcc_assert (insn_code_number < 0);
-	    error_for_asm (insn, "inconsistent operand constraints "
-			   "in an %<asm%>");
+	    error_for_asm (insn,"%<asm%>中操作数约束不一致");
 	    /* Avoid further trouble with this insn.  */
 	    PATTERN (insn) = gen_rtx_USE (VOIDmode, const0_rtx);
 	    n_reloads = 0;

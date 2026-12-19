@@ -704,7 +704,7 @@ c_strlen (tree arg, int only_value, c_strlen_data *data, unsigned eltsize)
 			 eltoff))
 	{
 	  if (decl)
-	    inform (DECL_SOURCE_LOCATION (decl), "%qE declared here", decl);
+	    inform (DECL_SOURCE_LOCATION (decl),"%qE在此声明", decl);
 	  suppress_warning (arg, OPT_Warray_bounds_);
 	}
       return NULL_TREE;
@@ -1309,7 +1309,7 @@ expand_builtin_prefetch (tree exp)
     op1 = const0_rtx;
   else if (TREE_CODE (arg1) != INTEGER_CST)
     {
-      error ("second argument to %<__builtin_prefetch%> must be a constant");
+      error ("%<__builtin_prefetch%>的第二个实参必须是一个常量");
       op1 = const0_rtx;
     }
   else
@@ -1317,8 +1317,7 @@ expand_builtin_prefetch (tree exp)
   /* Argument 1 must be 0, 1 or 2.  */
   if (!IN_RANGE (INTVAL (op1), 0, 2))
     {
-      warning (0, "invalid second argument to %<__builtin_prefetch%>;"
-	       " using zero");
+      warning (0,"%<__builtin_prefetch%>的第二个实参无效；使用 0");
       op1 = const0_rtx;
     }
 
@@ -1327,7 +1326,7 @@ expand_builtin_prefetch (tree exp)
     op2 = GEN_INT (3);
   else if (TREE_CODE (arg2) != INTEGER_CST)
     {
-      error ("third argument to %<__builtin_prefetch%> must be a constant");
+      error ("%<__builtin_prefetch%>的第三个实参必须是一个常量");
       op2 = const0_rtx;
     }
   else
@@ -1335,7 +1334,7 @@ expand_builtin_prefetch (tree exp)
   /* Argument 2 must be 0, 1, 2, or 3.  */
   if (!IN_RANGE (INTVAL (op2), 0, 3))
     {
-      warning (0, "invalid third argument to %<__builtin_prefetch%>; using zero");
+      warning (0,"%<__builtin_prefetch%>的第三个实参无效；使用 0");
       op2 = const0_rtx;
     }
 
@@ -5327,7 +5326,7 @@ expand_builtin_va_start (tree exp)
 
   if (call_expr_nargs (exp) < 2)
     {
-      error_at (loc, "too few arguments to function %<va_start%>");
+      error_at (loc,"给函数%<va_start%>的参数太少");
       return const0_rtx;
     }
 
@@ -6078,7 +6077,7 @@ expand_builtin___clear_cache (tree exp)
      __builtin___clear_cache() would recurse infinitely.  */
   if (!validate_arglist (exp, POINTER_TYPE, POINTER_TYPE, VOID_TYPE))
     {
-      error ("both arguments to %<__builtin___clear_cache%> must be pointers");
+      error ("%<__builtin___clear_cache%>的两个参数必须都是指针");
       return;
     }
 
@@ -6542,7 +6541,7 @@ expand_builtin_sync_operation (machine_mode mode, tree exp,
 	    break;
 
 	  fndecl = builtin_decl_implicit (BUILT_IN_SYNC_FETCH_AND_NAND_N);
-	  inform (loc, "%qD changed semantics in GCC 4.4", fndecl);
+	  inform (loc,"%qD在 GCC 4.4 中语义已经改变", fndecl);
 	  warned_f_a_n = true;
 	  break;
 
@@ -6555,7 +6554,7 @@ expand_builtin_sync_operation (machine_mode mode, tree exp,
 	    break;
 
 	 fndecl = builtin_decl_implicit (BUILT_IN_SYNC_NAND_AND_FETCH_N);
-	  inform (loc, "%qD changed semantics in GCC 4.4", fndecl);
+	  inform (loc,"%qD在 GCC 4.4 中语义已经改变", fndecl);
 	  warned_n_a_f = true;
 	  break;
 
@@ -8382,7 +8381,7 @@ expand_builtin (tree exp, rtx target, rtx subtarget, machine_mode mode,
 
 	  if (value != const1_rtx)
 	    {
-	      error ("%<__builtin_longjmp%> second argument must be 1");
+	      error ("%<__builtin_longjmp%>的第二个实参必须是 1");
 	      return const0_rtx;
 	    }
 
@@ -9346,7 +9345,7 @@ fold_builtin_inf (location_t loc, tree type, int warn)
      Thus we pedwarn to ensure this constraint violation is
      diagnosed.  */
   if (!MODE_HAS_INFINITIES (TYPE_MODE (type)) && warn)
-    pedwarn (loc, 0, "target format does not support infinity");
+    pedwarn (loc, 0,"目标格式不支持无限大浮点数");
 
   return build_real (type, dconstinf);
 }
@@ -11413,7 +11412,7 @@ fold_builtin_next_arg (tree exp, bool va_start_p)
     {
       if (va_start_p && (nargs != 2))
 	{
-	  error ("wrong number of arguments to function %<va_start%>");
+	  error ("给函数%<va_start%>的参数数目不对");
 	  return true;
 	}
       arg = CALL_EXPR_ARG (exp, 1);
@@ -11427,13 +11426,12 @@ fold_builtin_next_arg (tree exp, bool va_start_p)
 	  /* Evidently an out of date version of <stdarg.h>; can't validate
 	     va_start's second argument, but can still work as intended.  */
 	  warning_at (current_location,
-		      OPT_Wvarargs,
-		   "%<__builtin_next_arg%> called without an argument");
+		      OPT_Wvarargs,"调用%<__builtin_next_arg%>时没有给定实参");
 	  return true;
 	}
       else if (nargs > 1)
 	{
-	  error ("wrong number of arguments to function %<__builtin_next_arg%>");
+	  error ("给函数%<__builtin_next_arg%>的参数数目不对");
 	  return true;
 	}
       arg = CALL_EXPR_ARG (exp, 0);
@@ -11465,8 +11463,7 @@ fold_builtin_next_arg (tree exp, bool va_start_p)
 	     argument so that we will get wrong-code because of
 	     it.  */
 	  warning_at (current_location,
-		      OPT_Wvarargs,
-		      "second parameter of %<va_start%> not last named argument");
+		      OPT_Wvarargs,"%<va_start%>的第二个参数不是最后一个有名参数");
 	}
 
       /* Undefined by C99 7.15.1.4p4 (va_start):

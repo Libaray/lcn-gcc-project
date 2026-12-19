@@ -4389,9 +4389,8 @@ curr_insn_transform (bool check_only_p)
     {
       /* No alternative works with reloads??  */
       if (INSN_CODE (curr_insn) >= 0)
-	fatal_insn ("unable to generate reloads for:", curr_insn);
-      error_for_asm (curr_insn,
-		     "inconsistent operand constraints in an %<asm%>");
+	fatal_insn ("无法生成重新载入，为：", curr_insn);
+      error_for_asm (curr_insn,"%<asm%>中操作数约束不一致");
       lra_asm_error_p = true;
       if (! JUMP_P (curr_insn))
 	{

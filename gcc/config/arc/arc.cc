@@ -1083,7 +1083,7 @@ irq_range (const char *cstr)
 
   if (last < 0)
     {
-      warning (OPT_mirq_ctrl_saved_, "unknown register name: %s", dash + 1);
+      warning (OPT_mirq_ctrl_saved_,"未知的寄存器名：%s", dash + 1);
       return;
     }
 
@@ -1098,8 +1098,7 @@ irq_range (const char *cstr)
 
   if (first > last)
     {
-      warning (OPT_mirq_ctrl_saved_,
-	       "%s-%s is an empty range", str, dash + 1);
+      warning (OPT_mirq_ctrl_saved_,"%s-%s 是一个空的范围", str, dash + 1);
       return;
     }
 
@@ -1124,8 +1123,7 @@ irq_range (const char *cstr)
 	  break;
 
 	default:
-	  warning (OPT_mirq_ctrl_saved_,
-		   "unknown register name: %s", str);
+	  warning (OPT_mirq_ctrl_saved_,"未知的寄存器名：%s", str);
 	  return;
 	}
     }
@@ -2002,7 +2000,7 @@ arc_handle_interrupt_attribute (tree *, tree name, tree args, int,
   if (TREE_CODE (value) != STRING_CST)
     {
       warning (OPT_Wattributes,
-	       "argument of %qE attribute is not a string constant",
+	       "%qE属性的实参不是一个字符串常量",
 	       name);
       *no_add_attrs = true;
     }
@@ -2011,7 +2009,7 @@ arc_handle_interrupt_attribute (tree *, tree name, tree args, int,
 	   && strcmp (TREE_STRING_POINTER (value), "ilink2"))
     {
       warning (OPT_Wattributes,
-	       "argument of %qE attribute is not \"ilink1\" or \"ilink2\"",
+	       "%qE属性的实参不是“ilink1”或“ilink2”",
 	       name);
       *no_add_attrs = true;
     }
@@ -2034,7 +2032,7 @@ arc_handle_fndecl_attribute (tree *node, tree name, tree args ATTRIBUTE_UNUSED,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -4898,7 +4896,7 @@ arc_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (x) == CONST_INT)
 	fprintf (file, "%d",exact_log2(INTVAL (x) + 1) - 1 );
       else
-	output_operand_lossage ("invalid operand to %%Z code");
+	output_operand_lossage ("%%Z 代码的操作数无效");
 
       return;
 
@@ -4906,7 +4904,7 @@ arc_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (x) == CONST_INT)
 	fprintf (file, "%d",exact_log2 (INTVAL (x) & 0xffffffff));
       else
-	output_operand_lossage ("invalid operand to %%z code");
+	output_operand_lossage ("%%z 代码的操作数无效");
 
       return;
 
@@ -4922,7 +4920,7 @@ arc_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (x) == CONST_INT)
 	fprintf (file, "%d",exact_log2(~INTVAL (x)) );
       else
-	output_operand_lossage ("invalid operand to %%M code");
+	output_operand_lossage ("%%M 代码的操作数无效");
 
       return;
 
@@ -4930,7 +4928,7 @@ arc_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (x) == CONST_INT)
 	fprintf (file, "%d", exact_log2 (INTVAL (x) & -INTVAL (x)));
       else
-	output_operand_lossage ("invalid operand to %%p code");
+	output_operand_lossage ("%%p 代码的操作数无效");
       return;
 
     case 's':
@@ -4991,7 +4989,7 @@ arc_print_operand (FILE *file, rtx x, int code)
 	  fprintf (file, "%d", exact_log2 (((0xffffffffUL & i) >> s) + 1));
 	}
       else
-	output_operand_lossage ("invalid operand to %%s code");
+	output_operand_lossage ("%%s 代码的操作数无效");
       return;
 
     case '*' :
@@ -5111,7 +5109,7 @@ arc_print_operand (FILE *file, rtx x, int code)
 	  fputc (']', file);
 	}
       else
-	output_operand_lossage ("invalid operand to %%R code");
+	output_operand_lossage ("%%R 代码的操作数无效");
       return;
     case 'j':
     case 'J' :
@@ -5187,7 +5185,7 @@ arc_print_operand (FILE *file, rtx x, int code)
 	  fprintf (file, "0x%08" PRIx32, ((uint32_t) INTVAL (word)));
 	}
       else
-	output_operand_lossage ("invalid operand to %%H/%%L code");
+	output_operand_lossage ("%%H/%%L 代码的操作数无效");
       return;
     case 'A' :
       {
@@ -5255,7 +5253,7 @@ arc_print_operand (FILE *file, rtx x, int code)
 	    }
 	}
       else
-	output_operand_lossage ("invalid operand to %%U code");
+	output_operand_lossage ("%%U 代码的操作数无效");
       return;
     case 'V' :
       /* Output cache bypass indicator for a load/store insn.  Volatile memory
@@ -5267,7 +5265,7 @@ arc_print_operand (FILE *file, rtx x, int code)
 	    fputs (".di", file);
 	}
       else
-	output_operand_lossage ("invalid operand to %%V code");
+	output_operand_lossage ("%%V 代码的操作数无效");
       return;
       /* plt code.  */
     case 'P':
@@ -5317,7 +5315,7 @@ arc_print_operand (FILE *file, rtx x, int code)
 	  fputs ("sat16", file);
 	default: break;
 	}
-      output_operand_lossage ("invalid operand to %%O code"); return;
+      output_operand_lossage ("%%O 代码的操作数无效"); return;
     case 'o':
       if (GET_CODE (x) == SYMBOL_REF)
 	{
@@ -5340,7 +5338,7 @@ arc_print_operand (FILE *file, rtx x, int code)
       return;
     default :
       /* Unknown flag.  */
-      output_operand_lossage ("invalid operand output code");
+      output_operand_lossage ("无效的操作数输出代码");
     }
 
   switch (GET_CODE (x))
@@ -6308,7 +6306,7 @@ arc_output_pic_addr_const (FILE * file, rtx x, int code)
       else
 	/* We can't handle floating point constants;
 	   PRINT_OPERAND must handle them.  */
-	output_operand_lossage ("floating constant misused");
+	output_operand_lossage ("错误地使用了浮点常量");
       break;
 
     case PLUS:
@@ -6405,7 +6403,7 @@ arc_output_pic_addr_const (FILE * file, rtx x, int code)
       break;
 
     default:
-      output_operand_lossage ("invalid expression as operand");
+      output_operand_lossage ("无效的表达式用作操作数");
     }
 }
 
@@ -6609,7 +6607,7 @@ arc_legitimate_constant_p (machine_mode mode, rtx x)
       /* Fall through.  */
 
     default:
-      fatal_insn ("unrecognized supposed constant", x);
+      fatal_insn ("预期的常量无法识别", x);
     }
 
   gcc_unreachable ();
@@ -6978,7 +6976,7 @@ arc_expand_builtin (tree exp,
   machine_mode mode4;
 
   if (id >= ARC_BUILTIN_COUNT)
-    internal_error ("bad builtin fcode");
+    internal_error ("错误的内建 fcode");
 
   /* 1st part: Expand special builtins.  */
   switch (id)
@@ -7252,7 +7250,7 @@ arc_expand_builtin (tree exp,
 
   /* 2nd part: Expand regular builtins.  */
   if (icode == 0)
-    internal_error ("bad builtin fcode");
+    internal_error ("错误的内建 fcode");
 
   nonvoid = TREE_TYPE (TREE_TYPE (fndecl)) != void_type_node;
   j = 0;
@@ -10846,7 +10844,7 @@ arc_handle_jli_attribute (tree *node ATTRIBUTE_UNUSED,
       tree arg = TREE_VALUE (args);
       if (TREE_CODE (arg) != INTEGER_CST)
 	{
-	  warning (0, "%qE attribute allows only an integer constant argument",
+	  warning (0,"%qE属性需要一个整常量作为实参",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -10885,7 +10883,7 @@ arc_handle_secure_attribute (tree *node ATTRIBUTE_UNUSED,
       tree arg = TREE_VALUE (args);
       if (TREE_CODE (arg) != INTEGER_CST)
 	{
-	  warning (0, "%qE attribute allows only an integer constant argument",
+	  warning (0,"%qE属性需要一个整常量作为实参",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -11001,7 +10999,7 @@ arc_handle_aux_attribute (tree *node,
     {
       if (TREE_CODE (*node) != VAR_DECL)
 	{
-	  error ("%qE attribute only applies to variables",  name);
+	  error ("属性%qE只能用于变量",  name);
 	  *no_add_attrs = true;
 	}
       else if (args)
@@ -11011,8 +11009,7 @@ arc_handle_aux_attribute (tree *node,
 	  tree arg = TREE_VALUE (args);
 	  if (TREE_CODE (arg) != INTEGER_CST)
 	    {
-	      warning (OPT_Wattributes, "%qE attribute allows only an integer "
-		       "constant argument", name);
+	      warning (OPT_Wattributes,"%qE属性需要一个整常量作为实参", name);
 	      *no_add_attrs = true;
 	    }
 	  /* FIXME! add range check.  TREE_INT_CST_LOW (arg) */

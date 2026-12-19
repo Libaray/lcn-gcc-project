@@ -555,8 +555,7 @@ gfc_match_use (void)
 		use_list->non_intrinsic = true;
 	      else
 		{
-		  gfc_error ("Module nature in USE statement at %C shall "
-			     "be either INTRINSIC or NON_INTRINSIC");
+		  gfc_error ("%C处 USE 语句中的模块本性应该是 INTRINSIC 或 NON_INTRINSIC 中的一个");
 		  goto cleanup;
 		}
 	    }
@@ -568,8 +567,7 @@ gfc_match_use (void)
 	  gfc_match (" %n", module_nature);
 	  if (strcmp (module_nature, "intrinsic") == 0
 	      || strcmp (module_nature, "non_intrinsic") == 0)
-	    gfc_error ("\"::\" was expected after module nature at %C "
-		       "but was not found");
+	    gfc_error ("%C处在模块本性后需要“::”");
 	  free (use_list);
 	  return m;
 	}
@@ -637,7 +635,7 @@ gfc_match_use (void)
       switch (type)
 	{
 	case INTERFACE_NAMELESS:
-	  gfc_error ("Missing generic specification in USE statement at %C");
+	  gfc_error ("%C处的 USE 语句缺少泛型规格");
 	  goto cleanup;
 
 	case INTERFACE_USER_OP:
@@ -1258,7 +1256,7 @@ module_char (void)
 {
   const char c = module_content[module_pos++];
   if (c == '\0')
-    bad_module ("Unexpected EOF");
+    bad_module ("非预期的文件结束");
 
   prev_module_line = module_line;
   prev_module_column = module_column;
@@ -1383,7 +1381,7 @@ parse_name (int c)
 
       *p++ = c;
       if (++len > GFC_MAX_SYMBOL_LEN)
-	bad_module ("Name too long");
+	bad_module ("名字太长");
     }
 
   *p = '\0';
@@ -1437,7 +1435,7 @@ parse_atom (void)
 	  return ATOM_INTEGER;
 	}
       else
-	bad_module ("Bad name");
+	bad_module ("错误的名字");
 
     case 'a':
     case 'b':
@@ -1495,7 +1493,7 @@ parse_atom (void)
       return ATOM_NAME;
 
     default:
-      bad_module ("Bad name");
+      bad_module ("错误的名字");
     }
 
   /* Not reached.  */
@@ -1550,7 +1548,7 @@ peek_atom (void)
 	  return ATOM_INTEGER;
 	}
       else
-	bad_module ("Bad name");
+	bad_module ("错误的名字");
 
     case 'a':
     case 'b':
@@ -1608,7 +1606,7 @@ peek_atom (void)
       return ATOM_NAME;
 
     default:
-      bad_module ("Bad name");
+      bad_module ("错误的名字");
     }
 }
 
@@ -1632,19 +1630,19 @@ require_atom (atom_type type)
       switch (type)
 	{
 	case ATOM_NAME:
-	  p = _("Expected name");
+	  p = _("需要名字");
 	  break;
 	case ATOM_LPAREN:
-	  p = _("Expected left parenthesis");
+	  p = _("需要左圆括号");
 	  break;
 	case ATOM_RPAREN:
-	  p = _("Expected right parenthesis");
+	  p = _("需要右圆括号");
 	  break;
 	case ATOM_INTEGER:
-	  p = _("Expected integer");
+	  p = _("需要整数");
 	  break;
 	case ATOM_STRING:
-	  p = _("Expected string");
+	  p = _("需要字符串");
 	  break;
 	default:
 	  gfc_internal_error ("require_atom(): bad atom type required");
@@ -1669,7 +1667,7 @@ find_enum (const mstring *m)
   if (i >= 0)
     return i;
 
-  bad_module ("find_enum(): Enum not found");
+  bad_module ("find_enum()：找不到枚举");
 
   /* Not reached.  */
 }
@@ -1696,7 +1694,7 @@ static void
 write_char (char out)
 {
   if (gzputc (module_fp, out) == EOF)
-    gfc_fatal_error ("Error writing modules file: %s", xstrerror (errno));
+    gfc_fatal_error ("写入模块文件时出错：%s", xstrerror (errno));
 
   if (out != '\n')
     module_column++;
@@ -2491,7 +2489,7 @@ mio_symbol_attribute (symbol_attribute *attr)
 	  if (t == ATOM_RPAREN)
 	    break;
 	  if (t != ATOM_NAME)
-	    bad_module ("Expected attribute bit name");
+	    bad_module ("需要属性位名");
 
 	  switch ((ab_attribute) find_enum (attr_bits))
 	    {
@@ -2878,7 +2876,7 @@ mio_typespec (gfc_typespec *ts)
   else if (peek_atom () != ATOM_RPAREN)
     {
       if (parse_atom () != ATOM_NAME)
-	bad_module ("Expected string");
+	bad_module ("需要字符串");
       ts->deferred = 1;
     }
 
@@ -3507,11 +3505,11 @@ mio_gmp_integer (mpz_t *integer)
   if (iomode == IO_INPUT)
     {
       if (parse_atom () != ATOM_STRING)
-	bad_module ("Expected integer string");
+	bad_module ("需要整数字符串");
 
       mpz_init (*integer);
       if (mpz_set_str (*integer, atom_string, 10))
-	bad_module ("Error converting integer");
+	bad_module ("转换整数时出错");
 
       free (atom_string);
     }
@@ -3533,7 +3531,7 @@ mio_gmp_real (mpfr_t *real)
   if (iomode == IO_INPUT)
     {
       if (parse_atom () != ATOM_STRING)
-	bad_module ("Expected real string");
+	bad_module ("需要实数字符串");
 
       mpfr_init (*real);
       mpfr_set_str (*real, atom_string, 16, GFC_RND_MODE);
@@ -3758,7 +3756,7 @@ mio_expr (gfc_expr **ep)
 	}
 
       if (t != ATOM_NAME)
-	bad_module ("Expected expression type");
+	bad_module ("需要表达式类型");
 
       e = *ep = gfc_get_expr ();
       e->where = gfc_current_locus;
@@ -3838,7 +3836,7 @@ mio_expr (gfc_expr **ep)
 	  break;
 
 	default:
-	  bad_module ("Bad operator");
+	  bad_module ("错误的运算符");
 	}
 
       break;
@@ -3956,7 +3954,7 @@ mio_expr (gfc_expr **ep)
 	  break;
 
 	default:
-	  bad_module ("Bad type in constant expression");
+	  bad_module ("常量表达式中类型错误");
 	}
 
       break;
@@ -5416,8 +5414,7 @@ load_omp_udrs (void)
 	  pointer_info *p = get_integer (atom_int);
 	  if (strcmp (p->u.rsym.module, udr->omp_out->module))
 	    {
-	      gfc_error ("Ambiguous !$OMP DECLARE REDUCTION from "
-			 "module %s at %L",
+	      gfc_error ("来自模块 %s 在 %L 处的 !$OMP DECLARE REDUCTION 存在歧义",
 			 p->u.rsym.module, &gfc_current_locus);
 	      gfc_error ("Previous !$OMP DECLARE REDUCTION from module "
 			 "%s at %L",
@@ -7540,9 +7537,7 @@ use_iso_fortran_env_module (void)
 	  if ((flag_default_integer || flag_default_real_8)
 	      && symbol[i].id == ISOFORTRANENV_NUMERIC_STORAGE_SIZE)
 	    gfc_warning_now (0,
-			     "Use of the NUMERIC_STORAGE_SIZE named constant "
-			     "from intrinsic module ISO_FORTRAN_ENV at %C is "
-			     "incompatible with option %s",
+			     "%C处在内建模块 ISO_FORTRAN_ENV 中对 NUMERIC_STORAGE_SIZE 命名常数的使用与选项 %s 不兼容",
 			     flag_default_integer
 				? "-fdefault-integer-8" : "-fdefault-real-8");
 
@@ -7711,9 +7706,7 @@ gfc_use_module (gfc_use_list *module)
 	gfc_fatal_error ("Cannot open module file %qs for reading at %C: %s",
 			 filename, xstrerror (errno));
       else
-	gfc_fatal_error ("Module file %qs has not been generated, either "
-			 "because the module does not contain a MODULE "
-			 "PROCEDURE or there is an error in the module.",
+	gfc_fatal_error ("模块文件 %qs 未生成，这可能是因为模块不包含 MODULE PROCEDURE，或者模块中存在错误。",
 			 filename);
     }
 
@@ -7740,7 +7733,7 @@ gfc_use_module (gfc_use_list *module)
     {
       c = module_char ();
       if (c == EOF)
-	bad_module ("Unexpected end of module");
+	bad_module ("非预期的模块结束");
       if (start++ < 3)
 	parse_name (c);
       if ((start == 1 && strcmp (atom_name, "GFORTRAN") != 0)
@@ -7766,9 +7759,7 @@ gfc_use_module (gfc_use_list *module)
 		  }
 	    }
 	  if (fatal)
-	    gfc_fatal_error ("Cannot read module file %qs opened at %C,"
-			     " because it was created by a different"
-			     " version of GNU Fortran", module_fullpath);
+	    gfc_fatal_error ("无法读取在 %2$C 处打开的模块文件 %1$qs，因为它是由不同版本的 GNU Fortran 创建的", module_fullpath);
 
 	  free (atom_string);
 	}
@@ -7783,9 +7774,9 @@ gfc_use_module (gfc_use_list *module)
 	 && strcmp (p->sym->name, module_name) == 0)
       {
 	if (p->state == COMP_SUBMODULE)
-	  gfc_fatal_error ("Cannot USE a submodule that is currently built");
+	  gfc_fatal_error ("不能使用正在构建的子模块");
 	else
-	  gfc_fatal_error ("Cannot USE a module that is currently built");
+	  gfc_fatal_error ("不能使用正在构建的模块");
       }
 
   init_pi_tree ();

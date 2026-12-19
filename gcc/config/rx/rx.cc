@@ -2663,7 +2663,7 @@ rx_expand_builtin (tree exp,
     case RX_BUILTIN_WAIT:    emit_insn (gen_wait ()); return NULL_RTX;
 
     default:
-      internal_error ("bad builtin code");
+      internal_error ("错误的内建代码");
       break;
     }
 
@@ -2724,7 +2724,7 @@ rx_handle_func_attribute (tree * node,
 
   if (TREE_CODE (* node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       * no_add_attrs = true;
     }
@@ -2750,7 +2750,7 @@ rx_handle_vector_attribute (tree * node,
 
   if (TREE_CODE (* node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       * no_add_attrs = true;
     }
@@ -2796,7 +2796,7 @@ rx_override_options_after_change (void)
 	 to use IEEE compliant floating point arithmetic with RX FPU insns.  */
       if (TARGET_USE_FPU
 	  && !flag_finite_math_only)
-	warning (0, "RX FPU instructions do not support NaNs and infinities");
+	warning (0,"RX FPU  指令不支持 NaN 和无限");
     }
 }
 

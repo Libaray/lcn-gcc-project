@@ -1,7 +1,7 @@
 milp32
 Target RejectNegative Mask(ILP32)
-Generate ILP32 code.
+生成 ILP32 代码。
 
 mlp64
 Target RejectNegative InverseMask(ILP32)
-Generate LP64 code.
+生成 LP64 代码。

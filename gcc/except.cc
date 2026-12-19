@@ -2183,7 +2183,7 @@ expand_builtin_eh_return_data_regno (tree exp)
 
   if (TREE_CODE (which) != INTEGER_CST)
     {
-      error ("argument of %<__builtin_eh_return_regno%> must be constant");
+      error ("%<__builtin_eh_return_regno%>的实参必须是常量");
       return constm1_rtx;
     }
 
@@ -3495,12 +3495,12 @@ verify_eh_tree (struct function *fun)
 	}
       if (r->outer != outer)
 	{
-	  error ("outer block of region %i is wrong", r->index);
+	  error ("区域 %i 的外围块错误", r->index);
 	  err = true;
 	}
       if (depth < 0)
 	{
-	  error ("negative nesting depth of region %i", r->index);
+	  error ("区域 %i 的嵌套深度为负", r->index);
 	  err = true;
 	}
       nvisited_r++;
@@ -3514,7 +3514,7 @@ verify_eh_tree (struct function *fun)
 	    }
 	  if (lp->region != r)
 	    {
-	      error ("region of lp %i is wrong", lp->index);
+	      error ("区域 %i 的 lp 错误", lp->index);
 	      err = true;
 	    }
 	  nvisited_lp++;
@@ -3541,7 +3541,7 @@ verify_eh_tree (struct function *fun)
  region_done:
   if (depth != 0)
     {
-      error ("tree list ends on depth %i", depth);
+      error ("树列表结束于深度 %i", depth);
       err = true;
     }
   if (count_r != nvisited_r)
@@ -3558,7 +3558,7 @@ verify_eh_tree (struct function *fun)
   if (err)
     {
       dump_eh_tree (stderr, fun);
-      internal_error ("%qs failed", __func__);
+      internal_error ("%qs 失败", __func__);
     }
 }
 

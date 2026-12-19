@@ -27,15 +27,15 @@ enum processor_type pa_cpu = TARGET_SCHED_DEFAULT
 
 march=1.0
 Target RejectNegative
-Generate PA1.0 code.
+生成 PA1.0 代码。
 
 march=1.1
 Target RejectNegative
-Generate PA1.1 code.
+生成 PA1.1 代码。
 
 march=2.0
 Target RejectNegative
-Generate PA2.0 code (requires binutils 2.10 or later).
+生成 PA2.0 代码 (需要 binutils 2.10 或更新版本)。
 
 matomic-libcalls
 Target Var(TARGET_ATOMIC_LIBCALLS) Init(1)
@@ -43,7 +43,7 @@ Generate libcalls for atomic loads and stores when sync libcalls are disabled.
 
 mbig-switch
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 mcaller-copies
 Target Mask(CALLER_COPIES)
@@ -55,7 +55,7 @@ Use ldcw/ldcd coherent cache-control hint.
 
 mdisable-fpregs
 Target Mask(SOFT_FLOAT)
-Disable FP regs.  Equivalent to -msoft-float.
+禁用浮点寄存器。等效于 -msoft-float。
 
 mdisable-indexing
 Target Mask(DISABLE_INDEXING)
@@ -63,7 +63,7 @@ Disable indexed addressing.
 
 mfast-indirect-calls
 Target Mask(FAST_INDIRECT_CALLS)
-Generate fast indirect calls.
+生成快速间接调用。
 
 mfixed-range=
 Target RejectNegative Joined Var(pa_deferred_options) Defer
@@ -71,20 +71,20 @@ Specify range of registers to make fixed.
 
 mgas
 Target Mask(GAS)
-Assume code will be assembled by GAS.
+假定代码将由 GAS 汇编。
 
 mjump-in-delay
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ;; Not used by gcc
 mlinker-opt
 Target RejectNegative
-Enable linker optimizations.
+启用链接器优化。
 
 mlong-calls
 Target Mask(LONG_CALLS)
-Always generate long calls.
+总是生成长调用。
 
 mlra
 Target Var(pa_lra_p) Init(0)
@@ -92,15 +92,15 @@ Use LRA instead of reload (transitional).
 
 mlong-load-store
 Target Mask(LONG_LOAD_STORE)
-Emit long load/store sequences.
+生成长读/写序列。
 
 mnosnake
 Target RejectNegative
-Generate PA1.0 code.
+生成 PA1.0 代码。
 
 mno-space-regs
 Target RejectNegative Mask(NO_SPACE_REGS)
-Disable space regs.
+禁用空间寄存器。
 
 mordered
 Target Var(TARGET_ORDERED) Init(0)
@@ -108,23 +108,23 @@ Assume memory references are ordered and barriers are not needed.
 
 mpa-risc-1-0
 Target RejectNegative
-Generate PA1.0 code.
+生成 PA1.0 代码。
 
 mpa-risc-1-1
 Target RejectNegative Mask(PA_11)
-Generate PA1.1 code.
+生成 PA1.1 代码。
 
 mpa-risc-2-0
 Target RejectNegative Mask(PA_20)
-Generate PA2.0 code (requires binutils 2.10 or later).
+生成 PA2.0 代码 (需要 binutils 2.10 或更新版本)。
 
 mportable-runtime
 Target Mask(PORTABLE_RUNTIME)
-Use portable calling conventions.
+使用可移植调用约定。
 
 mschedule=
 Target RejectNegative Joined Enum(pa_schedule) Var(pa_cpu)
-Specify CPU for scheduling purposes.  Valid arguments are 700, 7100, 7100LC, 7200, 7300, and 8000.
+指定调度优化的目标 CPU。有效的选项是 700、7100、7100LC、7200、7300，和 8000。
 
 Enum
 Name(pa_schedule) Type(enum processor_type)
@@ -149,16 +149,16 @@ Enum(pa_schedule) String(7300) Value(PROCESSOR_7300)
 
 msoft-float
 Target Mask(SOFT_FLOAT)
-Use software floating point.
+使用软件浮点单元。
 
 msoft-mult
 Target Mask(SOFT_MULT)
-Use software integer multiplication.
+使用软件整型乘法。
 
 msnake
 Target RejectNegative
-Generate PA1.1 code.
+生成 PA1.1 代码。
 
 mspace-regs
 Target RejectNegative InverseMask(NO_SPACE_REGS)
-Do not disable space regs.
+不禁用空间寄存器。

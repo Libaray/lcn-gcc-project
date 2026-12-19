@@ -161,7 +161,7 @@
   !mcpu*: %{mcrypto|mdirect-move|mhtm: -mpower8; \
 	    mvsx: -mpower7; \
 	    mpowerpc64: -mppc64;: %(asm_default)}; \
-  :%eMissing -mcpu option in ASM_CPU_SPEC?\n} \
+  :%e是否在 ASM_CPU_SPEC 中缺少 -mcpu 选项？\n} \
 %{mvsx: -mvsx -maltivec; maltivec: -maltivec}" \
 ASM_OPT_ANY
 

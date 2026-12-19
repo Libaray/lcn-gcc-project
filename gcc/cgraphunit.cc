@@ -824,9 +824,7 @@ process_common_attributes (symtab_node *node, tree decl)
 
   if (weakref && !lookup_attribute ("alias", DECL_ATTRIBUTES (decl)))
     {
-      warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wattributes,
-		  "%<weakref%> attribute should be accompanied with"
-		  " an %<alias%> attribute");
+      warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wattributes,"%<weakref%> 属性应与 %<alias%> 同时使用");
       DECL_WEAK (decl) = 0;
       DECL_ATTRIBUTES (decl) = remove_attribute ("weakref",
 						 DECL_ATTRIBUTES (decl));
@@ -887,9 +885,7 @@ process_function_and_variable_attributes (cgraph_node *first,
       else if (lookup_attribute ("externally_visible", DECL_ATTRIBUTES (decl)))
 	{
 	  if (! TREE_PUBLIC (node->decl))
-	    warning_at (DECL_SOURCE_LOCATION (node->decl), OPT_Wattributes,
-			"%<externally_visible%>"
-			" attribute have effect only on public objects");
+	    warning_at (DECL_SOURCE_LOCATION (node->decl), OPT_Wattributes,"%<externally_visible%>属性只对公共对象有效");
 	}
       if (lookup_attribute ("weakref", DECL_ATTRIBUTES (decl))
 	  && node->definition
@@ -939,9 +935,7 @@ process_function_and_variable_attributes (cgraph_node *first,
       else if (lookup_attribute ("externally_visible", DECL_ATTRIBUTES (decl)))
 	{
 	  if (! TREE_PUBLIC (vnode->decl))
-	    warning_at (DECL_SOURCE_LOCATION (vnode->decl), OPT_Wattributes,
-			"%<externally_visible%>"
-			" attribute have effect only on public objects");
+	    warning_at (DECL_SOURCE_LOCATION (vnode->decl), OPT_Wattributes,"%<externally_visible%>属性只对公共对象有效");
 	}
       if (lookup_attribute ("weakref", DECL_ATTRIBUTES (decl))
 	  && vnode->definition
@@ -1109,10 +1103,9 @@ check_global_declaration (symtab_node *snode)
       if (warning_suppressed_p (decl, OPT_Wunused))
 	;
       else if (snode->referred_to_p (/*include_self=*/false))
-	pedwarn (input_location, 0, "%q+F used but never defined", decl);
+	pedwarn (input_location, 0,"%q+F使用过但从未定义", decl);
       else
-	warning (OPT_Wunused_function, "%q+F declared %<static%> but never "
-				       "defined", decl);
+	warning (OPT_Wunused_function,"%q+F声明为%<static%>却从未定义过", decl);
     }
 
   /* Warn about static fns or vars defined but not used.  */
@@ -1154,8 +1147,7 @@ check_global_declaration (symtab_node *snode)
 		? OPT_Wunused_function
 		: (TREE_READONLY (decl)
 		   ? OPT_Wunused_const_variable_
-		   : OPT_Wunused_variable),
-		"%qD defined but not used", decl);
+		   : OPT_Wunused_variable),"%qD 在此处定义", decl);
 }
 
 /* Discover all functions and variables that are trivially needed, analyze
@@ -1564,7 +1556,7 @@ handle_alias_pairs (void)
 	}
       else if (!target_node)
 	{
-	  error ("%q+D aliased to undefined symbol %qE", p->decl, p->target);
+	  error ("%q+D是未定义符号%qE的别名", p->decl, p->target);
 	  symtab_node *node = symtab_node::get (p->decl);
 	  if (node)
 	    node->alias = false;
@@ -1580,7 +1572,7 @@ handle_alias_pairs (void)
 	      || ! DECL_VIRTUAL_P (target_node->decl))
 	  && ! lookup_attribute ("weakref", DECL_ATTRIBUTES (p->decl)))
 	{
-	  error ("%q+D aliased to external symbol %qE",
+	  error ("%q+D是外部符号%qE的别名",
 		 p->decl, p->target);
 	}
 
@@ -1679,7 +1671,7 @@ mark_functions_to_output (void)
 	      && !DECL_EXTERNAL (decl))
 	    {
 	      node->debug ();
-	      internal_error ("failed to reclaim unneeded function");
+	      internal_error ("无法收回不需要的函数");
 	    }
 	  gcc_assert (node->inlined_to
 		      || !gimple_has_body_p (decl)
@@ -1882,8 +1874,7 @@ cgraph_node::expand (void)
 	    = TREE_INT_CST_LOW (TYPE_SIZE_UNIT (ret_type));
 
 	  if (compare_tree_int (TYPE_SIZE_UNIT (ret_type), size_as_int) == 0)
-	    warning (OPT_Wlarger_than_,
-		     "size of return value of %q+D is %u bytes",
+	    warning (OPT_Wlarger_than_,"%q+D返回值的大小为 %u 字节",
                      decl, size_as_int);
 	  else
 	    warning (OPT_Wlarger_than_,
@@ -2451,7 +2442,7 @@ symbol_table::compile (void)
 	    node->debug ();
 	  }
       if (error_found)
-	internal_error ("nodes with unreleased memory found");
+	internal_error ("找到未释放内存的节点");
     }
 }
 

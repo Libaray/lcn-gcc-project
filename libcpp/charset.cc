@@ -755,8 +755,7 @@ init_iconv_desc (cpp_reader *pfile, const char *to, const char *from)
 	  if (pfile)
 	    {
 	      if (errno == EINVAL)
-		cpp_error (pfile, CPP_DL_ERROR, /* FIXME should be DL_SORRY */
-			   "conversion from %s to %s not supported by iconv",
+		cpp_error (pfile, CPP_DL_ERROR, /* FIXME should be DL_SORRY */"iconv 不支持从 %s 到 %s 的转换",
 			   from, to);
 	      else
 		cpp_errno (pfile, CPP_DL_ERROR, "iconv_open");
@@ -768,8 +767,7 @@ init_iconv_desc (cpp_reader *pfile, const char *to, const char *from)
     {
       if (pfile)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, /* FIXME: should be DL_SORRY */
-		     "no iconv implementation, cannot convert from %s to %s",
+	  cpp_error (pfile, CPP_DL_ERROR, /* FIXME: should be DL_SORRY */"没有 iconv 的实现，无法从 %s 转换到 %s",
 		     from, to);
 	}
       ret.func = convert_no_conversion;
@@ -866,8 +864,7 @@ cpp_host_to_exec_charset (cpp_reader *pfile, cppchar_t c)
      character outside the unibyte range of the host character set.  */
   if (c > LAST_POSSIBLY_BASIC_SOURCE_CHAR)
     {
-      cpp_error (pfile, CPP_DL_ICE,
-		 "character 0x%lx is not in the basic source character set",
+      cpp_error (pfile, CPP_DL_ICE,"字符 0x%lx 不在基本源字符集中",
 		 (unsigned long) c);
       return 0;
     }
@@ -884,13 +881,12 @@ cpp_host_to_exec_charset (cpp_reader *pfile, cppchar_t c)
 
   if (!APPLY_CONVERSION (pfile->narrow_cset_desc, sbuf, 1, &tbuf))
     {
-      cpp_errno (pfile, CPP_DL_ICE, "converting to execution character set");
+      cpp_errno (pfile, CPP_DL_ICE,"转换到可执行文件的字符集");
       return 0;
     }
   if (tbuf.len != 1)
     {
-      cpp_error (pfile, CPP_DL_ICE,
-		 "character 0x%lx is not unibyte in execution character set",
+      cpp_error (pfile, CPP_DL_ICE,"字符 0x%lx 在执行字符集中不是单字节的",
 		 (unsigned long)c);
       return 0;
     }
@@ -1545,15 +1541,12 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
   bool delimited = false, named = false;
 
   if (!CPP_OPTION (pfile, cplusplus) && !CPP_OPTION (pfile, c99))
-    cpp_error (pfile, CPP_DL_WARNING,
-	       "universal character names are only valid in C++ and C99");
+    cpp_error (pfile, CPP_DL_WARNING,"通用字符名只在 C++ 和 C99 中有效");
   else if (CPP_OPTION (pfile, cpp_warn_c90_c99_compat) > 0
 	   && !CPP_OPTION (pfile, cplusplus))
-    cpp_error (pfile, CPP_DL_WARNING,
-	       "C99%'s universal character names are incompatible with C90");
+    cpp_error (pfile, CPP_DL_WARNING,"C99 的通用字符名与 C90 不兼容");
   else if (CPP_WTRADITIONAL (pfile) && identifier_pos == 0)
-    cpp_warning (pfile, CPP_W_TRADITIONAL,
-	         "the meaning of %<\\%c%> is different in traditional C",
+    cpp_warning (pfile, CPP_W_TRADITIONAL,"%<\\%c%> 的意义与在传统 C 中不同",
 	         (int) str[-1]);
 
   result = 0;
@@ -1592,7 +1585,7 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
 	      *cp = 0;
 	      return false;
 	    }
-	  cpp_error (pfile, CPP_DL_ERROR, "%<\\N%> not followed by %<{%>");
+	  cpp_error (pfile, CPP_DL_ERROR,"%<\\N%> 后面没有 %<{%>");
 	}
       else
 	{
@@ -1621,23 +1614,18 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
 	    {
 	      if (identifier_pos && name == str)
 		{
-		  cpp_warning (pfile, CPP_W_UNICODE,
-			       "empty named universal character escape "
-			       "sequence; treating it as separate tokens");
+		  cpp_warning (pfile, CPP_W_UNICODE,"空命名通用字符转义序列; 将其视为单独的词元");
 		  *cp = 0;
 		  return false;
 		}
 	      if (name == str)
-		cpp_error (pfile, CPP_DL_ERROR,
-			   "empty named universal character escape sequence");
+		cpp_error (pfile, CPP_DL_ERROR,"空的命名通用字符转义序列");
 	      else if ((!identifier_pos || strict)
 		       && !CPP_OPTION (pfile, named_uc_escape_seqs)
 		       && CPP_OPTION (pfile, cpp_pedantic))
 		cpp_pedwarning (pfile,
 				CPP_OPTION (pfile, cplusplus)
-				? CPP_W_CXX23_EXTENSIONS : CPP_W_PEDANTIC,
-				"named universal character escapes are only "
-				"valid in C++23");
+				? CPP_W_CXX23_EXTENSIONS : CPP_W_PEDANTIC,"命名通用字符转义仅在 C++23 中有效");
 	      if (name == str)
 		result = 0x40;
 	      else
@@ -1655,15 +1643,10 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
 		      if (identifier_pos
 			  && (!CPP_OPTION (pfile, named_uc_escape_seqs)
 			      || !strict))
-			ret = cpp_warning (pfile, CPP_W_UNICODE,
-					   "%<\\N{%.*s}%> is not a valid "
-					   "universal character; treating it "
-					   "as separate tokens",
+			ret = cpp_warning (pfile, CPP_W_UNICODE,"%<\\N{%.*s}%> 不是有效的通用字符; 将其视为独立的词元",
 					   (int) (str - name), name);
 		      else
-			cpp_error (pfile, CPP_DL_ERROR,
-				   "%<\\N{%.*s}%> is not a valid universal "
-				   "character", (int) (str - name), name);
+			cpp_error (pfile, CPP_DL_ERROR,"%<\\N{%.*s}%> 不是一个有效的通用字符", (int) (str - name), name);
 
 		      /* Try to do a loose name lookup according to
 			 Unicode loose matching rule UAX44-LM2.  */
@@ -1671,8 +1654,7 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
 		      result = _cpp_uname2c_uax44_lm2 ((const char *) name,
 						       str - name, canon_name);
 		      if (result != (cppchar_t) -1 && ret)
-			cpp_error (pfile, CPP_DL_NOTE,
-				   "did you mean %<\\N{%s}%>?", canon_name);
+			cpp_error (pfile, CPP_DL_NOTE,"你是说 %<\\N{%s}%> 吗？", canon_name);
 		      else
 			result = 0xC0;
 		      if (identifier_pos
@@ -1689,17 +1671,14 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
 	    }
 	  else if (identifier_pos)
 	    {
-	      cpp_warning (pfile, CPP_W_UNICODE,
-			   "%<\\N{%> not terminated with %<}%> after %.*s; "
-			   "treating it as separate tokens",
+	      cpp_warning (pfile, CPP_W_UNICODE,"在 %.*s 之后 %<\\N{%> 未以 %<}%> 结束；将其视为独立词元",
 			   (int) (str - base), base);
 	      *cp = 0;
 	      return false;
 	    }
 	  else
 	    {
-	      cpp_error (pfile, CPP_DL_ERROR,
-			 "%<\\N{%> not terminated with %<}%> after %.*s",
+	      cpp_error (pfile, CPP_DL_ERROR,"在 %.*s 之后 %<\\N{%> 未以 %<}%> 结束",
 			 (int) (str - base), base);
 	      result = 1;
 	    }
@@ -1707,7 +1686,7 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
     }
   else
     {
-      cpp_error (pfile, CPP_DL_ICE, "in %<_cpp_valid_ucn%> but not a UCN");
+      cpp_error (pfile, CPP_DL_ICE,"在 %<_cpp_valid_ucn%> 中但不是一个 UCN");
       length = 4;
     }
 
@@ -1749,15 +1728,13 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
       bool warned = false;
       if (length == 32 && identifier_pos)
 	{
-	  cpp_warning (pfile, CPP_W_UNICODE,
-		       "empty delimited escape sequence; "
-		       "treating it as separate tokens");
+	  cpp_warning (pfile, CPP_W_UNICODE,"空的带分隔符的转义序列；将其视为独立词元");
 	  *cp = 0;
 	  return false;
 	}
       else if (length == 32)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, "empty delimited escape sequence");
+	  cpp_error (pfile, CPP_DL_ERROR,"空的带分隔符的转义序列");
 	  warned = true;
 	}
       else if (!CPP_OPTION (pfile, delimited_escape_seqs)
@@ -1765,18 +1742,13 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
 	{
 	  if (CPP_OPTION (pfile, cplusplus))
 	    warned
-	      = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,
-				"delimited escape sequences are only valid "
-				"in C++23");
+	      = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,"带分隔符的转义序列仅在 C++23 中有效");
 	  else
 	    warned
-	      = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				"delimited escape sequences are only valid "
-				"in C2Y");
+	      = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"带分隔符的转义序列仅在 C2Y 中有效");
 	}
       if (!warned && CPP_OPTION (pfile, cpp_warn_c23_c2y_compat) > 0)
-	cpp_warning (pfile, CPP_W_C11_C23_COMPAT,
-		     "delimited escape sequences are only valid in C2Y");
+	cpp_warning (pfile, CPP_W_C11_C23_COMPAT,"带分隔符的转义序列仅在 C2Y 中有效");
 
       str++;
       length = 0;
@@ -1790,9 +1762,7 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
   if (length && identifier_pos)
     {
       if (delimited)
-	cpp_warning (pfile, CPP_W_UNICODE,
-		     "%<\\u{%> not terminated with %<}%> after %.*s; "
-		     "treating it as separate tokens",
+	cpp_warning (pfile, CPP_W_UNICODE,"在 %.*s 之后 %<\\u{%> 未以 %<}%> 结束；将其视为独立词元",
 		     (int) (str - base), base);
       *cp = 0;
       return false;
@@ -1802,20 +1772,17 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
   if (length)
     {
       if (!delimited)
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "incomplete universal character name %.*s",
+	cpp_error (pfile, CPP_DL_ERROR,"不完整的通用字符名 %.*s",
 		   (int) (str - base), base);
       else
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "%<\\u{%> not terminated with %<}%> after %.*s",
+	cpp_error (pfile, CPP_DL_ERROR,"在 %.*s 之后 %<\\u{%> 未以 %<}%> 结束",
 		   (int) (str - base), base);
       result = 1;
     }
   else if ((result & 0x80000000)
 	   || (result >= 0xD800 && result <= 0xDFFF))
     {
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "%.*s is not a valid universal character",
+      cpp_error (pfile, CPP_DL_ERROR,"%.*s 不是一个有效的通用字符",
 		 (int) (str - base), base);
       result = 1;
     }
@@ -1830,13 +1797,9 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
     {
       bool warned = false;
       if (!CPP_OPTION (pfile, low_ucns) && CPP_OPTION (pfile, cpp_pedantic))
-	warned = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				 "%.*s is not a valid universal character"
-				 " name before C23", (int) (str - base), base);
+	warned = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"在C23之前，%.*s 不是一个有效的通用字符名", (int) (str - base), base);
       if (!warned && CPP_OPTION (pfile, cpp_warn_c11_c23_compat) > 0)
-	warned = cpp_warning (pfile, CPP_W_C11_C23_COMPAT,
-			      "%.*s is not a valid universal character"
-			      " name before C23", (int) (str - base), base);
+	warned = cpp_warning (pfile, CPP_W_C11_C23_COMPAT,"在C23之前，%.*s 不是一个有效的通用字符名", (int) (str - base), base);
     }
   else if (identifier_pos && result == 0x24
 	   && CPP_OPTION (pfile, dollars_in_ident)
@@ -1851,7 +1814,7 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
       if (CPP_OPTION (pfile, warn_dollars) && !pfile->state.skipping)
 	{
 	  CPP_OPTION (pfile, warn_dollars) = 0;
-	  cpp_error (pfile, CPP_DL_PEDWARN, "%<$%> in identifier or number");
+	  cpp_error (pfile, CPP_DL_PEDWARN,"%<$%> 出现在标识符或数字中");
 	}
       NORMALIZE_STATE_UPDATE_IDNUM (nst, result);
     }
@@ -1860,19 +1823,16 @@ _cpp_valid_ucn (cpp_reader *pfile, const uchar **pstr,
       int validity = ucn_valid_in_identifier (pfile, result, nst);
 
       if (validity == 0)
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "universal character %.*s is not valid in an identifier",
+	cpp_error (pfile, CPP_DL_ERROR,"通用字符 %.*s 在标识符中无效",
 		   (int) (str - base), base);
       else if (validity == 2 && identifier_pos == 1)
-	cpp_error (pfile, CPP_DL_ERROR,
-   "universal character %.*s is not valid at the start of an identifier",
+	cpp_error (pfile, CPP_DL_ERROR,"通用字符 %.*s 在标识符开头无效",
 		   (int) (str - base), base);
     }
   else if (result > UCS_LIMIT
 	   && (!CPP_OPTION (pfile, cplusplus)
 	       || CPP_OPTION (pfile, lang) > CLK_CXX17))
-    cpp_error (pfile, CPP_DL_PEDWARN,
-	       "%.*s is outside the UCS codespace",
+    cpp_error (pfile, CPP_DL_PEDWARN,"%.*s 在 UCS 码空间之外",
 	       (int) (str - base), base);
 
   *cp = result;
@@ -1915,15 +1875,13 @@ convert_ucn (cpp_reader *pfile, const uchar *from, const uchar *limit,
   if (rval)
     {
       errno = rval;
-      cpp_errno (pfile, CPP_DL_ERROR,
-		 "converting UCN to source character set");
+      cpp_errno (pfile, CPP_DL_ERROR,"将 UCN 转换到源字符集");
     }
   else
     {
       if (tbuf)
 	if (!APPLY_CONVERSION (cvt, buf, 6 - bytesleft, tbuf))
-	  cpp_errno (pfile, CPP_DL_ERROR,
-		     "converting UCN to execution character set");
+	  cpp_errno (pfile, CPP_DL_ERROR,"将 UCN 转换到执行字符集");
 
       if (loc_reader)
 	{
@@ -1986,8 +1944,7 @@ _cpp_valid_utf8 (cpp_reader *pfile,
 	     token.  */
 
 	  if (CPP_OPTION (pfile, cplusplus))
-	    cpp_error (pfile, CPP_DL_ERROR,
-		       "extended character %.*s is not valid in an identifier",
+	    cpp_error (pfile, CPP_DL_ERROR,"扩展字符 %.*s 在标识符中无效",
 		       (int) (*pstr - base), base);
 	  else
 	    {
@@ -2003,8 +1960,7 @@ _cpp_valid_utf8 (cpp_reader *pfile,
 	      /* This is treated the same way in C++ or C99 -- lexed as an
 		 identifier which is then invalid because an identifier is
 		 not allowed to start with this character.  */
-	      cpp_error (pfile, CPP_DL_ERROR,
-	  "extended character %.*s is not valid at the start of an identifier",
+	      cpp_error (pfile, CPP_DL_ERROR,"扩展字符 %.*s 在标识符的开头无效",
 			 (int) (*pstr - base), base);
 	    }
 	  break;
@@ -2125,8 +2081,7 @@ convert_hex (cpp_reader *pfile, const uchar *from, const uchar *limit,
   gcc_assert ((loc_reader != NULL) == (ranges != NULL));
 
   if (CPP_WTRADITIONAL (pfile))
-    cpp_warning (pfile, CPP_W_TRADITIONAL,
-	         "the meaning of %<\\x%> is different in traditional C");
+    cpp_warning (pfile, CPP_W_TRADITIONAL,"%<\\x%> 的意义与在传统 C 中不同");
 
   /* Skip 'x'.  */
   from++;
@@ -2159,8 +2114,7 @@ convert_hex (cpp_reader *pfile, const uchar *from, const uchar *limit,
       from++;
       if (!digits_found)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR,
-		     "empty delimited escape sequence");
+	  cpp_error (pfile, CPP_DL_ERROR,"空的带分隔符的转义序列");
 	  return from;
 	}
       else if (!CPP_OPTION (pfile, delimited_escape_seqs)
@@ -2168,40 +2122,32 @@ convert_hex (cpp_reader *pfile, const uchar *from, const uchar *limit,
 	{
 	  if (CPP_OPTION (pfile, cplusplus))
 	    warned
-	      = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,
-				"delimited escape sequences are only valid "
-				"in C++23");
+	      = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,"带分隔符的转义序列仅在 C++23 中有效");
 	  else
 	    warned
-	      = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				"delimited escape sequences are only valid "
-				"in C2Y");
+	      = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"带分隔符的转义序列仅在 C2Y 中有效");
 	}
       if (!warned && CPP_OPTION (pfile, cpp_warn_c23_c2y_compat) > 0)
-	cpp_warning (pfile, CPP_W_C11_C23_COMPAT,
-		     "delimited escape sequences are only valid in C2Y");
+	cpp_warning (pfile, CPP_W_C11_C23_COMPAT,"带分隔符的转义序列仅在 C2Y 中有效");
       delimited = false;
       extend_char_range (&char_range, loc_reader);
     }
 
   if (!digits_found)
     {
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "%<\\x%> used with no following hex digits");
+      cpp_error (pfile, CPP_DL_ERROR,"%<\\x%> 后没有 16 进制数字");
       return from;
     }
   else if (delimited)
     {
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "%<\\x{%> not terminated with %<}%> after %.*s",
+      cpp_error (pfile, CPP_DL_ERROR,"在 %.*s 之后 %<\\x{%> 未以 %<}%> 结束",
 		 (int) (from - base), base);
       return from;
     }
 
   if (overflow | (n != (n & mask)))
     {
-      cpp_error (pfile, CPP_DL_PEDWARN,
-		 "hex escape sequence out of range");
+      cpp_error (pfile, CPP_DL_PEDWARN,"16 进制转义序列越界");
       n &= mask;
     }
 
@@ -2244,7 +2190,7 @@ convert_oct (cpp_reader *pfile, const uchar *from, const uchar *limit,
       from++;
       extend_char_range (&char_range, loc_reader);
       if (from == limit || *from != '{')
-	cpp_error (pfile, CPP_DL_ERROR, "%<\\o%> not followed by %<{%>");
+	cpp_error (pfile, CPP_DL_ERROR,"%<\\o%> 后面没有 %<{%>");
       else
 	{
 	  from++;
@@ -2276,8 +2222,7 @@ convert_oct (cpp_reader *pfile, const uchar *from, const uchar *limit,
 	  from++;
 	  if (count == 1)
 	    {
-	      cpp_error (pfile, CPP_DL_ERROR,
-			 "empty delimited escape sequence");
+	      cpp_error (pfile, CPP_DL_ERROR,"空的带分隔符的转义序列");
 	      return from;
 	    }
 	  else if (!CPP_OPTION (pfile, delimited_escape_seqs)
@@ -2285,24 +2230,18 @@ convert_oct (cpp_reader *pfile, const uchar *from, const uchar *limit,
 	    {
 	      if (CPP_OPTION (pfile, cplusplus))
 		warned
-		  = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,
-				    "delimited escape sequences are only "
-				    "valid in C++23");
+		  = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,"带分隔符的转义序列仅在 C++23 中有效");
 	      else
 		warned
-		  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				    "delimited escape sequences are only "
-				    "valid in C2Y");
+		  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"带分隔符的转义序列仅在 C2Y 中有效");
 	    }
 	  if (!warned && CPP_OPTION (pfile, cpp_warn_c23_c2y_compat) > 0)
-	    cpp_warning (pfile, CPP_W_C11_C23_COMPAT,
-			 "delimited escape sequences are only valid in C2Y");
+	    cpp_warning (pfile, CPP_W_C11_C23_COMPAT,"带分隔符的转义序列仅在 C2Y 中有效");
 	  extend_char_range (&char_range, loc_reader);
 	}
       else
 	{
-	  cpp_error (pfile, CPP_DL_ERROR,
-		     "%<\\o{%> not terminated with %<}%> after %.*s",
+	  cpp_error (pfile, CPP_DL_ERROR,"在 %.*s 之后 %<\\o{%> 未以 %<}%> 结束",
 		     (int) (from - base), base);
 	  return from;
 	}
@@ -2310,8 +2249,7 @@ convert_oct (cpp_reader *pfile, const uchar *from, const uchar *limit,
 
   if (overflow | (n != (n & mask)))
     {
-      cpp_error (pfile, CPP_DL_PEDWARN,
-		 "octal escape sequence out of range");
+      cpp_error (pfile, CPP_DL_PEDWARN,"8 进制转义序列越界");
       n &= mask;
     }
 
@@ -2362,9 +2300,7 @@ convert_escape (cpp_reader *pfile, const uchar *from, const uchar *limit,
 
     case 'x':
       if (uneval)
-	cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-			"numeric escape sequence in unevaluated string: "
-			"%<\\%c%>", (int) c);
+	cpp_pedwarning (pfile, CPP_W_PEDANTIC,"数值转义序列在未求值的字符串中：%<\\%c%>", (int) c);
       return convert_hex (pfile, from, limit, tbuf, cvt,
 			  char_range, loc_reader, ranges);
 
@@ -2372,9 +2308,7 @@ convert_escape (cpp_reader *pfile, const uchar *from, const uchar *limit,
     case '4':  case '5':  case '6':  case '7':
     case 'o':
       if (uneval)
-	cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-			"numeric escape sequence in unevaluated string: "
-			"%<\\%c%>", (int) c);
+	cpp_pedwarning (pfile, CPP_W_PEDANTIC,"数值转义序列在未求值的字符串中：%<\\%c%>", (int) c);
       return convert_oct (pfile, from, limit, tbuf, cvt,
 			  char_range, loc_reader, ranges);
 
@@ -2401,13 +2335,13 @@ convert_escape (cpp_reader *pfile, const uchar *from, const uchar *limit,
     case 'a':
       if (CPP_WTRADITIONAL (pfile))
 	cpp_warning (pfile, CPP_W_TRADITIONAL,
-		     "the meaning of %<\\a%> is different in traditional C");
+		     "%<\\a%> 的意义与在传统 C 中不同");
       c = charconsts[0];
       break;
 
     case 'e': case 'E':
       cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-		      "non-ISO-standard escape sequence, %<\\%c%>", (int) c);
+		      "非 ISO 标准的转义序列，%<\\%c%>", (int) c);
       c = charconsts[2];
       break;
 
@@ -2415,7 +2349,7 @@ convert_escape (cpp_reader *pfile, const uchar *from, const uchar *limit,
     unknown:
       if (ISGRAPH (c))
 	cpp_error (pfile, CPP_DL_PEDWARN,
-		   "unknown escape sequence: %<\\%c%>", (int) c);
+		   "未知的转义序列：%<\\%c%>", (int) c);
       else
 	{
 	  encoding_rich_location rich_loc (pfile);
@@ -2425,7 +2359,7 @@ convert_escape (cpp_reader *pfile, const uchar *from, const uchar *limit,
 	  char buf[32];
 	  sprintf(buf, "%03o", (int) c);
 	  cpp_error_at (pfile, CPP_DL_PEDWARN, &rich_loc,
-			"unknown escape sequence: %<\\%s%>", buf);
+			"未知的转义序列：%<\\%s%>", buf);
 	}
     }
 
@@ -2433,7 +2367,7 @@ convert_escape (cpp_reader *pfile, const uchar *from, const uchar *limit,
     /* Now convert what we have to the execution character set.  */
     if (!APPLY_CONVERSION (cvt, &c, 1, tbuf))
       cpp_errno (pfile, CPP_DL_ERROR,
-		 "converting escape sequence to execution character set");
+		 "将转义序列转换到执行字符集");
 
   if (loc_reader)
     {
@@ -2573,7 +2507,7 @@ cpp_interpret_string_1 (cpp_reader *pfile, const cpp_string *from, size_t count,
       if (*p != '"' && *p != '\'')
 	{
 	  gcc_assert (out != NULL);
-	  cpp_error (pfile, CPP_DL_ERROR, "missing open quote");
+	  cpp_error (pfile, CPP_DL_ERROR, "缺少开引号");
 	  if (to)
 	    free (tbuf.text);
 	  return false;
@@ -2804,8 +2738,7 @@ narrow_str_to_charconst (cpp_reader *pfile, cpp_string str,
 	      if (src_chars <= 2)
 		diagnosed
 		  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				    "character not encodable in a single "
-				    "execution character code unit");
+				    "字符无法在单个执行字符码元中编码");
 	      else
 		diagnosed
 		  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
@@ -2827,18 +2760,17 @@ narrow_str_to_charconst (cpp_reader *pfile, cpp_string str,
 
       if (type != CPP_UTF8CHAR)
 	cpp_error (pfile, CPP_DL_WARNING,
-		   "multi-character literal with %ld characters exceeds "
-		   "%<int%> size of %ld bytes", (long) i, (long) max_chars);
+		   "带有 %ld 个字符的多字符字面量超过了 %<int%> 的大小，即 %ld 字节", (long) i, (long) max_chars);
       else if (src_chars > 2)
 	cpp_error (pfile, CPP_DL_ERROR,
-		   "multi-character literal cannot have an encoding prefix");
+		   "多字符字面量不能有编码前缀");
       else
 	cpp_error (pfile, CPP_DL_ERROR,
-		   "character not encodable in a single code unit");
+		   "字符无法在单个码元中编码");
       i = max_chars;
     }
   else if (i > 1 && CPP_OPTION (pfile, warn_multichar))
-    cpp_warning (pfile, CPP_W_MULTICHAR, "multi-character character constant");
+    cpp_warning (pfile, CPP_W_MULTICHAR, "多字节字符常量");
 
   /* Multichar constants are of type int and therefore signed.  */
   if (i > 1)
@@ -2926,10 +2858,10 @@ wide_str_to_charconst (cpp_reader *pfile, cpp_string str,
 	level = CPP_DL_ERROR;
       if (src_chars > 2)
 	cpp_error (pfile, level,
-		   "multi-character literal cannot have an encoding prefix");
+		   "多字符字面量不能有编码前缀");
       else
 	cpp_error (pfile, level,
-		   "character not encodable in a single code unit");
+		   "字符无法在单个码元中编码");
     }
 
   /* Truncate the constant to its natural width, and simultaneously
@@ -2970,7 +2902,7 @@ cpp_interpret_charconst (cpp_reader *pfile, const cpp_token *token,
   /* An empty constant will appear as L'', u'', U'', u8'', or '' */
   if (token->val.str.len == (size_t) (2 + wide + u8))
     {
-      cpp_error (pfile, CPP_DL_ERROR, "empty character constant");
+      cpp_error (pfile, CPP_DL_ERROR, "空的字符常量");
       *pchars_seen = 0;
       *unsignedp = 0;
       return 0;
@@ -3155,7 +3087,7 @@ _cpp_convert_input (cpp_reader *pfile, const char *input_charset,
 	      *st_size = 0;
 	      return NULL;
 	    }
-	  cpp_error (pfile, CPP_DL_ERROR, "failure to convert %s to %s",
+	  cpp_error (pfile, CPP_DL_ERROR, "无法从 %s 转换到 %s",
 		     input_charset, SOURCE_CHARSET);
 	}
     }

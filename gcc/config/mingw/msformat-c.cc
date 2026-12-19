@@ -42,15 +42,15 @@ static format_length_info ms_printf_length_specs[] =
 
 static const format_flag_spec ms_printf_flag_specs[] =
 {
-  { ' ',  0, 0, 0, N_("' ' flag"),        N_("the ' ' printf flag"),              STD_C89 },
-  { '+',  0, 0, 0, N_("'+' flag"),        N_("the '+' printf flag"),              STD_C89 },
-  { '#',  0, 0, 0, N_("'#' flag"),        N_("the '#' printf flag"),              STD_C89 },
-  { '0',  0, 0, 0, N_("'0' flag"),        N_("the '0' printf flag"),              STD_C89 },
-  { '-',  0, 0, 0, N_("'-' flag"),        N_("the '-' printf flag"),              STD_C89 },
-  { '\'', 0, 0, 0, N_("''' flag"),        N_("the ''' printf flag"),              STD_EXT },
-  { 'w',  0, 0, 0, N_("field width"),     N_("field width in printf format"),     STD_C89 },
-  { 'p',  0, 0, 0, N_("precision"),       N_("precision in printf format"),       STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"), N_("length modifier in printf format"), STD_C89 },
+  { ' ',  0, 0, 0, N_("‘ ’标记"),        N_("‘ ’printf 标记"),              STD_C89 },
+  { '+',  0, 0, 0, N_("‘+’标记"),        N_("‘+’printf 标记"),              STD_C89 },
+  { '#',  0, 0, 0, N_("‘#’标记"),        N_("‘#’printf 标记"),              STD_C89 },
+  { '0',  0, 0, 0, N_("‘0’标记"),        N_("‘0’printf 标记"),              STD_C89 },
+  { '-',  0, 0, 0, N_("‘-’标记"),        N_("‘-’printf 标记"),              STD_C89 },
+  { '\'', 0, 0, 0, N_("‘'’标记"),        N_("‘'’printf 标记"),              STD_EXT },
+  { 'w',  0, 0, 0, N_("域宽"),     N_("printf 格式的字段宽度"),     STD_C89 },
+  { 'p',  0, 0, 0, N_("precision"),       N_("printf 格式的精度"),       STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"), N_("printf 格式的长度修饰符"), STD_C89 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -63,11 +63,11 @@ static const format_flag_pair ms_printf_flag_pairs[] =
 
 static const format_flag_spec ms_scanf_flag_specs[] =
 {
-  { '*',  0, 0, 0, N_("assignment suppression"), N_("the assignment suppression scanf feature"), STD_C89 },
-  { 'a',  0, 0, 0, N_("'a' flag"),               N_("the 'a' scanf flag"),                       STD_EXT },
-  { 'w',  0, 0, 0, N_("field width"),            N_("field width in scanf format"),              STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"),        N_("length modifier in scanf format"),          STD_C89 },
-  { '\'', 0, 0, 0, N_("''' flag"),               N_("the ''' scanf flag"),                       STD_EXT },
+  { '*',  0, 0, 0, N_("取消赋值"), N_("scanf 的取消赋值特性"), STD_C89 },
+  { 'a',  0, 0, 0, N_("‘a’标记"),               N_("‘a’scanf 标记"),                       STD_EXT },
+  { 'w',  0, 0, 0, N_("域宽"),            N_("scanf 格式的字段宽"),              STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"),        N_("scanf 格式的长度修饰符"),          STD_C89 },
+  { '\'', 0, 0, 0, N_("‘'’标记"),               N_("‘'’scanf 标记"),                       STD_EXT },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -79,7 +79,7 @@ static const format_flag_pair ms_scanf_flag_pairs[] =
 
 static const format_flag_spec ms_strftime_flag_specs[] =
 {
-  { '#', 0,   0, 0, N_("'#' flag"),     N_("the '#' strftime flag"),          STD_EXT },
+  { '#', 0,   0, 0, N_("‘#’标记"),     N_("‘#’strftime 标记"),          STD_EXT },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 

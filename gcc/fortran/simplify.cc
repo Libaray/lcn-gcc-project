@@ -89,21 +89,21 @@ range_check (gfc_expr *result, const char *name)
 	return result;
 
       case ARITH_OVERFLOW:
-	gfc_error ("Result of %s overflows its kind at %L", name,
+	gfc_error ("%s 的结果在%L处上溢其种别", name,
 		   &result->where);
 	break;
 
       case ARITH_UNDERFLOW:
-	gfc_error ("Result of %s underflows its kind at %L", name,
+	gfc_error ("%s 的结果在%L处下溢其种别", name,
 		   &result->where);
 	break;
 
       case ARITH_NAN:
-	gfc_error ("Result of %s is NaN at %L", name, &result->where);
+	gfc_error ("%s 的结果在%L处为 NaN", name, &result->where);
 	break;
 
       default:
-	gfc_error ("Result of %s gives range error for its kind at %L", name,
+	gfc_error ("%s 的结果在%L处为其种别给出范围错误", name,
 		   &result->where);
 	break;
     }
@@ -126,15 +126,14 @@ get_kind (bt type, gfc_expr *k, const char *name, int default_kind)
 
   if (k->expr_type != EXPR_CONSTANT)
     {
-      gfc_error ("KIND parameter of %s at %L must be an initialization "
-		 "expression", name, &k->where);
+      gfc_error ("KIND 参数 %s 在%L处必须是初始化表达式", name, &k->where);
       return -1;
     }
 
   if (gfc_extract_int (k, &kind)
       || gfc_validate_kind (type, kind, true) < 0)
     {
-      gfc_error ("Invalid KIND parameter of %s at %L", name, &k->where);
+      gfc_error ("%s 位于 %L 的 KIND 参数无效", name, &k->where);
       return -1;
     }
 
@@ -802,7 +801,7 @@ gfc_simplify_abs (gfc_expr *e)
 	return range_check (result, "CABS");
 
       default:
-	gfc_internal_error ("gfc_simplify_abs(): Bad type");
+	gfc_internal_error ("gfc_simplify_abs()：不恰当的类型");
     }
 }
 
@@ -823,14 +822,13 @@ simplify_achar_char (gfc_expr *e, gfc_expr *k, const char *name, bool ascii)
 
   if (mpz_cmp_si (e->value.integer, 0) < 0)
     {
-      gfc_error ("Argument of %s function at %L is negative", name,
+      gfc_error ("%2$L处 %1$s 函数的参数是负的", name,
 		 &e->where);
       return &gfc_bad_expr;
     }
 
   if (ascii && warn_surprising && mpz_cmp_si (e->value.integer, 127) > 0)
-    gfc_warning (OPT_Wsurprising,
-		 "Argument of %s function at %L outside of range [0,127]",
+    gfc_warning (OPT_Wsurprising,"%2$L处 %1$s 函数的参数不在[0，127]范围内",
 		 name, &e->where);
 
   if (kind == 1 && mpz_cmp_si (e->value.integer, 255) > 0)
@@ -848,8 +846,7 @@ simplify_achar_char (gfc_expr *e, gfc_expr *k, const char *name, bool ascii)
 
   if (too_large)
     {
-      gfc_error ("Argument of %s function at %L is too large for the "
-		 "collating sequence of kind %d", name, &e->where, kind);
+      gfc_error ("%2$L处的 %1$s 函数的参数对于种别为 %3$d 的对比序列来说太大", name, &e->where, kind);
       return &gfc_bad_expr;
     }
 
@@ -885,7 +882,7 @@ gfc_simplify_acos (gfc_expr *x)
 	if (mpfr_cmp_si (x->value.real, 1) > 0
 	    || mpfr_cmp_si (x->value.real, -1) < 0)
 	  {
-	    gfc_error ("Argument of ACOS at %L must be between -1 and 1",
+	    gfc_error ("%L处 ACOS 的参数必须在 -1 和 1 之间",
 		       &x->where);
 	    return &gfc_bad_expr;
 	  }
@@ -899,7 +896,7 @@ gfc_simplify_acos (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_acos(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_acos()：不恰当的类型");
     }
 
   return range_check (result, "ACOS");
@@ -918,7 +915,7 @@ gfc_simplify_acosh (gfc_expr *x)
       case BT_REAL:
 	if (mpfr_cmp_si (x->value.real, 1) < 0)
 	  {
-	    gfc_error ("Argument of ACOSH at %L must not be less than 1",
+	    gfc_error ("%L处 ACOSH 的参数必须不小于 1",
 		       &x->where);
 	    return &gfc_bad_expr;
 	  }
@@ -933,7 +930,7 @@ gfc_simplify_acosh (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_acosh(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_acosh()：不恰当的类型");
     }
 
   return range_check (result, "ACOSH");
@@ -1162,7 +1159,7 @@ gfc_simplify_asin (gfc_expr *x)
 	if (mpfr_cmp_si (x->value.real, 1) > 0
 	    || mpfr_cmp_si (x->value.real, -1) < 0)
 	  {
-	    gfc_error ("Argument of ASIN at %L must be between -1 and 1",
+	    gfc_error ("%L处 ASIN 的参数必须在 -1 和 1 之间",
 		       &x->where);
 	    return &gfc_bad_expr;
 	  }
@@ -1176,7 +1173,7 @@ gfc_simplify_asin (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_asin(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_asin()：不恰当的类型");
     }
 
   return range_check (result, "ASIN");
@@ -1289,7 +1286,7 @@ gfc_simplify_asinh (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_asinh(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_asinh()：不恰当的类型");
     }
 
   return range_check (result, "ASINH");
@@ -1317,7 +1314,7 @@ gfc_simplify_atan (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_atan(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_atan()：不恰当的类型");
     }
 
   return range_check (result, "ATAN");
@@ -1338,8 +1335,7 @@ gfc_simplify_atanh (gfc_expr *x)
 	if (mpfr_cmp_si (x->value.real, 1) >= 0
 	    || mpfr_cmp_si (x->value.real, -1) <= 0)
 	  {
-	    gfc_error ("Argument of ATANH at %L must be inside the range -1 "
-		       "to 1", &x->where);
+	    gfc_error ("%L处 ATANH 的参数必须在 -1 和 1 之间", &x->where);
 	    return &gfc_bad_expr;
 	  }
 	result = gfc_get_constant_expr (x->ts.type, x->ts.kind, &x->where);
@@ -1352,7 +1348,7 @@ gfc_simplify_atanh (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_atanh(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_atanh()：不恰当的类型");
     }
 
   return range_check (result, "ATANH");
@@ -1861,7 +1857,7 @@ simplify_cmplx (const char *name, gfc_expr *x, gfc_expr *y, int kind)
 	break;
 
       default:
-	gfc_internal_error ("gfc_simplify_dcmplx(): Bad type (x)");
+	gfc_internal_error ("gfc_simplify_dcmplx()：不恰当的类型（x）");
     }
 
   if (!y)
@@ -1881,7 +1877,7 @@ simplify_cmplx (const char *name, gfc_expr *x, gfc_expr *y, int kind)
 	break;
 
       default:
-	gfc_internal_error ("gfc_simplify_dcmplx(): Bad type (y)");
+	gfc_internal_error ("gfc_simplify_dcmplx()：不恰当的类型（y）");
     }
 
   return range_check (result, name);
@@ -1983,7 +1979,7 @@ gfc_simplify_cos (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_cos(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_cos()：不恰当的类型");
     }
 
   return range_check (result, "COS");
@@ -2455,7 +2451,7 @@ gfc_simplify_dim (gfc_expr *x, gfc_expr *y)
 	break;
 
       default:
-	gfc_internal_error ("gfc_simplify_dim(): Bad type");
+	gfc_internal_error ("gfc_simplify_dim()：不恰当的类型");
     }
 
   return range_check (result, "DIM");
@@ -3050,7 +3046,7 @@ gfc_simplify_exp (gfc_expr *x)
 	break;
 
       default:
-	gfc_internal_error ("in gfc_simplify_exp(): Bad type");
+	gfc_internal_error ("在 gfc_simplify_exp()：不恰当的类型");
     }
 
   return range_check (result, "EXP");
@@ -3268,7 +3264,7 @@ gfc_simplify_floor (gfc_expr *e, gfc_expr *k)
 
   kind = get_kind (BT_INTEGER, k, "FLOOR", gfc_default_integer_kind);
   if (kind == -1)
-    gfc_internal_error ("gfc_simplify_floor(): Bad kind");
+    gfc_internal_error ("gfc_simplify_floor()：不恰当的种类");
 
   if (e->expr_type != EXPR_CONSTANT)
     return NULL;
@@ -3385,15 +3381,14 @@ gfc_simplify_iachar (gfc_expr *e, gfc_expr *kind)
 
   if (e->value.character.length != 1)
     {
-      gfc_error ("Argument of IACHAR at %L must be of length one", &e->where);
+      gfc_error ("%L处 IACHAR 的参数长度必须为 1", &e->where);
       return &gfc_bad_expr;
     }
 
   index = e->value.character.string[0];
 
   if (warn_surprising && index > 127)
-    gfc_warning (OPT_Wsurprising,
-		 "Argument of IACHAR function at %L outside of range 0..127",
+    gfc_warning (OPT_Wsurprising,"%L处 IACHAR 函数的实参不在 0..127 范围内",
 		 &e->where);
 
   k = get_kind (BT_INTEGER, kind, "IACHAR", gfc_default_integer_kind);
@@ -3554,8 +3549,7 @@ gfc_simplify_ibits (gfc_expr *x, gfc_expr *y, gfc_expr *z)
 
   if (pos + len > bitsize)
     {
-      gfc_error ("Sum of second and third arguments of IBITS exceeds "
-		 "bit size at %L", &y->where);
+      gfc_error ("%L处 IBSET 的第二个和第三个参数的总和超过位大小", &y->where);
       return &gfc_bad_expr;
     }
 
@@ -3647,7 +3641,7 @@ gfc_simplify_ichar (gfc_expr *e, gfc_expr *kind)
 
   if (e->value.character.length != 1)
     {
-      gfc_error ("Argument of ICHAR at %L must be of length one", &e->where);
+      gfc_error ("%L处 ICHAR 的参数长度必须为 1", &e->where);
       return &gfc_bad_expr;
     }
 
@@ -4510,7 +4504,7 @@ simplify_bound (gfc_expr *array, gfc_expr *dim, gfc_expr *kind, int upper)
       if ((d < 1 || d > array->rank)
 	  || (d == array->rank && as && as->type == AS_ASSUMED_SIZE && upper))
 	{
-	  gfc_error ("DIM argument at %L is out of bounds", &dim->where);
+	  gfc_error ("%L处的 DIM 参数越界", &dim->where);
 	  return &gfc_bad_expr;
 	}
 
@@ -4643,7 +4637,7 @@ simplify_cobound (gfc_expr *array, gfc_expr *dim, gfc_expr *kind, int upper)
 
       if (d < 1 || d > as->corank)
 	{
-	  gfc_error ("DIM argument at %L is out of bounds", &dim->where);
+	  gfc_error ("%L处的 DIM 参数越界", &dim->where);
 	  return &gfc_bad_expr;
 	}
 
@@ -4976,8 +4970,7 @@ gfc_simplify_log (gfc_expr *x)
     case BT_REAL:
       if (mpfr_sgn (x->value.real) <= 0)
 	{
-	  gfc_error ("Argument of LOG at %L cannot be less than or equal "
-		     "to zero", &x->where);
+	  gfc_error ("%L处 LOG 的实参不可以小于或等于零", &x->where);
 	  gfc_free_expr (result);
 	  return &gfc_bad_expr;
 	}
@@ -4989,7 +4982,7 @@ gfc_simplify_log (gfc_expr *x)
       if (mpfr_zero_p (mpc_realref (x->value.complex))
 	  && mpfr_zero_p (mpc_imagref (x->value.complex)))
 	{
-	  gfc_error ("Complex argument of LOG at %L cannot be zero",
+	  gfc_error ("%L处 LOG 的复数实参不可为零",
 		     &x->where);
 	  gfc_free_expr (result);
 	  return &gfc_bad_expr;
@@ -5017,8 +5010,7 @@ gfc_simplify_log10 (gfc_expr *x)
 
   if (mpfr_sgn (x->value.real) <= 0)
     {
-      gfc_error ("Argument of LOG10 at %L cannot be less than or equal "
-		 "to zero", &x->where);
+      gfc_error ("%L处 LOG10 的实参不可以小于或等于零", &x->where);
       return &gfc_bad_expr;
     }
 
@@ -6511,7 +6503,7 @@ gfc_simplify_nearest (gfc_expr *x, gfc_expr *s)
      error for denormal numbers.  */
   if (mpfr_nan_p (result->value.real) && flag_range_check)
     {
-      gfc_error ("Result of NEAREST is NaN at %L", &result->where);
+      gfc_error ("NEAREST 的结果在%L处为 NaN", &result->where);
       gfc_free_expr (result);
       return &gfc_bad_expr;
     }
@@ -7305,7 +7297,7 @@ gfc_simplify_repeat (gfc_expr *e, gfc_expr *n)
   /* If NCOPIES is negative, it's an error.  */
   if (mpz_sgn (n->value.integer) < 0)
     {
-      gfc_error ("Argument NCOPIES of REPEAT intrinsic is negative at %L",
+      gfc_error ("%L处内建 REPEAT 的 NCOPIES 实参是负的",
 		 &n->where);
       return &gfc_bad_expr;
     }
@@ -7361,7 +7353,7 @@ gfc_simplify_repeat (gfc_expr *e, gfc_expr *n)
 	{
 	  mpz_clear (max);
 	  mpz_clear (ncopies);
-	  gfc_error ("Argument NCOPIES of REPEAT intrinsic is too large at %L",
+	  gfc_error ("%L处内建 REPEAT 的 NCOPIES 实参太大",
 		     &n->where);
 	  return &gfc_bad_expr;
 	}
@@ -7595,9 +7587,7 @@ gfc_simplify_reshape (gfc_expr *source, gfc_expr *shape_exp,
 	    {
 	      mpz_clear (index);
 	      if (pad == NULL)
-		gfc_error ("Without padding, there are not enough elements "
-			   "in the intrinsic RESHAPE source at %L to match "
-			   "the shape", &source->where);
+		gfc_error ("若没有填充，%L处内建 ESHAPE 源中没有足够的元素去与外形匹配", &source->where);
 	      gfc_free_expr (result);
 	      return NULL;
 	    }
@@ -7704,7 +7694,7 @@ gfc_simplify_scale (gfc_expr *x, gfc_expr *i)
   if (mpz_cmp_si (i->value.integer, exp_range + 2) > 0
       || mpz_cmp_si (i->value.integer, -exp_range - 2) < 0)
     {
-      gfc_error ("Result of SCALE overflows its kind at %L", &result->where);
+      gfc_error ("%L处 SCALE 的结果上溢其种别", &result->where);
       gfc_free_expr (result);
       return &gfc_bad_expr;
     }
@@ -8621,7 +8611,7 @@ gfc_simplify_sqrt (gfc_expr *e)
       case BT_REAL:
 	if (mpfr_cmp_si (e->value.real, 0) < 0)
 	  {
-	    gfc_error ("Argument of SQRT at %L has a negative value",
+	    gfc_error ("%L处 SQRT 的参数为负",
 		       &e->where);
 	    return &gfc_bad_expr;
 	  }

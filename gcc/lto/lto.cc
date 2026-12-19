@@ -205,7 +205,7 @@ wait_for_child ()
 #endif
       int w = waitpid (0, &status, WUNTRACED | WCONTINUED);
       if (w == -1)
-	fatal_error (input_location, "waitpid failed");
+	fatal_error (input_location,"waitpid 失败");
 
       if (WIFEXITED (status) && WEXITSTATUS (status))
 	fatal_error (input_location, "streaming subprocess failed");
@@ -425,15 +425,14 @@ lto_wpa_write_files (void)
 
   ltrans_output_list_stream = fopen (ltrans_output_list, "w");
   if (ltrans_output_list_stream == NULL)
-    fatal_error (input_location,
-		 "opening LTRANS output list %s: %m", ltrans_output_list);
+    fatal_error (input_location,"打开 LTRANS 输出列表 %s：%m", ltrans_output_list);
   for (i = 0; i < n_sets; i++)
     {
       unsigned int len = strlen (temp_filenames[i]);
       if (fprintf (ltrans_output_list_stream, "%i\n", temp_priority[i]) < 0
 	  || fwrite (temp_filenames[i], 1, len, ltrans_output_list_stream) < len
 	  || fwrite ("\n", 1, 1, ltrans_output_list_stream) < 1)
-	fatal_error (input_location, "writing to LTRANS output list %s: %m",
+	fatal_error (input_location,"写入 LTRANS 输出列表 %s：%m",
 		     ltrans_output_list);
      free (temp_filenames[i]);
     }
@@ -442,8 +441,7 @@ lto_wpa_write_files (void)
 
   /* Close the LTRANS output list.  */
   if (fclose (ltrans_output_list_stream))
-    fatal_error (input_location,
-		 "closing LTRANS output list %s: %m", ltrans_output_list);
+    fatal_error (input_location,"关闭 LTRANS 输出列表 %s：%m", ltrans_output_list);
 
   free_ltrans_partitions ();
   free (temp_filename);

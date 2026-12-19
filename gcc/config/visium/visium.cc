@@ -422,9 +422,9 @@ static void
 visium_option_override (void)
 {
   if (flag_pic == 1)
-    warning (OPT_fpic, "%<-fpic%> is not supported");
+    warning (OPT_fpic,"不支持 %<-fpic%>");
   if (flag_pic == 2)
-    warning (OPT_fPIC, "%<-fPIC%> is not supported");
+    warning (OPT_fPIC,"不支持 %<-fPIC%>");
 
   /* MCM is the default in the GR5/GR6 era.  */
   target_flags |= MASK_MCM;
@@ -724,7 +724,7 @@ visium_handle_interrupt_attr (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }

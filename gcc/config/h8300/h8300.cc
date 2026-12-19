@@ -4945,7 +4945,7 @@ h8300_handle_fndecl_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -4969,7 +4969,7 @@ h8300_handle_eightbit_data_attribute (tree *node, tree name,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       *no_add_attrs = true;
     }
@@ -4993,7 +4993,7 @@ h8300_handle_tiny_data_attribute (tree *node, tree name,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       *no_add_attrs = true;
     }

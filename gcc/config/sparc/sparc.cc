@@ -1847,7 +1847,7 @@ sparc_option_override (void)
 #ifndef SPARC_BI_ARCH
   /* Check for unsupported architecture size.  */
   if (!TARGET_64BIT != DEFAULT_ARCH32_P)
-    error ("%s is not supported by this configuration",
+    error ("%s 不为这个配置所支持",
 	   DEFAULT_ARCH32_P ? "-m64" : "-m32");
 #endif
 
@@ -9397,8 +9397,7 @@ sparc_print_operand (FILE *file, rtx x, int code)
       if (const char *name = get_some_local_dynamic_name ())
 	assemble_name (file, name);
       else
-	output_operand_lossage ("'%%&' used without any "
-				"local dynamic TLS references");
+	output_operand_lossage ("使用‘%%&’ 时没有指定任何动态 TLS 引用");
       return;
 
     case 'Y':
@@ -9406,13 +9405,13 @@ sparc_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (x) == CONST_INT)
 	break;
       else if (GET_CODE (x) != REG)
-	output_operand_lossage ("invalid %%Y operand");
+	output_operand_lossage ("无效的 %%Y 操作数");
       else if (REGNO (x) < 8)
 	fputs (reg_names[REGNO (x)], file);
       else if (REGNO (x) >= 24 && REGNO (x) < 32)
 	fputs (reg_names[REGNO (x)-16], file);
       else
-	output_operand_lossage ("invalid %%Y operand");
+	output_operand_lossage ("无效的 %%Y 操作数");
       return;
     case 'L':
       /* Print out the low order register name of a register pair.  */
@@ -9499,7 +9498,7 @@ sparc_print_operand (FILE *file, rtx x, int code)
 	  s = "xor";
 	  break;
 	default:
-	  output_operand_lossage ("invalid %%A operand");
+	  output_operand_lossage ("无效的 %%A 操作数");
 	  s = "";
 	  break;
 	}
@@ -9519,7 +9518,7 @@ sparc_print_operand (FILE *file, rtx x, int code)
 	  s = "xnor";
 	  break;
 	default:
-	  output_operand_lossage ("invalid %%B operand");
+	  output_operand_lossage ("无效的 %%B 操作数");
 	  s = "";
 	  break;
 	}
@@ -9650,7 +9649,7 @@ sparc_print_operand (FILE *file, rtx x, int code)
     case 'f':
       /* Operand must be a MEM; write its address.  */
       if (GET_CODE (x) != MEM)
-	output_operand_lossage ("invalid %%f operand");
+	output_operand_lossage ("无效的 %%f 操作数");
       output_address (GET_MODE (x), XEXP (x, 0));
       return;
 
@@ -9662,7 +9661,7 @@ sparc_print_operand (FILE *file, rtx x, int code)
 	  i = INTVAL (x);
 	else
 	  {
-	    output_operand_lossage ("invalid %%s operand");
+	    output_operand_lossage ("无效的 %%s 操作数");
 	    return;
 	  }
 	i = trunc_int_for_mode (i, SImode);
@@ -9676,7 +9675,7 @@ sparc_print_operand (FILE *file, rtx x, int code)
 
     default:
       /* Undocumented flag.  */
-      output_operand_lossage ("invalid operand output code");
+      output_operand_lossage ("无效的操作数输出代码");
     }
 
   if (GET_CODE (x) == REG)
@@ -11034,13 +11033,13 @@ check_constant_argument (enum insn_code icode, int opnum, rtx opval)
 {
   if (GET_CODE (opval) != CONST_INT)
     {
-      error ("%qs expects a constant argument", insn_data[icode].name);
+      error ("%qs需要一个常量实参", insn_data[icode].name);
       return false;
     }
 
   if (!(*insn_data[icode].operand[opnum].predicate) (opval, VOIDmode))
     {
-      error ("constant argument out of range for %qs", insn_data[icode].name);
+      error ("常量实参超过%qs的范围", insn_data[icode].name);
       return false;
     }
   return true;

@@ -3039,11 +3039,11 @@ verify_rtx_sharing (rtx orig, rtx insn)
      replace it with a copy of itself.  */
   if (flag_checking && RTX_FLAG (x, used))
     {
-      error ("invalid rtl sharing found in the insn");
+      error ("指令中有无效的 RTL 共享");
       debug_rtx (insn);
-      error ("shared rtx");
+      error ("共享的 rtx");
       debug_rtx (x);
-      internal_error ("internal consistency failure");
+      internal_error ("内部一致性错误");
     }
   gcc_assert (!RTX_FLAG (x, used));
 

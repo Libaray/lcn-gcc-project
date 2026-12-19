@@ -83,11 +83,11 @@ Produce big endian code.
 ;; FIXME: This does nothing.  What should be done?
 mno-toc
 Target RejectNegative
-No description yet.
+尚无描述。
 
 mtoc
 Target RejectNegative
-No description yet.
+尚无描述。
 
 mprototype
 Target Var(target_prototype) Save
@@ -96,11 +96,11 @@ Assume all variable arg functions are prototyped.
 ;; FIXME: Does nothing.
 mno-traceback
 Target RejectNegative
-No description yet.
+尚无描述。
 
 meabi
 Target Mask(EABI) Var(rs6000_isa_flags)
-Use EABI.
+使用 EABI。
 
 mbit-word
 Target Var(TARGET_NO_BITFIELD_WORD) Save
@@ -138,19 +138,19 @@ Set the PPC_EMB bit in the ELF flags header.
 
 mshlib
 Target RejectNegative
-No description yet.
+尚无描述。
 
 m64
 Target RejectNegative Negative(m32) Mask(64BIT) Var(rs6000_isa_flags)
-Generate 64-bit code.
+生成 64 位代码。
 
 m32
 Target RejectNegative Negative(m64) InverseMask(64BIT) Var(rs6000_isa_flags)
-Generate 32-bit code.
+生成 32 位代码。
 
 mnewlib
 Target RejectNegative
-No description yet.
+尚无描述。
 
 msecure-plt
 Target RejectNegative Var(secure_plt, 1) Save

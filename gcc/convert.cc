@@ -95,7 +95,7 @@ convert_to_pointer_1 (tree type, tree expr, bool fold_p)
       return maybe_fold_build1_loc (fold_p, loc, CONVERT_EXPR, type, expr);
 
     default:
-      error ("cannot convert to a pointer type");
+      error ("无法转换为指针类型");
       return error_mark_node;
     }
 }
@@ -482,7 +482,7 @@ convert_to_integer_1 (tree type, tree expr, bool dofold)
      be.  Consider `enum E = { a, b = (enum E) 3 };'.  */
   if (!COMPLETE_TYPE_P (type))
     {
-      error ("conversion to incomplete type");
+      error ("转换为不完全类型");
       return error_mark_node;
     }
 
@@ -964,7 +964,7 @@ convert_to_integer_1 (tree type, tree expr, bool dofold)
       return build1 (VIEW_CONVERT_EXPR, type, expr);
 
     default:
-      error ("aggregate value used where an integer was expected");
+      error ("需要整数时使用了聚合值");
       return error_mark_node;
     }
 }
@@ -1058,11 +1058,11 @@ convert_to_complex_1 (tree type, tree expr, bool fold_p)
 
     case POINTER_TYPE:
     case REFERENCE_TYPE:
-      error ("pointer value used where a complex was expected");
+      error ("需要复数时使用了指针值");
       return error_mark_node;
 
     default:
-      error ("aggregate value used where a complex was expected");
+      error ("需要复数时使用了聚合值");
       return error_mark_node;
     }
 }
@@ -1146,7 +1146,7 @@ convert_to_fixed (tree type, tree expr)
 				   TREE_TYPE (TREE_TYPE (expr)), expr));
 
     default:
-      error ("aggregate value used where a fixed-point was expected");
+      error ("需要定点数时使用了聚合值");
       return error_mark_node;
     }
 }

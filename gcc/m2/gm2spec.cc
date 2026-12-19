@@ -919,7 +919,7 @@ lang_specific_driver (struct cl_decoded_option **in_decoded_options,
 
   if (verbose && gm2_new_decoded_options != gm2_x_decoded_options)
     {
-      fprintf (stderr, _("Driving:"));
+      fprintf (stderr, _("驱动："));
       for (i = 0; i < gm2_newargc; i++)
 	fprintf (stderr, " %s",
 		 gm2_new_decoded_options[i].orig_option_with_args_text);

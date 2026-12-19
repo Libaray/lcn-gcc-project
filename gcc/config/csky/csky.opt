@@ -31,24 +31,24 @@ Target Var(flag_arch_ck803s) Undocumented
 
 march=
 Target RejectNegative ToLower Joined Enum(csky_arch) Var(csky_arch_option) Save
-Specify the target architecture.
+指定目标架构的名称。
 
 mcpu=
 Target RejectNegative ToLower Joined Enum(csky_processor_type) Var(csky_cpu_option) Init(TARGET_CPU_csky_none) Save
-Specify the target processor.
+指定目标处理器。
 
 ;; Endianness options.
 
 mbig-endian
 Target RejectNegative Mask(BIG_ENDIAN)
-Generate big-endian code.
+生成大端在前的代码。
 
 EB
 Target RejectNegative Alias(mbig-endian) Undocumented
 
 mlittle-endian
 Target RejectNegative InverseMask(BIG_ENDIAN)
-Generate little-endian code.
+生成小端在前的代码。
 
 EL
 Target RejectNegative Alias(mlittle-endian) Undocumented
@@ -74,7 +74,7 @@ Specify if floating point hardware should be used.
 
 Enum
 Name(float_abi_type) Type(enum float_abi_type)
-Known floating-point ABIs (for use with the -mfloat-abi= option):
+已知浮点 ABI (用于 -mfloat-abi= 选项)：
 
 EnumValue
 Enum(float_abi_type) String(soft) Value(CSKY_FLOAT_ABI_SOFT)
@@ -119,7 +119,7 @@ Enable coprocessor instructions.
 
 mcache
 Target RejectNegative Mask(CACHE)
-Enable cache prefetch instructions.
+启用缓存预取指令。
 
 msecurity
 Target RejectNegative Mask(SECURITY)
@@ -195,4 +195,4 @@ Permit scheduling of function prologue and epilogue sequences.
 
 msim
 Target
-Use the simulator runtime.
+使用仿真器运行时。

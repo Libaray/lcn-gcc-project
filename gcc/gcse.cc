@@ -2788,7 +2788,7 @@ one_pre_gcse_pass (void)
 
   /* Return if there's nothing to do, or it is too expensive.  */
   if (n_basic_blocks_for_fn (cfun) <= NUM_FIXED_BLOCKS + 1
-      || gcse_or_cprop_is_too_expensive (_("PRE disabled")))
+      || gcse_or_cprop_is_too_expensive (_("PRE 被禁用")))
     return false;
 
   /* We need alias.  */
@@ -3716,7 +3716,7 @@ one_code_hoisting_pass (void)
 
   /* Return if there's nothing to do, or it is too expensive.  */
   if (n_basic_blocks_for_fn (cfun) <= NUM_FIXED_BLOCKS + 1
-      || gcse_or_cprop_is_too_expensive (_("GCSE disabled")))
+      || gcse_or_cprop_is_too_expensive (_("GCSE 被禁用")))
     return false;
 
   doing_code_hoisting_p = true;
@@ -4190,8 +4190,7 @@ gcse_or_cprop_is_too_expensive (const char *pass)
      graceful degradation.  */
   if (n_edges_for_fn (cfun) > 20000 + n_basic_blocks_for_fn (cfun) * 4)
     {
-      warning (OPT_Wdisabled_optimization,
-	       "%s: %d basic blocks and %d edges/basic block",
+      warning (OPT_Wdisabled_optimization,"%s：%d 个基本块，%d 边/基本块",
 	       pass, n_basic_blocks_for_fn (cfun),
 	       n_edges_for_fn (cfun) / n_basic_blocks_for_fn (cfun));
 

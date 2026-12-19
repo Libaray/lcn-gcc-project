@@ -4685,7 +4685,7 @@ gimplify_call_expr (tree *expr_p, gimple_seq *pre_p, fallback_t fallback)
 	  builtin_va_start_p = true;
 	  if (call_expr_nargs (*expr_p) < 2)
 	    {
-	      error ("too few arguments to function %<va_start%>");
+	      error ("给函数%<va_start%>的参数太少");
 	      *expr_p = build_empty_stmt (EXPR_LOCATION (*expr_p));
 	      return GS_OK;
 	    }
@@ -4873,7 +4873,7 @@ gimplify_call_expr (tree *expr_p, gimple_seq *pre_p, fallback_t fallback)
   if (want_value && fndecl
       && VOID_TYPE_P (TREE_TYPE (TREE_TYPE (fnptrtype))))
     {
-      error_at (loc, "using result of function returning %<void%>");
+      error_at (loc,"使用返回%<void%>的函数的结果");
       ret = GS_ERROR;
     }
 
@@ -7905,7 +7905,7 @@ gimplify_asm_expr (tree *expr_p, gimple_seq *pre_p, gimple_seq *post_p)
 	    allows_reg = 0;
 	  else
 	    {
-	      error ("impossible constraint in %<asm%>");
+	      error ("%<asm%>中不可能的约束");
 	      error ("non-memory output %d must stay in memory", i);
 	      return GS_ERROR;
 	    }
@@ -8076,8 +8076,8 @@ gimplify_asm_expr (tree *expr_p, gimple_seq *pre_p, gimple_seq *post_p)
 	    allows_reg = 0;
 	  else
 	    {
-	      error ("impossible constraint in %<asm%>");
-	      error ("non-memory input %d must stay in memory", i);
+	      error ("%<asm%>中不可能的约束");
+	      error ("非内存输入 %d 必须在内存中", i);
 	      return GS_ERROR;
 	    }
 	}
@@ -8117,8 +8117,7 @@ gimplify_asm_expr (tree *expr_p, gimple_seq *pre_p, gimple_seq *post_p)
 		  && is_gimple_reg (x))
 		{
 		  warning_at (EXPR_LOC_OR_LOC (TREE_VALUE (link),
-					       input_location), 0,
-			      "memory input %d is not directly addressable",
+					       input_location), 0,"内存输入 %d 不可直接寻址",
 			      i);
 		  prepare_gimple_addressable (&TREE_VALUE (link), pre_p);
 		}
@@ -8127,8 +8126,7 @@ gimplify_asm_expr (tree *expr_p, gimple_seq *pre_p, gimple_seq *post_p)
 	  if (tret == GS_ERROR)
 	    {
 	      if (inputv != error_mark_node)
-		error_at (EXPR_LOC_OR_LOC (TREE_VALUE (link), input_location),
-			  "memory input %d is not directly addressable", i);
+		error_at (EXPR_LOC_OR_LOC (TREE_VALUE (link), input_location),"内存输入 %d 不可直接寻址", i);
 	      ret = tret;
 	    }
 	}
@@ -9405,7 +9403,7 @@ omp_is_private (struct gimplify_omp_ctx *ctx, tree decl, int simd)
 		error ("iteration variable %qE is predetermined linear",
 		       DECL_NAME (decl));
 	      else
-		error ("iteration variable %qE should be private",
+		error ("迭代变量%qE应当是私有的",
 		       DECL_NAME (decl));
 	      n->value = GOVD_PRIVATE;
 	      return true;
@@ -9419,10 +9417,10 @@ omp_is_private (struct gimplify_omp_ctx *ctx, tree decl, int simd)
 		       && gimplify_omp_ctxp->outer_context == ctx)))
 	{
 	  if ((n->value & GOVD_FIRSTPRIVATE) != 0)
-	    error ("iteration variable %qE should not be firstprivate",
+	    error ("迭代变量%qE不应当是 firstprivate",
 		   DECL_NAME (decl));
 	  else if ((n->value & GOVD_REDUCTION) != 0)
-	    error ("iteration variable %qE should not be reduction",
+	    error ("迭代变量%qE不应当是 reduction",
 		   DECL_NAME (decl));
 	  else if (simd != 1 && (n->value & GOVD_LINEAR) != 0)
 	    error ("iteration variable %qE should not be linear",
@@ -13920,7 +13918,7 @@ gimplify_scan_omp_clauses (tree *list_p, gimple_seq *pre_p,
 				  == ADDR_EXPR)))))
 	      && omp_check_private (ctx, decl, false))
 	    {
-	      error ("%s variable %qE is private in outer context",
+	      error ("%s 变量%qE在外层上下文中是私有的",
 		     check_non_private, DECL_NAME (decl));
 	      remove = true;
 	    }
@@ -20614,10 +20612,10 @@ gimplify_expr (tree *expr_p, gimple_seq *pre_p, gimple_seq *post_p,
 #ifdef ENABLE_GIMPLE_CHECKING
       if (!(fallback & fb_mayfail))
 	{
-	  fprintf (stderr, "gimplification failed:\n");
+	  fprintf (stderr,"gimplification 失败:\n");
 	  print_generic_expr (stderr, *expr_p);
 	  debug_tree (*expr_p);
-	  internal_error ("gimplification failed");
+	  internal_error ("gimplification 失败");
 	}
 #endif
       gcc_assert (fallback & fb_mayfail);
@@ -21231,20 +21229,19 @@ gimplify_va_arg_expr (tree *expr_p, gimple_seq *pre_p,
 	 violation, so we cannot make this an error.  If this call is never
 	 executed, the program is still strictly conforming.  */
       auto_diagnostic_group d;
-      warned = warning_at (xloc, 0,
-			   "%qT is promoted to %qT when passed through %<...%>",
+      warned = warning_at (xloc, 0,"通过%<...%>传递时%qT被提升为%qT",
 			   type, promoted_type);
       if (!gave_help && warned)
 	{
 	  gave_help = true;
-	  inform (xloc, "(so you should pass %qT not %qT to %<va_arg%>)",
+	  inform (xloc,"(因此您应该向%<va_arg%>传递%qT而不是%qT)",
 		  promoted_type, type);
 	}
 
       /* We can, however, treat "undefined" any way we please.
 	 Call abort to encourage the user to fix the program.  */
       if (warned)
-	inform (xloc, "if this code is reached, the program will abort");
+	inform (xloc,"如果执行到这段代码，程序将中止");
       /* Before the abort, allow the evaluation of the va_list
 	 expression to exit or longjmp.  */
       gimplify_and_add (valist, pre_p);

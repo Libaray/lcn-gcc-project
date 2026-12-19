@@ -150,14 +150,14 @@ extern GTY(()) int darwin_ms_struct;
 #undef SUBTARGET_DRIVER_SELF_SPECS
 #define SUBTARGET_DRIVER_SELF_SPECS					\
   "%{static|fapple-kext|mkernel:%{shared|dynamic|dynamiclib: \
-     %econflicting code generation switches}}",\
+     %e使用了相互冲突的代码生成开关}}",\
   "%{shared|dynamiclib:-Xlinker -dylib \
      %{allowable_client*:-Xlinker -allowable_client -Xlinker %*} \
        %<allowable_client* \
      %{bundle_loader*: %<bundle_loader* \
-       %e-bundle_loader not allowed with -dynamiclib} \
+       %e-bundle_loader 不能和 -dynamiclib 一起使用} \
      %{client_name*: %<client_name* \
-       %e-client_name not allowed with -dynamiclib} \
+       %e-client_name 不能和 -dynamiclib 一起使用} \
      %{compatibility_version*:\
        -Xlinker -dylib_compatibility_version -Xlinker %*} \
        %<compatibility_version* \
@@ -166,9 +166,9 @@ extern GTY(()) int darwin_ms_struct;
      %{install_name*:-Xlinker -dylib_install_name -Xlinker %* } \
        %<install_name* \
      %{keep_private_externs: %<keep_private_externs \
-       %e-keep_private_externs not allowed with -dynamiclib} \
+       %e-keep_private_externs 不能和 -dynamiclib 一起使用} \
      %{private_bundle: %<private_bundle \
-       %e-private_bundle not allowed with -dynamiclib} \
+       %e-private_bundle 不能和 -dynamiclib 一起使用} \
     }",							\
   "%{!dynamiclib:%{!shared: \
      %{bundle_loader*:-Xlinker -bundle_loader -Xlinker %*} \
@@ -176,11 +176,11 @@ extern GTY(()) int darwin_ms_struct;
      %{client_name*:-Xlinker -client_name -Xlinker %*} \
        %<client_name* \
      %{compatibility_version*: %<compatibility_version* \
-       %e-compatibility_version only allowed with -dynamiclib} \
+       %e-compatibility_version 只能和 -dynamiclib 一起使用} \
      %{current_version*: %<current_version* \
-       %e-current_version only allowed with -dynamiclib} \
+       %e-current_version 只能和 -dynamiclib 一起使用} \
      %{install_name*: %<install_name* \
-       %e-install_name only allowed with -dynamiclib} \
+       %e-install_name 只能和 -dynamiclib 一起使用} \
      %{keep_private_externs:-Xlinker -keep_private_externs} \
        %<keep_private_externs \
      %{private_bundle:-Xlinker -private_bundle} \
@@ -191,8 +191,8 @@ extern GTY(()) int darwin_ms_struct;
     %<arch_errors_fatal",						\
   "%{bind_at_load:-Xlinker -bind_at_load} %<bind_at_load",		\
   "%{bundle:%{!dynamiclib:%{!shared: -Xlinker -bundle; \
-			    :%e-bundle not allowed with -shared}; \
-	      :%e-bundle not allowed with -dynamiclib}}",		\
+			    :%e-bundle 不允许与 -shared 一起使用}; \
+	      :%e-bundle 不允许与 -dynamiclib 一起使用}}",		\
   "%{dead_strip:-Xlinker -dead_strip} %<dead_strip",			\
   "%{dylib_file*:-Xlinker -dylib_file -Xlinker %*} %<dylib_file*",	\
   "%{dylinker:-Xlinker -dylinker} %<dylinker",				\
@@ -208,12 +208,12 @@ extern GTY(()) int darwin_ms_struct;
   "%{force_cpusubtype_ALL:-Xassembler -force_cpusubtype_ALL} ",		\
   "%{force_flat_namespace: \
      %{!dynamiclib:-Xlinker -force_flat_namespace; \
-       :%e-force_flat_namespace not allowed with -dynamiclib}} \
+       :%e-force_flat_namespace 不能和 -dynamiclib 一起使用}} \
     %<force_flat_namespace",						\
   "%{framework*:-Xlinker -framework -Xlinker %*} %<framework*",		\
   "%{gfull:-g -fno-eliminate-unused-debug-symbols} %<gfull",		\
   "%{gused:-g -feliminate-unused-debug-symbols} %<gused",		\
-  "%{gsplit-dwarf:%ngsplit-dwarf is not supported on this platform} \
+  "%{gsplit-dwarf:%ngsplit-dwarf 在此平台上不受支持} \
     %<gsplit-dwarf",							\
   "%{headerpad_max_install_names:-Xlinker -headerpad_max_install_names}\
     %<headerpad_max_install_names",					\
@@ -284,7 +284,7 @@ extern GTY(()) int darwin_ms_struct;
 #if LD64_HAS_EXPORT_DYNAMIC
 #define DARWIN_RDYNAMIC "%{rdynamic:-export_dynamic}"
 #else
-#define DARWIN_RDYNAMIC "%{rdynamic:%nrdynamic is not supported}"
+#define DARWIN_RDYNAMIC "%{rdynamic:%n不支持 rdynamic}"
 #endif
 
 #if LD64_HAS_MACOS_VERSION_MIN
@@ -669,7 +669,7 @@ ASM_OPTIONS ASM_MMACOSX_VERSION_MIN_SPEC
 #define ASM_DEBUG_OPTION_SPEC	""
 
 #define ASM_FINAL_SPEC \
-  "%{gsplit-dwarf:%ngsplit-dwarf is not supported on this platform} \
+  "%{gsplit-dwarf:%ngsplit-dwarf 在此平台上不受支持} \
      %<gsplit-dwarf"
 
 /* We now require C++11 to bootstrap and newer tools than those based on
@@ -721,7 +721,7 @@ ASM_OPTIONS ASM_MMACOSX_VERSION_MIN_SPEC
   do {									\
     if (ALIAS)								\
       {									\
-	warning (0, "alias definitions not supported in Mach-O; ignored");	\
+	warning (0,"重叠定义在 Mach-O 中不受支持；已忽略");	\
 	break;								\
       }									\
  									\

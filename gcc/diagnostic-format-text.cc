@@ -138,12 +138,12 @@ diagnostic_text_output_format::~diagnostic_text_output_format ()
       /* -Werror was given.  */
       if (m_context.warning_as_error_requested_p ())
 	pp_verbatim (pp,
-		     _("%s: all warnings being treated as errors"),
+		     _("%s：所有的警告都被当作是错误"),
 		     progname);
       /* At least one -Werror= was given.  */
       else
 	pp_verbatim (pp,
-		     _("%s: some warnings being treated as errors"),
+		     _("%s：有些警告被当作是错误"),
 		     progname);
       pp_newline_and_flush (pp);
     }
@@ -577,7 +577,7 @@ print_option_information (const diagnostic_info &diagnostic,
     }
 }
 
-/* Only dump the "In file included from..." stack once for each file.  */
+/* Only dump the"包含于文件..."stack once for each file.  */
 
 bool
 diagnostic_text_output_format::includes_seen_p (const line_map_ordinary *map)
@@ -680,12 +680,12 @@ diagnostic_text_output_format::report_current_module (location_t where)
 		{
 		 NULL,
 		 N_("                 from"),
-		 N_("In file included from"),	/* 2 */
-		 N_("        included from"),
-		 N_("In module"),		/* 4 */
+		 N_("包含于文件"),	/* 2 */
+		 N_("        包含自"),
+		 N_("在模块"),		/* 4 */
 		 N_("of module"),
-		 N_("In module imported at"),	/* 6 */
-		 N_("imported at"),
+		 N_("在模块中，它被导入于"),	/* 6 */
+		 N_("被导入于"),
 		};
 
 	      unsigned index = (was_module ? 6 : is_module ? 4

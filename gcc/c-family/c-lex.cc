@@ -225,7 +225,7 @@ fe_file_change (const line_map_ordinary *new_map)
       if (c_header_level && --c_header_level == 0)
 	{
 	  if (LINEMAP_SYSP (new_map) == 2)
-	    warning (0, "badly nested C headers from preprocessor");
+	    warning (0,"预处理器生成的嵌套 C 头 错误");
 	  --pending_lang_change;
 	}
 #endif
@@ -682,7 +682,7 @@ c_lex_with_flags (tree *value, location_t *loc, unsigned char *cpp_flags,
 
 	    default:
 	      /* ... or not.  */
-	      error_at (atloc, "stray %<@%> in program");
+	      error_at (atloc,"程序中有游离的 %<@%>");
 	      *loc = newloc;
 	      goto retry_after_at;
 	    }
@@ -697,7 +697,7 @@ c_lex_with_flags (tree *value, location_t *loc, unsigned char *cpp_flags,
 
 	*cpp_spell_token (parse_in, tok, name, true) = 0;
 
-	error_at (*loc, "stray %qs in program", name);
+	error_at (*loc,"程序中有游离的%qs", name);
       }
 
       goto retry;
@@ -707,14 +707,14 @@ c_lex_with_flags (tree *value, location_t *loc, unsigned char *cpp_flags,
 	cppchar_t c = tok->val.str.text[0];
 
 	if (c == '"' || c == '\'')
-	  error_at (*loc, "missing terminating %c character", (int) c);
+	  error_at (*loc, "缺少结尾的 %c 字符", (int) c);
 	else if (ISGRAPH (c))
-	  error_at (*loc, "stray %qc in program", (int) c);
+	  error_at (*loc, "程序中有游离的%qc", (int) c);
 	else
 	  {
 	    rich_location rich_loc (line_table, *loc);
 	    rich_loc.set_escape_on_output (true);
-	    error_at (&rich_loc, "stray %<\\%o%> in program", (int) c);
+	    error_at (&rich_loc, "程序中有游离的%<\\%o%>", (int) c);
 	  }
       }
       goto retry;
@@ -1142,11 +1142,11 @@ interpret_integer (const cpp_token *token, unsigned int flags,
 		  if (itk_u < itk_unsigned_long)
 		    itk_u = itk_unsigned_long;
 		  itk = itk_u;
-		  warning (0, "this decimal constant is unsigned only in ISO C90");
+		  warning (0, "这个十进制数常量仅在 ISO C90 中是无符号的");
 		}
 	      else
 		warning (OPT_Wtraditional,
-			 "this decimal constant would be unsigned in ISO C90");
+			 "这个十进制数常量在 ISO C90 中将是无符号的");
 	    }
 	}
     }
@@ -1174,7 +1174,7 @@ interpret_integer (const cpp_token *token, unsigned int flags,
 	   ? DK_PEDWARN : DK_WARNING,
 	   input_location, OPT_Wlong_long,
 	   (flags & CPP_N_UNSIGNED)
-	   ? "integer constant is too large for %<unsigned long%> type"
+	   ? "对%<unsigned long%>类型而言整数常量太大"
 	   : "integer constant is too large for %<long%> type");
     }
 
@@ -1253,12 +1253,12 @@ interpret_float (const cpp_token *token, unsigned int flags,
 	mode = targetm.c.mode_for_suffix (suffix);
 	if (mode == VOIDmode)
 	  {
-	    error ("unsupported non-standard suffix on floating constant");
+	    error ("不被支持的非标准浮点常量后缀");
 
 	    return error_mark_node;
 	  }
 	else
-	  pedwarn (input_location, OPT_Wpedantic, "non-standard suffix on floating constant");
+	  pedwarn (input_location, OPT_Wpedantic, "非标准的浮点常量后缀");
 
 	type = c_common_type_for_mode (mode, 0);
 	/* For Q suffix, prefer float128t_type_node (__float128) type
@@ -1281,7 +1281,7 @@ interpret_float (const cpp_token *token, unsigned int flags,
 	    }
 	if (type == NULL_TREE)
 	  {
-	    error ("unsupported non-standard suffix on floating constant");
+	    error ("不被支持的非标准浮点常量后缀");
 	    return error_mark_node;
 	  }
 	else if (!c_dialect_cxx ())
@@ -1290,16 +1290,16 @@ interpret_float (const cpp_token *token, unsigned int flags,
 	      {
 		if (pedantic && !flag_isoc23)
 		  pedwarn (input_location, OPT_Wc11_c23_compat,
-			   "non-standard suffix on floating constant "
+			   "非标准的浮点常量后缀 "
 			   "before C23");
 		else
 		  warning (OPT_Wc11_c23_compat,
-			   "non-standard suffix on floating constant "
+			   "非标准的浮点常量后缀 "
 			   "before C23");
 	      }
 	    else if (warn_c11_c23_compat != 0 && pedantic && !flag_isoc23)
 	      pedwarn (input_location, OPT_Wpedantic,
-		       "non-standard suffix on floating constant "
+		       "非标准的浮点常量后缀 "
 		       "before C23");
 	  }
 	else if (!extended)
@@ -1312,19 +1312,19 @@ interpret_float (const cpp_token *token, unsigned int flags,
 	  }
 	else
 	  pedwarn (input_location, OPT_Wpedantic,
-		   "non-standard suffix on floating constant");
+		   "非标准的浮点常量后缀");
       }
     else if ((flags & CPP_N_BFLOAT16) != 0)
       {
 	type = bfloat16_type_node;
 	if (type == NULL_TREE)
 	  {
-	    error ("unsupported non-standard suffix on floating constant");
+	    error ("不被支持的非标准浮点常量后缀");
 	    return error_mark_node;
 	  }
 	if (!c_dialect_cxx ())
 	  pedwarn (input_location, OPT_Wpedantic,
-		   "non-standard suffix on floating constant");
+		   "非标准的浮点常量后缀");
 	else if (cxx_dialect < cxx23 && pedantic)
 	  pedwarn (input_location, OPT_Wc__23_extensions,
 		   "%<bf16%> or %<BF16%> suffix on floating constant only "
@@ -1414,10 +1414,10 @@ interpret_float (const cpp_token *token, unsigned int flags,
 	{
 	  if (!MODE_HAS_INFINITIES (TYPE_MODE (type)))
 	    pedwarn (input_location, 0,
-		     "floating constant exceeds range of %qT", type);
+		     "浮点常量超出%qT的范围", type);
 	  else
 	    warning (OPT_Woverflow,
-		     "floating constant exceeds range of %qT", type);
+		     "浮点常量超出%qT的范围", type);
 	}
     }
   /* We also give a warning if the value underflows.  */
@@ -1432,7 +1432,7 @@ interpret_float (const cpp_token *token, unsigned int flags,
       if (!(flags & CPP_N_USERDEF))
 	{
 	  if (oflow < 0 || !real_equal (&realvoidmode, &dconst0))
-	    warning (OPT_Woverflow, "floating constant truncated to zero");
+	    warning (OPT_Woverflow, "浮点常量向零截断");
 	}
     }
 
@@ -1652,7 +1652,7 @@ lex_string (const cpp_token *tok, tree *valp, bool objc_string, bool translate)
 	  if (type == CPP_STRING)
 	    type = tok->type;
 	  else
-	    error ("unsupported non-standard concatenation of string literals");
+	    error ("不受支持的非标准字面字符串毗连");
 	}
       /* FALLTHROUGH */
 
@@ -1688,7 +1688,7 @@ lex_string (const cpp_token *tok, tree *valp, bool objc_string, bool translate)
 
   if (concats && !objc_string && !in_system_header_at (input_location))
     warning (OPT_Wtraditional,
-	     "traditional C rejects string constant concatenation");
+	     "传统 C 不接受字符串常量毗连");
 
   if ((translate
        ? cpp_interpret_string : cpp_interpret_string_notranslate)

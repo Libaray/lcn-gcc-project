@@ -166,10 +166,10 @@ print_merge_usage_message (int error_p)
 {
   FILE *file = error_p ? stderr : stdout;
 
-  fnotice (file, "  merge [options] <dir1> <dir2>         Merge coverage file contents\n");
-  fnotice (file, "    -o, --output <dir>                  Output directory\n");
-  fnotice (file, "    -v, --verbose                       Verbose mode\n");
-  fnotice (file, "    -w, --weight <w1,w2>                Set weights (float point values)\n");
+  fnotice (file,"  merge [选项] <目录1> <目录2>           合并测试覆盖率文件内容\n");
+  fnotice (file,"    -o, --output <dir>                  输出目录\n");
+  fnotice (file,"    -v, --verbo      se                 输出更多信息\n");
+  fnotice (file,"    -w, --weight <w1,w2>                设置权重（浮点数）\n");
 }
 
 static const struct option merge_options[] =
@@ -239,8 +239,8 @@ print_merge_stream_usage_message (int error_p)
 
   fnotice (file, "  merge-stream [options] [<file>]       Merge coverage stream file (or stdin)\n"
 		 "                                        and coverage file contents\n");
-  fnotice (file, "    -v, --verbose                       Verbose mode\n");
-  fnotice (file, "    -w, --weight <w1,w2>                Set weights (float point values)\n");
+  fnotice (file,"    -v, --verbo      se                 输出更多信息\n");
+  fnotice (file,"    -w, --weight <w1,w2>                设置权重（浮点数）\n");
 }
 
 static const struct option merge_stream_options[] =
@@ -332,11 +332,11 @@ print_rewrite_usage_message (int error_p)
 {
   FILE *file = error_p ? stderr : stdout;
 
-  fnotice (file, "  rewrite [options] <dir>               Rewrite coverage file contents\n");
-  fnotice (file, "    -n, --normalize <int64_t>           Normalize the profile\n");
-  fnotice (file, "    -o, --output <dir>                  Output directory\n");
-  fnotice (file, "    -s, --scale <float or simple-frac>  Scale the profile counters\n");
-  fnotice (file, "    -v, --verbose                       Verbose mode\n");
+  fnotice (file,"  rewrite [选项] <目录>                  覆写测试覆盖率文件内容\n");
+  fnotice (file,"    -n, --normalize <int64_t>           归一化配置\n");
+  fnotice (file,"    -o, --output <dir>                  输出目录\n");
+  fnotice (file,"    -s, --scale <浮点数或分数>            按比例缩放配置计数器\n");
+  fnotice (file,"    -v, --verbo      se                 输出更多信息\n");
 }
 
 static const struct option rewrite_options[] =
@@ -353,7 +353,7 @@ static const struct option rewrite_options[] =
 static void ATTRIBUTE_NORETURN
 rewrite_usage (void)
 {
-  fnotice (stderr, "Rewrite subcommand usage:");
+  fnotice (stderr,"Rewrite 子命令用法:");
   print_rewrite_usage_message (true);
   exit (FATAL_EXIT_CODE);
 }
@@ -392,8 +392,7 @@ do_rewrite (int argc, char **argv)
 	    normalize_val = strtoll (optarg, (char **)NULL, 10);
 #endif
           else
-            fnotice (stderr, "scaling cannot co-exist with normalization,"
-                " skipping\n");
+            fnotice (stderr,"缩放不能和归一化共存，跳过\n");
           break;
         case 's':
           ret = 0;
@@ -405,7 +404,7 @@ do_rewrite (int argc, char **argv)
                 {
                   if (numerator < 0 || denominator <= 0)
                     {
-                      fnotice (stderr, "incorrect format in scaling, using 1/1\n");
+                      fnotice (stderr,"缩放格式错误，使用 1/1\n");
                       denominator = 1;
                       numerator = 1;
                     }
@@ -415,7 +414,7 @@ do_rewrite (int argc, char **argv)
             {
               ret = sscanf (optarg, "%f", &scale);
               if (ret != 1)
-                fnotice (stderr, "incorrect format in scaling, using 1/1\n");
+                fnotice (stderr,"缩放格式错误，使用 1/1\n");
               else
                 denominator = 0;
             }
@@ -425,7 +424,7 @@ do_rewrite (int argc, char **argv)
 
           if (normalize_val != 0)
             {
-              fnotice (stderr, "normalization cannot co-exist with scaling\n");
+              fnotice (stderr,"归一化不能和缩放共存，跳过\n");
               normalize_val = 0;
             }
           break;
@@ -482,13 +481,13 @@ print_overlap_usage_message (int error_p)
 {
   FILE *file = error_p ? stderr : stdout;
 
-  fnotice (file, "  overlap [options] <dir1> <dir2>       Compute the overlap of two profiles\n");
-  fnotice (file, "    -f, --function                      Print function level info\n");
-  fnotice (file, "    -F, --fullname                      Print full filename\n");
-  fnotice (file, "    -h, --hotonly                       Only print info for hot objects/functions\n");
-  fnotice (file, "    -o, --object                        Print object level info\n");
+  fnotice (file," overlap [选项] <目录1> <目录2>          计算两个配置文件的重叠\n");
+  fnotice (file,"    -f, --function                      打印函数级信息\n");
+  fnotice (file,"    -F, --fullname                      打印全名\n");
+  fnotice (file,"    -h, --hotonly                       只打印热对象/函数的信息\n");
+  fnotice (file,"    -o, --object                        打印对象级信息\n");
   fnotice (file, "    -t <float>, --hot_threshold <float> Set the threshold for hotness\n");
-  fnotice (file, "    -v, --verbose                       Verbose mode\n");
+  fnotice (file,"    -v, --verbo      se                 输出更多信息\n");
 }
 
 static const struct option overlap_options[] =
@@ -573,15 +572,15 @@ print_usage (int error_p)
   FILE *file = error_p ? stderr : stdout;
   int status = error_p ? FATAL_EXIT_CODE : SUCCESS_EXIT_CODE;
 
-  fnotice (file, "Usage: %s [OPTION]... SUB_COMMAND [OPTION]...\n\n", progname);
-  fnotice (file, "Offline tool to handle gcda counts\n\n");
-  fnotice (file, "  -h, --help                            Print this help, then exit\n");
-  fnotice (file, "  -v, --version                         Print version number, then exit\n");
+  fnotice (file,"用法：%s [选项]... 子命令 [选项]...\n\n\n", progname);
+  fnotice (file,"用于处理 gcda 计数的离线工具\n\n");
+  fnotice (file,"  -h, --help                           打印此帮助并退出\n");
+  fnotice (file,"  -v, --version                        打印版本号并退出\n");
   print_merge_usage_message (error_p);
   print_merge_stream_usage_message (error_p);
   print_rewrite_usage_message (error_p);
   print_overlap_usage_message (error_p);
-  fnotice (file, "\nFor bug reporting instructions, please see:\n%s.\n",
+  fnotice (file,"\n提交错误报告的具体步骤请参见：\n%s。\n",
            bug_report_url);
   exit (status);
 }
@@ -595,8 +594,7 @@ print_version (void)
   fnotice (stdout, "Copyright %s 2025 Free Software Foundation, Inc.\n",
            _("(C)"));
   fnotice (stdout,
-	   _("This is free software; see the source for copying conditions.  There is NO\n\
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"));
+	   _("本程序是自由软件；请参看源代码的版权声明。本软件没有任何担保；\n包括没有适销性和某一专用目的下的适用性担保。\n"));
   exit (SUCCESS_EXIT_CODE);
 }
 

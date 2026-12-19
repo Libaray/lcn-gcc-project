@@ -402,7 +402,7 @@ find_subframework_file (const char *fname, const char *pname)
 	  if (fast_dir != &subframe_dir)
 	    {
 	      if (fast_dir)
-		warning (0, "subframework include %s conflicts with framework include",
+		warning (0,"子框架包含 %s 与框架包含冲突",
 			 fname);
 	      else
 		add_framework (fname, fname_len, &subframe_dir);

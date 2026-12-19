@@ -232,8 +232,7 @@ warn_string_no_nul (location_t loc, GimpleOrTree expr, const char *fname,
 
   if (warned)
     {
-      inform (get_location (decl),
-	      "referenced argument declared here");
+      inform (get_location (decl),"引用的参数在此声明");
       suppress_warning (arg, opt);
       if (expr)
 	suppress_warning (expr, opt);
@@ -674,8 +673,7 @@ maybe_warn_nonstring_arg (tree fndecl, GimpleOrTree exp)
 
       if (warned)
 	{
-	  inform (DECL_SOURCE_LOCATION (decl),
-		  "argument %qD declared here", decl);
+	  inform (DECL_SOURCE_LOCATION (decl),"参数%qD在此声明", decl);
 	  any_arg_warned = true;
 	}
     }
@@ -2072,7 +2070,7 @@ warn_dealloc_offset (location_t loc, gimple *call, const access_ref &aref)
     return false;
 
   if (DECL_P (aref.ref))
-    inform (get_location (aref.ref), "declared here");
+    inform (get_location (aref.ref),"在此声明");
   else if (TREE_CODE (aref.ref) == SSA_NAME)
     {
       gimple *def_stmt = SSA_NAME_DEF_STMT (aref.ref);
@@ -3726,7 +3724,7 @@ pass_waccess::maybe_check_dealloc_call (gcall *call)
 			  "%qD called on unallocated object %qD",
 			  dealloc_decl, ref))
 	    {
-	      inform (get_location (ref), "declared here");
+	      inform (get_location (ref),"在此声明");
 	      return;
 	    }
 	}
@@ -3977,8 +3975,7 @@ pass_waccess::warn_invalid_pointer (tree ref, gimple *use_stmt,
 			      ? G_("dangling pointer to %qD may be used")
 			      : G_("using a dangling pointer to %qD")),
 			     var)))
-	inform (DECL_SOURCE_LOCATION (var),
-		"%qD declared here", var);
+	inform (DECL_SOURCE_LOCATION (var),"%qD在此声明", var);
       suppress_warning (use_stmt, OPT_Wdangling_pointer_);
       return;
     }
@@ -4626,10 +4623,10 @@ pass_waccess::check_dangling_stores (basic_block bb,
 	  suppress_warning (stmt, OPT_Wdangling_pointer_);
 
 	  location_t loc = DECL_SOURCE_LOCATION (rhs_ref.ref);
-	  inform (loc, "%qD declared here", rhs_ref.ref);
+	  inform (loc,"%qD在此声明", rhs_ref.ref);
 
 	  loc = DECL_SOURCE_LOCATION (lhs_ref.ref);
-	  inform (loc, "%qD declared here", lhs_ref.ref);
+	  inform (loc,"%qD在此声明", lhs_ref.ref);
 	}
     }
 

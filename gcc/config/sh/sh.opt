@@ -39,11 +39,11 @@ Mask(HARD_SH4)
 
 m1
 Target RejectNegative Mask(SH1) Condition(SUPPORT_SH1)
-Generate SH1 code.
+生成 SH1 代码。
 
 m2
 Target RejectNegative Mask(SH2) Condition(SUPPORT_SH2)
-Generate SH2 code.
+生成 SH2 代码。
 
 m2a
 Target RejectNegative Condition(SUPPORT_SH2A)
@@ -63,33 +63,33 @@ Generate only single-precision SH2a-FPU code.
 
 m2e
 Target RejectNegative Condition(SUPPORT_SH2E)
-Generate SH2e code.
+生成 SH2e 代码。
 
 m3
 Target RejectNegative Mask(SH3) Condition(SUPPORT_SH3)
-Generate SH3 code.
+生成 SH3 代码。
 
 m3e
 Target RejectNegative Condition(SUPPORT_SH3E)
-Generate SH3e code.
+生成 SH3e 代码。
 
 m4
 Target RejectNegative Mask(SH4) Condition(SUPPORT_SH4)
-Generate SH4 code.
+生成 SH4 代码。
 
 m4-100
 Target RejectNegative Condition(SUPPORT_SH4)
-Generate SH4-100 code.
+生成 SH4-100 代码。
 
 m4-200
 Target RejectNegative Condition(SUPPORT_SH4)
-Generate SH4-200 code.
+生成 SH4-200 代码。
 
 ;; TARGET_SH4_300 indicates if we have the ST40-300 instruction set and
 ;; pipeline - irrespective of ABI.
 m4-300
 Target RejectNegative Condition(SUPPORT_SH4) Var(TARGET_SH4_300)
-Generate SH4-300 code.
+生成 SH4-300 代码。
 
 m4-nofpu
 Target RejectNegative Condition(SUPPORT_SH4_NOFPU)
@@ -119,7 +119,7 @@ Generate code for SH4 400 series (MMU/FPU-less).
 
 m4-500
 Target RejectNegative Condition(SUPPORT_SH4_NOFPU)
-Generate code for SH4 500 series (FPU-less).
+为缺少 FPU 的 SH4 500 系列生成代码。
 ;; passes -isa=sh4-nofpu to the assembler.
 
 m4-single
@@ -156,7 +156,7 @@ Generate only single-precision SH4-300 code.
 
 m4a
 Target RejectNegative Mask(SH4A) Condition(SUPPORT_SH4A)
-Generate SH4a code.
+生成 SH4a 代码。
 
 m4a-nofpu
 Target RejectNegative Condition(SUPPORT_SH4A_NOFPU)
@@ -220,7 +220,7 @@ Generate ELF FDPIC code.
 
 mfmovd
 Target RejectNegative Mask(FMOVD)
-Enable the use of 64-bit floating point registers in fmov instructions.  See -mdalign if 64-bit alignment is required.
+在 fmov 指令中启用 64 位浮点寄存器。如需要 64 位对齐请参见 -mdalign。
 
 mfixed-range=
 Target RejectNegative Joined Var(sh_fixed_range_str)
@@ -244,7 +244,7 @@ Annotate assembler instructions with estimated addresses.
 
 ml
 Target RejectNegative Mask(LITTLE_ENDIAN)
-Generate code in little endian mode.
+在小端序模式下生成代码。
 
 mnomacsave
 Target RejectNegative Mask(NOMACSAVE)
@@ -282,21 +282,21 @@ Cost to assume for a multiply insn.
 
 musermode
 Target Var(TARGET_USERMODE)
-Don't generate privileged-mode only code; implies -mno-inline-ic_invalidate if the inline code would not work in user mode.
+不生成仅特权模式的代码；如果在用户模式中内联代码不工作则包含 -mno-inline-ic_invalidate。
 
 ;; We might want to enable this by default for TARGET_HARD_SH4, because
 ;; zero-offset branches have zero latency.  Needs some benchmarking.
 mpretend-cmove
 Target Var(TARGET_PRETEND_CMOVE)
-Pretend a branch-around-a-move is a conditional move.
+将数据传输周围的跳转认为是条件转移。
 
 mfsca
 Target Var(TARGET_FSCA)
-Enable the use of the fsca instruction.
+启用对 fsca 指令的使用。
 
 mfsrra
 Target Var(TARGET_FSRRA)
-Enable the use of the fsrra instruction.
+启用 fsrra 指令的使用。
 
 mlra
 Target Var(sh_lra_flag) Init(0) Save

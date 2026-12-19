@@ -61,7 +61,7 @@ Specify the PTX ISA target architecture to use.
 
 march=
 Target RejectNegative Joined Alias(misa=)
-Alias:
+别名：
 
 march-map=sm_30
 Target RejectNegative Alias(misa=,sm_30)
@@ -156,11 +156,11 @@ Enum(ptx_version) String(_) Value(PTX_VERSION_default)
 
 mptx=
 Target RejectNegative Negative(mptx=) ToLower Joined Enum(ptx_version) Var(ptx_version_option) Init(PTX_VERSION_unset)
-Specify the PTX ISA version to use.
+指定要使用的 PTX ISA 版本。
 
 minit-regs=
 Target Var(nvptx_init_regs) IntegerRange(0, 3) Joined UInteger Init(3)
-Initialize ptx registers.
+初始化 ptx 寄存器。
 
 mptx-comment
 Target Var(nvptx_comment) Init(1) Undocumented

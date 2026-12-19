@@ -315,7 +315,7 @@ mmix_option_override (void)
      labels.  */
   if (flag_pic)
     {
-      warning (0, "%<-f%s%> not supported: ignored",
+      warning (0,"%<-f%s%> 不受支持：已忽略",
 	       (flag_pic > 1) ? "PIC" : "pic");
       flag_pic = 0;
     }
@@ -780,7 +780,7 @@ mmix_function_value (const_tree valtype,
 	 been rudimentally tested.)  Make sure we're alerted for
 	 unexpected cases.  */
       if (mode != TImode)
-	sorry ("support for mode %qs", GET_MODE_NAME (mode));
+	sorry ("支持%qs模式", GET_MODE_NAME (mode));
 
       /* In any case, we will fill registers to the natural size.  */
       cmode = DImode;
@@ -794,8 +794,7 @@ mmix_function_value (const_tree valtype,
      swapped registers.)  */
 
   if (nregs > MMIX_MAX_REGS_FOR_VALUE)
-    internal_error ("too large function value type, needs %d registers,\
- have only %d registers for this", nregs, MMIX_MAX_REGS_FOR_VALUE);
+    internal_error ("函数值类型太大，需要 %d 个寄存器，却只有 %d 个寄存器可用", nregs, MMIX_MAX_REGS_FOR_VALUE);
 
   /* FIXME: Maybe we should handle structure values like this too
      (adjusted for BLKmode), perhaps for both ABI:s.  */
@@ -1007,7 +1006,7 @@ mmix_setup_incoming_varargs (cumulative_args_t args_so_farp_v,
      be true until we start messing with multi-reg parameters.  */
   if (!TYPE_NO_NAMED_ARGS_STDARG_P (TREE_TYPE (current_function_decl))
       && (7 + (MMIX_FUNCTION_ARG_SIZE (arg.mode, arg.type))) / 8 != 1)
-    internal_error ("MMIX Internal: Last named vararg would not fit in a register");
+    internal_error ("MMIX 内部错误：最后一个有名的不定参数无法放入寄存器中");
 }
 
 /* TARGET_ASM_TRAMPOLINE_TEMPLATE.  */
@@ -1669,7 +1668,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
 
     case 'B':
       if (GET_CODE (x) != CONST_INT)
-	fatal_insn ("MMIX Internal: Expected a CONST_INT, not this", x);
+	fatal_insn ("MMIX 内部错误：预期的是整常量，不是这个", x);
       fprintf (stream, "%d", (int) (INTVAL (x) & 0xff));
       return;
 
@@ -1677,7 +1676,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
       /* Highpart.  Must be general register, and not the last one, as
 	 that one cannot be part of a consecutive register pair.  */
       if (regno > MMIX_LAST_GENERAL_REGISTER - 1)
-	internal_error ("MMIX Internal: Bad register: %d", regno);
+	internal_error ("MMIX 内部错误：错误的寄存器：%d", regno);
 
       /* This is big-endian, so the high-part is the first one.  */
       fprintf (stream, "%s", reg_names[MMIX_OUTPUT_REGNO (regno)]);
@@ -1701,7 +1700,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
 	}
 
       if (regno > MMIX_LAST_GENERAL_REGISTER - 1)
-	internal_error ("MMIX Internal: Bad register: %d", regno);
+	internal_error ("MMIX 内部错误：错误的寄存器：%d", regno);
 
       /* This is big-endian, so the low-part is + 1.  */
       fprintf (stream, "%s", reg_names[MMIX_OUTPUT_REGNO (regno) + 1]);
@@ -1748,7 +1747,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
       /* Output the number minus 1.  */
       if (GET_CODE (x) != CONST_INT)
 	{
-	  fatal_insn ("MMIX Internal: Bad value for 'm', not a CONST_INT",
+	  fatal_insn ("MMIX 内部错误：‘m’值错误，不是一个整常量",
 		      x);
 	}
       fprintf (stream, "%" PRId64,
@@ -1758,7 +1757,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
     case 'r':
       /* Store the register to output a constant to.  */
       if (! REG_P (x))
-	fatal_insn ("MMIX Internal: Expected a register, not this", x);
+	fatal_insn ("MMIX 内部错误：需要一个寄存器，不是这个", x);
       mmix_output_destination_register = MMIX_OUTPUT_REGNO (regno);
       return;
 
@@ -1768,7 +1767,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
 	  && (GET_CODE (x) != CONST_DOUBLE
 	      || (GET_MODE (x) != VOIDmode && GET_MODE (x) != DFmode
 		  && GET_MODE (x) != SFmode)))
-	fatal_insn ("MMIX Internal: Expected a constant, not this", x);
+	fatal_insn ("MMIX 内部错误：需要一个常量，不是这个", x);
       mmix_output_register_setting (stream,
 				    mmix_output_destination_register,
 				    mmix_intval (x), 0);
@@ -1790,7 +1789,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
 
     case 'W':
       if (GET_CODE (x) != CONST_INT)
-	fatal_insn ("MMIX Internal: Expected a CONST_INT, not this", x);
+	fatal_insn ("MMIX 内部错误：预期的是整常量，不是这个", x);
       fprintf (stream, "#%x", (int) (INTVAL (x) & 0xffff));
       return;
 
@@ -1808,7 +1807,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
     case REG:
       regno = REGNO (modified_x);
       if (regno >= FIRST_PSEUDO_REGISTER)
-	internal_error ("MMIX Internal: Bad register: %d", regno);
+	internal_error ("MMIX 内部错误：错误的寄存器：%d", regno);
       fprintf (stream, "%s", reg_names[MMIX_OUTPUT_REGNO (regno)]);
       return;
 
@@ -1852,7 +1851,7 @@ mmix_print_operand (FILE *stream, rtx x, int code)
 	}
 
       /* We need the original here.  */
-      fatal_insn ("MMIX Internal: Cannot decode this operand", x);
+      fatal_insn ("MMIX 内部错误：无法解码此操作数", x);
     }
 }
 
@@ -1911,7 +1910,7 @@ mmix_print_operand_address (FILE *stream, machine_mode /*mode*/, rtx x)
       return;
     }
 
-  fatal_insn ("MMIX Internal: This is not a recognized address", x);
+  fatal_insn ("MMIX 内部错误：这不是一个可识别的地址", x);
 }
 
 /* ASM_OUTPUT_REG_PUSH.  */
@@ -2089,7 +2088,7 @@ mmix_expand_prologue (void)
 
   /* Make sure we don't get an unaligned stack.  */
   if ((stack_space_to_allocate % 8) != 0)
-    internal_error ("stack frame not a multiple of 8 bytes: %wd",
+    internal_error ("栈帧大小不是 8 字节的倍数：%wd",
 		    stack_space_to_allocate);
 
   if (crtl->args.pretend_args_size)
@@ -2342,7 +2341,7 @@ mmix_expand_epilogue (void)
 
   /* Make sure we don't get an unaligned stack.  */
   if ((stack_space_to_deallocate % 8) != 0)
-    internal_error ("stack frame not a multiple of octabyte: %wd",
+    internal_error ("栈帧大小不是 8 字节的倍数：%wd",
 		    stack_space_to_deallocate);
 
   /* We will add back small offsets to the stack pointer as we go.
@@ -2803,18 +2802,17 @@ mmix_output_condition (FILE *stream, const_rtx x, int reversed)
 		     : cc_convs[i].convs[j].normal);
 
 		if (mmix_cc == NULL)
-		  fatal_insn ("MMIX Internal: Trying to output invalidly\
- reversed condition:", x);
+		  fatal_insn ("MMIX 内部错误：试图输出无效地反转的条件：", x);
 
 		fprintf (stream, "%s", mmix_cc);
 		return;
 	      }
 
-	  fatal_insn ("MMIX Internal: What's the CC of this?", x);
+	  fatal_insn ("MMIX 内部错误：它的比较条件是什么？", x);
 	}
     }
 
-  fatal_insn ("MMIX Internal: What is the CC of this?", x);
+  fatal_insn ("MMIX 内部错误：它的比较条件是什么？", x);
 }
 
 /* Return the bit-value for a const_int or const_double.  */
@@ -2856,7 +2854,7 @@ mmix_intval (const_rtx x)
 	}
     }
 
-  fatal_insn ("MMIX Internal: This is not a constant:", x);
+  fatal_insn ("MMIX 内部错误：这不是一个常量：", x);
 }
 
 /* Worker function for TARGET_PROMOTE_FUNCTION_MODE.  */

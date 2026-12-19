@@ -818,7 +818,7 @@ rl78_handle_func_attribute (tree * node,
 
   if (TREE_CODE (* node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       * no_add_attrs = true;
     }
@@ -887,7 +887,7 @@ rl78_handle_vector_attribute (tree * node,
 
   if (TREE_CODE (* node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       * no_add_attrs = true;
     }

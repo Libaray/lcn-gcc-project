@@ -480,7 +480,7 @@ print_operand_address (FILE * file, rtx addr)
 	      if (breg && ireg)
 		{
 		  debug_rtx (orig);
-		  output_operand_lossage ("symbol used with both base and indexed registers");
+		  output_operand_lossage ("符号同时使用了基址和变址寄存器");
 		}
 
 #ifdef NO_EXTERNAL_INDIRECT_ADDRESS
@@ -489,7 +489,7 @@ print_operand_address (FILE * file, rtx addr)
 		  && !SYMBOL_REF_LOCAL_P (XEXP (XEXP (offset, 0), 0)))
 		{
 		  debug_rtx (orig);
-		  output_operand_lossage ("symbol with offset used in PIC mode");
+		  output_operand_lossage ("带偏移量的符号在 PIC 模式下被使用");
 		}
 #endif
 
@@ -577,7 +577,7 @@ print_operand (FILE *file, rtx x, int code)
       if (flag_pic > 1 && symbolic_operand (x, SImode))
 	{
 	  debug_rtx (x);
-	  output_operand_lossage ("symbol used as immediate operand");
+	  output_operand_lossage ("符号被用作立即操作数");
 	}
       putc ('$', file);
       output_addr_const (file, x);
@@ -1680,7 +1680,7 @@ vax_output_int_subtract (rtx_insn *insn, rtx *operands, machine_mode mode)
 		if ((MEM_P (low[0]) && GET_CODE (XEXP (low[0], 0)) == POST_INC)
 		    || (MEM_P (operands[0])
 			&& GET_CODE (XEXP (operands[0], 0)) == POST_INC))
-		  fatal_insn ("illegal operand detected", insn);
+		  fatal_insn ("检测到无效的操作数", insn);
 		output_asm_insn ("mnegl %2,%0", operands);
 		output_asm_insn ("mnegl %2,%0", low);
 		return "sbwc $0,%0";

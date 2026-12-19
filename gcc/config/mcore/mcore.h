@@ -50,7 +50,7 @@
   while (0)
 
 #undef  CPP_SPEC
-#define CPP_SPEC "%{m210:%{mlittle-endian:%ethe m210 does not have little endian support}}"
+#define CPP_SPEC "%{m210:%{mlittle-endian:%em210 不支持小端在前}}"
 
 /* We don't have a -lg library, so don't put it in the list.  */
 #undef	LIB_SPEC

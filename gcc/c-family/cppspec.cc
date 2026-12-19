@@ -110,7 +110,7 @@ lang_specific_driver (struct cl_decoded_option **in_decoded_options,
 		seen_input++;
 		if (seen_input == 3)
 		  {
-		    fatal_error (input_location, "too many input files");
+		    fatal_error (input_location,"输入文件太多");
 		    return;
 		  }
 		else if (seen_input == 2)

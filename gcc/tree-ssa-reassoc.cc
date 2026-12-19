@@ -2883,9 +2883,7 @@ update_range_test (struct range_entry *range, struct range_entry *otherrange,
     std::swap (range->idx, swap_with->idx);
 
   if (strict_overflow_p && issue_strict_overflow_warning (wc))
-    warning_at (loc, OPT_Wstrict_overflow,
-		"assuming signed overflow does not occur "
-		"when simplifying range test");
+    warning_at (loc, OPT_Wstrict_overflow,"简化范围检查时假定有符号数从不溢出");
 
   if (dump_file && (dump_flags & TDF_DETAILS))
     {
@@ -3968,9 +3966,7 @@ optimize_range_tests_var_bound (enum tree_code opcode, int first, int length,
       if ((ranges[*idx].strict_overflow_p
 	   || ranges[i].strict_overflow_p)
 	  && issue_strict_overflow_warning (wc))
-	warning_at (gimple_location (stmt), OPT_Wstrict_overflow,
-		    "assuming signed overflow does not occur "
-		    "when simplifying range test");
+	warning_at (gimple_location (stmt), OPT_Wstrict_overflow,"简化范围检查时假定有符号数从不溢出");
 
       if (dump_file && (dump_flags & TDF_DETAILS))
 	{

@@ -132,10 +132,10 @@ along with GCC; see the file COPYING3.  If not see
 #define LINK_SPEC \
   "%{!shared:%{p:-L/lib/libp -L/usr/lib/libp %{!static:\
      %nwarning: consider linking with '-static' as system libraries with\n\
-     %n  profiling support are only provided in archive format}}}\
+     %n取样支持只支持存档格式}}}\
    %{!shared:%{pg:-L/lib/libp -L/usr/lib/libp %{!static:\
      %nwarning: consider linking with '-static' as system libraries with\n\
-     %n  profiling support are only provided in archive format}}}\
+     %n取样支持只支持存档格式}}}\
    %{!shared:%{!static:%{rdynamic:-E}}}\
    -z %{mlinker-opt:-O} %{!shared:-u main -u __gcc_plt_call}\
    %{static:-a archive} %{shared:-b}"

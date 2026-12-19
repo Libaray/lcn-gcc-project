@@ -762,7 +762,7 @@ ia64_handle_model_attribute (tree *node, tree name, tree args,
     }
   else
     {
-      warning (OPT_Wattributes, "invalid argument of %qE attribute",
+      warning (OPT_Wattributes,"属性%qE的参数无效",
 	       name);
       *no_add_attrs = true;
     }
@@ -774,29 +774,24 @@ ia64_handle_model_attribute (tree *node, tree name, tree args,
 	   == FUNCTION_DECL)
 	  && !TREE_STATIC (decl))
 	{
-	  error_at (DECL_SOURCE_LOCATION (decl),
-		    "an address area attribute cannot be specified for "
-		    "local variables");
+	  error_at (DECL_SOURCE_LOCATION (decl),"不能为局部变量指定地址区域属性");
 	  *no_add_attrs = true;
 	}
       area = ia64_get_addr_area (decl);
       if (area != ADDR_AREA_NORMAL && addr_area != area)
 	{
-	  error ("address area of %q+D conflicts with previous "
-		 "declaration", decl);
+	  error ("%q+D的数据区域与先前的声明冲突", decl);
 	  *no_add_attrs = true;
 	}
       break;
 
     case FUNCTION_DECL:
-      error_at (DECL_SOURCE_LOCATION (decl),
-		"address area attribute cannot be specified for "
-		"functions");
+      error_at (DECL_SOURCE_LOCATION (decl),"不能为函数指定地址区域属性");
       *no_add_attrs = true;
       break;
 
     default:
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       *no_add_attrs = true;
       break;
@@ -823,7 +818,7 @@ ia64_vms_common_object_attribute (tree *node, tree name, tree args,
     id = TREE_VALUE (args);
     if (TREE_CODE (id) != IDENTIFIER_NODE && TREE_CODE (id) != STRING_CST)
       {
-	error ("%qE attribute requires a string constant argument", name);
+	error ("%qE属性需要一个字符串常量作为实参", name);
 	*no_add_attrs = true;
 	return NULL_TREE;
       }
@@ -5471,7 +5466,7 @@ ia64_print_operand (FILE * file, rtx x, int code)
 					 (WORDS_BIG_ENDIAN ? val[1] : val[0])
 					  & 0xffffffff);
 	else
-	  output_operand_lossage ("invalid %%G mode");
+	  output_operand_lossage ("无效 %%G 模式");
       }
       return;
 
@@ -5543,7 +5538,7 @@ ia64_print_operand (FILE * file, rtx x, int code)
       else if (x == CONST2_RTX (GET_MODE (x)))
 	;
       else
-	output_operand_lossage ("invalid %%R value");
+	output_operand_lossage ("无效 %%R 值");
       return;
 
     case 'S':
@@ -5589,7 +5584,7 @@ ia64_print_operand (FILE * file, rtx x, int code)
       else if (GET_CODE (x) == CONST_INT)
 	output_addr_const (file, x);
       else
-	output_operand_lossage ("invalid %%r value");
+	output_operand_lossage ("无效 %%r 值");
       return;
 
     case 'v':
@@ -5642,7 +5637,7 @@ ia64_print_operand (FILE * file, rtx x, int code)
       return;
 
     default:
-      output_operand_lossage ("ia64_print_operand: unknown code");
+      output_operand_lossage ("ia64_print_operand：未知代码");
       return;
     }
 
@@ -6048,14 +6043,14 @@ fix_range (const char *const_str)
       first = decode_reg_name (str);
       if (first < 0)
 	{
-	  warning (0, "unknown register name: %s", str);
+	  warning (0,"未知的寄存器名：%s", str);
 	  return;
 	}
 
       last = decode_reg_name (dash + 1);
       if (last < 0)
 	{
-	  warning (0, "unknown register name: %s", dash + 1);
+	  warning (0,"未知的寄存器名：%s", dash + 1);
 	  return;
 	}
 
@@ -6063,7 +6058,7 @@ fix_range (const char *const_str)
 
       if (first > last)
 	{
-	  warning (0, "%s-%s is an empty range", str, dash + 1);
+	  warning (0,"%s-%s 是一个空的范围", str, dash + 1);
 	  return;
 	}
 
@@ -11267,10 +11262,10 @@ ia64_invalid_conversion (const_tree fromtype, const_tree totype)
   if (TYPE_MODE (fromtype) == RFmode
       && TYPE_MODE (totype) != RFmode
       && TYPE_MODE (totype) != VOIDmode)
-    return N_("invalid conversion from %<__fpreg%>");
+    return N_("从%<__fpreg%>的转换无效");
   if (TYPE_MODE (totype) == RFmode
       && TYPE_MODE (fromtype) != RFmode)
-    return N_("invalid conversion to %<__fpreg%>");
+    return N_("向%<__fpreg%>的转换无效");
   return NULL;
 }
 
@@ -11283,7 +11278,7 @@ ia64_invalid_unary_op (int op, const_tree type)
   if (TYPE_MODE (type) == RFmode
       && op != CONVERT_EXPR
       && op != ADDR_EXPR)
-    return N_("invalid operation on %<__fpreg%>");
+    return N_("对%<__fpreg%>的操作无效");
   return NULL;
 }
 
@@ -11294,7 +11289,7 @@ ia64_invalid_binary_op (int op ATTRIBUTE_UNUSED, const_tree type1, const_tree ty
 {
   /* Reject operations on __fpreg.  */
   if (TYPE_MODE (type1) == RFmode || TYPE_MODE (type2) == RFmode)
-    return N_("invalid operation on %<__fpreg%>");
+    return N_("对%<__fpreg%>的操作无效");
   return NULL;
 }
 
@@ -11314,7 +11309,7 @@ ia64_handle_version_id_attribute (tree *node ATTRIBUTE_UNUSED,
 
   if (TREE_CODE (arg) != STRING_CST)
     {
-      error("version attribute is not a string");
+      error("版本属性不是一个字符串");
       *no_add_attrs = true;
       return NULL_TREE;
     }

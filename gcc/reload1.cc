@@ -1244,8 +1244,7 @@ reload (rtx_insn *first, int global)
 	    extract_insn (insn);
 	    if (!constrain_operands (1, get_enabled_alternatives (insn)))
 	      {
-		error_for_asm (insn,
-			       "%<asm%> operand has impossible constraints");
+		error_for_asm (insn,"%<asm%>操作数中有不可能的约束");
 		delete_insn (insn);
 		continue;
 	      }
@@ -2070,7 +2069,7 @@ spill_failure (rtx_insn *insn, enum reg_class rclass)
 		   reg_class_names[rclass]);
   else
     {
-      error ("unable to find a register to spill in class %qs",
+      error ("在类%qs中找不到可溢出的寄存器",
 	     reg_class_names[rclass]);
 
       if (dump_file)
@@ -2078,7 +2077,7 @@ spill_failure (rtx_insn *insn, enum reg_class rclass)
 	  fprintf (dump_file, "\nReloads for insn # %d\n", INSN_UID (insn));
 	  debug_reload_to_stream (dump_file);
 	}
-      fatal_insn ("this is the insn:", insn);
+      fatal_insn ("这是指令：", insn);
     }
 }
 
@@ -4586,9 +4585,7 @@ reload_as_needed (int live_known)
 			      !(constrain_operands (1,
 				  get_enabled_alternatives (p))))))
 		    {
-		      error_for_asm (insn,
-				     "%<asm%> operand requires "
-				     "impossible reload");
+		      error_for_asm (insn,"%<asm%>要求不可能的重新加载");
 		      delete_insn (p);
 		    }
 	    }
@@ -5999,12 +5996,11 @@ failed_reload (rtx_insn *insn, int r)
 {
   if (asm_noperands (PATTERN (insn)) < 0)
     /* It's the compiler's fault.  */
-    fatal_insn ("could not find a spill register", insn);
+    fatal_insn ("找不到可溢出的寄存器", insn);
 
   /* It's the user's fault; the operand's mode and constraint
      don't match.  Disable this reload so we don't crash in final.  */
-  error_for_asm (insn,
-		 "%<asm%> operand constraint incompatible with operand size");
+  error_for_asm (insn,"%<asm%>操作数的约束与操作数大小不兼容");
   rld[r].in = 0;
   rld[r].out = 0;
   rld[r].reg_rtx = 0;
@@ -7881,8 +7877,8 @@ do_output_reload (class insn_chain *chain, struct reload *rl, int j)
 	  /* VOIDmode should never happen for an output.  */
 	  if (asm_noperands (PATTERN (insn)) < 0)
 	    /* It's the compiler's fault.  */
-	    fatal_insn ("VOIDmode on an output", insn);
-	  error_for_asm (insn, "output operand is constant in %<asm%>");
+	    fatal_insn ("输出有 VOIDmode", insn);
+	  error_for_asm (insn,"%<asm%>的输出操作数是常量");
 	  /* Prevent crash--use something we know is valid.  */
 	  mode = word_mode;
 	  rl->out = gen_rtx_REG (mode, REGNO (reg_rtx));
@@ -8637,7 +8633,7 @@ gen_reload (rtx out, rtx in, int opnum, enum reload_type type)
 	  return insn;
 	}
 
-      fatal_insn ("failure trying to reload:", in);
+      fatal_insn ("试图重新载入时失败：", in);
     }
   /* If IN is a simple operand, use gen_move_insn.  */
   else if (OBJECT_P (in) || GET_CODE (in) == SUBREG)

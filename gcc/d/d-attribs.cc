@@ -480,7 +480,7 @@ handle_leaf_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   if (!TREE_PUBLIC (*node))
@@ -699,7 +699,7 @@ d_handle_noinline_attribute (tree *node, tree name, tree, int,
     DECL_UNINLINABLE (*node) = 1;
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -720,7 +720,7 @@ d_handle_always_inline_attribute (tree *node, tree name, tree, int,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -736,7 +736,7 @@ d_handle_flatten_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -753,7 +753,7 @@ d_handle_target_attribute (tree *node, tree name, tree args, int flags,
   /* Ensure we have a function type.  */
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else if (!targetm.target_option.valid_attribute_p (*node, name, args, flags))
@@ -785,7 +785,7 @@ d_handle_target_clones_attribute (tree *node, tree name, tree, int,
   /* Ensure we have a function type.  */
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else
@@ -914,7 +914,7 @@ d_handle_optimize_attribute (tree *node, tree name, tree args, int,
   /* Ensure we have a function type.  */
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else
@@ -973,7 +973,7 @@ d_handle_noclone_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -989,7 +989,7 @@ d_handle_noicf_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -1005,7 +1005,7 @@ d_handle_noipa_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -1021,21 +1021,21 @@ d_handle_section_attribute (tree *node, tree name, tree args, int flags,
 {
   if (!targetm_common.have_named_sections)
     {
-      error ("section attributes are not supported for this target");
+      error ("此目标机不支持节属性");
       *no_add_attrs = true;
       return NULL_TREE;
     }
 
   if (!VAR_OR_FUNCTION_DECL_P (*node))
     {
-      error ("section attribute not allowed for %q+D", *node);
+      error ("%q+D不能有 section 属性", *node);
       *no_add_attrs = true;
       return NULL_TREE;
     }
 
   if (TREE_CODE (TREE_VALUE (args)) != STRING_CST)
     {
-      error ("%qE attribute argument not a string constant", name);
+      error ("%qE属性需要一个字符串常量作为实参", name);
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -1044,7 +1044,7 @@ d_handle_section_attribute (tree *node, tree name, tree args, int flags,
       && current_function_decl != NULL_TREE
       && !TREE_STATIC (*node))
     {
-      error ("section attribute cannot be specified for local variables");
+      error ("不能为局部变量指定节属性");
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -1055,7 +1055,7 @@ d_handle_section_attribute (tree *node, tree name, tree args, int flags,
       && strcmp (DECL_SECTION_NAME (*node),
 		 TREE_STRING_POINTER (TREE_VALUE (args))) != 0)
     {
-      error ("section of %q+D conflicts with previous declaration", *node);
+      error ("%q+D的节与早先的声明冲突", *node);
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -1064,7 +1064,7 @@ d_handle_section_attribute (tree *node, tree name, tree args, int flags,
       && !targetm.have_tls && targetm.emutls.tmpl_section
       && DECL_THREAD_LOCAL_P (*node))
     {
-      error ("section of %q+D cannot be overridden", *node);
+      error ("节%q+D无法被重载", *node);
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -1109,7 +1109,7 @@ d_handle_symver_attribute (tree *node, tree name, tree args, int,
       tree symver = TREE_VALUE (args);
       if (TREE_CODE (symver) != STRING_CST)
 	{
-	  error ("%qE attribute argument not a string constant", name);
+	  error ("%qE属性需要一个字符串常量作为实参", name);
 	  *no_add_attrs = true;
 	  return NULL_TREE;
 	}
@@ -1154,7 +1154,7 @@ d_handle_weak_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
       declare_weak (*node);
     }
   else
-    warning (OPT_Wattributes, "%qE attribute ignored", name);
+    warning (OPT_Wattributes,"%qE属性被忽略", name);
 
   return NULL_TREE;
 }
@@ -1167,7 +1167,7 @@ d_handle_noplt_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -1384,7 +1384,7 @@ d_handle_cold_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -1402,7 +1402,7 @@ d_handle_no_sanitize_attribute (tree *node, tree name, tree args, int,
 
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       return NULL_TREE;
     }
 
@@ -1412,7 +1412,7 @@ d_handle_no_sanitize_attribute (tree *node, tree name, tree args, int,
       tree id = TREE_VALUE (args);
       if (TREE_CODE (id) != STRING_CST)
 	{
-	  error ("%qE attribute argument not a string constant", name);
+	  error ("%qE属性需要一个字符串常量作为实参", name);
 	  return NULL_TREE;
 	}
 
@@ -1449,18 +1449,18 @@ d_handle_register_attribute (tree *node, tree name, tree args, int,
 {
   if (!VAR_P (*node))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else if (TREE_CODE (TREE_VALUE (args)) != STRING_CST)
     {
-      error ("%qE attribute argument not a string constant", name);
+      error ("%qE属性需要一个字符串常量作为实参", name);
       *no_add_attrs = true;
     }
   else if (TREE_STRING_LENGTH (TREE_VALUE (args)) == 0
 	   || TREE_STRING_POINTER (TREE_VALUE (args))[0] == '\0')
     {
-      error ("register name not specified for %q+D", *node);
+      error ("%q+D的寄存器名无效", *node);
       *no_add_attrs = true;
     }
   else
@@ -1487,7 +1487,7 @@ d_handle_restrict_attribute (tree *node, tree name, tree, int,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -1503,7 +1503,7 @@ d_handle_simd_attribute (tree *node, tree name, tree args, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -1516,7 +1516,7 @@ d_handle_simd_attribute (tree *node, tree name, tree args, int,
 
       if (TREE_CODE (id) != STRING_CST)
 	{
-	  error ("%qE attribute argument not a string constant", name);
+	  error ("%qE属性需要一个字符串常量作为实参", name);
 	  *no_add_attrs = true;
 	  return NULL_TREE;
 	}
@@ -1560,7 +1560,7 @@ d_handle_used_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -1581,21 +1581,21 @@ d_handle_visibility_attribute (tree *node, tree name, tree args,
       decl = TYPE_NAME (decl);
       if (decl == NULL_TREE || TREE_CODE (decl) != TYPE_DECL)
 	{
-	  warning (OPT_Wattributes, "%qE attribute ignored on types", name);
+	  warning (OPT_Wattributes,"%qE属性在类型上被忽略", name);
 	  return NULL_TREE;
 	}
     }
 
   if (decl_function_context (decl) != 0 || !TREE_PUBLIC (decl))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       return NULL_TREE;
     }
 
   tree id = TREE_VALUE (args);
   if (TREE_CODE (id) != STRING_CST)
     {
-      error ("%qE attribute argument not a string constant", name);
+      error ("%qE属性需要一个字符串常量作为实参", name);
       return NULL_TREE;
     }
 
@@ -1621,14 +1621,14 @@ d_handle_visibility_attribute (tree *node, tree name, tree args,
 			 ? TYPE_ATTRIBUTES (*node)
 			 : DECL_ATTRIBUTES (decl));
       if (lookup_attribute ("visibility", attributes))
-	error ("%qD redeclared with different visibility", decl);
+	error ("%qD重声明时有不同的可见性", decl);
       else if (TARGET_DLLIMPORT_DECL_ATTRIBUTES
 	       && lookup_attribute ("dllimport", attributes))
-	error ("%qD was declared %qs which implies default visibility",
+	error ("%qD声明为有默认可见性的%qs",
 	       decl, "export");
       else if (TARGET_DLLIMPORT_DECL_ATTRIBUTES
 	       && lookup_attribute ("dllexport", attributes))
-	error ("%qD was declared %qs which implies default visibility",
+	error ("%qD声明为有默认可见性的%qs",
 	       decl, "export");
     }
 

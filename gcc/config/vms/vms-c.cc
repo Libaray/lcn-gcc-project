@@ -232,7 +232,7 @@ vms_pragma_extern_model (cpp_reader *pfile ATTRIBUTE_UNUSED)
 #if 0
   if (pragma_lex (&x) != CPP_EOF)
     {
-      permerror (input_location, "junk at end of '#pragma extern_model'");
+      permerror (input_location,"'#pragma extern_model' 末尾有垃圾字符");
       return;
     }
 #endif

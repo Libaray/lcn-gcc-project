@@ -527,7 +527,7 @@ _cpp_find_file (cpp_reader *pfile, const char *fname, cpp_dir *start_dir,
 
   /* Ensure we get no confusion between cached files and directories.  */
   if (start_dir == NULL)
-    cpp_error_at (pfile, CPP_DL_ICE, loc, "NULL directory in %<find_file%>");
+    cpp_error_at (pfile, CPP_DL_ICE, loc,"%<find_file%> 中有 NULL 目录");
 
   void **hash_slot
     = htab_find_slot_with_hash (pfile->file_hash, fname,
@@ -599,12 +599,9 @@ _cpp_find_file (cpp_reader *pfile, const char *fname, cpp_dir *start_dir,
 
 	    if (invalid_pch)
 	      {
-		cpp_error (pfile, CPP_DL_ERROR,
-			   "one or more PCH files were found,"
-			   " but they were invalid");
+		cpp_error (pfile, CPP_DL_ERROR,"找到一个或多个 PCH 文件，但它们是无效的");
 		if (!cpp_get_options (pfile)->warn_invalid_pch)
-		  cpp_error (pfile, CPP_DL_NOTE,
-			     "use %<-Winvalid-pch%> for more information");
+		  cpp_error (pfile, CPP_DL_NOTE,"使用 %<-Winvalid-pch%> 以获得更多信息");
 	      }
 
 	    if (kind == _cpp_FFK_PRE_INCLUDE)
@@ -733,8 +730,7 @@ read_file_guts (cpp_reader *pfile, _cpp_file *file, location_t loc,
   if (S_ISBLK (file->st.st_mode))
     {
       if (pfile)
-	cpp_error_at (pfile, CPP_DL_ERROR, loc,
-		      "%s is a block device", file->path);
+	cpp_error_at (pfile, CPP_DL_ERROR, loc,"%s 是一个块设备", file->path);
       return false;
     }
 
@@ -752,8 +748,7 @@ read_file_guts (cpp_reader *pfile, _cpp_file *file, location_t loc,
       if (file->st.st_size > INTTYPE_MAXIMUM (ssize_t))
 	{
 	  if (pfile)
-	    cpp_error_at (pfile, CPP_DL_ERROR, loc,
-			  "%s is too large", file->path);
+	    cpp_error_at (pfile, CPP_DL_ERROR, loc,"%s 过大", file->path);
 	  return false;
 	}
 
@@ -792,8 +787,7 @@ read_file_guts (cpp_reader *pfile, _cpp_file *file, location_t loc,
     }
 
   if (pfile && regular && total != size && STAT_SIZE_RELIABLE (file->st))
-    cpp_error_at (pfile, CPP_DL_WARNING, loc,
-		  "%s is shorter than expected", file->path);
+    cpp_error_at (pfile, CPP_DL_WARNING, loc,"%s 短于预期", file->path);
 
   file->buffer = _cpp_convert_input (pfile,
 				     input_charset,
@@ -1116,8 +1110,7 @@ search_path_head (cpp_reader *pfile, const char *fname, int angle_brackets,
 			 pfile->buffer ? pfile->buffer->sysp : 0);
 
   if (dir == NULL && !suppress_diagnostic)
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "no include path in which to search for %s", fname);
+    cpp_error (pfile, CPP_DL_ERROR,"没有包含路径可供搜索 %s", fname);
 
   return dir;
 }
@@ -1257,8 +1250,7 @@ finish_embed (cpp_reader *pfile, _cpp_file *file,
 		 + params->suffix.count > max))
 	  : params->if_empty.count > max))
     {
-      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-		    "%s is too large", file->path);
+      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%s 过大", file->path);
       return 0;
     }
 
@@ -1283,8 +1275,7 @@ finish_embed (cpp_reader *pfile, _cpp_file *file,
 #endif
       if (len > INTTYPE_MAXIMUM (ssize_t))
 	{
-	  cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-			"%s is too large", file->path);
+	  cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%s 过大", file->path);
 	  return 0;
 	}
       if (embed_tokens && i == 0)
@@ -1451,9 +1442,7 @@ finish_base64_embed (cpp_reader *pfile, const char *fname, bool angle,
   if (angle || strcmp (fname, "."))
     {
       if (!params->has_embed)
-	cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-		      "%<gnu::base64%> parameter can be only used with "
-		      "%<\".\"%>");
+	cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%<gnu::base64%> 参数只能与 %<\".\"%> 一起使用");
       return 0;
     }
   tokenrun *cur_run = &params->base64.base_run;
@@ -1468,9 +1457,7 @@ finish_base64_embed (cpp_reader *pfile, const char *fname, bool angle,
 	      || tok->val.str.text[tok->val.str.len - 1] != '"')
 	    {
 	    fail:
-	      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-			    "%<gnu::base64%> argument not valid base64 "
-			    "encoded string");
+	      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%<gnu::base64%> 参数不是有效的base64编码字符串");
 	      free (buf);
 	      return 0;
 	    }
@@ -1657,8 +1644,7 @@ _cpp_stack_embed (cpp_reader *pfile, const char *fname, bool angle,
 	      file->fd = -1;
 	      return 0;
 	    }
-	  cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-			"%s is a block device", file->path);
+	  cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%s 是一个块设备", file->path);
 	fail:
 	  close (file->fd);
 	  file->fd = -1;
@@ -1688,8 +1674,7 @@ _cpp_stack_embed (cpp_reader *pfile, const char *fname, bool angle,
 	    return limit != 0 ? 1 : 2;
 	  if (limit > INTTYPE_MAXIMUM (ssize_t))
 	    {
-	      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-			    "%s is too large", file->path);
+	      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%s 过大", file->path);
 	      goto fail;
 	    }
 	  if (lseek (file->fd, params->offset, SEEK_CUR)
@@ -1758,8 +1743,7 @@ _cpp_stack_embed (cpp_reader *pfile, const char *fname, bool angle,
 		    size = params->limit;
 		  else
 		    {
-		      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,
-				    "%s is too large", file->path);
+		      cpp_error_at (pfile, CPP_DL_ERROR, params->loc,"%s 过大", file->path);
 		      free (buf);
 		      goto fail;
 		    }
@@ -1779,8 +1763,7 @@ _cpp_stack_embed (cpp_reader *pfile, const char *fname, bool angle,
 
       if (regular && total != size && STAT_SIZE_RELIABLE (file->st))
 	{
-	  cpp_error_at (pfile, CPP_DL_WARNING, params->loc,
-			"%s is shorter than expected", file->path);
+	  cpp_error_at (pfile, CPP_DL_WARNING, params->loc,"%s 短于预期", file->path);
 	  file->limit = total;
 	}
       else if (!regular)
@@ -2225,7 +2208,7 @@ _cpp_report_missing_guards (cpp_reader *pfile)
 	 order.  */
       qsort (data.paths, data.count, sizeof (const char *),
 	     report_missing_guard_cmp);
-      fputs (_("Multiple include guards may be useful for:\n"),
+      fputs (_("多个防止重包含可能对其有用：\n"),
 	     stderr);
       for (i = 0; i < data.count; i++)
 	{
@@ -2302,12 +2285,9 @@ _cpp_pop_file_buffer (cpp_reader *pfile, _cpp_file *file,
 	  const char *names[] = { mi_def_cmacro, NULL };
 	  if (pfile->cb.get_suggestion (pfile, mi_cmacro, names)
 	      && cpp_warning_with_line (pfile, CPP_W_HEADER_GUARD,
-					pfile->mi_loc, 0,
-					"header guard %qs followed by "
-					"%<#define%> of a different macro",
+					pfile->mi_loc, 0,"头文件保护 %qs 后面是 %<#define%> 另一个宏",
 					mi_cmacro))
-	    cpp_error_at (pfile, CPP_DL_NOTE, pfile->mi_def_loc,
-			  "%qs is defined here; did you mean %qs?",
+	    cpp_error_at (pfile, CPP_DL_NOTE, pfile->mi_def_loc,"%qs 在此处定义；你是想说 %qs 吗？",
 			  mi_def_cmacro, mi_cmacro);
 	}
     }

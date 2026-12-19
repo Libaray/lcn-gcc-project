@@ -345,7 +345,7 @@ c_common_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
       else
 	{
 	  if (quote_chain_split)
-	    error ("%<-I-%> specified twice");
+	    error ("%<-I-%> 指定了两次");
 	  quote_chain_split = true;
 	  split_quote_chain ();
 	  inform (input_location, "obsolete option %<-I-%> used, "
@@ -457,7 +457,7 @@ c_common_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
       warn_abi = true;
       if (value == 1)
 	{
-	  warning (0, "%<-Wabi=1%> is not supported, using =2");
+	  warning (0,"%<-Wabi=1%> 不受支持，将使用 =2");
 	  value = 2;
 	}
       warn_abi_version = value;
@@ -473,7 +473,7 @@ c_common_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
 	  flag_cond_mismatch = value;
 	  break;
 	}
-      warning (0, "switch %qs is no longer supported", option->opt_text);
+      warning (0,"开关%qs不再被支持", option->opt_text);
       break;
 
     case OPT_fbuiltin_:
@@ -648,7 +648,7 @@ c_common_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
       if (!out_fname)
 	out_fname = arg;
       else
-	error ("output filename specified twice");
+	error ("输出文件名指定了两次");
       break;
 
     case OPT_print_objc_runtime_info:
@@ -1239,7 +1239,7 @@ c_common_post_options (const char **pfilename)
 	out_stream = fopen (out_fname, "w");
 
       if (out_stream == NULL)
-	fatal_error (input_location, "opening output file %s: %m", out_fname);
+	fatal_error (input_location,"打开输出文件 %s：%m", out_fname);
 
       init_pp_output (out_stream);
     }
@@ -1423,7 +1423,7 @@ c_common_finish (void)
 	{
 	  deps_stream = fopen (deps_file, deps_append ? "a" : "w");
 	  if (!deps_stream)
-	    fatal_error (input_location, "opening dependency file %s: %m",
+	    fatal_error (input_location,"打开依赖文件 %s：%m",
 			 deps_file);
 	}
     }
@@ -1444,7 +1444,7 @@ c_common_finish (void)
 	{
 	  fdeps_stream = fopen (fdeps_file, "w");
 	  if (!fdeps_stream)
-	    fatal_error (input_location, "opening dependency file %s: %m",
+	    fatal_error (input_location,"打开依赖文件 %s：%m",
 			 fdeps_file);
 	}
       if (fdeps_stream == deps_stream && fdeps_stream != stdout)
@@ -1458,10 +1458,10 @@ c_common_finish (void)
 
   if (deps_stream && deps_stream != out_stream && deps_stream != stdout
       && (ferror (deps_stream) || fclose (deps_stream)))
-    fatal_error (input_location, "closing dependency file %s: %m", deps_file);
+    fatal_error (input_location,"关闭依赖文件 %s：%m", deps_file);
 
   if (out_stream && (ferror (out_stream) || fclose (out_stream)))
-    fatal_error (input_location, "when writing output to %s: %m", out_fname);
+    fatal_error (input_location,"当写入输出到 %s 时：%m", out_fname);
 }
 
 /* Either of two environment variables can specify output of
@@ -1596,10 +1596,9 @@ sanitize_cpp_opts (void)
   if (cpp_opts->directives_only)
     {
       if (cpp_warn_unused_macros)
-	error ("%<-fdirectives-only%> is incompatible "
-	       "with %<-Wunused-macros%>");
+	error ("%<-fdirectives-only%> 与 %<-Wunused-macros%> 不兼容");
       if (cpp_opts->traditional)
-	error ("%<-fdirectives-only%> is incompatible with %<-traditional%>");
+	error ("%<-fdirectives-only%> 与 %<-traditional%> 不兼容");
     }
 }
 
@@ -1655,7 +1654,7 @@ c_finish_options (void)
 
       const line_map_ordinary *cmd_map
 	= linemap_check_ordinary (linemap_add (line_table, LC_RENAME, 0,
-					       _("<command-line>"), 0));
+					       _("<命令行>"), 0));
       cb_file_change (parse_in, cmd_map);
       linemap_line_start (line_table, 0, 1);
 
@@ -1750,7 +1749,7 @@ static void
 push_command_line_include (void)
 {
   /* This can happen if disabled by -imacros for example.
-     Punt so that we don't set "<command-line>" as the filename for
+     Punt so that we don't set"<命令行>"as the filename for
      the header.  */
   if (include_cursor > deferred_count)
     return;
@@ -1835,7 +1834,7 @@ void
 cb_dir_change (cpp_reader * ARG_UNUSED (pfile), const char *dir)
 {
   if (!set_src_pwd (dir))
-    warning (0, "too late for # directive to set debug directory");
+    warning (0,"使用 # 指示设定调试目录太迟");
 }
 
 /* Set the C 89 standard (with 1994 amendments if C94, without GNU

@@ -40,8 +40,8 @@ static const format_length_info cmn_err_length_specs[] =
 
 static const format_flag_spec cmn_err_flag_specs[] =
 {
-  { 'w',  0, 0, 0, N_("field width"),     N_("field width in printf format"),     STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"), N_("length modifier in printf format"), STD_C89 },
+  { 'w',  0, 0, 0, N_("域宽"),     N_("printf 格式的字段宽度"),     STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"), N_("printf 格式的长度修饰符"), STD_C89 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -88,7 +88,7 @@ solaris_pragma_align (cpp_reader *pfile ATTRIBUTE_UNUSED)
   if (pragma_lex (&x) != CPP_NUMBER
       || pragma_lex (&t) != CPP_OPEN_PAREN)
     {
-      warning (0, "malformed %<#pragma align%>, ignoring");
+      warning (0,"%<#pragma align%>格式错误 - 已忽略");
       return;
     }
 
@@ -97,14 +97,14 @@ solaris_pragma_align (cpp_reader *pfile ATTRIBUTE_UNUSED)
       || (low != 1 && low != 2 && low != 4 && low != 8 && low != 16
 	  && low != 32 && low != 64 && low != 128))
     {
-      warning (0, "invalid alignment for %<#pragma align%>, ignoring");
+      warning (0,"%<#pragma align%>指定的对齐边界无效，忽略");
       return;
     }
 
   ttype = pragma_lex (&t);
   if (ttype != CPP_NAME)
     {
-      warning (0, "malformed %<#pragma align%>, ignoring");
+      warning (0,"%<#pragma align%>格式错误 - 已忽略");
       return;
     }
 
@@ -124,19 +124,19 @@ solaris_pragma_align (cpp_reader *pfile ATTRIBUTE_UNUSED)
 	  ttype = pragma_lex (&t);
 	  if (ttype != CPP_NAME)
 	    {
-	      warning (0, "malformed %<#pragma align%>");
+	      warning (0,"%<#pragma align%>格式错误");
 	      return;
 	    }
 	}
       else if (ttype == CPP_CLOSE_PAREN)
 	{
 	  if (pragma_lex (&t) != CPP_EOF)
-	    warning (0, "junk at end of %<#pragma align%>");
+	    warning (0,"%<#pragma align%>末尾有垃圾字符");
 	  return;
 	}
       else
 	{
-	  warning (0, "malformed %<#pragma align%>");
+	  warning (0,"%<#pragma align%>格式错误");
 	  return;
 	}
     }
@@ -152,14 +152,14 @@ solaris_pragma_init (cpp_reader *pfile ATTRIBUTE_UNUSED)
 
   if (pragma_lex (&t) != CPP_OPEN_PAREN)
     {
-      warning (0, "malformed %<#pragma init%>, ignoring");
+      warning (0,"%<#pragma init%>格式错误 - 已忽略");
       return;
     }
 
   ttype = pragma_lex (&t);
   if (ttype != CPP_NAME)
     {
-      warning (0, "malformed %<#pragma init%>, ignoring");
+      warning (0,"%<#pragma init%>格式错误 - 已忽略");
       return;
     }
 
@@ -183,19 +183,19 @@ solaris_pragma_init (cpp_reader *pfile ATTRIBUTE_UNUSED)
 	  ttype = pragma_lex (&t);
 	  if (ttype != CPP_NAME)
 	    {
-	      warning (0, "malformed %<#pragma init%>");
+	      warning (0,"%<#pragma init%>格式错误");
 	      return;
 	    }
 	}
       else if (ttype == CPP_CLOSE_PAREN)
 	{
 	  if (pragma_lex (&t) != CPP_EOF)
-	    warning (0, "junk at end of %<#pragma init%>");
+	    warning (0,"%<#pragma init%>末尾有垃圾字符");
 	  return;
 	}
       else
 	{
-	  warning (0, "malformed %<#pragma init%>");
+	  warning (0,"%<#pragma init%>格式错误");
 	  return;
 	}
     }
@@ -211,14 +211,14 @@ solaris_pragma_fini (cpp_reader *pfile ATTRIBUTE_UNUSED)
 
   if (pragma_lex (&t) != CPP_OPEN_PAREN)
     {
-      warning (0, "malformed %<#pragma fini%>, ignoring");
+      warning (0,"%<#pragma fini%>格式错误 - 已忽略");
       return;
     }
 
   ttype = pragma_lex (&t);
   if (ttype != CPP_NAME)
     {
-      warning (0, "malformed %<#pragma fini%>, ignoring");
+      warning (0,"%<#pragma fini%>格式错误 - 已忽略");
       return;
     }
 
@@ -242,19 +242,19 @@ solaris_pragma_fini (cpp_reader *pfile ATTRIBUTE_UNUSED)
 	  ttype = pragma_lex (&t);
 	  if (ttype != CPP_NAME)
 	    {
-	      warning (0, "malformed %<#pragma fini%>");
+	      warning (0,"%<#pragma fini%>格式错误");
 	      return;
 	    }
 	}
       else if (ttype == CPP_CLOSE_PAREN)
 	{
 	  if (pragma_lex (&t) != CPP_EOF)
-	    warning (0, "junk at end of %<#pragma fini%>");
+	    warning (0,"%<#pragma fini%>末尾有垃圾字符");
 	  return;
 	}
       else
 	{
-	  warning (0, "malformed %<#pragma fini%>");
+	  warning (0,"%<#pragma fini%>格式错误");
 	  return;
 	}
     }

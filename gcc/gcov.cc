@@ -1093,12 +1093,11 @@ print_usage (int error_p)
   FILE *file = error_p ? stderr : stdout;
   int status = error_p ? FATAL_EXIT_CODE : SUCCESS_EXIT_CODE;
 
-  fnotice (file, "Usage: gcov [OPTION...] SOURCE|OBJ...\n\n");
-  fnotice (file, "Print code coverage information.\n\n");
-  fnotice (file, "  -a, --all-blocks                Show information for every basic block\n");
-  fnotice (file, "  -b, --branch-probabilities      Include branch probabilities in output\n");
-  fnotice (file, "  -c, --branch-counts             Output counts of branches taken\n\
-                                    rather than percentages\n");
+  fnotice (file,"用法：gconv [选项...] 源文件|对象文件...\n\n");
+  fnotice (file,"显示代码覆盖信息。\n\n");
+  fnotice (file,"  -a, --all-blocks                显示每个基本块的信息\n");
+  fnotice (file,"  -b, --branch-probabilities      输出包含分支概率\n");
+  fnotice (file,"  -c, --branch-counts             给出跳转的分支数，而不是百分比\n");
   fnotice (file, "  -g, --conditions                Include modified condition/decision\n\
                                     coverage (masking MC/DC) in output\n");
   fnotice (file, "  -e, --prime-paths               Show prime path coverage summary\n");
@@ -1110,36 +1109,34 @@ print_usage (int error_p)
                                     source trace mode - does not affect json\n\
                                     TYPE is 'covered', 'uncovered', or 'both'\n\
                                     and defaults to 'uncovered'\n");
-  fnotice (file, "  -d, --display-progress          Display progress information\n");
+  fnotice (file,"  -d, --display-progress          显示进度信息\n");
   fnotice (file, "  -D, --debug			    Display debugging dumps\n");
-  fnotice (file, "  -f, --function-summaries        Output summaries for each function\n");
+  fnotice (file,"  -f, --function-summaries        输出每个函数的小结信息\n");
   fnotice (file, "      --include                   Include functions matching this regex\n");
   fnotice (file, "      --exclude                   Exclude functions matching this regex\n");
-  fnotice (file, "  -h, --help                      Print this help, then exit\n");
-  fnotice (file, "  -j, --json-format               Output JSON intermediate format\n\
-                                    into .gcov.json.gz file\n");
-  fnotice (file, "  -H, --human-readable            Output human readable numbers\n");
-  fnotice (file, "  -k, --use-colors                Emit colored output\n");
-  fnotice (file, "  -l, --long-file-names           Use long output file names for included\n\
-                                    source files\n");
-  fnotice (file, "  -m, --demangled-names           Output demangled function names\n");
+  fnotice (file,"  -h, --help                      打印此帮助并退出\n");
+  fnotice (file,"  -j, --json-format               以 JSON 中间格式输出至 .gcov.json.gz 文件\n");
+  fnotice (file,"  -H, --human-readable            输出人类可读的数字\n");
+  fnotice (file,"  -k, --use-colors                使用带颜色的输出\n");
+  fnotice (file,"  -l, --long-file-names           为包含进来的源文件使用长输出文件名\n");
+  fnotice (file,"  -m, --demangled-names           输出解码后的函数名\n");
   fnotice (file, "  -M, --filter-on-demangled       Make --include/--exclude match on demangled\n\
                                     names. This does not imply -m\n");
-  fnotice (file, "  -n, --no-output                 Do not create an output file\n");
-  fnotice (file, "  -o, --object-directory DIR|FILE Search for object files in DIR or called FILE\n");
-  fnotice (file, "  -p, --preserve-paths            Preserve all pathname components\n");
+  fnotice (file,"  -n, --no-output                 不创建输出文件\n");
+  fnotice (file,"  -o, --object-directory DIR|FILE 在 DIR 中搜索目标文件，或搜索名为 FILE 的目标文件\n");
+  fnotice (file,"  -p, --preserve-paths            保留所有路径名\n");
   fnotice (file, "  -q, --use-hotness-colors        Emit perf-like colored output for hot lines\n");
-  fnotice (file, "  -r, --relative-only             Only show data for relative sources\n");
-  fnotice (file, "  -s, --source-prefix DIR         Source prefix to elide\n");
-  fnotice (file, "  -t, --stdout                    Output to stdout instead of a file\n");
-  fnotice (file, "  -u, --unconditional-branches    Show unconditional branch counts too\n");
-  fnotice (file, "  -v, --version                   Print version number, then exit\n");
-  fnotice (file, "  -w, --verbose                   Print verbose informations\n");
+  fnotice (file,"  -r, --relative-only             只显示相对来源的信息\n");
+  fnotice (file,"  -s, --source-prefix 目录        要略去的来源前缀\n");
+  fnotice (file,"  -t, --stdout                    输出至标准输出而非文件\n");
+  fnotice (file,"  -u, --unconditional-branches    同时显示无条件跳转数\n");
+  fnotice (file,"  -v, --version                    打印版本号并退出\n");
+  fnotice (file,"  -w, --verbose                   输出详细信息\n");
   fnotice (file, "  -x, --hash-filenames            Hash long pathnames\n");
-  fnotice (file, "\nObsolete options:\n");
-  fnotice (file, "  -i, --json-format               Replaced with -j, --json-format\n");
-  fnotice (file, "  -j, --human-readable            Replaced with -H, --human-readable\n");
-  fnotice (file, "\nFor bug reporting instructions, please see:\n%s.\n",
+  fnotice (file,"\n过时的选项：\n");
+  fnotice (file,"  -i, --json-format               被 -j, --json-format 替代\n");
+  fnotice (file,"  -j, --human-readable            被 -H, --human-readable 替代\n");
+  fnotice (file,"\n提交错误报告的具体步骤请参见：\n%s。\n",
 	   bug_report_url);
   exit (status);
 }
@@ -1154,8 +1151,7 @@ print_version (void)
   fprintf (stdout, "Copyright %s 2025 Free Software Foundation, Inc.\n",
 	   _("(C)"));
   fnotice (stdout,
-	   _("This is free software; see the source for copying conditions.  There is NO\n\
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"));
+	   _("本程序是自由软件；请参看源代码的版权声明。本软件没有任何担保；\n包括没有适销性和某一专用目的下的适用性担保。\n"));
   exit (SUCCESS_EXIT_CODE);
 }
 
@@ -1723,7 +1719,7 @@ process_file (const char *file_name)
   for (unsigned i = 0; i < processed_files.size (); i++)
     if (strcmp (da_file_name, processed_files[i]) == 0)
       {
-	fnotice (stderr, "'%s' file is already processed\n",
+	fnotice (stderr,"文件 '%s' 已经被处理\n",
 		 file_name);
 	return;
       }
@@ -1848,11 +1844,11 @@ output_gcov_file (const char *file_name, source_info *src)
       FILE *gcov_file = fopen (gcov_file_name, "w");
       if (gcov_file)
 	{
-	  fnotice (stdout, "Creating '%s'\n", gcov_file_name);
+	  fnotice (stdout,"正在创建 '%s'\n", gcov_file_name);
 	  output_lines (gcov_file, src);
 	  if (ferror (gcov_file))
 	    {
-	      fnotice (stderr, "Error writing output file '%s'\n",
+	      fnotice (stderr,"写入到输出文件 '%s' 时出错\n",
 		       gcov_file_name);
 	      return_code = 6;
 	    }
@@ -1860,14 +1856,14 @@ output_gcov_file (const char *file_name, source_info *src)
 	}
       else
 	{
-	  fnotice (stderr, "Could not open output file '%s'\n", gcov_file_name);
+	  fnotice (stderr,"无法打开输出文件 '%s'\n", gcov_file_name);
 	  return_code = 6;
 	}
     }
   else
     {
       unlink (gcov_file_name);
-      fnotice (stdout, "Removing '%s'\n", gcov_file_name);
+      fnotice (stdout,"正在移除 '%s'\n", gcov_file_name);
     }
 }
 
@@ -1990,12 +1986,12 @@ generate_results (const char *file_name)
 	  root->print (&pp, false);
 	  pp_formatted_text (&pp);
 
-	  fnotice (stdout, "Creating '%s'\n",
+	  fnotice (stdout,"正在创建 '%s'\n",
 		   gcov_intermediate_filename.c_str ());
 	  gzFile output = gzopen (gcov_intermediate_filename.c_str (), "w");
 	  if (output == NULL)
 	    {
-	      fnotice (stderr, "Cannot open JSON output file %s\n",
+	      fnotice (stderr,"无法打开 JSON 输出文件 %s\n",
 		       gcov_intermediate_filename.c_str ());
 	      return_code = 6;
 	      return;
@@ -2004,7 +2000,7 @@ generate_results (const char *file_name)
 	  if (gzputs (output, pp_formatted_text (&pp)) == EOF
 	      || gzclose (output))
 	    {
-	      fnotice (stderr, "Error writing JSON output file %s\n",
+	      fnotice (stderr,"写入到 JSON 输出文件 %s 时出错\n",
 		       gcov_intermediate_filename.c_str ());
 	      return_code = 6;
 	      return;
@@ -2182,12 +2178,11 @@ find_source (const char *file_name)
     {
       static int info_emitted;
 
-      fnotice (stderr, "%s:source file is newer than notes file '%s'\n",
+      fnotice (stderr,"%s源文件较说明文件‘%s’新\n",
 	       file_name, bbg_file_name);
       if (!info_emitted)
 	{
-	  fnotice (stderr,
-		   "(the message is displayed only once per source file)\n");
+	  fnotice (stderr,"(此信息只对每个源文件显示一次)\n");
 	  info_emitted = 1;
 	}
       sources[idx].file_time = 0;
@@ -2207,14 +2202,14 @@ read_graph_file (void)
 
   if (!gcov_open (bbg_file_name, 1))
     {
-      fnotice (stderr, "%s:cannot open notes file\n", bbg_file_name);
+      fnotice (stderr,"%s:无法打开说明文件\n", bbg_file_name);
       return_code = 1;
       return;
     }
   bbg_file_time = gcov_time ();
   if (!gcov_magic (gcov_read_unsigned (), GCOV_NOTE_MAGIC))
     {
-      fnotice (stderr, "%s:not a gcov notes file\n", bbg_file_name);
+      fnotice (stderr,"%s:不是一个 gcov 说明文件\n", bbg_file_name);
       return_code = 2;
       gcov_close ();
       return;
@@ -2228,7 +2223,7 @@ read_graph_file (void)
       GCOV_UNSIGNED2STRING (v, version);
       GCOV_UNSIGNED2STRING (e, GCOV_VERSION);
 
-      fnotice (stderr, "%s:version '%.4s', prefer '%.4s'\n",
+      fnotice (stderr,"%s：版本‘%.4s’，首选‘%.4s’\n",
 	       bbg_file_name, v, e);
       return_code = 3;
     }
@@ -2299,7 +2294,7 @@ read_graph_file (void)
       else if (fn && tag == GCOV_TAG_BLOCKS)
 	{
 	  if (!fn->blocks.empty ())
-	    fnotice (stderr, "%s:already seen blocks for '%s'\n",
+	    fnotice (stderr,"%s：已经遇过‘%s’的块\n",
 		     bbg_file_name, fn->get_name ());
 	  else
 	    fn->blocks.resize (gcov_read_unsigned ());
@@ -2446,7 +2441,7 @@ read_graph_file (void)
       if (gcov_is_error ())
 	{
 	corrupt:;
-	  fnotice (stderr, "%s:corrupted\n", bbg_file_name);
+	  fnotice (stderr,"%s：已损坏\n", bbg_file_name);
 	  return_code = 4;
 	  break;
 	}
@@ -2454,7 +2449,7 @@ read_graph_file (void)
   gcov_close ();
 
   if (functions.empty ())
-    fnotice (stderr, "%s:no functions found\n", bbg_file_name);
+    fnotice (stderr,"%s：找不到函数\n", bbg_file_name);
 }
 
 /* Reads profiles from the count file and attach to each
@@ -2472,14 +2467,14 @@ read_count_file (void)
 
   if (!gcov_open (da_file_name, 1))
     {
-      fnotice (stderr, "%s:cannot open data file, assuming not executed\n",
+      fnotice (stderr,"%s：无法打开数据文件，假定未被执行过\n",
 	       da_file_name);
       no_data_file = 1;
       return 0;
     }
   if (!gcov_magic (gcov_read_unsigned (), GCOV_DATA_MAGIC))
     {
-      fnotice (stderr, "%s:not a gcov data file\n", da_file_name);
+      fnotice (stderr,"%s：不是一个 gcov 数据文件\n", da_file_name);
       return_code = 2;
     cleanup:;
       gcov_close ();
@@ -2493,14 +2488,14 @@ read_count_file (void)
       GCOV_UNSIGNED2STRING (v, version);
       GCOV_UNSIGNED2STRING (e, GCOV_VERSION);
 
-      fnotice (stderr, "%s:version '%.4s', prefer version '%.4s'\n",
+      fnotice (stderr,"%s：版本‘%.4s’，首选版本‘%.4s’\n",
 	       da_file_name, v, e);
       return_code = 3;
     }
   tag = gcov_read_unsigned ();
   if (tag != bbg_stamp)
     {
-      fnotice (stderr, "%s:stamp mismatch with notes file\n", da_file_name);
+      fnotice (stderr,"%s:时间戳与说明文件不匹配\n", da_file_name);
       return_code = 5;
       goto cleanup;
     }
@@ -2537,7 +2532,7 @@ read_count_file (void)
 		   || gcov_read_unsigned () != fn->cfg_checksum)
 	    {
 	    mismatch:;
-	      fnotice (stderr, "%s:profile mismatch for '%s'\n",
+	      fnotice (stderr,"%s：样本文件与‘%s’不匹配\n",
 		       da_file_name, fn->get_name ());
 	      goto cleanup;
 	    }
@@ -2585,8 +2580,8 @@ read_count_file (void)
 	{
 	  fnotice (stderr,
 		   error < 0
-		   ? N_("%s:overflowed\n")
-		   : N_("%s:corrupted\n"),
+		   ? N_("%s：溢出\n")
+		   : N_("%s：已损坏\n"),
 		   da_file_name);
 	  return_code = 4;
 	  goto cleanup;
@@ -2633,12 +2628,12 @@ solve_flow_graph (function_info *fn)
     }
 
   if (fn->blocks.size () < 2)
-    fnotice (stderr, "%s:'%s' lacks entry and/or exit blocks\n",
+    fnotice (stderr,"%s：‘%s’缺少入口/出口块\n",
 	     bbg_file_name, fn->get_name ());
   else
     {
       if (fn->blocks[ENTRY_BLOCK].num_pred)
-	fnotice (stderr, "%s:'%s' has arcs to entry block\n",
+	fnotice (stderr,"%s：‘%s’有去往入口块的弧\n",
 		 bbg_file_name, fn->get_name ());
       else
 	/* We can't deduce the entry block counts from the lack of
@@ -2646,7 +2641,7 @@ solve_flow_graph (function_info *fn)
 	fn->blocks[ENTRY_BLOCK].num_pred = ~(unsigned)0;
 
       if (fn->blocks[EXIT_BLOCK].num_succ)
-	fnotice (stderr, "%s:'%s' has arcs from exit block\n",
+	fnotice (stderr,"%s：‘%s’有来自出口块的弧\n",
 		 bbg_file_name, fn->get_name ());
       else
 	/* Likewise, we can't deduce exit block counts from the lack
@@ -2855,7 +2850,7 @@ solve_flow_graph (function_info *fn)
   for (unsigned i = 0; ix < fn->blocks.size (); i++)
     if (!fn->blocks[i].count_valid)
       {
-	fnotice (stderr, "%s:graph is unsolvable for '%s'\n",
+	fnotice (stderr,"%s：图为‘%s’不可解\n",
 		 bbg_file_name, fn->get_name ());
 	break;
       }
@@ -3051,10 +3046,10 @@ static void
 executed_summary (unsigned lines, unsigned executed)
 {
   if (lines)
-    fnotice (stdout, "Lines executed:%s of %d\n",
+    fnotice (stdout,"已执行的行数：%s (共 %d 行)\n",
 	     format_gcov (executed, lines, 2), lines);
   else
-    fnotice (stdout, "No executable lines\n");
+    fnotice (stdout,"没有可执行行\n");
 }
 
 /* Output summary info for a function.  */
@@ -3067,22 +3062,22 @@ function_summary (const coverage_info *coverage)
 
   if (coverage->branches)
     {
-      fnotice (stdout, "Branches executed:%s of %d\n",
+      fnotice (stdout,"执行的分支：%s (共有 %d 个)\n",
 	       format_gcov (coverage->branches_executed, coverage->branches, 2),
 	       coverage->branches);
-      fnotice (stdout, "Taken at least once:%s of %d\n",
+      fnotice (stdout,"至少执行一次的跳转：%s(总数为 %d)\n",
 	       format_gcov (coverage->branches_taken, coverage->branches, 2),
 			    coverage->branches);
     }
   else
-    fnotice (stdout, "No branches\n");
+    fnotice (stdout,"没有跳转\n");
 
   if (coverage->calls)
-    fnotice (stdout, "Calls executed:%s of %d\n",
+    fnotice (stdout,"执行的调用：%s (共 %d)\n",
 	     format_gcov (coverage->calls_executed, coverage->calls, 2),
 	     coverage->calls);
   else
-    fnotice (stdout, "No calls\n");
+    fnotice (stdout,"没有调用\n");
 
   if (flag_conditions)
     {
@@ -3118,23 +3113,23 @@ file_summary (const coverage_info *coverage)
     {
       if (coverage->branches)
 	{
-	  fnotice (stdout, "Branches executed:%s of %d\n",
+	  fnotice (stdout,"执行的分支：%s (共有 %d 个)\n",
 		   format_gcov (coverage->branches_executed,
 				coverage->branches, 2),
 		   coverage->branches);
-	  fnotice (stdout, "Taken at least once:%s of %d\n",
+	  fnotice (stdout,"至少执行一次的跳转：%s(总数为 %d)\n",
 		   format_gcov (coverage->branches_taken,
 				coverage->branches, 2),
 		   coverage->branches);
 	}
       else
-	fnotice (stdout, "No branches\n");
+	fnotice (stdout,"没有跳转\n");
       if (coverage->calls)
-	fnotice (stdout, "Calls executed:%s of %d\n",
+	fnotice (stdout,"执行的调用：%s (共 %d)\n",
 		 format_gcov (coverage->calls_executed, coverage->calls, 2),
 		 coverage->calls);
       else
-	fnotice (stdout, "No calls\n");
+	fnotice (stdout,"没有调用\n");
 
     }
 
@@ -3376,7 +3371,7 @@ add_line_counts (coverage_info *coverage, function_info *fn)
     }
 
   if (!has_any_line)
-    fnotice (stderr, "%s:no lines for '%s'\n", bbg_file_name,
+    fnotice (stderr,"%s：‘%s’没有行\n", bbg_file_name,
 	     fn->get_name ());
 }
 
@@ -3539,12 +3534,12 @@ output_branch_count (FILE *gcov_file, int ix, const arc_info *arc)
     {
       if (arc->src->count)
 	{
-	  fnotice (gcov_file, "call   %2d returned %s\n", ix,
+	  fnotice (gcov_file,"call   %2d 返回了 %s\n", ix,
 		   format_gcov (arc->src->count - arc->count,
 				arc->src->count, -flag_counts));
 	}
       else
-	fnotice (gcov_file, "call   %2d never executed\n", ix);
+	fnotice (gcov_file,"call   %2d 从未被执行\n", ix);
     }
   else if (!arc->is_unconditional)
     {
@@ -3566,10 +3561,10 @@ output_branch_count (FILE *gcov_file, int ix, const arc_info *arc)
   else if (flag_unconditional && !arc->dst->is_call_return)
     {
       if (arc->src->count)
-	fnotice (gcov_file, "unconditional %2d taken %s\n", ix,
+	fnotice (gcov_file,"unconditional %2d 被执行 %s\n", ix,
 		 format_gcov (arc->count, arc->src->count, -flag_counts));
       else
-	fnotice (gcov_file, "unconditional %2d never executed\n", ix);
+	fnotice (gcov_file,"无条件 %2d 从未执行\n", ix);
     }
   else
     return 0;
@@ -3803,7 +3798,7 @@ slurp (const source_info &src, FILE *gcov_file,
 
   FILE *source_file = fopen (src.name, "r");
   if (!source_file)
-    fnotice (stderr, "Cannot open source file %s\n", src.name);
+    fnotice (stderr,"无法打开源文件 %s\n", src.name);
   else if (src.file_time == 0)
     fprintf (gcov_file, "%sSource is newer than graph\n", line_start);
 

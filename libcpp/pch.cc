@@ -86,8 +86,7 @@ write_macdef (cpp_reader *pfile, cpp_hashnode *hn, void *file_p)
 	  if (fwrite (&s, sizeof (s), 1, f) != 1
 	      || fwrite (defn, 1, s.definition_length, f) != s.definition_length)
 	    {
-	      cpp_errno (pfile, CPP_DL_ERROR,
-			 "while writing precompiled header");
+	      cpp_errno (pfile, CPP_DL_ERROR,"在写入预编译头时");
 	      return 0;
 	    }
 	}
@@ -339,7 +338,7 @@ cpp_write_pch_deps (cpp_reader *r, FILE *f)
   if (fwrite (&z, sizeof (z), 1, f) != 1
       || fwrite (ss->definedstrs, ss->hashsize, 1, f) != 1)
     {
-      cpp_errno (r, CPP_DL_ERROR, "while writing precompiled header");
+      cpp_errno (r, CPP_DL_ERROR,"在写入预编译头时");
       return -1;
     }
   free (ss->definedstrs);
@@ -353,7 +352,7 @@ cpp_write_pch_deps (cpp_reader *r, FILE *f)
   /* Save the next value of __COUNTER__. */
   if (fwrite (&r->counter, sizeof (r->counter), 1, f) != 1)
     {
-      cpp_errno (r, CPP_DL_ERROR, "while writing precompiled header");
+      cpp_errno (r, CPP_DL_ERROR,"在写入预编译头时");
       return -1;
     }
 
@@ -371,13 +370,13 @@ cpp_write_pch_state (cpp_reader *r, FILE *f)
 
   if (deps_save (r->deps, f) != 0)
     {
-      cpp_errno (r, CPP_DL_ERROR, "while writing precompiled header");
+      cpp_errno (r, CPP_DL_ERROR,"在写入预编译头时");
       return -1;
     }
 
   if (! _cpp_save_file_entries (r, f))
     {
-      cpp_errno (r, CPP_DL_ERROR, "while writing precompiled header");
+      cpp_errno (r, CPP_DL_ERROR,"在写入预编译头时");
       return -1;
     }
 
@@ -386,14 +385,14 @@ cpp_write_pch_state (cpp_reader *r, FILE *f)
      included normally. */
   if (fwrite (&r->counter, sizeof (r->counter), 1, f) != 1)
     {
-      cpp_errno (r, CPP_DL_ERROR, "while writing precompiled header");
+      cpp_errno (r, CPP_DL_ERROR,"在写入预编译头时");
       return -1;
     }
 
   /* Write saved macros.  */
   if (! _cpp_save_pushed_macros (r, f))
     {
-      cpp_errno (r, CPP_DL_ERROR, "while writing precompiled header");
+      cpp_errno (r, CPP_DL_ERROR,"在写入预编译头时");
       return -1;
     }
 
@@ -612,8 +611,7 @@ cpp_valid_state (cpp_reader *r, const char *name, int fd)
 	  || h->flags & NODE_POISONED)
 	{
 	  if (CPP_OPTION (r, warn_invalid_pch))
-	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,
-		                "%s: not used because %<%.*s%> is poisoned",
+	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,"%s：未使用因为 %<%.*s%> 已被投毒",
 		                name, m.name_length, namebuf);
 	  goto fail;
 	}
@@ -634,8 +632,7 @@ cpp_valid_state (cpp_reader *r, const char *name, int fd)
 	    continue;
 
 	  if (CPP_OPTION (r, warn_invalid_pch))
-	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,
-		                "%s: not used because %<%.*s%> not defined",
+	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,"%s：未使用因为 %<%.*s%> 未定义",
 		                name, m.name_length, namebuf);
 	  goto fail;
 	}
@@ -646,9 +643,7 @@ cpp_valid_state (cpp_reader *r, const char *name, int fd)
 	  || memcmp (namebuf, newdefn, m.definition_length) != 0)
 	{
 	  if (CPP_OPTION (r, warn_invalid_pch))
-	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,
-				"%s: not used because %<%.*s%> defined as "
-				"%qs not %<%.*s%>",
+	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,"%s：未使用因为 %<%.*s%> 被定义为 %qs 而非 %<%.*s%>",
 				name, m.name_length, namebuf,
 				newdefn + m.name_length,
 				m.definition_length - m.name_length,
@@ -689,8 +684,7 @@ cpp_valid_state (cpp_reader *r, const char *name, int fd)
       else
 	{
 	  if (CPP_OPTION (r, warn_invalid_pch))
-	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,
-		                "%s: not used because %qs is defined",
+	    cpp_warning_syshdr (r, CPP_W_INVALID_PCH,"%s：未使用因为 %qs 已定义",
 		                name, first);
 	  goto fail;
 	}
@@ -709,8 +703,7 @@ cpp_valid_state (cpp_reader *r, const char *name, int fd)
   if (counter && r->counter)
     {
       if (CPP_OPTION (r, warn_invalid_pch))
-	cpp_warning_syshdr (r, CPP_W_INVALID_PCH,
-		            "%s: not used because %<__COUNTER__%> is invalid",
+	cpp_warning_syshdr (r, CPP_W_INVALID_PCH,"%s：未使用因为 %<__COUNTER__%> 无效",
 		            name);
       goto fail;
     }
@@ -719,7 +712,7 @@ cpp_valid_state (cpp_reader *r, const char *name, int fd)
   return 0;
 
  error:
-  cpp_errno (r, CPP_DL_ERROR, "while reading precompiled header");
+  cpp_errno (r, CPP_DL_ERROR,"在读取预编译头时");
 
  fail:
   free (namebuf);
@@ -882,6 +875,6 @@ cpp_read_state (cpp_reader *r, const char *name, FILE *f,
   return 0;
 
  error:
-  cpp_errno (r, CPP_DL_ERROR, "while reading precompiled header");
+  cpp_errno (r, CPP_DL_ERROR,"在读取预编译头时");
   return -1;
 }

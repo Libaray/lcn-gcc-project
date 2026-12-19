@@ -57,7 +57,7 @@ constant_expression_warning (tree value)
 	  || TREE_CODE (value) == VECTOR_CST
 	  || TREE_CODE (value) == COMPLEX_CST)
       && TREE_OVERFLOW (value))
-    pedwarn (input_location, OPT_Woverflow, "overflow in constant expression");
+    pedwarn (input_location, OPT_Woverflow,"常量表达式溢出");
 }
 
 /* The same as above but print an unconditional error.  */
@@ -70,7 +70,7 @@ constant_expression_error (tree value)
        || TREE_CODE (value) == VECTOR_CST
        || TREE_CODE (value) == COMPLEX_CST)
       && TREE_OVERFLOW (value))
-    error ("overflow in constant expression");
+    error ("常量表达式溢出");
 }
 
 /* Print a warning if an expression result VALUE had an overflow
@@ -229,12 +229,10 @@ warn_logical_operator (location_t location, enum tree_code code, tree type,
       bool warned;
       if (or_op)
 	warned
-	  = warning_at (location, OPT_Wlogical_op,
-			"logical %<or%> applied to non-boolean constant");
+	  = warning_at (location, OPT_Wlogical_op,"逻辑%<or%>被用在非布尔型常量上");
       else
 	warned
-	  = warning_at (location, OPT_Wlogical_op,
-			"logical %<and%> applied to non-boolean constant");
+	  = warning_at (location, OPT_Wlogical_op,"逻辑%<and%>被用在非布尔型常量上");
       if (warned)
 	suppress_warning (op_left, OPT_Wlogical_op);
       return;
@@ -303,13 +301,9 @@ warn_logical_operator (location_t location, enum tree_code code, tree type,
       if (tem && integer_zerop (tem))
 	{
 	  if (or_op)
-	    warning_at (location, OPT_Wlogical_op,
-			"logical %<or%> of collectively exhaustive tests is "
-			"always true");
+	    warning_at (location, OPT_Wlogical_op,"对两个互补的测试取逻辑%<or%>的结果永远为真");
 	  else
-	    warning_at (location, OPT_Wlogical_op,
-			"logical %<and%> of mutually exclusive tests is "
-			"always false");
+	    warning_at (location, OPT_Wlogical_op,"对两个互斥的测试取逻辑%<and%>的结果永远为假");
 	}
       /* Or warn if the operands have exactly the same range, e.g.
 	 A > 0 && A > 0.  */
@@ -406,8 +400,7 @@ warn_tautological_bitwise_comparison (const op_location_t &loc, tree_code code,
 
   binary_op_rich_location richloc (loc, lhs, rhs, false);
   if (code == EQ_EXPR)
-    warning_at (&richloc, OPT_Wtautological_compare,
-		"bitwise comparison always evaluates to false");
+    warning_at (&richloc, OPT_Wtautological_compare,"按位比较总是评估为假");
   else
     warning_at (&richloc, OPT_Wtautological_compare,
 		"bitwise comparison always evaluates to true");
@@ -517,8 +510,7 @@ warn_tautological_cmp (const op_location_t &loc, enum tree_code code,
 	warning_at (&richloc, OPT_Wtautological_compare,
 		    "self-comparison always evaluates to true");
       else
-	warning_at (&richloc, OPT_Wtautological_compare,
-		    "self-comparison always evaluates to false");
+	warning_at (&richloc, OPT_Wtautological_compare,"与自身比较总是评估为假");
     }
 }
 
@@ -682,7 +674,7 @@ warn_if_unused_value (const_tree exp, location_t locus, bool quiet)
     warn:
       if (quiet)
 	return true;
-      return warning_at (locus, OPT_Wunused_value, "value computed is not used");
+      return warning_at (locus, OPT_Wunused_value,"计算出的值未被使用");
     }
 }
 
@@ -719,9 +711,7 @@ strict_aliasing_warning (location_t loc, tree type, tree expr)
 	 if the cast breaks type based aliasing.  */
       if (!COMPLETE_TYPE_P (TREE_TYPE (type)) && warn_strict_aliasing == 2)
 	{
-	  warning_at (loc, OPT_Wstrict_aliasing,
-		      "type-punning to incomplete type "
-		      "might break strict-aliasing rules");
+	  warning_at (loc, OPT_Wstrict_aliasing,"类型双关作用在不完全类型上可能破坏强重叠规则");
 	  return true;
 	}
       else
@@ -737,17 +727,13 @@ strict_aliasing_warning (location_t loc, tree type, tree expr)
 	      && !alias_set_subset_of (set2, set1)
 	      && !alias_sets_conflict_p (set1, set2))
 	    {
-	      warning_at (loc, OPT_Wstrict_aliasing,
-			  "dereferencing type-punned "
-			  "pointer will break strict-aliasing rules");
+	      warning_at (loc, OPT_Wstrict_aliasing,"提领类型双关的指针将破坏强重叠规则");
 	      return true;
 	    }
 	  else if (warn_strict_aliasing == 2
 		   && !alias_sets_must_conflict_p (set1, set2))
 	    {
-	      warning_at (loc, OPT_Wstrict_aliasing,
-			  "dereferencing type-punned "
-			  "pointer might break strict-aliasing rules");
+	      warning_at (loc, OPT_Wstrict_aliasing,"提领类型双关的指针可能破坏强重叠规则");
 	      return true;
 	    }
 	}
@@ -763,9 +749,7 @@ strict_aliasing_warning (location_t loc, tree type, tree expr)
       if (!COMPLETE_TYPE_P (TREE_TYPE (type))
 	  || !alias_sets_must_conflict_p (set1, set2))
 	{
-	  warning_at (loc, OPT_Wstrict_aliasing,
-		      "dereferencing type-punned "
-		      "pointer might break strict-aliasing rules");
+	  warning_at (loc, OPT_Wstrict_aliasing,"提领类型双关的指针可能破坏强重叠规则");
 	  return true;
 	}
     }
@@ -1135,8 +1119,7 @@ check_main_parameter_types (tree decl)
 	{
 	case 1:
 	  if (TYPE_MAIN_VARIANT (type) != integer_type_node)
-	    pedwarn (input_location, OPT_Wmain,
-		     "first argument of %q+D should be %<int%>", decl);
+	    pedwarn (input_location, OPT_Wmain,"%q+D的第一个参数的类型应该是%<int%>", decl);
 	  break;
 
 	case 2:
@@ -1144,8 +1127,7 @@ check_main_parameter_types (tree decl)
 	      || TREE_CODE (TREE_TYPE (type)) != POINTER_TYPE
 	      || (TYPE_MAIN_VARIANT (TREE_TYPE (TREE_TYPE (type)))
 		  != char_type_node))
-	    pedwarn (input_location, OPT_Wmain,
-		     "second argument of %q+D should be %<char **%>", decl);
+	    pedwarn (input_location, OPT_Wmain,"%q+D的第二个参数类型应该是%<char **%>", decl);
 	  break;
 
 	case 3:
@@ -1153,9 +1135,7 @@ check_main_parameter_types (tree decl)
 	      || TREE_CODE (TREE_TYPE (type)) != POINTER_TYPE
 	      || (TYPE_MAIN_VARIANT (TREE_TYPE (TREE_TYPE (type)))
 		  != char_type_node))
-	    pedwarn (input_location, OPT_Wmain,
-		     "third argument of %q+D should probably be "
-		     "%<char **%>", decl);
+	    pedwarn (input_location, OPT_Wmain,"%q+D如果有第三个参数，类型应该是%<char **%>", decl);
 	  break;
 	}
     }
@@ -1164,8 +1144,7 @@ check_main_parameter_types (tree decl)
     argument because it's only mentioned in an appendix of the
     standard.  */
   if (argct > 0 && (argct < 2 || argct > 3))
-    pedwarn (input_location, OPT_Wmain,
-	     "%q+D takes only zero or two arguments", decl);
+    pedwarn (input_location, OPT_Wmain,"%q+D只带零或两个参数", decl);
 
   if (stdarg_p (TREE_TYPE (decl)))
     pedwarn (input_location, OPT_Wmain,
@@ -1211,8 +1190,7 @@ conversion_warning (location_t loc, tree type, tree expr, tree result)
 	 can hold the values 0 and -1) doesn't lose information - but
 	 it does change the value.  */
       if (TYPE_PRECISION (type) == 1 && !TYPE_UNSIGNED (type))
-	warning_at (loc, OPT_Wconversion,
-		    "conversion to %qT from boolean expression", type);
+	warning_at (loc, OPT_Wconversion,"将布尔表达式转化为%qT", type);
       return true;
 
     case REAL_CST:
@@ -1377,8 +1355,7 @@ conversion_warning (location_t loc, tree type, tree expr, tree result)
 	  }
 
 	if (conversion_kind == UNSAFE_SIGN)
-	  warning_at (loc, warnopt, "conversion to %qT from %qT "
-		      "may change the sign of the result",
+	  warning_at (loc, warnopt,"%qT转换自%qT时可能会改变结果的符号",
 		      type, expr_type);
 	else if (conversion_kind == UNSAFE_IMAGINARY)
 	  warning_at (loc, warnopt,
@@ -1460,9 +1437,7 @@ warnings_for_convert_and_check (location_t loc, tree type, tree expr,
       else if (!int_fits_type_p (expr, c_common_unsigned_type (type)))
 	{
 	  if (cst)
-	    warning_at (loc, OPT_Woverflow,
-			"overflow in conversion from %qT to %qT "
-			"changes value from %qE to %qE",
+	    warning_at (loc, OPT_Woverflow,"在从%qT转换为%qT时发生溢出，值从%qE变为%qE",
 			exprtype, type, expr, result_diag);
 	  else
 	    warning_at (loc, OPT_Woverflow,
@@ -1478,9 +1453,7 @@ warnings_for_convert_and_check (location_t loc, tree type, tree expr,
 		       != TYPE_PRECISION (type))))
 	{
 	  if (cst)
-	    warning_at (loc, OPT_Woverflow,
-			"overflow in conversion from %qT to %qT "
-			"changes value from %qE to %qE",
+	    warning_at (loc, OPT_Woverflow,"在从%qT转换为%qT时发生溢出，值从%qE变为%qE",
 			exprtype, type, expr, result_diag);
 	  else
 	    warning_at (loc, OPT_Woverflow,
@@ -1495,9 +1468,7 @@ warnings_for_convert_and_check (location_t loc, tree type, tree expr,
 	    || TREE_CODE (result) == FIXED_CST) && TREE_OVERFLOW (result))
     {
       if (cst)
-	warning_at (loc, OPT_Woverflow,
-		    "overflow in conversion from %qT to %qT "
-		    "changes value from %qE to %qE",
+	warning_at (loc, OPT_Woverflow,"在从%qT转换为%qT时发生溢出，值从%qE变为%qE",
 		    exprtype, type, expr, result_diag);
       else
 	warning_at (loc, OPT_Woverflow,
@@ -1532,13 +1503,11 @@ match_case_to_enum_1 (tree key, tree type, tree label)
 
   if (TYPE_NAME (type) == NULL_TREE)
     warning_at (DECL_SOURCE_LOCATION (CASE_LABEL (label)),
-		warn_switch ? OPT_Wswitch : OPT_Wswitch_enum,
-		"case value %qs not in enumerated type",
+		warn_switch ? OPT_Wswitch : OPT_Wswitch_enum,"case 值%qs不在枚举类型内",
 		buf);
   else
     warning_at (DECL_SOURCE_LOCATION (CASE_LABEL (label)),
-		warn_switch ? OPT_Wswitch : OPT_Wswitch_enum,
-		"case value %qs not in enumerated type %qT",
+		warn_switch ? OPT_Wswitch : OPT_Wswitch_enum,"case 值%qs不在枚举类型%qT内",
 		buf, type);
 }
 
@@ -1617,9 +1586,7 @@ c_do_switch_warnings (splay_tree cases, location_t switch_location,
 				       min_value) >= 0)
 	    {
 	      location_t loc = EXPR_LOCATION ((tree) node->value);
-	      warning_at (loc, OPT_Wswitch_outside_range,
-			  "lower value in case label range less than minimum"
-			  " value for type");
+	      warning_at (loc, OPT_Wswitch_outside_range,"case 标号范围的下限值比该类型的最小值还要小");
 	      CASE_LOW ((tree) node->value) = convert (TREE_TYPE (cond),
 						       min_value);
 	      node->key = (splay_tree_key) CASE_LOW ((tree) node->value);
@@ -1632,8 +1599,7 @@ c_do_switch_warnings (splay_tree cases, location_t switch_location,
 	      if (node == NULL || !node->key)
 		break;
 	      location_t loc = EXPR_LOCATION ((tree) node->value);
-	      warning_at (loc, OPT_Wswitch_outside_range, "case label value is"
-			  " less than minimum value for type");
+	      warning_at (loc, OPT_Wswitch_outside_range,"case 标号值比该类型的最小值还要小");
 	      splay_tree_remove (cases, node->key);
 	    }
 	  while (1);
@@ -1649,8 +1615,7 @@ c_do_switch_warnings (splay_tree cases, location_t switch_location,
 				   max_value) > 0)
 	{
 	  location_t loc = EXPR_LOCATION ((tree) node->value);
-	  warning_at (loc, OPT_Wswitch_outside_range, "upper value in case"
-		      " label range exceeds maximum value for type");
+	  warning_at (loc, OPT_Wswitch_outside_range,"case 标号范围的上限值比该类型的最大值还要大");
 	  CASE_HIGH ((tree) node->value)
 	    = convert (TREE_TYPE (cond), max_value);
 	  outside_range_p = true;
@@ -1661,8 +1626,7 @@ c_do_switch_warnings (splay_tree cases, location_t switch_location,
 	     != NULL)
 	{
 	  location_t loc = EXPR_LOCATION ((tree) node->value);
-	  warning_at (loc, OPT_Wswitch_outside_range,
-		      "case label value exceeds maximum value for type");
+	  warning_at (loc, OPT_Wswitch_outside_range,"case 标号值比该类型的最大值还要大");
 	  splay_tree_remove (cases, node->key);
 	  outside_range_p = true;
 	}
@@ -1674,8 +1638,7 @@ c_do_switch_warnings (splay_tree cases, location_t switch_location,
 
   default_node = splay_tree_lookup (cases, (splay_tree_key) NULL);
   if (!default_node)
-    warning_at (switch_location, OPT_Wswitch_default,
-		"switch missing default case");
+    warning_at (switch_location, OPT_Wswitch_default,"switch 没有默认 case");
 
   /* There are certain cases where -Wswitch-bool warnings aren't
      desirable, such as
@@ -1808,8 +1771,7 @@ c_do_switch_warnings (splay_tree cases, location_t switch_location,
       warning_at (switch_location,
 		  (default_node || !warn_switch
 		   ? OPT_Wswitch_enum
-		   : OPT_Wswitch),
-		  "enumeration value %qE not handled in switch",
+		   : OPT_Wswitch),"switch 没有处理枚举值%qE",
 		  TREE_PURPOSE (chain));
     }
 
@@ -1873,48 +1835,45 @@ readonly_error (location_t loc, tree arg, enum lvalue_use use)
 					"used as %<asm%> output")),
 		  TREE_OPERAND (arg, 1));
       else
-	error_at (loc, READONLY_MSG (G_("assignment of read-only member %qD"),
-				     G_("increment of read-only member %qD"),
-				     G_("decrement of read-only member %qD"),
-				     G_("read-only member %qD used as %<asm%> output")),
+	error_at (loc, READONLY_MSG (G_("向只读成员%qD赋值"),
+				     G_("令只读成员%qD自增"),
+				     G_("令只读成员%qD自减"),
+				     G_("只读成员%qD用作%<asm%>的输出")),
 		  TREE_OPERAND (arg, 1));
     }
   else if (VAR_P (arg))
-    error_at (loc, READONLY_MSG (G_("assignment of read-only variable %qD"),
-				 G_("increment of read-only variable %qD"),
-				 G_("decrement of read-only variable %qD"),
-				 G_("read-only variable %qD used as %<asm%> output")),
+    error_at (loc, READONLY_MSG (G_("向只读变量%qD赋值"),
+				 G_("令只读变量%qD自增"),
+				 G_("令只读成员%qD自增"),
+				 G_("只读变量%qD被用作%<asm%>的输出")),
 	      arg);
   else if (TREE_CODE (arg) == PARM_DECL)
-    error_at (loc, READONLY_MSG (G_("assignment of read-only parameter %qD"),
-				 G_("increment of read-only parameter %qD"),
-				 G_("decrement of read-only parameter %qD"),
+    error_at (loc, READONLY_MSG (G_("向只读形参%qD赋值"),
+				 G_("令只读形参%qD自增"),
+				 G_("令只读形参%qD自减"),
 				 G_("read-only parameter %qD use as %<asm%> output")),
 	      arg);
   else if (TREE_CODE (arg) == RESULT_DECL)
     {
       gcc_assert (c_dialect_cxx ());
-      error_at (loc, READONLY_MSG (G_("assignment of "
-				      "read-only named return value %qD"),
-				   G_("increment of "
-				      "read-only named return value %qD"),
-				   G_("decrement of "
-				      "read-only named return value %qD"),
+      error_at (loc, READONLY_MSG (G_("向有名只读返回值%qD赋值"),
+				   G_("令只读有名返回值%qD自增"),
+				   G_("令有名只读返回值%qD自减"),
 				   G_("read-only named return value %qD "
 				      "used as %<asm%>output")),
 		arg);
     }
   else if (TREE_CODE (arg) == FUNCTION_DECL)
-    error_at (loc, READONLY_MSG (G_("assignment of function %qD"),
-				 G_("increment of function %qD"),
-				 G_("decrement of function %qD"),
-				 G_("function %qD used as %<asm%> output")),
+    error_at (loc, READONLY_MSG (G_("向函数%qD赋值"),
+				 G_("令函数%qD自增"),
+				 G_("令函数%qD自减"),
+				 G_("函数%qD用作%<asm%>的输出")),
 	      arg);
   else
-    error_at (loc, READONLY_MSG (G_("assignment of read-only location %qE"),
-				 G_("increment of read-only location %qE"),
-				 G_("decrement of read-only location %qE"),
-				 G_("read-only location %qE used as %<asm%> output")),
+    error_at (loc, READONLY_MSG (G_("向只读位置%qE赋值"),
+				 G_("令只读位置%qE自增"),
+				 G_("令只读位置%qE自减"),
+				 G_("只读位置%qE用作%<asm%>的输出")),
 	      arg);
 }
 
@@ -1928,16 +1887,16 @@ lvalue_error (location_t loc, enum lvalue_use use)
   switch (use)
     {
     case lv_assign:
-      error_at (loc, "lvalue required as left operand of assignment");
+      error_at (loc,"赋值运算的左操作数必须是左值");
       break;
     case lv_increment:
-      error_at (loc, "lvalue required as increment operand");
+      error_at (loc,"自增操作数必须是左值");
       break;
     case lv_decrement:
-      error_at (loc, "lvalue required as decrement operand");
+      error_at (loc,"自减操作数必须是左值");
       break;
     case lv_addressof:
-      error_at (loc, "lvalue required as unary %<&%> operand");
+      error_at (loc,"单目%<&%>的操作数必须是左值");
       break;
     case lv_asm:
       error_at (loc, "lvalue required in %<asm%> statement");
@@ -1960,18 +1919,15 @@ invalid_indirection_error (location_t loc, tree type, ref_operator errstring)
       error_at (loc, "invalid type argument (have %qT)", type);
       break;
     case RO_ARRAY_INDEXING:
-      error_at (loc,
-		"invalid type argument of array indexing (have %qT)",
+      error_at (loc,"数组索引参数类型无效(有%qT)",
 		type);
       break;
     case RO_UNARY_STAR:
-      error_at (loc,
-		"invalid type argument of unary %<*%> (have %qT)",
+      error_at (loc,"一元 %<*%>参数类型无效(有%qT)",
 		type);
       break;
     case RO_ARROW:
-      error_at (loc,
-		"invalid type argument of %<->%> (have %qT)",
+      error_at (loc,"%<->%>参数类型无效(有%qT)",
 		type);
       break;
     case RO_ARROW_STAR:
@@ -2007,8 +1963,7 @@ warn_array_subscript_with_type_char (location_t loc, tree index)
       loc = EXPR_LOC_OR_LOC (index, loc);
       STRIP_ANY_LOCATION_WRAPPER (index);
       if (TREE_CODE (index) != INTEGER_CST)
-	warning_at (loc, OPT_Wchar_subscripts,
-		    "array subscript has type %<char%>");
+	warning_at (loc, OPT_Wchar_subscripts,"数组下标类型为%<char%>");
     }
 }
 
@@ -2043,128 +1998,96 @@ warn_about_parentheses (location_t loc, enum tree_code code,
     {
     case LSHIFT_EXPR:
       if (code_left == PLUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<+%> inside %<<<%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<<<%>的操作数中出现的%<+%>前后加上括号");
       else if (code_right == PLUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<+%> inside %<<<%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<<<%>的操作数中出现的%<+%>前后加上括号");
       else if (code_left == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<-%> inside %<<<%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<<<%>的操作数中出现的%<-%>前后加上括号");
       else if (code_right == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<-%> inside %<<<%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<<<%>的操作数中出现的%<-%>前后加上括号");
       return;
 
     case RSHIFT_EXPR:
       if (code_left == PLUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<+%> inside %<>>%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<>>%>的操作数中出现的%<+%>前后加上括号");
       else if (code_right == PLUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<+%> inside %<>>%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<>>%>的操作数中出现的%<+%>前后加上括号");
       else if (code_left == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<-%> inside %<>>%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<>>%>的操作数中出现的%<-%>前后加上括号");
       else if (code_right == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<-%> inside %<>>%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<>>%>的操作数中出现的%<-%>前后加上括号");
       return;
 
     case TRUTH_ORIF_EXPR:
       if (code_left == TRUTH_ANDIF_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<&&%> within %<||%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<||%>的操作数中出现的%<&&%>前后加上括号");
       else if (code_right == TRUTH_ANDIF_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		    "suggest parentheses around %<&&%> within %<||%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<||%>的操作数中出现的%<&&%>前后加上括号");
       return;
 
     case BIT_IOR_EXPR:
       if (code_left == BIT_AND_EXPR || code_left == BIT_XOR_EXPR
 	  || code_left == PLUS_EXPR || code_left == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around arithmetic in operand of %<|%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<|%>的操作数中的算术表达式前后加上括号");
       else if (code_right == BIT_AND_EXPR || code_right == BIT_XOR_EXPR
 	       || code_right == PLUS_EXPR || code_right == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around arithmetic in operand of %<|%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<|%>的操作数中的算术表达式前后加上括号");
       /* Check cases like x|y==z */
       else if (TREE_CODE_CLASS (code_left) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<|%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<|%>的操作数中的比较表达式前后加上括号");
       else if (TREE_CODE_CLASS (code_right) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<|%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<|%>的操作数中的比较表达式前后加上括号");
       /* Check cases like !x | y */
       else if (code_left == TRUTH_NOT_EXPR
 	       && !APPEARS_TO_BE_BOOLEAN_EXPR_P (code_right, arg_right))
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around operand of "
-		    "%<!%> or change %<|%> to %<||%> or %<!%> to %<~%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<!%>的操作数周围加上括号，或将%<|%>改为%<||%>，或将%<!%>改为%<~%>");
       return;
 
     case BIT_XOR_EXPR:
       if (code_left == BIT_AND_EXPR
 	  || code_left == PLUS_EXPR || code_left == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around arithmetic in operand of %<^%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<^%>的操作数中的算术表达式前后加上括号");
       else if (code_right == BIT_AND_EXPR
 	       || code_right == PLUS_EXPR || code_right == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around arithmetic in operand of %<^%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<^%>的操作数中的算术表达式前后加上括号");
       /* Check cases like x^y==z */
       else if (TREE_CODE_CLASS (code_left) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<^%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<^%>的操作数中的比较表达式前后加上括号");
       else if (TREE_CODE_CLASS (code_right) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<^%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<^%>的操作数中的比较表达式前后加上括号");
       return;
 
     case BIT_AND_EXPR:
       if (code_left == PLUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around %<+%> in operand of %<&%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<&%>的操作数中出现的%<+%>前后加上括号");
       else if (code_right == PLUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around %<+%> in operand of %<&%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<&%>的操作数中出现的%<+%>前后加上括号");
       else if (code_left == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around %<-%> in operand of %<&%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<&%>的操作数中出现的%<-%>前后加上括号");
       else if (code_right == MINUS_EXPR)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around %<-%> in operand of %<&%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<&%>的操作数中出现的%<-%>前后加上括号");
       /* Check cases like x&y==z */
       else if (TREE_CODE_CLASS (code_left) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<&%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<&%>的操作数中的比较表达式前后加上括号");
       else if (TREE_CODE_CLASS (code_right) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<&%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<&%>的操作数中的比较表达式前后加上括号");
       /* Check cases like !x & y */
       else if (code_left == TRUTH_NOT_EXPR
 	       && !APPEARS_TO_BE_BOOLEAN_EXPR_P (code_right, arg_right))
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		    "suggest parentheses around operand of "
-		    "%<!%> or change %<&%> to %<&&%> or %<!%> to %<~%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<!%>的操作数周围加上括号，或将%<&%>改为%<&&%>，或将%<!%>改为%<~%>");
       return;
 
     case EQ_EXPR:
       if (TREE_CODE_CLASS (code_left) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<==%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<==%>的操作数的比较表达式前后加上括号");
       else if (TREE_CODE_CLASS (code_right) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<==%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<==%>的操作数的比较表达式前后加上括号");
       return;
     case NE_EXPR:
       if (TREE_CODE_CLASS (code_left) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<!=%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"建议在%<!=%>的操作数的比较前后加上括号");
       else if (TREE_CODE_CLASS (code_right) == tcc_comparison)
-	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-		 "suggest parentheses around comparison in operand of %<!=%>");
+	warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"建议在%<!=%>的操作数的比较前后加上括号");
       return;
 
     default:
@@ -2173,15 +2096,11 @@ warn_about_parentheses (location_t loc, enum tree_code code,
 	  if (TREE_CODE_CLASS (code_left) == tcc_comparison
 		&& code_left != NE_EXPR && code_left != EQ_EXPR
 		&& INTEGRAL_TYPE_P (TREE_TYPE (arg_left)))
-	    warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,
-			"comparisons like %<X<=Y<=Z%> do not "
-			"have their mathematical meaning");
+	    warning_at (EXPR_LOC_OR_LOC (arg_left, loc), OPT_Wparentheses,"形如%<X<=Y<=Z%>的比较并不具备其在数学上的意义");
 	  else if (TREE_CODE_CLASS (code_right) == tcc_comparison
 		   && code_right != NE_EXPR && code_right != EQ_EXPR
 		   && INTEGRAL_TYPE_P (TREE_TYPE (arg_right)))
-	    warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,
-			"comparisons like %<X<=Y<=Z%> do not "
-			"have their mathematical meaning");
+	    warning_at (EXPR_LOC_OR_LOC (arg_right, loc), OPT_Wparentheses,"形如%<X<=Y<=Z%>的比较并不具备其在数学上的意义");
 	}
       return;
     }
@@ -2197,9 +2116,9 @@ warn_for_unused_label (tree label)
       if (warning_suppressed_p (label, OPT_Wunused_label))
 	/* Don't warn.  */;
       else if (DECL_INITIAL (label))
-	warning (OPT_Wunused_label, "label %q+D defined but not used", label);
+	warning (OPT_Wunused_label,"标号%q+D定义后未使用", label);
       else
-	warning (OPT_Wunused_label, "label %q+D declared but not defined", label);
+	warning (OPT_Wunused_label,"标号%q+D声明后未定义", label);
     }
   else if (asan_sanitize_use_after_scope ())
     {
@@ -2222,7 +2141,7 @@ warn_for_div_by_zero (location_t loc, tree divisor)
      generating a NaN.  */
   if (c_inhibit_evaluation_warnings == 0
       && (integer_zerop (divisor) || fixed_zerop (divisor)))
-    warning_at (loc, OPT_Wdiv_by_zero, "division by zero");
+    warning_at (loc, OPT_Wdiv_by_zero,"被零除");
 }
 
 /* Warn for patterns where memset appears to be used incorrectly.  The
@@ -2560,7 +2479,7 @@ do_warn_unused_parameter (tree fn)
 	&& DECL_NAME (decl) && !DECL_ARTIFICIAL (decl)
 	&& !warning_suppressed_p (decl, OPT_Wunused_parameter))
       warning_at (DECL_SOURCE_LOCATION (decl), OPT_Wunused_parameter,
-		  "unused parameter %qD", decl);
+		  "未使用的参数%qD", decl);
 }
 
 /* If DECL is a typedef that is declared in the current function,
@@ -2659,7 +2578,7 @@ warn_duplicated_cond_add_or_warn (location_t loc, tree cond, vec<tree> **chain)
 	auto_diagnostic_group d;
 	if (warning_at (loc, OPT_Wduplicated_cond,
 			"duplicated %<if%> condition"))
-	  inform (EXPR_LOCATION (t), "previously used here");
+	  inform (EXPR_LOCATION (t), "已在这里使用过");
 	found = true;
 	break;
       }
@@ -3813,7 +3732,7 @@ maybe_warn_sizeof_array_div (location_t loc, tree arr, tree arr_type,
 	    inform (loc, "add parentheses around the second %<sizeof%> "
 		    "to silence this warning");
 	  if (DECL_P (arr))
-	    inform (DECL_SOURCE_LOCATION (arr), "array %qD declared here", arr);
+	    inform (DECL_SOURCE_LOCATION (arr), "数组%qD在此声明", arr);
 	}
     }
 }

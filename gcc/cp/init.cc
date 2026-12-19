@@ -668,7 +668,7 @@ get_nsdmi (tree member, bool in_ctor, tsubst_flags_t complain)
 	  auto_diagnostic_group d;
 	  error ("default member initializer for %qD required before the end "
 		 "of its enclosing class", member);
-	  inform (location_of (init), "defined here");
+	  inform (location_of (init),"在此定义");
 	  DECL_INITIAL (member) = error_mark_node;
 	}
       init = error_mark_node;
@@ -904,8 +904,7 @@ find_uninit_fields_r (tree *tp, int *walk_subtrees, void *data)
 
       /* We're initializing a reference member with itself.  */
       if (TYPE_REF_P (type) && cp_tree_equal (d->member, init))
-	warning_at (EXPR_LOCATION (init), OPT_Winit_self,
-		    "%qD is initialized with itself", field);
+	warning_at (EXPR_LOCATION (init), OPT_Winit_self,"%qD 用其自身进行了初始化", field);
       else if (cp_tree_equal (TREE_OPERAND (init, 0), current_class_ref)
 	       && uninitialized->contains (field))
 	{
@@ -915,8 +914,7 @@ find_uninit_fields_r (tree *tp, int *walk_subtrees, void *data)
 			"here", field);
 	  else if ((!INDIRECT_TYPE_P (type) || is_this_parameter (d->member))
 		   && !conv_binds_to_reference_parm_p (type, init))
-	    warning_at (EXPR_LOCATION (init), OPT_Wuninitialized,
-			"member %qD is used uninitialized", field);
+	    warning_at (EXPR_LOCATION (init), OPT_Wuninitialized,"成员%qD未经初始化被使用", field);
 	  *walk_subtrees = false;
 	}
     }
@@ -969,8 +967,7 @@ can_init_array_with_p (tree type, tree init)
 	return true;
     }
 
-  permerror (input_location, "array must be initialized "
-	     "with a brace-enclosed initializer");
+  permerror (input_location,"数组必须为一个由花括号包围的初始值设定所初始化");
   return true;
 }
 
@@ -996,8 +993,7 @@ perform_member_init (tree member, tree init, hash_set<tree> &uninitialized)
   /* Effective C++ rule 12 requires that all data members be
      initialized.  */
   if (warn_ecpp && init == NULL_TREE && TREE_CODE (type) != ARRAY_TYPE)
-    warning_at (DECL_SOURCE_LOCATION (current_function_decl), OPT_Weffc__,
-		"%qD should be initialized in the member initialization list",
+    warning_at (DECL_SOURCE_LOCATION (current_function_decl), OPT_Weffc__,"%qD应该在成员初始化列表中被初始化",
 		member);
 
   /* Get an lvalue for the data member.  */
@@ -1020,7 +1016,7 @@ perform_member_init (tree member, tree init, hash_set<tree> &uninitialized)
       if (TREE_CODE (val) == COMPONENT_REF && TREE_OPERAND (val, 1) == member
 	  && TREE_OPERAND (val, 0) == current_class_ref)
 	warning_at (DECL_SOURCE_LOCATION (current_function_decl),
-		    OPT_Winit_self, "%qD is initialized with itself",
+		    OPT_Winit_self,"%qD 用其自身进行了初始化",
 		    member);
       else if (!maybe_warn_self_move (input_location, member,
 				      TREE_VALUE (init)))
@@ -1172,8 +1168,7 @@ perform_member_init (tree member, tree init, hash_set<tree> &uninitialized)
 	  if (TYPE_REF_P (type))
 	    {
 	      auto_diagnostic_group d;
-	      if (permerror (DECL_SOURCE_LOCATION (current_function_decl),
-			     "uninitialized reference member in %q#T", type))
+	      if (permerror (DECL_SOURCE_LOCATION (current_function_decl),"%q#T中有未初始化的引用成员", type))
 		inform (DECL_SOURCE_LOCATION (member),
 			"%q#D should be initialized", member);
 	    }
@@ -1358,18 +1353,18 @@ sort_mem_initializers (tree t, tree mem_inits)
 	{
 	  if (TREE_CODE (TREE_PURPOSE (next_subobject)) == FIELD_DECL)
 	    warning_at (DECL_SOURCE_LOCATION (TREE_PURPOSE (next_subobject)),
-			OPT_Wreorder, "%qD will be initialized after",
+			OPT_Wreorder,"%qD 将在之后被初始化",
 			TREE_PURPOSE (next_subobject));
 	  else
-	    warning (OPT_Wreorder, "base %qT will be initialized after",
+	    warning (OPT_Wreorder,"基类%qT将在之后被初始化",
 		     TREE_PURPOSE (next_subobject));
 	  if (TREE_CODE (subobject) == FIELD_DECL)
 	    warning_at (DECL_SOURCE_LOCATION (subobject),
 			OPT_Wreorder, "  %q#D", subobject);
 	  else
-	    warning (OPT_Wreorder, "  base %qT", subobject);
+	    warning (OPT_Wreorder,"基类%qT", subobject);
 	  warning_at (DECL_SOURCE_LOCATION (current_function_decl),
-		      OPT_Wreorder, "  when initialized here");
+		      OPT_Wreorder,"在此处初始化后被初始化");
 	}
 
       /* Look again, from the beginning of the list.  */
@@ -1385,12 +1380,10 @@ sort_mem_initializers (tree t, tree mem_inits)
       if (TREE_VALUE (subobject_init))
 	{
 	  if (TREE_CODE (subobject) == FIELD_DECL)
-	    error_at (DECL_SOURCE_LOCATION (current_function_decl),
-		      "multiple initializations given for %qD",
+	    error_at (DECL_SOURCE_LOCATION (current_function_decl),"为%qD给定了多个初始值设定",
 		      subobject);
 	  else
-	    error_at (DECL_SOURCE_LOCATION (current_function_decl),
-		      "multiple initializations given for base %qT",
+	    error_at (DECL_SOURCE_LOCATION (current_function_decl),"为基类%qT给定了多个初始值设定",
 		      subobject);
 	}
 
@@ -1476,8 +1469,7 @@ sort_mem_initializers (tree t, tree mem_inits)
 		goto splice;
 	      else
 		{
-		  error_at (DECL_SOURCE_LOCATION (current_function_decl),
-			    "initializations for multiple members of %qT",
+		  error_at (DECL_SOURCE_LOCATION (current_function_decl),"初始化%qT的多个成员",
 			    ctx);
 		  goto splice;
 		}
@@ -1586,8 +1578,7 @@ emit_mem_initializers (tree mem_inits)
 	      && DECL_COPY_CONSTRUCTOR_P (current_function_decl)
 	      && type_has_user_nondefault_constructor (BINFO_TYPE (subobject)))
 	    warning_at (DECL_SOURCE_LOCATION (current_function_decl),
-			OPT_Wextra, "base class %q#T should be explicitly "
-			"initialized in the copy constructor",
+			OPT_Wextra,"基类%q#T应该在复制构造函数中显式地初始化",
 			BINFO_TYPE (subobject));
 	}
 
@@ -1822,26 +1813,25 @@ member_init_ok_or_else (tree field, tree type, tree member_name)
     return 0;
   if (!field)
     {
-      error ("class %qT does not have any field named %qD", type,
+      error ("类%qT没有名为%qD的字段", type,
 	     member_name);
       return 0;
     }
   if (VAR_P (field))
     {
-      error ("%q#D is a static data member; it can only be "
-	     "initialized at its definition",
+      error ("%q#D是一个静态数据成员；它只能在定义时被初始化",
 	     field);
       return 0;
     }
   if (TREE_CODE (field) != FIELD_DECL)
     {
-      error ("%q#D is not a non-static data member of %qT",
+      error ("%q#D不是%qT的非静态数据成员",
 	     field, type);
       return 0;
     }
   if (initializing_context (field) != type)
     {
-      error ("class %qT does not have any field named %qD", type,
+      error ("类%qT没有名为%qD的字段", type,
 		member_name);
       return 0;
     }
@@ -1874,7 +1864,7 @@ expand_member_init (tree name)
       switch (BINFO_N_BASE_BINFOS (TYPE_BINFO (current_class_type)))
 	{
 	case 0:
-	  error ("unnamed initializer for %qT, which has no base classes",
+	  error ("对没有基类的%qT的无名初始化",
 		 current_class_type);
 	  return NULL_TREE;
 	case 1:
@@ -1882,7 +1872,7 @@ expand_member_init (tree name)
 	    (BINFO_BASE_BINFO (TYPE_BINFO (current_class_type), 0));
 	  break;
 	default:
-	  error ("unnamed initializer for %qT, which uses multiple inheritance",
+	  error ("对使用了多继承的%qT的无名初始化",
 		 current_class_type);
 	  return NULL_TREE;
       }
@@ -1929,7 +1919,7 @@ expand_member_init (tree name)
 	 base class, the mem-initializer is ill-formed.  */
       if (direct_binfo && virtual_binfo)
 	{
-	  error ("%qD is both a direct base and an indirect virtual base",
+	  error ("%qD既是一个直接基类又是一个间接虚基类",
 		 basetype);
 	  return NULL_TREE;
 	}
@@ -1937,10 +1927,10 @@ expand_member_init (tree name)
       if (!direct_binfo && !virtual_binfo)
 	{
 	  if (CLASSTYPE_VBASECLASSES (current_class_type))
-	    error ("type %qT is not a direct or virtual base of %qT",
+	    error ("类型%qT不是%qT的直接或虚基类",
 		   basetype, current_class_type);
 	  else
-	    error ("type %qT is not a direct base of %qT",
+	    error ("类型%qT不是%qT的直接基类",
 		   basetype, current_class_type);
 	  return NULL_TREE;
 	}
@@ -2052,8 +2042,7 @@ build_aggr_init (tree exp, tree init, int flags, tsubst_flags_t complain)
 		      && TREE_CODE (init) != TARGET_EXPR)))
 	    {
 	      if (complain & tf_error)
-		error_at (init_loc, "array must be initialized "
-			  "with a brace-enclosed initializer");
+		error_at (init_loc,"数组必须为一个由花括号包围的初始值设定所初始化");
 	      return error_mark_node;
 	    }
 	}
@@ -2373,7 +2362,7 @@ is_class_type (tree type, int or_else)
   if (! CLASS_TYPE_P (type))
     {
       if (or_else)
-	error ("%qT is not a class type", type);
+	error ("%qT不是一个类", type);
       return 0;
     }
   return 1;
@@ -2431,7 +2420,7 @@ build_offset_ref (tree type, tree member, bool address_p,
   if (!COMPLETE_OR_OPEN_TYPE_P (complete_type (type)))
     {
       if (complain & tf_error)
-	error ("incomplete type %qT does not have member %qD", type, member);
+	error ("不完全类型%qT没有成员%qD", type, member);
       return error_mark_node;
     }
 
@@ -2445,7 +2434,7 @@ build_offset_ref (tree type, tree member, bool address_p,
   if (TREE_CODE (member) == FIELD_DECL && DECL_C_BIT_FIELD (member))
     {
       if (complain & tf_error)
-	error ("invalid pointer to bit-field %qD", member);
+	error ("指向位段%qD指针无效", member);
       return error_mark_node;
     }
 
@@ -2531,14 +2520,14 @@ build_offset_ref (tree type, tree member, bool address_p,
 	      return cp_build_addr_expr (member, complain);
 	    }
 	  if (complain & tf_error)
-	    error ("invalid use of non-static member function %qD",
+	    error ("对非静态成员函数%qD的使用无效",
 		   TREE_OPERAND (member, 1));
 	  return error_mark_node;
 	}
       else if (TREE_CODE (member) == FIELD_DECL)
 	{
 	  if (complain & tf_error)
-	    error ("invalid use of non-static data member %qD", member);
+	    error ("对非静态数据成员%qD的无效使用", member);
 	  return error_mark_node;
 	}
       return member;
@@ -2749,7 +2738,7 @@ diagnose_uninitialized_cst_or_ref_member_1 (tree type, tree origin,
 		    error ("uninitialized reference member in %q#T "
 			   "using %<new%> without new-initializer", origin);
 		  else
-		    error ("uninitialized reference member in %q#T", origin);
+		    error ("%q#T中有未初始化的引用成员", origin);
 		}
 	      else
 		{
@@ -2944,8 +2933,7 @@ warn_placement_new_too_small (tree type, tree nelts, tree size, tree oper)
   if (ref.offrng[0] == 0 || !ref.offset_bounded ())
     /* Avoid mentioning the offset when its lower bound is zero
        or when it's impossibly large.  */
-    inform (DECL_SOURCE_LOCATION (ref.ref),
-	    "%qD declared here", ref.ref);
+    inform (DECL_SOURCE_LOCATION (ref.ref),"%qD在此声明", ref.ref);
   else if (ref.offrng[0] == ref.offrng[1])
     inform (DECL_SOURCE_LOCATION (ref.ref),
 	    "at offset %wi from %qD declared here",
@@ -3257,7 +3245,7 @@ build_new_1 (vec<tree, va_gc> **placement, tree type, tree nelts,
       && default_init_uninitialized_part (elt_type))
     {
       if (complain & tf_error)
-        error ("uninitialized const in %<new%> of %q#T", elt_type);
+        error ("%<new%>%q#T时常量未初始化", elt_type);
       return error_mark_node;
     }
 
@@ -3413,7 +3401,7 @@ build_new_1 (vec<tree, va_gc> **placement, tree type, tree nelts,
       if (fns == NULL_TREE)
 	{
 	  if (complain & tf_error)
-	    error ("no suitable %qD found in class %qT", fnname, elt_type);
+	    error ("找不到合适的%qD，在类%qT中", fnname, elt_type);
 	  return error_mark_node;
 	}
       if (TREE_CODE (fns) == TREE_LIST)
@@ -3421,7 +3409,7 @@ build_new_1 (vec<tree, va_gc> **placement, tree type, tree nelts,
 	  if (complain & tf_error)
 	    {
 	      auto_diagnostic_group d;
-	      error ("request for member %qD is ambiguous", fnname);
+	      error ("对成员%qD的请求有歧义", fnname);
 	      print_candidates (fns);
 	    }
 	  return error_mark_node;
@@ -3989,8 +3977,7 @@ build_new (location_t loc, vec<tree, va_gc> **placement, tree type,
       if (!build_expr_type_conversion (WANT_INT | WANT_ENUM, nelts, false))
         {
           if (complain & tf_error)
-	    permerror (nelts_loc,
-		       "size in array new must have integral type");
+	    permerror (nelts_loc,"数组 new 的大小必须有整数类型");
           else
             return error_mark_node;
         }
@@ -4019,7 +4006,7 @@ build_new (location_t loc, vec<tree, va_gc> **placement, tree type,
   if (TYPE_REF_P (type))
     {
       if (complain & tf_error)
-        error_at (loc, "new cannot be applied to a reference type");
+        error_at (loc,"new 不能用于引用类型");
       else
         return error_mark_node;
       type = TREE_TYPE (type);
@@ -4028,7 +4015,7 @@ build_new (location_t loc, vec<tree, va_gc> **placement, tree type,
   if (TREE_CODE (type) == FUNCTION_TYPE)
     {
       if (complain & tf_error)
-        error_at (loc, "new cannot be applied to a function type");
+        error_at (loc,"new 不能用于函数类型");
       return error_mark_node;
     }
 
@@ -5023,7 +5010,7 @@ build_vec_init (tree base, tree maxindex, tree init,
 	       && ! TYPE_HAS_DEFAULT_CONSTRUCTOR (type))
 	{
           if (complain & tf_error)
-            error ("initializer ends prematurely");
+            error ("初始值设定在完成之前结束");
 	  errors = true;
 	}
     }
@@ -5127,8 +5114,7 @@ build_vec_init (tree base, tree maxindex, tree init,
 	  if (init && !BRACE_ENCLOSED_INITIALIZER_P (init))
 	    {
 	      if ((complain & tf_error))
-		error_at (loc, "array must be initialized "
-			  "with a brace-enclosed initializer");
+		error_at (loc,"数组必须为一个由花括号包围的初始值设定所初始化");
 	      elt_init = error_mark_node;
 	    }
 	  else
@@ -5336,7 +5322,7 @@ build_delete (location_t loc, tree otype, tree addr,
       if (TYPE_DOMAIN (type) == NULL_TREE)
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "unknown array size in delete");
+	    error_at (loc,"delete 时数组大小未知");
 	  return error_mark_node;
 	}
       return build_vec_delete (loc, addr, array_type_nelts_minus_one (type),
@@ -5726,8 +5712,7 @@ build_vec_delete (location_t loc, tree base, tree maxindex,
   else
     {
       if (base != error_mark_node && !(complain & tf_error))
-	error_at (loc,
-		  "type to vector delete is neither pointer or array type");
+	error_at (loc,"向量 delete 的实参类型既非指针也非数组");
       return error_mark_node;
     }
 

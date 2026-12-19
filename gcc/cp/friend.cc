@@ -190,8 +190,7 @@ add_friend (tree type, tree decl, bool complain)
 	      if (decl == TREE_VALUE (friends))
 		{
 		  if (complain)
-		    warning (OPT_Wredundant_decls,
-			     "%qD is already a friend of class %qT",
+		    warning (OPT_Wredundant_decls,"%qD已经是类%qT的友元",
 			     decl, type);
 		  return;
 		}
@@ -288,8 +287,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
 
          So don't complain in C++11 mode.  */
       if (cxx_dialect < cxx11)
-	pedwarn (input_location, complain ? 0 : OPT_Wpedantic,
-		 "invalid type %qT declared %<friend%>", friend_type);
+	pedwarn (input_location, complain ? 0 : OPT_Wpedantic,"无效的类型%qT声明为%<friend%>", friend_type);
       return;
     }
 
@@ -306,7 +304,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
 	  && CLASSTYPE_TEMPLATE_SPECIALIZATION (friend_type)
 	  && uses_template_parms (friend_type))
 	{
-	  error ("partial specialization %qT declared %<friend%>",
+	  error ("部分特例化模板%qT声明为%<friend%>",
 		 friend_type);
 	  return;
 	}
@@ -315,7 +313,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
 	  && !PRIMARY_TEMPLATE_P (TYPE_TI_TEMPLATE (friend_type)))
 	{
 	  auto_diagnostic_group d;
-	  error ("%qT is not a template", friend_type);
+	  error ("%qT不是一个模板", friend_type);
 	  inform (location_of (friend_type), "previous declaration here");
 	  if (TYPE_CLASS_SCOPE_P (friend_type)
 	      && CLASSTYPE_TEMPLATE_INFO (TYPE_CONTEXT (friend_type))
@@ -332,7 +330,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
   if (!friend_depth && same_type_p (type, friend_type))
     {
       if (complain)
-	warning (0, "class %qT is implicitly friends with itself",
+	warning (0,"类%qT隐式地成为其自身的友元",
 		 type);
       return;
     }
@@ -354,7 +352,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
 	  /* [temp.friend]
 	     Friend declarations shall not declare partial
 	     specializations.  */
-	  error ("partial specialization %qT declared %<friend%>",
+	  error ("部分特例化模板%qT声明为%<friend%>",
 		 friend_type);
 	  return;
 	}
@@ -395,26 +393,24 @@ make_friend_class (tree type, tree friend_type, bool complain)
 	      decl = lookup_member (ctype, name, 0, true, tf_warning_or_error);
 	      if (!decl)
 		{
-		  error ("%qT is not a member of %qT", name, ctype);
+		  error ("%qT不是%qT的成员", name, ctype);
 		  return;
 		}
 	      if (template_member_p && !DECL_CLASS_TEMPLATE_P (decl))
 		{
 		  auto_diagnostic_group d;
-		  error ("%qT is not a member class template of %qT",
+		  error ("%qT不是%qT的成员类模板",
 			 name, ctype);
-		  inform (DECL_SOURCE_LOCATION (decl),
-			  "%qD declared here", decl);
+		  inform (DECL_SOURCE_LOCATION (decl),"%qD在此声明", decl);
 		  return;
 		}
 	      if (!template_member_p && (TREE_CODE (decl) != TYPE_DECL
 					 || !CLASS_TYPE_P (TREE_TYPE (decl))))
 		{
 		  auto_diagnostic_group d;
-		  error ("%qT is not a nested class of %qT",
+		  error ("%qT不是%qT的嵌套类",
 			 name, ctype);
-		  inform (DECL_SOURCE_LOCATION (decl),
-			  "%qD declared here", decl);
+		  inform (DECL_SOURCE_LOCATION (decl),"%qD在此声明", decl);
 		  return;
 		}
 
@@ -425,7 +421,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
   else if (TREE_CODE (friend_type) == TEMPLATE_TYPE_PARM)
     {
       /* template <class T> friend class T; */
-      error ("template parameter type %qT declared %<friend%>", friend_type);
+      error ("模板形参类型%qT声明为%<friend%>", friend_type);
       return;
     }
   else if (TREE_CODE (friend_type) == TEMPLATE_TEMPLATE_PARM)
@@ -433,7 +429,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
   else if (!CLASSTYPE_TEMPLATE_INFO (friend_type))
     {
       /* template <class T> friend class A; where A is not a template */
-      error ("%q#T is not a template", friend_type);
+      error ("%q#T不是一个模板", friend_type);
       return;
     }
   else
@@ -455,8 +451,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
 	  if (friend_type == probe)
 	    {
 	      if (complain)
-		warning (OPT_Wredundant_decls,
-			 "%qD is already a friend of %qT", probe, type);
+		warning (OPT_Wredundant_decls,"%qD已经是%qT的友元", probe, type);
 	      break;
 	    }
 	}
@@ -465,8 +460,7 @@ make_friend_class (tree type, tree friend_type, bool complain)
 	  if (same_type_p (probe, friend_type))
 	    {
 	      if (complain)
-		warning (OPT_Wredundant_decls,
-			 "%qT is already a friend of %qT", probe, type);
+		warning (OPT_Wredundant_decls,"%qT已经是%qT的友元", probe, type);
 	      break;
 	    }
 	}
@@ -597,7 +591,7 @@ do_friend (tree scope, tree declarator, tree decl,
 	    decl = DECL_TI_TEMPLATE (decl);
 	}
       else
-	error ("member %qD declared as friend before type %qT defined",
+	error ("成员%qD在类型%qT被定义之前声明为友元",
 		  decl, ctype);
     }
   else
@@ -645,8 +639,7 @@ do_friend (tree scope, tree declarator, tree decl,
 	      bool warned;
 
 	      auto_diagnostic_group d;
-	      warned = warning (OPT_Wnon_template_friend, "friend declaration "
-				"%q#D declares a non-template function", decl);
+	      warned = warning (OPT_Wnon_template_friend,"友元声明%q#D声明了一个非模板函数", decl);
 	      if (! explained && warned)
 		{
 		  inform (input_location, "(if this is not what you intended, "

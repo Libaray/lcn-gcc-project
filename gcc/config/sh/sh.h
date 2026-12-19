@@ -295,12 +295,8 @@ extern int code_for_indirect_jump_scratch;
 #endif
 
 #if TARGET_CPU_DEFAULT & MASK_HARD_SH2A
-#define UNSUPPORTED_SH2A IS_LITTLE_ENDIAN_OPTION \
-"%{m2a*|!m1:%{!m2*:%{!m3*:%{!m4*:%eSH2a does not support little-endian}}}}}"
-#else
-#define UNSUPPORTED_SH2A IS_LITTLE_ENDIAN_OPTION \
-"%{m2a*:%eSH2a does not support little-endian}}"
-#endif
+#define UNSUPPORTED_SH2A IS_LITTLE_ENDIAN_OPTION \"%{m2a*|!m1:%{!m2*:%{!m3*:%{!m4*:%eSH2a 不支持小端在前}}}}}"#else
+#define UNSUPPORTED_SH2A IS_LITTLE_ENDIAN_OPTION \"%{m2a*:%eSH2a 不支持小端在前}}"#endif
 
 #ifdef FDPIC_DEFAULT
 #define FDPIC_SELF_SPECS "%{!mno-fdpic:-mfdpic}"

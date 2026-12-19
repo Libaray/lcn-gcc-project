@@ -1444,7 +1444,7 @@ public:
       }
     else
       {
-	error ("%qs is not an associative array", e->e1->toChars ());
+	error ("%qs 不是一个关联数组", e->e1->toChars ());
 	this->result_ = error_mark_node;
       }
   }
@@ -1882,7 +1882,7 @@ public:
       }
     else
       {
-	error ("%qs is not a field, but a %qs",
+	error ("%qs 不是一个字段，而是一个 %qs",
 	       e->var->toChars (), e->var->kind ());
 	this->result_ = error_mark_node;
       }
@@ -3026,7 +3026,7 @@ public:
 
   void visit (ScopeExp *e) final override
   {
-    error_at (make_location_t (e->loc), "%qs is not an expression",
+    error_at (make_location_t (e->loc),"%qs 不是一个表达式",
 	      e->toChars ());
     this->result_ = error_mark_node;
   }

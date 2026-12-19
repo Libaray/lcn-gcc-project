@@ -3394,7 +3394,7 @@ arm_general_expand_builtin (unsigned int fcode,
       if (! (*insn_data[icode].operand[2].predicate) (op1, mode1))
 	{
 	  /* @@@ better error message */
-	  error ("selector must be an immediate");
+	  error ("选择子必须是立即数");
 	  return gen_reg_rtx (tmode);
 	}
 
@@ -3498,7 +3498,7 @@ arm_general_expand_builtin (unsigned int fcode,
 	op1 = copy_to_mode_reg (mode1, op1);
       if (! (*insn_data[icode].operand[3].predicate) (op2, mode2))
 	{
-	  error ("selector must be an immediate");
+	  error ("选择子必须是立即数");
 	  return const0_rtx;
 	}
       if (icode == CODE_FOR_iwmmxt_wmerge)
@@ -3584,7 +3584,7 @@ arm_general_expand_builtin (unsigned int fcode,
 	op0 = copy_to_mode_reg (mode1, op0);
       if (! (*insn_data[icode].operand[2].predicate) (op1, mode2))
 	{
-	  error ("mask must be an immediate");
+	  error ("掩码必须是一个立即数");
 	  return const0_rtx;
 	}
       selector = INTVAL (op1);

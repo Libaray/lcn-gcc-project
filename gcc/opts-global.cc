@@ -467,7 +467,7 @@ handle_common_deferred_options (void)
 	  {
 	    int reg = decode_reg_name (opt->arg);
 	    if (reg < 0)
-	      error ("unrecognized register name %qs", opt->arg);
+	      error ("不可识别的寄存名%qs", opt->arg);
 	    else
 	      {
 		/* Deactivate previous OPT_fstack_limit_symbol_ options.  */

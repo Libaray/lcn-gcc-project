@@ -485,7 +485,7 @@ msp430_extract_mcu_data (const char * mcu_name)
 	}
     }
   else if (msp430_warn_devices_csv && devices_csv_not_found)
-    warning (0, "could not locate MCU data file %<devices.csv%>");
+    warning (0,"无法定位 MCU 数据文件 %<devices.csv%>");
   else if (msp430_warn_mcu && extracted_mcu_data.name == NULL)
     {
       /* FIXME: We should warn here that the MCU name is unrecognized, but

@@ -630,7 +630,7 @@ maybe_clone_body (tree fn)
 	      if (DECL_STRUCT_FUNCTION (fn)->cannot_be_copied_set)
 		sorry (DECL_STRUCT_FUNCTION (fn)->cannot_be_copied_reason, fn);
 	      else
-		sorry ("making multiple clones of %qD", fn);
+		sorry ("%qD做了多次复本", fn);
 	    }
 
           /* Remap the parameters.  */

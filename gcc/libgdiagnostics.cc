@@ -1054,7 +1054,7 @@ diagnostic_text_sink::text_starter (diagnostic_text_output_format &text_output,
 	  if (const char *name
 	      = diag_logical_loc->get_name_with_scope ())
 	    {
-	      pp_printf (pp, _("In function %qs"), name);
+	      pp_printf (pp, _("在函数%qs中"), name);
 	      pp_character (pp, ':');
 	      pp_newline (pp);
 	    }

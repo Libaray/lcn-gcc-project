@@ -1355,7 +1355,7 @@ Assignment_operation_statement::do_check_types(Gogo*)
 	      return;
 	    }
 	  if (mpz_sgn(val) < 0)
-	    this->report_error(_("negative shift count"));
+	    this->report_error(_("移位次数为负"));
 	  mpz_clear(val);
 	}
     }
@@ -1933,7 +1933,7 @@ Tuple_receive_assignment_statement::do_check_types(Gogo*)
   Channel_type* ct = this->channel_->type()->channel_type();
   if (ct == NULL)
     {
-      this->report_error(_("expected channel"));
+      this->report_error(_("需要通道"));
       return;
     }
   if (!ct->may_receive())
@@ -3467,7 +3467,7 @@ Return_statement::do_check_types(Gogo*)
 
   if (vals_count > results_count)
     {
-      this->report_error(_("too many values in return statement"));
+      this->report_error(_("返回语句中值太多"));
       return;
     }
 
@@ -4059,7 +4059,7 @@ If_statement::do_check_types(Gogo*)
   if (type->is_error())
     this->set_is_error();
   else if (!type->is_boolean_type())
-    this->report_error(_("expected boolean expression"));
+    this->report_error(_("需要布尔表达式"));
 }
 
 // Whether the overall statement may fall through.
@@ -5863,7 +5863,7 @@ Select_clauses::Select_clause::check_types()
   Channel_type* ct = this->channel_->type()->channel_type();
   if (ct == NULL)
     {
-      go_error_at(this->channel_->location(), "expected channel");
+      go_error_at(this->channel_->location(),"需要通道");
       return;
     }
 
@@ -6603,7 +6603,7 @@ For_statement::do_check_types(Gogo*)
 	this->set_is_error();
       else if (!type->is_boolean_type())
 	{
-	  go_error_at(this->cond_->location(), "expected boolean expression");
+	  go_error_at(this->cond_->location(),"需要布尔表达式");
 	  this->set_is_error();
 	}
     }

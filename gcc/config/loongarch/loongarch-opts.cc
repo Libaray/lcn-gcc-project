@@ -277,13 +277,11 @@ loongarch_config_target (struct loongarch_target *target,
 
 #else
   if (t.cpu_arch == ARCH_NATIVE)
-    fatal_error (UNKNOWN_LOCATION,
-		 "%qs does not work on a cross compiler",
+    fatal_error (UNKNOWN_LOCATION,"%qs 在交叉编译器上不起作用",
 		 "-m" OPTSTR_ARCH "=" STR_CPU_NATIVE);
 
   else if (t.cpu_tune == TUNE_NATIVE)
-    fatal_error (UNKNOWN_LOCATION,
-		 "%qs does not work on a cross compiler",
+    fatal_error (UNKNOWN_LOCATION,"%qs 在交叉编译器上不起作用",
 		 "-m" OPTSTR_TUNE "=" STR_CPU_NATIVE);
 #endif
 

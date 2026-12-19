@@ -662,7 +662,7 @@ decode_statement (void)
       int ecnt;
       gfc_get_errors (NULL, &ecnt);
       if (ecnt <= 0)
-        gfc_error_now ("Unclassifiable statement at %C");
+        gfc_error_now ("%C语句无法归类");
     }
 
   reject_statement ();
@@ -1330,7 +1330,7 @@ decode_omp_directive (void)
   if (flag_openmp || simd_matched)
     {
       if (!gfc_error_check ())
-	gfc_error_now ("Unclassifiable OpenMP directive at %C");
+	gfc_error_now ("%C处的 OpenMP 指示无法分类");
     }
 
   /* If parsing a metadirective, let the caller deal with the cleanup.  */
@@ -1488,7 +1488,7 @@ decode_gcc_attribute (void)
   if (!gfc_error_check ())
     {
       if (pedantic)
-	gfc_error_now ("Unclassifiable GCC directive at %C");
+	gfc_error_now ("%C处的 GCC 指示无法分类");
       else
 	gfc_warning_now (0, "Unclassifiable GCC directive at %C, ignored");
     }
@@ -1547,17 +1547,17 @@ next_free (void)
 	  gfc_match_small_literal_int (&i, &cnt);
 
 	  if (cnt > 5)
-	    gfc_error_now ("Too many digits in statement label at %C");
+	    gfc_error_now ("%C处语句标号中数字太多");
 
 	  if (i == 0)
-	    gfc_error_now ("Zero is not a valid statement label at %C");
+	    gfc_error_now ("零不是%C处的一个有效的语句标号");
 
 	  do
 	    c = gfc_next_ascii_char ();
 	  while (ISDIGIT(c));
 
 	  if (!gfc_is_whitespace (c))
-	    gfc_error_now ("Non-numeric character in statement label at %C");
+	    gfc_error_now ("%C处语句标号中出现非数字字符");
 
 	  return ST_NONE;
 	}
@@ -1569,8 +1569,7 @@ next_free (void)
 
 	  if (at_bol && gfc_peek_ascii_char () == ';')
 	    {
-	      gfc_error_now ("Semicolon at %C needs to be preceded by "
-			     "statement");
+	      gfc_error_now ("%C处分号前必须是一个语句");
 	      gfc_next_ascii_char (); /* Eat up the semicolon.  */
 	      return ST_NONE;
 	    }
@@ -1662,7 +1661,7 @@ verify_token_fixed (const char *token, int length, bool last_was_use_stmt)
   if (c != ' ' && c != '0')
     {
       gfc_buffer_error (false);
-      gfc_error ("Bad continuation line at %C");
+      gfc_error ("%C处错误的续行");
       return false;
     }
   if (last_was_use_stmt)
@@ -1769,7 +1768,7 @@ next_fixed (void)
 
 	default:
 	  gfc_buffer_error (false);
-	  gfc_error ("Non-numeric character in statement label at %C");
+	  gfc_error ("%C处语句标号中出现非数字字符");
 	  return ST_NONE;
 	}
     }
@@ -1777,7 +1776,7 @@ next_fixed (void)
   if (digit_flag)
     {
       if (label == 0)
-	gfc_warning_now (0, "Zero is not a valid statement label at %C");
+	gfc_warning_now (0,"零不是%C处的一个有效的语句标号");
       else
 	{
 	  /* We've found a valid statement label.  */
@@ -1796,7 +1795,7 @@ next_fixed (void)
   if (c != ' ' && c != '0')
     {
       gfc_buffer_error (false);
-      gfc_error ("Bad continuation line at %C");
+      gfc_error ("%C处错误的续行");
       return ST_NONE;
     }
 
@@ -1818,7 +1817,7 @@ next_fixed (void)
   if (c == ';')
     {
       if (digit_flag)
-	gfc_error_now ("Semicolon at %C needs to be preceded by statement");
+	gfc_error_now ("%C处分号前必须是一个语句");
       else if (!(gfc_option.allow_std & GFC_STD_F2008))
 	gfc_error_now ("Fortran 2008: Semicolon at %C without preceding "
 		       "statement");
@@ -2148,7 +2147,7 @@ check_statement_label (gfc_statement st)
   if (gfc_statement_label == NULL)
     {
       if (st == ST_FORMAT)
-	gfc_error ("FORMAT statement at %L does not have a statement label",
+	gfc_error ("%L处 FORMAT 语句没有语句标号",
 		   &new_st.loc);
       return;
     }
@@ -2227,7 +2226,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
   switch (st)
     {
     case ST_ARITHMETIC_IF:
-      p = _("arithmetic IF");
+      p = _("算术 IF");
       break;
     case ST_ALLOCATE:
       p = "ALLOCATE";
@@ -2236,7 +2235,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = "ASSOCIATE";
       break;
     case ST_ATTR_DECL:
-      p = _("attribute declaration");
+      p = _("属性声明");
       break;
     case ST_BACKSPACE:
       p = "BACKSPACE";
@@ -2272,7 +2271,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = "CYCLE";
       break;
     case ST_DATA_DECL:
-      p = _("data declaration");
+      p = _("数据声明");
       break;
     case ST_DATA:
       p = "DATA";
@@ -2290,7 +2289,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = "STRUCTURE";
       break;
     case ST_DERIVED_DECL:
-      p = _("derived type declaration");
+      p = _("派生的类型声明");
       break;
     case ST_DO:
       p = "DO";
@@ -2417,7 +2416,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = "GOTO";
       break;
     case ST_IF_BLOCK:
-      p = _("block IF");
+      p = _("块 IF");
       break;
     case ST_IMPLICIT:
       p = "IMPLICIT";
@@ -2426,7 +2425,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = "IMPLICIT NONE";
       break;
     case ST_IMPLIED_ENDDO:
-      p = _("implied END DO");
+      p = _("暗示的 END DO");
       break;
     case ST_IMPORT:
       p = "IMPORT";
@@ -2523,7 +2522,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = _("assignment");
       break;
     case ST_POINTER_ASSIGNMENT:
-      p = _("pointer assignment");
+      p = _("指针赋值");
       break;
     case ST_SELECT_CASE:
       p = "SELECT CASE";
@@ -2547,7 +2546,7 @@ gfc_ascii_statement (gfc_statement st, bool strip_sentinel)
       p = "SEQUENCE";
       break;
     case ST_SIMPLE_IF:
-      p = _("simple IF");
+      p = _("简单的 IF");
       break;
     case ST_STATEMENT_FUNCTION:
       p = "STATEMENT FUNCTION";
@@ -3244,7 +3243,7 @@ reject_statement (void)
 static void
 unexpected_statement (gfc_statement st)
 {
-  gfc_error ("Unexpected %s statement at %C", gfc_ascii_statement (st));
+  gfc_error ("%2$C处有非预期的 %1$s 语句", gfc_ascii_statement (st));
 
   reject_statement ();
 }
@@ -3401,7 +3400,7 @@ verify_st_order (st_state *p, gfc_statement st, bool silent)
 
 order:
   if (!silent)
-    gfc_error ("%s statement at %C cannot follow %s statement at %L",
+    gfc_error ("%s 语句在%C处不能跟随 %s 语句在%L处",
 	       gfc_ascii_statement (st),
 	       gfc_ascii_statement (p->last_statement), &p->where);
 
@@ -3476,7 +3475,7 @@ parse_derived_contains (void)
 	  break;
 
 	case ST_DATA_DECL:
-	  gfc_error ("Components in TYPE at %C must precede CONTAINS");
+	  gfc_error ("%C处 TYPE 中的组件必须先于 CONTAINS");
 	  goto error;
 
 	case ST_PROCEDURE:
@@ -3518,21 +3517,19 @@ parse_derived_contains (void)
 	case ST_PRIVATE:
 	  if (!gfc_find_state (COMP_MODULE))
 	    {
-	      gfc_error ("PRIVATE statement in TYPE at %C must be inside "
-			 "a MODULE");
+	      gfc_error ("%C处 TYPE 中的 PRIVATE 语句必须在 MODULE 中");
 	      goto error;
 	    }
 
 	  if (seen_comps)
 	    {
-	      gfc_error ("PRIVATE statement at %C must precede procedure"
-			 " bindings");
+	      gfc_error ("%C处 PRIVATE 语句必须先于过程绑定");
 	      goto error;
 	    }
 
 	  if (seen_private)
 	    {
-	      gfc_error ("Duplicate PRIVATE statement at %C");
+	      gfc_error ("%C处重复的 PRIVATE 语句");
 	      goto error;
 	    }
 
@@ -3542,11 +3539,11 @@ parse_derived_contains (void)
 	  break;
 
 	case ST_SEQUENCE:
-	  gfc_error ("SEQUENCE statement at %C must precede CONTAINS");
+	  gfc_error ("%C处 SEQUENCE 语句必须先于 CONTAINS");
 	  goto error;
 
 	case ST_CONTAINS:
-	  gfc_error ("Already inside a CONTAINS block at %C");
+	  gfc_error ("%C处已在一个 CONTAINS 块内部");
 	  goto error;
 
 	default:
@@ -3953,7 +3950,7 @@ parse_derived (void)
 	  break;
 
 	case ST_FINAL:
-	  gfc_error ("FINAL declaration at %C must be inside CONTAINS");
+	  gfc_error ("%C处的 FINAL 声明必须在 CONTAINS 内");
 	  break;
 
 	case ST_END_TYPE:
@@ -3970,20 +3967,18 @@ endType:
 	case ST_PRIVATE:
 	  if (!gfc_find_state (COMP_MODULE))
 	    {
-	      gfc_error ("PRIVATE statement in TYPE at %C must be inside "
-			 "a MODULE");
+	      gfc_error ("%C处 TYPE 中的 PRIVATE 语句必须在 MODULE 中");
 	      break;
 	    }
 
 	  if (seen_component)
 	    {
-	      gfc_error ("PRIVATE statement at %C must precede "
-			 "structure components");
+	      gfc_error ("%C处 PRIVATE 语句必须先于结构组件");
 	      break;
 	    }
 
 	  if (seen_private)
-	    gfc_error ("Duplicate PRIVATE statement at %C");
+	    gfc_error ("%C处重复的 PRIVATE 语句");
 
 	  s.sym->component_access = ACCESS_PRIVATE;
 
@@ -3994,18 +3989,16 @@ endType:
 	case ST_SEQUENCE:
 	  if (seen_component)
 	    {
-	      gfc_error ("SEQUENCE statement at %C must precede "
-			 "structure components");
+	      gfc_error ("%C处 SEQUENCE 语句必须先于结构组件");
 	      break;
 	    }
 
 	  if (gfc_current_block ()->attr.sequence)
-	    gfc_warning (0, "SEQUENCE attribute at %C already specified in "
-			 "TYPE statement");
+	    gfc_warning (0,"%C处 SEQUENCE 属性已经在 TYPE 语句中指定");
 
 	  if (seen_sequence)
 	    {
-	      gfc_error ("Duplicate SEQUENCE statement at %C");
+	      gfc_error ("%C处重复的 SEQUENCE 语句");
 	    }
 
 	  seen_sequence = 1;
@@ -4073,7 +4066,7 @@ parse_enum (void)
 	case ST_END_ENUM:
 	  compiling_enum = 0;
 	  if (!seen_enumerator)
-	    gfc_error ("ENUM declaration at %C has no ENUMERATORS");
+	    gfc_error ("%C处的 ENUM 声明没有 ENUMERATORS");
 	  accept_statement (st);
 	  break;
 
@@ -4160,7 +4153,7 @@ loop:
       goto done;
 
     default:
-      gfc_error ("Unexpected %s statement in INTERFACE block at %C",
+      gfc_error ("非预期的 %s 语句出现在%C处的 INTERFACE 块中",
 		 gfc_ascii_statement (st));
       current_interface = save;
       reject_statement ();
@@ -4216,7 +4209,7 @@ decl:
 
   if (st != ST_END_SUBROUTINE && st != ST_END_FUNCTION)
     {
-      gfc_error ("Unexpected %s statement at %C in INTERFACE body",
+      gfc_error ("非预期的 %s 语句出现在%C处的 INTERFACE 体中",
 		 gfc_ascii_statement (st));
       reject_statement ();
       goto decl;
@@ -4373,7 +4366,7 @@ loop:
 	case ST_COMMON:
 	case ST_EQUIVALENCE:
 	case ST_STATEMENT_FUNCTION:
-	  gfc_error ("%s statement is not allowed inside of BLOCK at %C",
+	  gfc_error ("%s 语句不能用在%C处 BLOCK 内",
 		     gfc_ascii_statement (st));
 	  reject_statement ();
 	  break;
@@ -4489,7 +4482,7 @@ declSt:
 	case ST_PRIVATE:
 	  if (gfc_current_state () != COMP_MODULE)
 	    {
-	      gfc_error ("%s statement must appear in a MODULE",
+	      gfc_error ("%s 语句必须出现在 MODULE 中",
 			 gfc_ascii_statement (st));
 	      reject_statement ();
 	      break;
@@ -4497,8 +4490,7 @@ declSt:
 
 	  if (gfc_current_ns->default_access != ACCESS_UNKNOWN)
 	    {
-	      gfc_error ("%s statement at %C follows another accessibility "
-			 "specification", gfc_ascii_statement (st));
+	      gfc_error ("%2$C处 %1$s 语句出现在其他访问规格之后", gfc_ascii_statement (st));
 	      reject_statement ();
 	      break;
 	    }
@@ -4613,8 +4605,7 @@ parse_where_block (void)
 	case ST_ELSEWHERE:
 	  if (seen_empty_else)
 	    {
-	      gfc_error ("ELSEWHERE statement at %C follows previous "
-			 "unmasked ELSEWHERE");
+	      gfc_error ("%C处的 ELSEWHERE 语句出现在未屏蔽的 ELSEWHERE 之后");
 	      reject_statement ();
 	      break;
 	    }
@@ -4635,7 +4626,7 @@ parse_where_block (void)
 	  break;
 
 	default:
-	  gfc_error ("Unexpected %s statement in WHERE block at %C",
+	  gfc_error ("非预期的 %s 语句出现在%C处的 WHERE 块中",
 		     gfc_ascii_statement (st));
 	  reject_statement ();
 	  break;
@@ -4694,7 +4685,7 @@ parse_forall_block (void)
 	  unexpected_eof ();
 
 	default:
-	  gfc_error ("Unexpected %s statement in FORALL block at %C",
+	  gfc_error ("非预期的 %s 语句出现在%C处的 FORALL 块中",
 		     gfc_ascii_statement (st));
 
 	  reject_statement ();
@@ -4745,8 +4736,7 @@ parse_if_block (void)
 	case ST_ELSEIF:
 	  if (seen_else)
 	    {
-	      gfc_error ("ELSE IF statement at %C cannot follow ELSE "
-			 "statement at %L", &else_locus);
+	      gfc_error ("%C处的 ELSE IF 语句不能出现在%L处的 ELSE 语句之后", &else_locus);
 
 	      reject_statement ();
 	      break;
@@ -4763,7 +4753,7 @@ parse_if_block (void)
 	case ST_ELSE:
 	  if (seen_else)
 	    {
-	      gfc_error ("Duplicate ELSE statements at %L and %C",
+	      gfc_error ("%L 和%C处重复的 ELSE 语句",
 			 &else_locus);
 	      reject_statement ();
 	      break;
@@ -4824,8 +4814,7 @@ parse_select_block (void)
       if (st == ST_CASE)
 	break;
 
-      gfc_error ("Expected a CASE or END SELECT statement following SELECT "
-		 "CASE at %C");
+      gfc_error ("%C处 SELECT CASE 之后需要 CASE 或 END SELECT 语句");
 
       reject_statement ();
     }
@@ -4908,8 +4897,7 @@ parse_select_type_block (void)
       if (st == ST_TYPE_IS || st == ST_CLASS_IS)
 	break;
 
-      gfc_error ("Expected TYPE IS, CLASS IS or END SELECT statement "
-		 "following SELECT TYPE at %C");
+      gfc_error ("%C处的 SELECT TYPE 之后需要 TYPE IS、CLASS IS 或 END SELECT 语句");
 
       reject_statement ();
     }
@@ -5081,7 +5069,7 @@ check_do_closure (void)
       if (p == gfc_state_stack)
 	return 1;
 
-      gfc_error ("End of nonblock DO statement at %C is within another block");
+      gfc_error ("%C处结束的非块 DO 语句在另一个块当中");
       return 2;
     }
 
@@ -5091,8 +5079,7 @@ check_do_closure (void)
     if ((p->state == COMP_DO || p->state == COMP_DO_CONCURRENT)
 	&& p->ext.end_do_label == gfc_statement_label)
       {
-	gfc_error ("End of nonblock DO statement at %C is interwoven "
-		   "with another DO loop");
+	gfc_error ("%C处结束的非块 DO 语句与另一个 DO 循环交错");
 	return 2;
       }
 
@@ -5561,8 +5548,7 @@ loop:
     case ST_ENDDO:
       if (s.ext.end_do_label != NULL
 	  && s.ext.end_do_label != gfc_statement_label)
-	gfc_error_now ("Statement label in ENDDO at %C doesn't match "
-		       "DO label");
+	gfc_error_now ("%C处 ENDDO 中的语句标号与 DO 标号不匹配");
 
       if (gfc_statement_label != NULL)
 	{
@@ -5577,7 +5563,7 @@ loop:
 	name, but in that case we must have seen ST_ENDDO first).
 	We only complain about this in pedantic mode.  */
      if (gfc_current_block () != NULL)
-	gfc_error_now ("Named block DO at %L requires matching ENDDO name",
+	gfc_error_now ("%L处有名的块 DO 需要匹配的 ENDDO 名",
 		       &gfc_current_block()->declared_at);
 
       break;
@@ -6335,8 +6321,7 @@ parse_omp_structured_block (gfc_statement omp_st, bool workshare_stmts_only)
 	  || (new_st.ext.omp_name != NULL
 	      && strcmp (cp->ext.omp_clauses->critical_name,
 			 new_st.ext.omp_name) != 0))
-	gfc_error ("Name after !$omp critical and !$omp end critical does "
-		   "not match at %C");
+	gfc_error ("%C处 !$omp critical 和 !$omp end critical 后的名字不匹配");
       free (CONST_CAST (char *, new_st.ext.omp_name));
       new_st.ext.omp_name = NULL;
       break;
@@ -6578,8 +6563,7 @@ parse_executable (gfc_statement st)
 	  case ST_FORALL:
 	  case ST_WHERE:
 	  case ST_SELECT_CASE:
-	    gfc_error ("%s statement at %C cannot terminate a non-block "
-		       "DO loop", gfc_ascii_statement (st));
+	    gfc_error ("%2$C处的 %1$s 语句不能终止一个不成块的 DO 循环", gfc_ascii_statement (st));
 	    break;
 
 	  default:
@@ -6917,7 +6901,7 @@ parse_contained (int module)
 	  break;
 
 	default:
-	  gfc_error ("Unexpected %s statement in CONTAINS section at %C",
+	  gfc_error ("非预期的 %s 语句出现在%C处的 CONTAINS 段中",
 		     gfc_ascii_statement (st));
 	  reject_statement ();
 	  seen_error = 1;
@@ -7056,8 +7040,7 @@ contains:
 
   if (n > 0)
     {
-      gfc_error ("CONTAINS statement at %C is already in a contained "
-		 "program unit");
+      gfc_error ("%C处的 CONTAINS 语句已经在包含的程序单元中");
       reject_statement ();
       st = next_statement ();
       goto loop;
@@ -7143,8 +7126,7 @@ parse_block_data (void)
   if (gfc_new_block == NULL)
     {
       if (blank_block)
-       gfc_error ("Blank BLOCK DATA at %C conflicts with "
-		  "prior BLOCK DATA at %L", &blank_locus);
+       gfc_error ("%C处空白 BLOCK DATA 与%L处先前的 BLOCK DATA 冲突", &blank_locus);
       else
        {
 	 blank_block = 1;
@@ -7169,7 +7151,7 @@ parse_block_data (void)
 
   while (st != ST_END_BLOCK_DATA)
     {
-      gfc_error ("Unexpected %s statement in BLOCK DATA at %C",
+      gfc_error ("非预期的 %s 语句出现在%C处的 BLOCK DATA 块中",
 		 gfc_ascii_statement (st));
       reject_statement ();
       st = next_statement ();
@@ -7272,7 +7254,7 @@ loop:
       break;
 
     default:
-      gfc_error ("Unexpected %s statement in MODULE at %C",
+      gfc_error ("非预期的 %s 语句出现在%C处的 MODULE 中",
 		 gfc_ascii_statement (st));
       reject_statement ();
       st = next_statement ();
@@ -7789,7 +7771,7 @@ duplicate_main:
   /* If we see a duplicate main program, shut down.  If the second
      instance is an implied main program, i.e. data decls or executable
      statements, we're in for lots of errors.  */
-  gfc_error ("Two main PROGRAMs at %L and %C", &prog_locus);
+  gfc_error ("%L 和%C处有两个主 PROGRAM", &prog_locus);
   reject_statement ();
   gfc_done_2 ();
   return true;

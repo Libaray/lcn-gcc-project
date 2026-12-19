@@ -101,7 +101,7 @@ c_convert (tree type, tree expr, bool init_const)
     return error_mark_node;
   if (VOID_TYPE_P (TREE_TYPE (expr)))
     {
-      error ("void value not ignored as it ought to be");
+      error ("void 值未如预期地被忽略");
       return error_mark_node;
     }
 
@@ -238,7 +238,7 @@ c_convert (tree type, tree expr, bool init_const)
 	      type, type);
     }
   else
-    error ("conversion to non-scalar type requested");
+    error ("请求转换到非标量类型");
   return error_mark_node;
 }
 

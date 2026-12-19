@@ -1100,20 +1100,16 @@ _cpp_process_line_notes (cpp_reader *pfile, int in_comment)
 	    {
 	      if (!in_comment)
 		cpp_error_with_line (pfile, CPP_DL_WARNING,
-				     pfile->line_table->highest_line, col,
-				     "backslash and newline separated by "
-				     "space");
+				     pfile->line_table->highest_line, col,"反斜杠和换行为空格所分隔");
 	      else if (CPP_OPTION (pfile, cpp_warn_trailing_whitespace))
 		cpp_warning_with_line (pfile, CPP_W_TRAILING_WHITESPACE,
-				       pfile->line_table->highest_line, col,
-				       "trailing whitespace");
+				       pfile->line_table->highest_line, col,"尾随空白符");
 	    }
 
 	  if (buffer->next_line > buffer->rlimit)
 	    {
 	      cpp_error_with_line (pfile, CPP_DL_PEDWARN,
-				   pfile->line_table->highest_line, col,
-				   "backslash-newline at end of file");
+				   pfile->line_table->highest_line, col,"反斜杠续行出现在文件末尾");
 	      /* Prevent "no newline at end of file" warning.  */
 	      buffer->next_line = buffer->rlimit;
 	    }
@@ -1128,50 +1124,37 @@ _cpp_process_line_notes (cpp_reader *pfile, int in_comment)
 	    {
 	      if (CPP_OPTION (pfile, trigraphs))
 		cpp_warning_with_line (pfile, CPP_W_TRIGRAPHS,
-                                       pfile->line_table->highest_line, col,
-				       "trigraph %<??%c%> converted to %<%c%>",
+                                       pfile->line_table->highest_line, col,"三元符 %<??%c%> 转换为 %<%c%>",
 				       note->type,
 				       (int) _cpp_trigraph_map[note->type]);
 	      else
 		cpp_warning_with_line (pfile, CPP_W_TRIGRAPHS,
-				       pfile->line_table->highest_line, col,
-				       "trigraph %<??%c%> ignored, use "
-				       "%<-trigraphs%> to enable", note->type);
+				       pfile->line_table->highest_line, col,"三元符 %<??%c%> 被忽略，请使用 %<-trigraphs%> 来启用", note->type);
 	    }
 	}
       else if (note->type == 'W')
 	cpp_warning_with_line (pfile, CPP_W_TRAILING_WHITESPACE,
-			       pfile->line_table->highest_line, col,
-			       "trailing whitespace");
+			       pfile->line_table->highest_line, col,"尾随空白符");
       else if (note->type == 'S')
 	cpp_warning_with_line (pfile, CPP_W_LEADING_WHITESPACE,
-			       pfile->line_table->highest_line, col,
-			       "too many consecutive spaces in leading "
-			       "whitespace");
+			       pfile->line_table->highest_line, col,"行首连续空白符过多");
       else if (note->type == 'T')
 	cpp_warning_with_line (pfile, CPP_W_LEADING_WHITESPACE,
-			       pfile->line_table->highest_line, col,
-			       "tab after space in leading whitespace");
+			       pfile->line_table->highest_line, col,"行首空白后有制表符");
       else if (note->type == 'L')
 	switch (CPP_OPTION (pfile, cpp_warn_leading_whitespace))
 	  {
 	  case 1:
 	    cpp_warning_with_line (pfile, CPP_W_LEADING_WHITESPACE,
-				   pfile->line_table->highest_line, col,
-				   "whitespace other than spaces in leading "
-				   "whitespace");
+				   pfile->line_table->highest_line, col,"行首空白包含非空格字符");
 	    break;
 	  case 2:
 	    cpp_warning_with_line (pfile, CPP_W_LEADING_WHITESPACE,
-				   pfile->line_table->highest_line, col,
-				   "whitespace other than tabs in leading "
-				   "whitespace");
+				   pfile->line_table->highest_line, col,"行首空白包含非制表符字符");
 	    break;
 	  case 3:
 	    cpp_warning_with_line (pfile, CPP_W_LEADING_WHITESPACE,
-				   pfile->line_table->highest_line, col,
-				   "whitespace other than spaces and tabs in "
-				   "leading whitespace");
+				   pfile->line_table->highest_line, col,"行首空白包含非空格和非制表符字符");
 	    break;
 	  default:
 	    abort ();
@@ -1620,7 +1603,7 @@ class unpaired_bidi_rich_location : public rich_location
 	   return label_text::borrow (bidi::to_str (ctxt.m_kind));
 	 }
        else
-	 return label_text::borrow (_("end of bidirectional context"));
+	 return label_text::borrow (_("双向上下文的结束"));
      }
   };
 
@@ -1660,13 +1643,9 @@ maybe_warn_bidi_on_close (cpp_reader *pfile, const uchar *p)
       /* cpp_callbacks doesn't yet have a way to handle singular vs plural
 	 forms of a diagnostic, so fake it for now.  */
       if (bidi::vec.count () > 1)
-	cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,
-			"unpaired UTF-8 bidirectional control characters "
-			"detected");
+	cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,"检测到未配对的 UTF-8 双向控制字符");
       else
-	cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,
-			"unpaired UTF-8 bidirectional control character "
-			"detected");
+	cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,"检测到未配对的 UTF-8 双向控制字符");
     }
   /* We're done with this context.  */
   bidi::on_close ();
@@ -1702,21 +1681,17 @@ maybe_warn_bidi_on_char (cpp_reader *pfile, bidi::kind kind,
 	      && bidi::current_ctx_ucn_p () != ucn_p)
 	    {
 	      rich_loc.add_range (bidi::current_ctx_loc ());
-	      cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,
-			      "UTF-8 vs UCN mismatch when closing "
-			      "a context by %qs", bidi::to_str (kind));
+	      cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,"通过 %qs 关闭上下文时，UTF-8 与 UCN 不匹配", bidi::to_str (kind));
 	    }
 	}
       else if (warn_bidi & bidirectional_any
 	       && (!ucn_p || (warn_bidi & bidirectional_ucn)))
 	{
 	  if (kind == bidi::kind::PDF || kind == bidi::kind::PDI)
-	    cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,
-			    "%qs is closing an unopened context",
+	    cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,"%qs 正在关闭一个未打开的上下文",
 			    bidi::to_str (kind));
 	  else
-	    cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,
-			    "found problematic Unicode character %qs",
+	    cpp_warning_at (pfile, CPP_W_BIDIRECTIONAL, &rich_loc,"发现了有问题的 Unicode 字符 %qs",
 			    bidi::to_str (kind));
 	}
     }
@@ -1745,14 +1720,12 @@ _cpp_warn_invalid_utf8 (cpp_reader *pfile)
       if (pedantic)
 	cpp_error_with_line (pfile, CPP_DL_PEDWARN,
 			     pfile->line_table->highest_line,
-			     CPP_BUF_COL (buffer),
-			     "invalid UTF-8 character %<<%x>%>",
+			     CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x>%>",
 			     cur[0]);
       else
 	cpp_warning_with_line (pfile, CPP_W_INVALID_UTF8,
 			       pfile->line_table->highest_line,
-			       CPP_BUF_COL (buffer),
-			       "invalid UTF-8 character %<<%x>%>",
+			       CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x>%>",
 			       cur[0]);
       return cur + 1;
     }
@@ -1761,14 +1734,12 @@ _cpp_warn_invalid_utf8 (cpp_reader *pfile)
       if (pedantic)
 	cpp_error_with_line (pfile, CPP_DL_PEDWARN,
 			     pfile->line_table->highest_line,
-			     CPP_BUF_COL (buffer),
-			     "invalid UTF-8 character %<<%x><%x>%>",
+			     CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x><%x>%>",
 			     cur[0], cur[1]);
       else
 	cpp_warning_with_line (pfile, CPP_W_INVALID_UTF8,
 			       pfile->line_table->highest_line,
-			       CPP_BUF_COL (buffer),
-			       "invalid UTF-8 character %<<%x><%x>%>",
+			       CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x><%x>%>",
 			       cur[0], cur[1]);
       return cur + 2;
     }
@@ -1777,14 +1748,12 @@ _cpp_warn_invalid_utf8 (cpp_reader *pfile)
       if (pedantic)
 	cpp_error_with_line (pfile, CPP_DL_PEDWARN,
 			     pfile->line_table->highest_line,
-			     CPP_BUF_COL (buffer),
-			     "invalid UTF-8 character %<<%x><%x><%x>%>",
+			     CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x><%x><%x>%>",
 			     cur[0], cur[1], cur[2]);
       else
 	cpp_warning_with_line (pfile, CPP_W_INVALID_UTF8,
 			       pfile->line_table->highest_line,
-			       CPP_BUF_COL (buffer),
-			       "invalid UTF-8 character %<<%x><%x><%x>%>",
+			       CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x><%x><%x>%>",
 			       cur[0], cur[1], cur[2]);
       return cur + 3;
     }
@@ -1793,14 +1762,12 @@ _cpp_warn_invalid_utf8 (cpp_reader *pfile)
       if (pedantic)
 	cpp_error_with_line (pfile, CPP_DL_PEDWARN,
 			     pfile->line_table->highest_line,
-			     CPP_BUF_COL (buffer),
-			     "invalid UTF-8 character %<<%x><%x><%x><%x>%>",
+			     CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x><%x><%x><%x>%>",
 			     cur[0], cur[1], cur[2], cur[3]);
       else
 	cpp_warning_with_line (pfile, CPP_W_INVALID_UTF8,
 			       pfile->line_table->highest_line,
-			       CPP_BUF_COL (buffer),
-			       "invalid UTF-8 character %<<%x><%x><%x><%x>%>",
+			       CPP_BUF_COL (buffer),"无效的 UTF-8 字符 %<<%x><%x><%x><%x>%>",
 			       cur[0], cur[1], cur[2], cur[3]);
       return cur + 4;
     }
@@ -1881,8 +1848,7 @@ _cpp_skip_block_comment (cpp_reader *pfile)
 	      buffer->cur = cur;
 	      cpp_warning_with_line (pfile, CPP_W_COMMENTS,
 				     pfile->line_table->highest_line,
-				     CPP_BUF_COL (buffer),
-				     "%</*%> within comment");
+				     CPP_BUF_COL (buffer),"%</*%> 出现在注释中");
 	    }
 	}
       else if (c == '\n')
@@ -1986,8 +1952,7 @@ skip_whitespace (cpp_reader *pfile, cppchar_t c)
       else if (pfile->state.in_directive)
 	cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC,
 				  pfile->line_table->highest_line,
-				  CPP_BUF_COL (buffer),
-				  "%s in preprocessing directive",
+				  CPP_BUF_COL (buffer),"预处理指示中出现 %s",
 				  c == '\f' ? "form feed" : "vertical tab");
 
       c = *buffer->cur++;
@@ -1998,8 +1963,7 @@ skip_whitespace (cpp_reader *pfile, cppchar_t c)
   if (saw_NUL)
     {
       encoding_rich_location rich_loc (pfile);
-      cpp_error_at (pfile, CPP_DL_WARNING, &rich_loc,
-		    "null character(s) ignored");
+      cpp_error_at (pfile, CPP_DL_WARNING, &rich_loc,"忽略空字符");
     }
 
   buffer->cur--;
@@ -2059,14 +2023,11 @@ warn_about_normalization (cpp_reader *pfile,
 
       sz = cpp_spell_token (pfile, token, buf, false) - buf;
       if (NORMALIZE_STATE_RESULT (s) == normalized_C)
-	cpp_warning_at (pfile, CPP_W_NORMALIZE, &rich_loc,
-			"%<%.*s%> is not in NFKC", (int) sz, buf);
+	cpp_warning_at (pfile, CPP_W_NORMALIZE, &rich_loc,"%<%.*s%> 不在 NFKC 中", (int) sz, buf);
       else if (identifier && CPP_OPTION (pfile, xid_identifiers))
-	cpp_pedwarning_at (pfile, CPP_W_NORMALIZE, &rich_loc,
-				  "%<%.*s%> is not in NFC", (int) sz, buf);
+	cpp_pedwarning_at (pfile, CPP_W_NORMALIZE, &rich_loc,"%<%.*s%> 不在 NFC 中", (int) sz, buf);
       else
-	cpp_warning_at (pfile, CPP_W_NORMALIZE, &rich_loc,
-			"%<%.*s%> is not in NFC", (int) sz, buf);
+	cpp_warning_at (pfile, CPP_W_NORMALIZE, &rich_loc,"%<%.*s%> 不在 NFC 中", (int) sz, buf);
       free (buf);
     }
 }
@@ -2093,7 +2054,7 @@ forms_identifier_p (cpp_reader *pfile, int first,
       if (CPP_OPTION (pfile, warn_dollars) && !pfile->state.skipping)
 	{
 	  CPP_OPTION (pfile, warn_dollars) = 0;
-	  cpp_error (pfile, CPP_DL_PEDWARN, "%<$%> in identifier or number");
+	  cpp_error (pfile, CPP_DL_PEDWARN,"%<$%> 出现在标识符或数字中");
 	}
 
       return true;
@@ -2154,20 +2115,16 @@ maybe_va_opt_error (cpp_reader *pfile)
       if (!_cpp_in_system_header (pfile))
 	{
 	  if (CPP_OPTION (pfile, cplusplus))
-	    cpp_pedwarning (pfile, CPP_W_CXX20_EXTENSIONS,
-			    "%<__VA_OPT__%> is not available until C++20");
+	    cpp_pedwarning (pfile, CPP_W_CXX20_EXTENSIONS,"%<__VA_OPT__%> 直到 C++20 才可用");
 	  else
-	    cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-			    "%<__VA_OPT__%> is not available until C23");
+	    cpp_pedwarning (pfile, CPP_W_PEDANTIC,"%<__VA_OPT__%> 直到 C23 才可用");
 	}
     }
   else if (!pfile->state.va_args_ok)
     {
       /* __VA_OPT__ should only appear in the replacement list of a
 	 variadic macro.  */
-      cpp_error (pfile, CPP_DL_PEDWARN,
-		 "%<__VA_OPT__%> can only appear in the expansion"
-		 " of a C++20 variadic macro");
+      cpp_error (pfile, CPP_DL_PEDWARN,"%<__VA_OPT__%> 只能出现在 C++20 可变参数宏的展开中");
     }
 }
 
@@ -2183,12 +2140,12 @@ identifier_diagnostics_on_lex (cpp_reader *pfile, cpp_hashnode *node)
   /* It is allowed to poison the same identifier twice.  */
   if ((node->flags & NODE_POISONED) && !pfile->state.poisoned_ok)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "attempt to use poisoned %qs",
+      cpp_error (pfile, CPP_DL_ERROR,"试图使用有毒的 %qs",
 		 NODE_NAME (node));
       const auto data = (cpp_hashnode_extra *)
 	ht_lookup (pfile->extra_hash_table, node->ident, HT_NO_INSERT);
       if (data && data->poisoned_loc)
-	cpp_error_at (pfile, CPP_DL_NOTE, data->poisoned_loc, "poisoned here");
+	cpp_error_at (pfile, CPP_DL_NOTE, data->poisoned_loc,"在此处被毒化");
     }
 
   /* Constraint 6.10.3.5: __VA_ARGS__ should only appear in the
@@ -2197,13 +2154,9 @@ identifier_diagnostics_on_lex (cpp_reader *pfile, cpp_hashnode *node)
       && !pfile->state.va_args_ok)
     {
       if (CPP_OPTION (pfile, cplusplus))
-	cpp_error (pfile, CPP_DL_PEDWARN,
-		   "%<__VA_ARGS__%> can only appear in the expansion"
-		   " of a C++11 variadic macro");
+	cpp_error (pfile, CPP_DL_PEDWARN,"%<__VA_ARGS__%> 只能出现在 C++11 可变参数宏的展开中");
       else
-	cpp_error (pfile, CPP_DL_PEDWARN,
-		   "%<__VA_ARGS__%> can only appear in the expansion"
-		   " of a C99 variadic macro");
+	cpp_error (pfile, CPP_DL_PEDWARN,"%<__VA_ARGS__%> 只能出现在 C99 可变参数宏的展开中");
     }
 
   /* __VA_OPT__ should only appear in the replacement list of a
@@ -2213,8 +2166,7 @@ identifier_diagnostics_on_lex (cpp_reader *pfile, cpp_hashnode *node)
 
   /* For -Wc++-compat, warn about use of C++ named operators.  */
   if (node->flags & NODE_WARN_OPERATOR)
-    cpp_warning (pfile, CPP_W_CXX_OPERATOR_NAMES,
-		 "identifier %qs is a special operator name in C++",
+    cpp_warning (pfile, CPP_W_CXX_OPERATOR_NAMES,"标识符 %qs 是 C++ 中的一个特殊操作符",
 		 NODE_NAME (node));
 }
 
@@ -2350,7 +2302,7 @@ lex_number (cpp_reader *pfile, cpp_string *number,
       while (cur > pfile->buffer->cur && DIGIT_SEP (cur[-1]))
 	--cur;
       if (adj_digit_sep && adj_digit_sep < cur)
-	cpp_error (pfile, CPP_DL_ERROR, "adjacent digit separators");
+	cpp_error (pfile, CPP_DL_ERROR,"相邻的数字分隔符");
 
       pfile->buffer->cur = cur;
     }
@@ -2498,9 +2450,7 @@ maybe_ignore_udl_macro_suffix (cpp_reader *pfile, location_t src_loc,
   /* Maybe raise a warning here; caller should arrange not to consume
      the tokens.  */
   if (CPP_OPTION (pfile, warn_literal_suffix) && !pfile->state.skipping)
-    cpp_warning_with_line (pfile, CPP_W_LITERAL_SUFFIX, src_loc, 0,
-			   "invalid suffix on literal; C++11 requires a space "
-			   "between literal and string macro");
+    cpp_warning_with_line (pfile, CPP_W_LITERAL_SUFFIX, src_loc, 0,"字面量后缀无效；C++11 要求字面量和字符串宏之间必须有空格");
   return true;
 }
 
@@ -2720,16 +2670,13 @@ lex_raw_string (cpp_reader *pfile, cpp_token *token, const uchar *base)
 	      int col = CPP_BUF_COLUMN (pfile->buffer, pos) + read_note;
 	      if (prefix_len == 16)
 		cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc,
-				     col, "raw string delimiter longer "
-				     "than 16 characters");
+				     col,"原始字符串分隔符长过 16 个字符");
 	      else if (c == '\n')
 		cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc,
-				     col, "invalid new-line in raw "
-				     "string delimiter");
+				     col,"原始字符串分隔符中有无效的换行符");
 	      else
 		cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc,
-				     col, "invalid character '%c' in "
-				     "raw string delimiter", c);
+				     col,"原始字符串分隔符中有无效字符‘%c’", c);
 	      type = CPP_OTHER;
 	      phase = PHASE_NONE;
 	      /* Continue until we get a close quote, that's probably
@@ -2767,7 +2714,7 @@ lex_raw_string (cpp_reader *pfile, cpp_token *token, const uchar *base)
 	      && pfile->buffer->next_line >= pfile->buffer->rlimit)
 	    {
 	      cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc, 0,
-				   "unterminated raw string");
+				   "未终止的原始字符串");
 	      type = CPP_OTHER;
 	      goto out;
 	    }
@@ -2790,7 +2737,7 @@ lex_raw_string (cpp_reader *pfile, cpp_token *token, const uchar *base)
 	      if (accum.first)
 		_cpp_release_buff (pfile, accum.first);
 	      cpp_error_with_line (pfile, CPP_DL_ERROR, src_loc, 0,
-				   "unterminated raw string");
+				   "未终止的原始字符串");
 
 	      /* Now pop the buffer that get_fresh_line_impl() did not.  Popping
 		 is not safe if processing a directive, however this cannot
@@ -2946,11 +2893,10 @@ lex_string (cpp_reader *pfile, cpp_token *token, const uchar *base)
     }
 
   if (saw_NUL && !pfile->state.skipping)
-    cpp_error (pfile, CPP_DL_WARNING,
-	       "null character(s) preserved in literal");
+    cpp_error (pfile, CPP_DL_WARNING,"空字符将保留在字面字符串中");
 
   if (type == CPP_OTHER && CPP_OPTION (pfile, lang) != CLK_ASM)
-    cpp_error (pfile, CPP_DL_PEDWARN, "missing terminating %c character",
+    cpp_error (pfile, CPP_DL_PEDWARN,"缺少结尾的 %c 字符",
 	       (int) terminator);
 
   pfile->buffer->cur = cur;
@@ -2983,8 +2929,7 @@ lex_string (cpp_reader *pfile, cpp_token *token, const uchar *base)
       pfile->buffer->cur = suffix_begin;
       if (sr && cpp_macro_p (sr.node))
 	cpp_warning_with_line (pfile, CPP_W_CXX11_COMPAT,
-			       token->src_loc, 0, "C++11 requires a space "
-			       "between string literal and macro");
+			       token->src_loc, 0,"C++11 要求字符串字面量和宏之间必须有空格");
     }
 
   create_literal (pfile, token, base, cur - base, type);
@@ -3576,8 +3521,7 @@ cpp_maybe_module_directive (cpp_reader *pfile, cpp_token *result)
 
       if (!header_count && linemap_included_from
 	  (LINEMAPS_LAST_ORDINARY_MAP (pfile->line_table)))
-	cpp_error_with_line (pfile, CPP_DL_ERROR, keyword->src_loc, 0,
-			     "module control-line cannot be in included file");
+	cpp_error_with_line (pfile, CPP_DL_ERROR, keyword->src_loc, 0,"模块控制行不能位于被包含的文件中");
 
       /* The first one or two tokens cannot be macro names.  */
       for (int ix = backup; ix--;)
@@ -3590,9 +3534,7 @@ cpp_maybe_module_directive (cpp_reader *pfile, cpp_token *result)
 	  if (_cpp_defined_macro_p (node)
 	      && _cpp_maybe_notify_macro_use (pfile, node, tok->src_loc)
 	      && !cpp_fun_like_macro_p (node))
-	    cpp_error_with_line (pfile, CPP_DL_ERROR, tok->src_loc, 0,
-				 "module control-line %qs cannot be"
-				 " an object-like macro",
+	    cpp_error_with_line (pfile, CPP_DL_ERROR, tok->src_loc, 0,"模块控制行 %qs 不能是一个对象宏",
 				 NODE_NAME (node));
 	}
 
@@ -3628,15 +3570,11 @@ cpp_maybe_module_directive (cpp_reader *pfile, cpp_token *result)
 		    {
 		      if (state == 0)
 			cpp_error_with_line (pfile, CPP_DL_ERROR,
-					     tok->src_loc, 0,
-					     "module name %qs cannot "
-					     "be an object-like macro",
+					     tok->src_loc, 0,"模块控制行 %qs 不能是一个对象宏",
 					     NODE_NAME (node));
 		      else
 			cpp_error_with_line (pfile, CPP_DL_ERROR,
-					     tok->src_loc, 0,
-					     "module partition %qs cannot "
-					     "be an object-like macro",
+					     tok->src_loc, 0,"模块分区 %qs 不能是一个对象宏",
 					     NODE_NAME (node));
 		    }
 		}
@@ -3655,13 +3593,10 @@ cpp_maybe_module_directive (cpp_reader *pfile, cpp_token *result)
 		    {
 		      if (state == 0)
 			cpp_error_with_line (pfile, CPP_DL_ERROR,
-					     peek->src_loc, 0,
-					     "module name followed by %<(%>");
+					     peek->src_loc, 0,"模块名后有 %<(%>");
 		      else
 			cpp_error_with_line (pfile, CPP_DL_ERROR,
-					     peek->src_loc, 0,
-					     "module partition followed by "
-					     "%<(%>");
+					     peek->src_loc, 0,"模块分区后面是 %<(%>");
 		      break;
 		    }
 		  else if (peek->type == CPP_NAME
@@ -4089,10 +4024,9 @@ _cpp_lex_direct (cpp_reader *pfile)
 		   && ! buffer->warned_cplusplus_comments)
 	    {
 	      if (cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				  "C++ style comments are not allowed "
-				  "in ISO C90"))
+				  "C++ 风格的注释在 ISO C90 中不被允许"))
 		cpp_error (pfile, CPP_DL_NOTE,
-			   "(this will be reported only once per input file)");
+			   "(此警告为每个输入文件只报告一次)");
 	      buffer->warned_cplusplus_comments = 1;
 	    }
 	  /* Or if specifically desired via -Wc90-c99-compat.  */
@@ -4101,9 +4035,9 @@ _cpp_lex_direct (cpp_reader *pfile)
 		   && ! buffer->warned_cplusplus_comments)
 	    {
 	      if (cpp_error (pfile, CPP_DL_WARNING,
-			     "C++ style comments are incompatible with C90"))
+			     "C++ 风格的注释与 C90 不兼容"))
 		cpp_error (pfile, CPP_DL_NOTE,
-			   "(this will be reported only once per input file)");
+			   "(此警告为每个输入文件只报告一次)");
 	      buffer->warned_cplusplus_comments = 1;
 	    }
 	  /* In C89/C94, C++ style comments are forbidden.  */
@@ -4124,8 +4058,7 @@ _cpp_lex_direct (cpp_reader *pfile)
 	      else if (! buffer->warned_cplusplus_comments)
 		{
 		  if (cpp_error (pfile, CPP_DL_ERROR,
-				 "C++ style comments are not allowed in "
-				 "ISO C90"))
+				 "C++ 风格的注释在 ISO C90 中不被允许"))
 		    cpp_error (pfile, CPP_DL_NOTE,
 			       "(this will be reported only once per input "
 			       "file)");
@@ -4133,7 +4066,7 @@ _cpp_lex_direct (cpp_reader *pfile)
 		}
 	    }
 	  if (skip_line_comment (pfile) && CPP_OPTION (pfile, warn_comments))
-	    cpp_warning (pfile, CPP_W_COMMENTS, "multi-line comment");
+	    cpp_warning (pfile, CPP_W_COMMENTS, "多行注释");
 	}
       else if (c == '=')
 	{
@@ -4561,7 +4494,7 @@ cpp_spell_token (cpp_reader *pfile, const cpp_token *token,
 
     case SPELL_NONE:
       cpp_error (pfile, CPP_DL_ICE,
-		 "unspellable token %s", TOKEN_NAME (token));
+		 "无法拼出的标识符 %s", TOKEN_NAME (token));
       break;
     }
 
@@ -5513,8 +5446,7 @@ cpp_directive_only_process (cpp_reader *pfile,
 		      }
 		  }
 		if (pos < limit || is_block)
-		  cpp_error_with_line (pfile, CPP_DL_ERROR, sloc, 0,
-				       "unterminated comment");
+		  cpp_error_with_line (pfile, CPP_DL_ERROR, sloc, 0,"未结束的注释");
 	      done_comment:
 		lwm = pos;
 		break;
@@ -5669,9 +5601,7 @@ cpp_directive_only_process (cpp_reader *pfile,
 			  {
 			    cpp_error_with_line (pfile, CPP_DL_ERROR,
 						 sloc, 0,
-						 "raw string delimiter"
-						 " longer than %d"
-						 " characters",
+						 "原始字符串分隔符长过 %d 个字符",
 						 delim_len);
 			    raw = false;
 			    pos = delim;
@@ -5739,7 +5669,7 @@ cpp_directive_only_process (cpp_reader *pfile,
 		  }
 	      bad_string:
 		cpp_error_with_line (pfile, CPP_DL_ERROR, sloc, 0,
-				     "unterminated literal");
+				     "未终止的字面量");
 
 	      done_string:
 		raw = false;

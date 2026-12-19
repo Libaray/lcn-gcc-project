@@ -1389,7 +1389,7 @@ gimple_check_failed (const gimple *gs, const char *file, int line,
 		     const char *function, enum gimple_code code,
 		     enum tree_code subcode)
 {
-  internal_error ("gimple check: expected %s(%s), have %s(%s) in %s, at %s:%d",
+  internal_error ("gimple 检查：需要 %s(%s)，得到 %s(%s) 在 %s 中，于 %s:%d",
       		  gimple_code_name[code],
 		  get_tree_code_name (subcode),
 		  gimple_code_name[gimple_code (gs)],

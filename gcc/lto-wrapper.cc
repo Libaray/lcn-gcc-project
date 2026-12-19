@@ -1080,12 +1080,12 @@ copy_file (const char *dest, const char *src)
     {
       size_t len = fread (buffer, 1, 512, s);
       if (ferror (s) != 0)
-	fatal_error (input_location, "reading input file");
+	fatal_error (input_location,"正在读取输入文件");
       if (len > 0)
 	{
 	  fwrite (buffer, 1, len, d);
 	  if (ferror (d) != 0)
-	    fatal_error (input_location, "writing output file");
+	    fatal_error (input_location,"正在写入输出文件");
 	}
     }
   fclose (d);
@@ -1123,8 +1123,7 @@ find_crtoffloadtable (int save_temps, bool pie_or_shared, const char *dumppfx)
 	break;
       }
   if (i == n_paths)
-    fatal_error (input_location,
-		 "installation error, cannot find %<crtoffloadtable%s.o%>",
+    fatal_error (input_location,"安装错误，无法找到 %<crtoffloadtable%s.o%>",
 		 pie_or_shared ? "S" : "");
 
   free_array_of_ptrs ((void **) paths, n_paths);
@@ -1568,7 +1567,7 @@ run_gcc (unsigned argc, char *argv[])
 	  if (access (option->arg, W_OK) == 0)
 	    ltrans_cache_dir = option->arg;
 	  else
-	    fatal_error (input_location, "missing directory: %s", option->arg);
+	    fatal_error (input_location,"缺失目录：%s", option->arg);
 	  break;
 
 	case OPT_flto_incremental_cache_size_:
@@ -1758,7 +1757,7 @@ run_gcc (unsigned argc, char *argv[])
 
       f = fopen (offload_objects_file_name, "r");
       if (f == NULL)
-	fatal_error (input_location, "cannot open %s: %m",
+	fatal_error (input_location,"无法打开 %s：%m",
 		     offload_objects_file_name);
       if (fscanf (f, "%u ", &num_offload_files) != 1)
 	fatal_error (input_location, "cannot read %s: %m",
@@ -1812,7 +1811,7 @@ cont1:
 	    }
 	  fd = open (filename, O_RDONLY | O_BINARY);
 	  if (fd == -1)
-	    fatal_error (input_location, "cannot open %s: %m", filename);
+	    fatal_error (input_location,"无法打开 %s：%m", filename);
 	  if (!find_and_merge_options (fd, file_offset,
 				       OFFLOAD_SECTION_NAME_PREFIX,
 				       decoded_options,
@@ -2306,7 +2305,7 @@ main (int argc, char *argv[])
     (::make_unique<lto_diagnostic_option_manager> (), 0);
 
   if (atexit (lto_wrapper_cleanup) != 0)
-    fatal_error (input_location, "%<atexit%> failed");
+    fatal_error (input_location,"%<atexit%> 失败");
 
   setup_signals ();
 

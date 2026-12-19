@@ -6071,7 +6071,7 @@ do_reload (void)
       tree decl = global_regs_decl[HARD_FRAME_POINTER_REGNUM];
       error_at (DECL_SOURCE_LOCATION (current_function_decl),
                 "frame pointer required, but reserved");
-      inform (DECL_SOURCE_LOCATION (decl), "for %qD", decl);
+      inform (DECL_SOURCE_LOCATION (decl),"为 %qD", decl);
     }
 
   /* If we are doing generic stack checking, give a warning if this
@@ -6087,7 +6087,7 @@ do_reload (void)
 	  size += UNITS_PER_WORD;
 
       if (constant_lower_bound (size) > STACK_CHECK_MAX_FRAME_SIZE)
-	warning (0, "frame size too large for reliable stack checking");
+	warning (0,"对可靠的堆栈检查来说框架太大了");
     }
 
   if (pic_offset_table_regno != INVALID_REGNUM)

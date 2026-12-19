@@ -39,7 +39,7 @@ Set extra memory access cost for L32R instruction, in clock-cycle units.
 
 mlra
 Target Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 mtarget-align
 Target

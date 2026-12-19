@@ -57,8 +57,7 @@ print_version ()
 	  version_string);
   printf ("Copyright %s 2024-2025 Free Software Foundation, Inc.\n",
 	  _("(C)"));
-  fputs (_("This is free software; see the source for copying conditions.  There is NO\n\
-warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n"),
+  fputs (_("本程序是自由软件；请参看源代码的版权声明。本软件没有任何担保；\n包括没有适销性和某一专用目的下的适用性担保。\n"),
 	 stdout);
 }
 

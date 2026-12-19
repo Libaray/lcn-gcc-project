@@ -116,7 +116,7 @@ along with GCC; see the file COPYING3.  If not see
 #undef LINK_SPEC
 #define LINK_SPEC \
   "-m elf64_s390 \
-   %{static:%estatic is not supported on TPF-OS} \
+   %{static:%eTPF-OS 不支持 static} \
    %{shared: -shared} \
    %{!shared:-shared} \
    %(entry_spec)"

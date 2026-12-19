@@ -113,8 +113,8 @@ _fatal_insn_not_found (const_rtx insn, const char *file, int line,
 		       const char *function)
 {
   if (INSN_CODE (insn) < 0)
-    _fatal_insn ("unrecognizable insn:", insn, file, line, function);
+    _fatal_insn ("无法识别的指令：", insn, file, line, function);
   else
-    _fatal_insn ("insn does not satisfy its constraints:",
+    _fatal_insn ("指令不满足其约束：",
 		insn, file, line, function);
 }

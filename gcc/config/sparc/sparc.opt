@@ -27,15 +27,15 @@ unsigned int sparc_debug
 
 mfpu
 Target Mask(FPU)
-Use hardware FP.
+使用硬件浮点单元。
 
 mhard-float
 Target RejectNegative Mask(FPU)
-Use hardware FP.
+使用硬件浮点单元。
 
 msoft-float
 Target RejectNegative InverseMask(FPU)
-Do not use hardware FP.
+不使用硬件浮点单元。
 
 mflat
 Target Mask(FLAT)
@@ -59,7 +59,7 @@ Do not use hardware quad fp instructions.
 
 mv8plus
 Target Mask(V8PLUS)
-Compile for V8+ ABI.
+为 V8+ ABI 编译。
 
 mvis
 Target Mask(VIS)
@@ -107,19 +107,19 @@ Use UltraSPARC Subtract-Extended-with-Carry instruction.
 
 mptr64
 Target RejectNegative Mask(PTR64)
-Pointers are 64-bit.
+指针是 64 位。
 
 mptr32
 Target RejectNegative InverseMask(PTR64)
-Pointers are 32-bit.
+指针是 32 位。
 
 m64
 Target RejectNegative Mask(64BIT)
-Use 64-bit ABI.
+使用 64 位 ABI。
 
 m32
 Target RejectNegative InverseMask(64BIT)
-Use 32-bit ABI.
+使用 32 位 ABI。
 
 mstack-bias
 Target Mask(STACK_BIAS)
@@ -247,11 +247,11 @@ Enum(sparc_code_model) String(embmedany) Value(CM_EMBMEDANY)
 
 mdebug=
 Target RejectNegative Joined Undocumented Var(sparc_debug_string)
-Enable debug output.
+开启调试输出。
 
 mstd-struct-return
 Target Var(sparc_std_struct_return)
-Enable strict 32-bit psABI struct return checking.
+启用严格的 32 位 psABI 结构返回检查。
 
 mfix-at697f
 Target RejectNegative Var(sparc_fix_at697f)

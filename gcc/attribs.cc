@@ -735,7 +735,7 @@ decl_attributes (tree *node, tree attributes, int flags,
 	      && !attr_namespace_ignored_p (ns))
 	    {
 	      if (ns == NULL_TREE || !cxx11_attr_p)
-		warning (OPT_Wattributes, "%qE attribute directive ignored",
+		warning (OPT_Wattributes,"%qE属性指定被忽略",
 			 name);
 	      else if ((flag_openmp || flag_openmp_simd)
 		       && is_attribute_p ("omp", ns)
@@ -758,7 +758,7 @@ decl_attributes (tree *node, tree attributes, int flags,
 		  && nargs > spec->max_length))
 	    {
 	      auto_diagnostic_group d;
-	      error ("wrong number of arguments specified for %qE attribute",
+	      error ("为%qE属性给定的实参数目错误",
 		     name);
 	      if (spec->max_length < 0)
 		inform (input_location, "expected %i or more, found %i",
@@ -787,7 +787,7 @@ decl_attributes (tree *node, tree attributes, int flags,
 	    }
 	  else
 	    {
-	      warning (OPT_Wattributes, "%qE attribute does not apply to types",
+	      warning (OPT_Wattributes,"不能向类型添加属性%qE",
 		       name);
 	      continue;
 	    }
@@ -834,8 +834,7 @@ decl_attributes (tree *node, tree attributes, int flags,
 	  if (TREE_CODE (*anode) != FUNCTION_TYPE
 	      && TREE_CODE (*anode) != METHOD_TYPE)
 	    {
-	      warning (OPT_Wattributes,
-		       "%qE attribute only applies to function types",
+	      warning (OPT_Wattributes,"%qE属性只能用于函数类型",
 		       name);
 	      continue;
 	    }
@@ -845,7 +844,7 @@ decl_attributes (tree *node, tree attributes, int flags,
 	  && (flags & (int) ATTR_FLAG_TYPE_IN_PLACE)
 	  && COMPLETE_TYPE_P (*anode))
 	{
-	  warning (OPT_Wattributes, "type attributes ignored after type is already defined");
+	  warning (OPT_Wattributes,"类型属性在定义后被忽略");
 	  continue;
 	}
 
@@ -939,7 +938,7 @@ decl_attributes (tree *node, tree attributes, int flags,
 
 	  if (ret == error_mark_node)
 	    {
-	      warning (OPT_Wattributes, "%qE attribute ignored", name);
+	      warning (OPT_Wattributes,"%qE属性被忽略", name);
 	      no_add_attrs = true;
 	    }
 	  else
@@ -1328,8 +1327,7 @@ build_type_attribute_qual_variant (tree otype, tree attribute, int quals)
       if (RECORD_OR_UNION_TYPE_P (ttype)
 	  || TREE_CODE (ttype) == ENUMERAL_TYPE)
 	{
-	  warning (OPT_Wattributes,
-		   "ignoring attributes applied to %qT after definition",
+	  warning (OPT_Wattributes,"忽略在其定义之后为%qT应用的属性",
 		   TYPE_MAIN_VARIANT (ttype));
 	  return build_qualified_type (ttype, quals);
 	}
@@ -1861,8 +1859,7 @@ merge_dllimport_decl_attributes (tree old, tree new_tree)
      	   && lookup_attribute ("dllexport", DECL_ATTRIBUTES (old)))
     {
       DECL_DLLIMPORT_P (new_tree) = 0;
-      warning (OPT_Wattributes, "%q+D already declared with dllexport "
-	       "attribute: dllimport ignored", new_tree);
+      warning (OPT_Wattributes,"%q+D已被声明为具有 dllexport 属性：忽略 dllimport", new_tree);
     }
   else if (DECL_DLLIMPORT_P (old) && !DECL_DLLIMPORT_P (new_tree))
     {
@@ -1873,8 +1870,7 @@ merge_dllimport_decl_attributes (tree old, tree new_tree)
       */
       if (TREE_USED (old))
 	{
-	  warning (0, "%q+D redeclared without dllimport attribute "
-		   "after being referenced with dll linkage", new_tree);
+	  warning (0,"%q+D重声明时没有 dllimport 属性，但已被作为 dllimport 链接引用过", new_tree);
 	  /* If we have used a variable's address with dllimport linkage,
 	      keep the old DECL_DLLIMPORT_P flag: the ADDR_EXPR using the
 	      decl may already have had TREE_CONSTANT computed.
@@ -1887,8 +1883,7 @@ merge_dllimport_decl_attributes (tree old, tree new_tree)
       /* Let an inline definition silently override the external reference,
 	 but otherwise warn about attribute inconsistency.  */
       else if (VAR_P (new_tree) || !DECL_DECLARED_INLINE_P (new_tree))
-	warning (OPT_Wattributes, "%q+D redeclared without dllimport "
-		 "attribute: previous dllimport ignored", new_tree);
+	warning (OPT_Wattributes,"%q+D重声明时没有 dllimport 属性：忽略先前的 dllimport", new_tree);
     }
   else
     delete_dllimport_p = 0;
@@ -1930,7 +1925,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
 	}
       else
 	{
-	  warning (OPT_Wattributes, "%qE attribute ignored",
+	  warning (OPT_Wattributes,"%qE属性被忽略",
 		   name);
 	  *no_add_attrs = true;
 	  return NULL_TREE;
@@ -1940,7 +1935,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
   if (!VAR_OR_FUNCTION_DECL_P (node) && TREE_CODE (node) != TYPE_DECL)
     {
       *no_add_attrs = true;
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       return NULL_TREE;
     }
@@ -1950,7 +1945,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
       && TREE_CODE (TREE_TYPE (node)) != UNION_TYPE)
     {
       *no_add_attrs = true;
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       return NULL_TREE;
     }
@@ -1976,7 +1971,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
 	 non-inlined functions on declaration as syntax errors.  */
      else if (TREE_CODE (node) == FUNCTION_DECL && DECL_INITIAL (node))
 	{
-	  error ("function %q+D definition is marked dllimport", node);
+	  error ("函数%q+D的定义被标记为 dllimport", node);
 	  *no_add_attrs = true;
 	}
 
@@ -1984,7 +1979,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
 	{
 	  if (DECL_INITIAL (node))
 	    {
-	      error ("variable %q+D definition is marked dllimport",
+	      error ("变量%q+D的定义被标记为 dllimport",
 		     node);
 	      *no_add_attrs = true;
 	    }
@@ -2015,8 +2010,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
   /*  Report error if symbol is not accessible at global scope.  */
   if (!TREE_PUBLIC (node) && VAR_OR_FUNCTION_DECL_P (node))
     {
-      error ("external linkage required for symbol %q+D because of "
-	     "%qE attribute", node, name);
+      error ("符号%q+D需要外部链接，因为%qE属性", node, name);
       *no_add_attrs = true;
     }
 
@@ -2029,8 +2023,7 @@ handle_dll_attribute (tree * pnode, tree name, tree args, int flags,
     {
       if (DECL_VISIBILITY_SPECIFIED (node)
 	  && DECL_VISIBILITY (node) != VISIBILITY_DEFAULT)
-	error ("%qE implies default visibility, but %qD has already "
-	       "been declared with a different visibility",
+	error ("%qE意味着默认可见性；但%qD已经被声明为有不同的可见性",
 	       name, node);
       DECL_VISIBILITY (node) = VISIBILITY_DEFAULT;
       DECL_VISIBILITY_SPECIFIED (node) = 1;
@@ -2332,8 +2325,7 @@ maybe_diag_alias_attributes (tree alias, tree target)
 			 "%qD specifies more restrictive attributes than "
 			 "its target %qD: %e",
 			 alias, target, &e))
-	    inform (DECL_SOURCE_LOCATION (target),
-		    "%qD target declared here", alias);
+	    inform (DECL_SOURCE_LOCATION (target),"%qD目标在此声明", alias);
 	  return;
 	}
     }
@@ -2354,8 +2346,7 @@ maybe_diag_alias_attributes (tree alias, tree target)
 		     "%qD specifies less restrictive attributes than "
 		     "its target %qD: %e",
 		     alias, target, &e))
-	inform (DECL_SOURCE_LOCATION (target),
-		"%qD target declared here", alias);
+	inform (DECL_SOURCE_LOCATION (target),"%qD目标在此声明", alias);
     }
 }
 

@@ -25,7 +25,7 @@ along with GCC; see the file COPYING3.  If not see
 #include "arith.h"
 #include "match.h"
 
-static const char expression_syntax[] = N_("Syntax error in expression at %C");
+static const char expression_syntax[] = N_("%C 表达式语法错误");
 
 
 /* Match a user-defined operator name.  This is a normal name with a
@@ -171,7 +171,7 @@ match_primary (gfc_expr **result)
 
   m = gfc_match_char (')');
   if (m == MATCH_NO)
-    gfc_error ("Expected a right parenthesis in expression at %C");
+    gfc_error ("%C处表达式中需要右括号");
 
   /* Now we have the expression inside the parentheses, build the
      expression pointing to it. By 7.1.7.2, any expression in
@@ -279,7 +279,7 @@ match_mult_operand (gfc_expr **result)
 
   m = match_ext_mult_operand (&exp);
   if (m == MATCH_NO)
-    gfc_error ("Expected exponent in expression at %C");
+    gfc_error ("%C处表达式中需要指数部分");
   if (m != MATCH_YES)
     {
       gfc_free_expr (e);
@@ -317,13 +317,11 @@ match_ext_mult_operand (gfc_expr **result)
 
   if (gfc_notification_std (GFC_STD_GNU) == ERROR)
     {
-      gfc_error ("Extension: Unary operator following "
-		 "arithmetic operator (use parentheses) at %C");
+      gfc_error ("扩展：%C处单目运算符出现在算术运算符之后");
       return MATCH_ERROR;
     }
   else
-    gfc_warning (0, "Extension: Unary operator following "
-		 "arithmetic operator (use parentheses) at %C");
+    gfc_warning (0,"扩展：%C处单目运算符出现在算术运算符之后");
 
   m = match_ext_mult_operand (&e);
   if (m != MATCH_YES)
@@ -426,13 +424,11 @@ match_ext_add_operand (gfc_expr **result)
 
   if (gfc_notification_std (GFC_STD_GNU) == ERROR)
     {
-      gfc_error ("Extension: Unary operator following "
-		 "arithmetic operator (use parentheses) at %C");
+      gfc_error ("扩展：%C处单目运算符出现在算术运算符之后");
       return MATCH_ERROR;
     }
   else
-    gfc_warning (0, "Extension: Unary operator following "
-		"arithmetic operator (use parentheses) at %C");
+    gfc_warning (0,"扩展：%C处单目运算符出现在算术运算符之后");
 
   m = match_ext_add_operand (&e);
   if (m != MATCH_YES)
@@ -663,7 +659,7 @@ match_level_4 (gfc_expr **result)
       break;
 
     default:
-      gfc_internal_error ("match_level_4(): Bad operator");
+      gfc_internal_error ("match_level_4()：错误的运算符");
     }
 
   if (r == NULL)

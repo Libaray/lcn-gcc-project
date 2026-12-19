@@ -113,7 +113,7 @@ gfc_basic_typename (bt type)
       p = "TYPE(*)";
       break;
     default:
-      gfc_internal_error ("gfc_basic_typename(): Undefined type");
+      gfc_internal_error ("gfc_basic_typename()：未定义的类型");
     }
 
   return p;
@@ -218,7 +218,7 @@ gfc_typename (gfc_typespec *ts, bool for_hash)
       strcpy (buffer, "VOID");
       break;
     default:
-      gfc_internal_error ("gfc_typename(): Undefined type");
+      gfc_internal_error ("gfc_typename()：未定义的类型");
     }
 
   return buffer;

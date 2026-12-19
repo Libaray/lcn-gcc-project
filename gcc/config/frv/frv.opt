@@ -70,7 +70,7 @@ Set the target CPU type.
 
 Enum
 Name(frv_cpu) Type(frv_cpu_t)
-Known FR-V CPUs (for use with the -mcpu= option):
+已知 FR-V 处理器 (用于 -mcpu= 选项)：
 
 EnumValue
 Enum(frv_cpu) String(simple) Value(FRV_CPU_SIMPLE)
@@ -119,7 +119,7 @@ Target Undocumented Var(TARGET_DEBUG_STACK)
 
 mdouble
 Target Mask(DOUBLE)
-Use fp double instructions.
+使用浮点双精度指令。
 
 mdword
 Target Mask(DWORD)
@@ -212,7 +212,7 @@ Change the amount of scheduler lookahead.
 
 msoft-float
 Target RejectNegative Mask(SOFT_FLOAT)
-Use software floating point.
+使用软件浮点单元。
 
 mTLS
 Target RejectNegative Mask(BIG_TLS)

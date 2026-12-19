@@ -3234,13 +3234,13 @@ rs6000_init_hard_regno_mode_ok (bool global_init_p)
   if (rs6000_recip_control)
     {
       if (!flag_finite_math_only)
-	warning (0, "%qs requires %qs or %qs", "-mrecip", "-ffinite-math",
+	warning (0,"%qs 需要 %qs or %qs", "-mrecip", "-ffinite-math",
 		 "-ffast-math");
       if (flag_trapping_math)
-	warning (0, "%qs requires %qs or %qs", "-mrecip",
+	warning (0,"%qs 需要 %qs or %qs", "-mrecip",
 		 "-fno-trapping-math", "-ffast-math");
       if (!flag_reciprocal_math)
-	warning (0, "%qs requires %qs or %qs", "-mrecip", "-freciprocal-math",
+	warning (0,"%qs 需要 %qs or %qs", "-mrecip", "-freciprocal-math",
 		 "-ffast-math");
       if (flag_finite_math_only && !flag_trapping_math && flag_reciprocal_math)
 	{
@@ -3481,7 +3481,7 @@ rs6000_linux64_override_options ()
       if ((rs6000_isa_flags & OPTION_MASK_POWERPC64) == 0)
 	{
 	  rs6000_isa_flags |= OPTION_MASK_POWERPC64;
-	  error ("%<-m64%> requires a PowerPC64 cpu");
+	  error ("%<-m64%> 需要 PowerPC64 CPU");
 	}
       if (!OPTION_SET_P (rs6000_current_cmodel))
 	SET_CMODEL (CMODEL_MEDIUM);
@@ -3799,7 +3799,7 @@ rs6000_option_override_internal (bool global_init_p)
       || rs6000_cpu == PROCESSOR_PPCE5500)
     {
       if (TARGET_ALTIVEC)
-	error ("AltiVec not supported in this target");
+	error ("AltiVec 在此目标机上不受支持");
     }
 
   /* If we are optimizing big endian systems for space, use the load/store
@@ -3947,7 +3947,7 @@ rs6000_option_override_internal (bool global_init_p)
   if (TARGET_CRYPTO && !TARGET_ALTIVEC)
     {
       if (rs6000_isa_flags_explicit & OPTION_MASK_CRYPTO)
-	error ("%qs requires %qs", "-mcrypto", "-maltivec");
+	error ("%qs 需要 %qs", "-mcrypto", "-maltivec");
       rs6000_isa_flags &= ~OPTION_MASK_CRYPTO;
     }
 
@@ -3955,7 +3955,7 @@ rs6000_option_override_internal (bool global_init_p)
     {
       if (rs6000_isa_flags_explicit & OPTION_MASK_FPRND)
 	/* TARGET_VSX = 1 implies Power 7 and newer */
-	error ("%qs requires %qs", "-mvsx", "-mfprnd");
+	error ("%qs 需要 %qs", "-mvsx", "-mfprnd");
       rs6000_isa_flags &= ~OPTION_MASK_FPRND;
     }
 
@@ -3969,7 +3969,7 @@ rs6000_option_override_internal (bool global_init_p)
   if (TARGET_DFP && !TARGET_HARD_FLOAT)
     {
       if (rs6000_isa_flags_explicit & OPTION_MASK_DFP)
-	error ("%qs requires %qs", "-mhard-dfp", "-mhard-float");
+	error ("%qs 需要 %qs", "-mhard-dfp", "-mhard-float");
       rs6000_isa_flags &= ~OPTION_MASK_DFP;
     }
 
@@ -4031,7 +4031,7 @@ rs6000_option_override_internal (bool global_init_p)
       if (rs6000_isa_flags_explicit & OPTION_MASK_P8_FUSION)
 	{
 	  if (TARGET_P8_FUSION_SIGN)
-	    error ("%qs requires %qs", "-mpower8-fusion-sign",
+	    error ("%qs 需要 %qs", "-mpower8-fusion-sign",
 		   "-mpower8-fusion");
 
 	  rs6000_isa_flags &= ~OPTION_MASK_P8_FUSION;
@@ -4064,7 +4064,7 @@ rs6000_option_override_internal (bool global_init_p)
     {
       if (TARGET_ALLOW_MOVMISALIGN > 0
 	  && OPTION_SET_P (TARGET_ALLOW_MOVMISALIGN))
-	error ("%qs requires %qs", "-mallow-movmisalign", "-mvsx");
+	error ("%qs 需要 %qs", "-mallow-movmisalign", "-mvsx");
 
       TARGET_ALLOW_MOVMISALIGN = 0;
     }
@@ -4079,7 +4079,7 @@ rs6000_option_override_internal (bool global_init_p)
       if (!TARGET_VSX)
 	{
 	  if (rs6000_isa_flags_explicit & OPTION_MASK_EFFICIENT_UNALIGNED_VSX)
-	    error ("%qs requires %qs", "-mefficient-unaligned-vsx", "-mvsx");
+	    error ("%qs 需要 %qs", "-mefficient-unaligned-vsx", "-mvsx");
 
 	  rs6000_isa_flags &= ~OPTION_MASK_EFFICIENT_UNALIGNED_VSX;
 	}
@@ -4087,7 +4087,7 @@ rs6000_option_override_internal (bool global_init_p)
       else if (!TARGET_ALLOW_MOVMISALIGN)
 	{
 	  if (rs6000_isa_flags_explicit & OPTION_MASK_EFFICIENT_UNALIGNED_VSX)
-	    error ("%qs requires %qs", "-munefficient-unaligned-vsx",
+	    error ("%qs 需要 %qs", "-munefficient-unaligned-vsx",
 		   "-mallow-movmisalign");
 
 	  rs6000_isa_flags &= ~OPTION_MASK_EFFICIENT_UNALIGNED_VSX;
@@ -4167,7 +4167,7 @@ rs6000_option_override_internal (bool global_init_p)
       if (!TARGET_VSX)
 	{
 	  if ((rs6000_isa_flags_explicit & OPTION_MASK_FLOAT128_KEYWORD) != 0)
-	    error ("%qs requires VSX support", "-mfloat128");
+	    error ("%qs 需要 VSX 支持", "-mfloat128");
 
 	  TARGET_FLOAT128_TYPE = 0;
 	  rs6000_isa_flags &= ~(OPTION_MASK_FLOAT128_KEYWORD
@@ -4206,7 +4206,7 @@ rs6000_option_override_internal (bool global_init_p)
   if (TARGET_FLOAT128_HW && !TARGET_64BIT)
     {
       if ((rs6000_isa_flags_explicit & OPTION_MASK_FLOAT128_HW) != 0)
-	error ("%qs requires %qs", "%<-mfloat128-hardware%>", "-m64");
+	error ("%qs 需要 %qs", "%<-mfloat128-hardware%>", "-m64");
 
       rs6000_isa_flags &= ~OPTION_MASK_FLOAT128_HW;
     }
@@ -4219,7 +4219,7 @@ rs6000_option_override_internal (bool global_init_p)
   else if (TARGET_PREFIXED && !TARGET_POWER10)
     {
       if ((rs6000_isa_flags_explicit & OPTION_MASK_PREFIXED) != 0)
-	error ("%qs requires %qs", "-mprefixed", "-mcpu=power10");
+	error ("%qs 需要 %qs", "-mprefixed", "-mcpu=power10");
 
       rs6000_isa_flags &= ~OPTION_MASK_PREFIXED;
     }
@@ -4228,7 +4228,7 @@ rs6000_option_override_internal (bool global_init_p)
   if (TARGET_PCREL && !TARGET_PREFIXED)
     {
       if ((rs6000_isa_flags_explicit & OPTION_MASK_PCREL) != 0)
-	error ("%qs requires %qs", "-mpcrel", "-mprefixed");
+	error ("%qs 需要 %qs", "-mpcrel", "-mprefixed");
 
       rs6000_isa_flags &= ~OPTION_MASK_PCREL;
     }
@@ -4298,7 +4298,7 @@ rs6000_option_override_internal (bool global_init_p)
       && !OPTION_SET_P (rs6000_altivec_abi))
     {
       if (main_target_opt != NULL && !main_target_opt->x_rs6000_altivec_abi)
-	error ("target attribute or pragma changes AltiVec ABI");
+	error ("目标属性或 pragma 改变了 AltiVec ABI");
       else
 	rs6000_altivec_abi = 1;
     }
@@ -4313,7 +4313,7 @@ rs6000_option_override_internal (bool global_init_p)
 	{
 	  if (main_target_opt != NULL &&
 	      !main_target_opt->x_rs6000_altivec_abi)
-	    error ("target attribute or pragma changes AltiVec ABI");
+	    error ("目标属性或 pragma 改变了 AltiVec ABI");
 	  else
 	    rs6000_altivec_abi = 1;
 	}
@@ -4326,7 +4326,7 @@ rs6000_option_override_internal (bool global_init_p)
       && TARGET_64BIT)
     {
       if (main_target_opt != NULL && !main_target_opt->x_rs6000_darwin64_abi)
-	error ("target attribute or pragma changes darwin64 ABI");
+	error ("目标属性或 pragma 改变了 darwin64 ABI");
       else
 	{
 	  rs6000_darwin64_abi = 1;
@@ -4366,7 +4366,7 @@ rs6000_option_override_internal (bool global_init_p)
   else if (TARGET_PCREL && TARGET_CMODEL != CMODEL_MEDIUM)
     {
       if ((rs6000_isa_flags_explicit & OPTION_MASK_PCREL) != 0)
-	error ("%qs requires %qs", "-mpcrel", "-mcmodel=medium");
+	error ("%qs 需要 %qs", "-mpcrel", "-mcmodel=medium");
 
       rs6000_isa_flags &= ~OPTION_MASK_PCREL;
     }
@@ -4379,7 +4379,7 @@ rs6000_option_override_internal (bool global_init_p)
   else if (!TARGET_POWER10 && TARGET_MMA)
     {
       if ((rs6000_isa_flags_explicit & OPTION_MASK_MMA) != 0)
-	error ("%qs requires %qs", "-mmma", "-mcpu=power10");
+	error ("%qs 需要 %qs", "-mmma", "-mcpu=power10");
 
       rs6000_isa_flags &= ~OPTION_MASK_MMA;
     }
@@ -4401,7 +4401,7 @@ rs6000_option_override_internal (bool global_init_p)
   if (TARGET_MMA && !TARGET_VSX)
     {
       if ((rs6000_isa_flags_explicit & OPTION_MASK_MMA) != 0)
-	error ("%qs requires %qs", "-mmma", "-mvsx");
+	error ("%qs 需要 %qs", "-mmma", "-mvsx");
       rs6000_isa_flags &= ~OPTION_MASK_MMA;
     }
 
@@ -4510,7 +4510,7 @@ rs6000_option_override_internal (bool global_init_p)
       errno = 0;
       long offset = strtol (str, &endp, 0);
       if (!*str || *endp || errno)
-	error ("%qs is not a valid number in %qs", str,
+	error ("在 %2$qs 中，%1$qs 不是一个有效的数字", str,
 	       "-mstack-protector-guard-offset=");
 
       if (!IN_RANGE (offset, -0x8000, 0x7fff)
@@ -11376,7 +11376,7 @@ rs6000_emit_move (rtx dest, rtx source, machine_mode mode)
       break;
 
     default:
-      fatal_insn ("bad move", gen_rtx_SET (dest, source));
+      fatal_insn ("错误的移动", gen_rtx_SET (dest, source));
     }
 
   /* Above, we may have called force_const_mem which may have returned
@@ -12581,7 +12581,7 @@ rs6000_secondary_reload_memory (rtx addr,
 
     default:
 	{
-	  fail_msg = "bad address";
+	  fail_msg ="错误地址";
 	  extra_cost = -1;
 	}
     }
@@ -12595,7 +12595,7 @@ rs6000_secondary_reload_memory (rtx addr,
 		 GET_MODE_NAME (mode),
 		 reg_class_names[rclass],
 		 rs6000_debug_addr_mask (addr_mask, false),
-		 (fail_msg != NULL) ? fail_msg : "<bad address>");
+		 (fail_msg != NULL) ? fail_msg :"<错误地址>");
 
       else
 	fprintf (stderr,
@@ -14123,7 +14123,7 @@ print_operand (FILE *file, rtx x, int code)
       /* Like 'J' but get to the GT bit only.  */
       if (!REG_P (x) || !CR_REGNO_P (REGNO (x)))
 	{
-	  output_operand_lossage ("invalid %%D value");
+	  output_operand_lossage ("无效的 %%D 值");
 	  return;
 	}
 
@@ -14138,7 +14138,7 @@ print_operand (FILE *file, rtx x, int code)
       /* If the low 16 bits are 0, but some other bit is set, write 's'.  */
       if (! INT_P (x))
 	{
-	  output_operand_lossage ("invalid %%e value");
+	  output_operand_lossage ("无效 %%e 值");
 	  return;
 	}
 
@@ -14150,7 +14150,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'E':
       /* X is a CR register.  Print the number of the EQ bit of the CR */
       if (!REG_P (x) || !CR_REGNO_P (REGNO (x)))
-	output_operand_lossage ("invalid %%E value");
+	output_operand_lossage ("无效 %%E 值");
       else
 	fprintf (file, "%d", 4 * (REGNO (x) - CR0_REGNO) + 2);
       return;
@@ -14159,7 +14159,7 @@ print_operand (FILE *file, rtx x, int code)
       /* X is a CR register.  Print the shift count needed to move it
 	 to the high-order four bits.  */
       if (!REG_P (x) || !CR_REGNO_P (REGNO (x)))
-	output_operand_lossage ("invalid %%f value");
+	output_operand_lossage ("无效 %%f 值");
       else
 	fprintf (file, "%d", 4 * (REGNO (x) - CR0_REGNO));
       return;
@@ -14168,7 +14168,7 @@ print_operand (FILE *file, rtx x, int code)
       /* Similar, but print the count for the rotate in the opposite
 	 direction.  */
       if (!REG_P (x) || !CR_REGNO_P (REGNO (x)))
-	output_operand_lossage ("invalid %%F value");
+	output_operand_lossage ("无效 %%F 值");
       else
 	fprintf (file, "%d", 32 - 4 * (REGNO (x) - CR0_REGNO));
       return;
@@ -14177,7 +14177,7 @@ print_operand (FILE *file, rtx x, int code)
       /* X is a constant integer.  If it is negative, print "m",
 	 otherwise print "z".  This is to make an aze or ame insn.  */
       if (!CONST_INT_P (x))
-	output_operand_lossage ("invalid %%G value");
+	output_operand_lossage ("无效 %%G 值");
       else if (INTVAL (x) >= 0)
 	putc ('z', file);
       else
@@ -14212,7 +14212,7 @@ print_operand (FILE *file, rtx x, int code)
       /* Write the bit number in CCR for jump.  */
       i = ccr_bit (x, 0);
       if (i == -1)
-	output_operand_lossage ("invalid %%j code");
+	output_operand_lossage ("无效 %%j 代码");
       else
 	fprintf (file, "%d", i);
       return;
@@ -14222,7 +14222,7 @@ print_operand (FILE *file, rtx x, int code)
 	 scc flag to `ccr_bit'.  */
       i = ccr_bit (x, 1);
       if (i == -1)
-	output_operand_lossage ("invalid %%J code");
+	output_operand_lossage ("无效 %%J 代码");
       else
 	/* If we want bit 31, write a shift count of zero, not 32.  */
 	fprintf (file, "%d", i == 31 ? 0 : i + 1);
@@ -14232,7 +14232,7 @@ print_operand (FILE *file, rtx x, int code)
       /* X must be a constant.  Write the 1's complement of the
 	 constant.  */
       if (! INT_P (x))
-	output_operand_lossage ("invalid %%k value");
+	output_operand_lossage ("无效 %%k 值");
       else
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, ~ INTVAL (x));
       return;
@@ -14247,7 +14247,7 @@ print_operand (FILE *file, rtx x, int code)
 	      || (!SYMBOL_REF_P (XEXP (XEXP (x, 0), 0))
 		  && GET_CODE (XEXP (XEXP (x, 0), 0)) != LABEL_REF)
 	      || !CONST_INT_P (XEXP (XEXP (x, 0), 1)))
-	    output_operand_lossage ("invalid %%K value");
+	    output_operand_lossage ("无效 %%K 值");
 	}
       print_operand_address (file, x);
       fputs ("@l", file);
@@ -14286,7 +14286,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'N': /* Unused */
       /* Write the number of elements in the vector times 4.  */
       if (GET_CODE (x) != PARALLEL)
-	output_operand_lossage ("invalid %%N value");
+	output_operand_lossage ("无效 %%N 值");
       else
 	fprintf (file, "%d", XVECLEN (x, 0) * 4);
       return;
@@ -14294,7 +14294,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'O': /* Unused */
       /* Similar, but subtract 1 first.  */
       if (GET_CODE (x) != PARALLEL)
-	output_operand_lossage ("invalid %%O value");
+	output_operand_lossage ("无效 %%O 值");
       else
 	fprintf (file, "%d", (XVECLEN (x, 0) - 1) * 4);
       return;
@@ -14304,7 +14304,7 @@ print_operand (FILE *file, rtx x, int code)
       if (! INT_P (x)
 	  || INTVAL (x) < 0
 	  || (i = exact_log2 (INTVAL (x))) < 0)
-	output_operand_lossage ("invalid %%p value");
+	output_operand_lossage ("无效的 %%p 值");
       else
 	fprintf (file, "%d", i);
       return;
@@ -14314,7 +14314,7 @@ print_operand (FILE *file, rtx x, int code)
 	 is the register name.  */
       if (!MEM_P (x) || !REG_P (XEXP (x, 0))
 	  || REGNO (XEXP (x, 0)) >= 32)
-	output_operand_lossage ("invalid %%P value");
+	output_operand_lossage ("无效 %%P 值");
       else
 	fputs (reg_names[REGNO (XEXP (x, 0))], file);
       return;
@@ -14341,7 +14341,7 @@ print_operand (FILE *file, rtx x, int code)
 	else if (code == XOR)
 	  t = tbl[2];
 	else
-	  output_operand_lossage ("invalid %%q value");
+	  output_operand_lossage ("无效 %%q 值");
 
 	if (GET_CODE (XEXP (x, 0)) != NOT)
 	  s = t[0];
@@ -14366,7 +14366,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'R':
       /* X is a CR register.  Print the mask for `mtcrf'.  */
       if (!REG_P (x) || !CR_REGNO_P (REGNO (x)))
-	output_operand_lossage ("invalid %%R value");
+	output_operand_lossage ("无效 %%R 值");
       else
 	fprintf (file, "%d", 128 >> (REGNO (x) - CR0_REGNO));
       return;
@@ -14374,7 +14374,7 @@ print_operand (FILE *file, rtx x, int code)
     case 's':
       /* Low 5 bits of 32 - value */
       if (! INT_P (x))
-	output_operand_lossage ("invalid %%s value");
+	output_operand_lossage ("无效 %%s 值");
       else
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, (32 - INTVAL (x)) & 31);
       return;
@@ -14383,7 +14383,7 @@ print_operand (FILE *file, rtx x, int code)
       /* Like 'J' but get to the OVERFLOW/UNORDERED bit.  */
       if (!REG_P (x) || !CR_REGNO_P (REGNO (x)))
 	{
-	  output_operand_lossage ("invalid %%t value");
+	  output_operand_lossage ("无效 %%t 值");
 	  return;
 	}
 
@@ -14400,7 +14400,7 @@ print_operand (FILE *file, rtx x, int code)
 	x = XVECEXP (x, 0, 0);
       if (!REG_P (x) || (REGNO (x) != LR_REGNO
 			 && REGNO (x) != CTR_REGNO))
-	output_operand_lossage ("invalid %%T value");
+	output_operand_lossage ("无效 %%T 值");
       else if (REGNO (x) == LR_REGNO)
 	fputs ("lr", file);
       else
@@ -14412,7 +14412,7 @@ print_operand (FILE *file, rtx x, int code)
 	 for use in unsigned operand.  */
       if (! INT_P (x))
 	{
-	  output_operand_lossage ("invalid %%u value");
+	  output_operand_lossage ("无效 %%u 值");
 	  return;
 	}
 
@@ -14426,7 +14426,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'v':
       /* High-order 16 bits of constant for use in signed operand.  */
       if (! INT_P (x))
-	output_operand_lossage ("invalid %%v value");
+	output_operand_lossage ("无效 %%v 值");
       else
 	fprintf (file, HOST_WIDE_INT_PRINT_HEX,
 		 (INTVAL (x) >> 16) & 0xffff);
@@ -14476,7 +14476,7 @@ print_operand (FILE *file, rtx x, int code)
 	  fputs ("lge", file);  /* 5 */
 	  break;
 	default:
-	  output_operand_lossage ("invalid %%V value");
+	  output_operand_lossage ("无效 %%V 值");
 	}
       break;
 
@@ -14492,7 +14492,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'x':
       /* X is a FPR or Altivec register used in a VSX context.  */
       if (!REG_P (x) || !VSX_REGNO_P (REGNO (x)))
-	output_operand_lossage ("invalid %%x value");
+	output_operand_lossage ("无效 %%x 值");
       else
 	{
 	  int reg = REGNO (x);
@@ -14549,7 +14549,7 @@ print_operand (FILE *file, rtx x, int code)
 	 TOCs and the like.  */
       if (!SYMBOL_REF_P (x))
 	{
-	  output_operand_lossage ("invalid %%z value");
+	  output_operand_lossage ("无效 %%z 值");
 	  return;
 	}
 
@@ -14618,7 +14618,7 @@ print_operand (FILE *file, rtx x, int code)
 		|| !REG_P (XEXP (tmp, 0))
 		|| !REG_P (XEXP (tmp, 1)))
 	      {
-		output_operand_lossage ("invalid %%y value, try using the 'Z' constraint");
+		output_operand_lossage ("无效 %%y 值，请试用“Z”约束");
 		break;
 	      }
 
@@ -14671,12 +14671,11 @@ print_operand (FILE *file, rtx x, int code)
       if (const char *name = get_some_local_dynamic_name ())
 	assemble_name (file, name);
       else
-	output_operand_lossage ("'%%&' used without any "
-				"local dynamic TLS references");
+	output_operand_lossage ("使用‘%%&’ 时没有指定任何动态 TLS 引用");
       return;
 
     default:
-      output_operand_lossage ("invalid %%xn code");
+      output_operand_lossage ("无效的 %%xn 代码");
     }
 }
 
@@ -18011,7 +18010,7 @@ output_function_profiler (FILE *file, int labelno)
     case ABI_V4:
       if (!TARGET_32BIT)
 	{
-	  warning (0, "no profiling of 64-bit code for this ABI");
+	  warning (0,"此 ABI 不支持取样 64 位代码");
 	  return;
 	}
       ASM_GENERATE_INTERNAL_LABEL (buf, "LP", labelno);
@@ -20496,11 +20495,11 @@ rs6000_handle_altivec_attribute (tree *node,
 
   /* Check for invalid AltiVec type qualifiers.  */
   if (type == long_double_type_node)
-    error ("use of %<long double%> in AltiVec types is invalid");
+    error ("在 AltiVec 类型中使用%<long double%>无效");
   else if (type == boolean_type_node)
-    error ("use of boolean types in AltiVec types is invalid");
+    error ("在 AltiVec 类型中使用布尔类型无效");
   else if (TREE_CODE (type) == COMPLEX_TYPE)
-    error ("use of %<complex%> in AltiVec types is invalid");
+    error ("在 AltiVec 类型中使用%<complex%>无效");
   else if (DECIMAL_FLOAT_MODE_P (mode))
     error ("use of decimal floating-point types in AltiVec types is invalid");
   else if (!TARGET_VSX)
@@ -20511,8 +20510,7 @@ rs6000_handle_altivec_attribute (tree *node,
 	    error ("use of %<long%> in AltiVec types is invalid for "
 		   "64-bit code without %qs", "-mvsx");
 	  else if (rs6000_warn_altivec_long)
-	    warning (0, "use of %<long%> in AltiVec types is deprecated; "
-		     "use %<int%>");
+	    warning (0,"已弃用在 AltiVec 类型中使用%<long%>；请改用%<int%>");
 	}
       else if (type == long_long_unsigned_type_node
 	       || type == long_long_integer_type_node)
@@ -20639,7 +20637,7 @@ rs6000_handle_longcall_attribute (tree *node, tree name,
       && TREE_CODE (*node) != FIELD_DECL
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -20742,7 +20740,7 @@ rs6000_handle_struct_attribute (tree *node, tree name,
   if (!(type && (TREE_CODE (*type) == RECORD_TYPE
                  || TREE_CODE (*type) == UNION_TYPE)))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -20751,7 +20749,7 @@ rs6000_handle_struct_attribute (tree *node, tree name,
            || ((is_attribute_p ("gcc_struct", name)
                 && lookup_attribute ("ms_struct", TYPE_ATTRIBUTES (*type)))))
     {
-      warning (OPT_Wattributes, "%qE incompatible attribute ignored",
+      warning (OPT_Wattributes,"%qE不兼容的属性已被忽略",
                name);
       *no_add_attrs = true;
     }
@@ -20978,7 +20976,7 @@ find_addr_reg (rtx addr)
 void
 rs6000_fatal_bad_address (rtx op)
 {
-  fatal_insn ("bad address", op);
+  fatal_insn ("错误地址", op);
 }
 
 #if TARGET_MACHO
@@ -24397,7 +24395,7 @@ invalid_arg_for_unprototyped_fn (const_tree typelist, const_tree funcdecl, const
               || (TREE_CODE (funcdecl) == FUNCTION_DECL
                   && DECL_BUILT_IN_CLASS (funcdecl) != BUILT_IN_MD
                   && !fndecl_built_in_p (funcdecl, BUILT_IN_CLASSIFY_TYPE))))
-	  ? N_("AltiVec argument passed to unprototyped function")
+	  ? N_("传递 AltiVec 参数给无原型的函数")
 	  : NULL;
 }
 
@@ -24688,7 +24686,7 @@ rs6000_inner_target_options (tree args, bool attr_p)
 	      else if (not_valid_p)
 		error ("%s%qs%s is not allowed", eprefix, q, esuffix);
 	      else
-		error ("%s%qs%s is invalid", eprefix, q, esuffix);
+		error ("%s%qs%s 无效", eprefix, q, esuffix);
 	    }
 	}
     }

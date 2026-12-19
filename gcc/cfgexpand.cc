@@ -2128,8 +2128,7 @@ expand_one_var (tree var, bool toplevel, bool really_expand,
 	    error_at (DECL_SOURCE_LOCATION (current_function_decl),
 		      "total size of local objects is too large");
 	  else
-	    error_at (DECL_SOURCE_LOCATION (var),
-		      "size of variable %q+D is too large", var);
+	    error_at (DECL_SOURCE_LOCATION (var),"变量%q+D的大小太大", var);
 	  expand_one_error_var (var);
 	}
     }
@@ -3239,15 +3238,14 @@ check_operand_nalternatives (const vec<const char *> &constraints)
 
       if (nalternatives + 1 > MAX_RECOG_ALTERNATIVES)
 	{
-	  error ("too many alternatives in %<asm%>");
+	  error ("%<asm%>中太多变数");
 	  return false;
 	}
 
       for (unsigned i = 1; i < len; ++i)
 	if (n_occurrences (',', constraints[i]) != nalternatives)
 	  {
-	    error ("operand constraints for %<asm%> differ "
-		   "in number of alternatives");
+	    error ("%<asm%>的操作数约束备选数不一致");
 	    return false;
 	  }
     }
@@ -3391,7 +3389,7 @@ expand_asm_stmt (gasm *stmt)
   /* ??? Diagnose during gimplification?  */
   if (ninputs + noutputs + nlabels > MAX_RECOG_OPERANDS)
     {
-      error_at (locus, "more than %d operands in %<asm%>", MAX_RECOG_OPERANDS);
+      error_at (locus,"%<asm%>中的操作数超过 %d 个", MAX_RECOG_OPERANDS);
       return;
     }
 
@@ -3444,7 +3442,7 @@ expand_asm_stmt (gasm *stmt)
 	      if (j == -2)
 		{
 		  /* ??? Diagnose during gimplification?  */
-		  error_at (locus, "unknown register name %qs in %<asm%>",
+		  error_at (locus,"%<asm%>中出现未知的寄存器名%qs",
 			    regname);
 		  error_seen = true;
 		}
@@ -3636,7 +3634,7 @@ expand_asm_stmt (gasm *stmt)
 
 	  if (! allows_reg && !MEM_P (op))
 	    {
-	      error_at (locus, "output number %d not directly addressable", i);
+	      error_at (locus,"输出数 %d 不可直接寻址", i);
 	      error_seen = true;
 	    }
 	  if ((! allows_mem && MEM_P (op) && GET_MODE (op) != BLKmode)

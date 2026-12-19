@@ -871,8 +871,7 @@ create_var (gfc_expr * e, const char *vname)
       result->ref->u.ar.as = symbol->ts.type == BT_CLASS
 			     ? CLASS_DATA (symbol)->as : symbol->as;
       if (warn_array_temporaries)
-	gfc_warning (OPT_Warray_temporaries,
-		     "Creating array temporary at %L", &(e->where));
+	gfc_warning (OPT_Warray_temporaries,"在%L处建立临时数组", &(e->where));
     }
 
   /* Generate the new assignment.  */

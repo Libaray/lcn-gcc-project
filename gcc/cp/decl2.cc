@@ -383,7 +383,7 @@ grokclassfn (tree ctype, tree function, enum overload_flags flags)
 
   if (fn_name == NULL_TREE)
     {
-      error ("name missing for member function");
+      error ("成员函数没有名字");
       fn_name = get_identifier ("<anonymous>");
       DECL_NAME (function) = fn_name;
     }
@@ -477,9 +477,7 @@ grok_array_decl (location_t loc, tree array_expr, tree index_exp,
 		  /* If it would be valid albeit deprecated expression in
 		     C++20, just pedwarn on it and treat it as if wrapped
 		     in ().  */
-		  pedwarn (loc, OPT_Wcomma_subscript,
-			   "top-level comma expression in array subscript "
-			   "changed meaning in C++23");
+		  pedwarn (loc, OPT_Wcomma_subscript,"C++23 中，数组下标中的顶级逗号表达式的含义已更改");
 		  if (processing_template_decl)
 		    {
 		      orig_index_exp
@@ -525,9 +523,7 @@ grok_array_decl (location_t loc, tree array_expr, tree index_exp,
 	  if (idx != error_mark_node)
 	    /* If it would be valid albeit deprecated expression in C++20,
 	       just pedwarn on it and treat it as if wrapped in ().  */
-	    pedwarn (loc, OPT_Wcomma_subscript,
-		     "top-level comma expression in array subscript "
-		     "changed meaning in C++23");
+	    pedwarn (loc, OPT_Wcomma_subscript,"C++23 中，数组下标中的顶级逗号表达式的含义已更改");
 	  else
 	    {
 	      error_at (loc, "built-in subscript operator with more than one "
@@ -557,7 +553,7 @@ grok_array_decl (location_t loc, tree array_expr, tree index_exp,
 				       false);
 
       if ((p1 && i2) && (i1 && p2))
-	error ("ambiguous conversion for array subscript");
+	error ("为数组下标的转换有歧义");
 
       if (p1 && i2)
 	array_expr = p1, index_exp = i2;
@@ -566,13 +562,13 @@ grok_array_decl (location_t loc, tree array_expr, tree index_exp,
       else
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "invalid types %<%T[%T]%> for array subscript",
+	    error_at (loc,"%<%T[%T]%>用作数组下标类型无效",
 		      type, TREE_TYPE (index_exp));
 	  return error_mark_node;
 	}
 
       if (array_expr == error_mark_node || index_exp == error_mark_node)
-	error ("ambiguous conversion for array subscript");
+	error ("为数组下标的转换有歧义");
 
       if (TYPE_PTR_P (TREE_TYPE (array_expr)))
 	array_expr = mark_rvalue_use (array_expr);
@@ -692,8 +688,7 @@ delete_sanity (location_t loc, tree exp, tree size, bool doing_vec,
   if (t == NULL_TREE || t == error_mark_node)
     {
       if (complain & tf_error)
-	error_at (exp_loc,
-		  "type %q#T argument given to %<delete%>, expected pointer",
+	error_at (exp_loc,"%<delete%>的参数类型应为指针而非%q#T",
 		  TREE_TYPE (exp));
       return error_mark_node;
     }
@@ -706,9 +701,7 @@ delete_sanity (location_t loc, tree exp, tree size, bool doing_vec,
   if (TREE_CODE (TREE_TYPE (type)) == FUNCTION_TYPE)
     {
       if (complain & tf_error)
-	error_at (exp_loc,
-		  "cannot delete a function.  Only pointer-to-objects are "
-		  "valid arguments to %<delete%>");
+	error_at (exp_loc,"不能 delete 一个函数。只有指向对象的指针才是%<delete%>的有效参数");
       return error_mark_node;
     }
 
@@ -716,8 +709,7 @@ delete_sanity (location_t loc, tree exp, tree size, bool doing_vec,
   if (VOID_TYPE_P (TREE_TYPE (type)))
     {
       if (complain & tf_warning)
-	warning_at (exp_loc, OPT_Wdelete_incomplete,
-		    "deleting %qT is undefined", type);
+	warning_at (exp_loc, OPT_Wdelete_incomplete,"删除%qT未定义", type);
       doing_vec = 0;
     }
 
@@ -765,7 +757,7 @@ check_member_template (tree tmpl)
   else if (variable_template_p (tmpl))
     /* OK */;
   else
-    error ("template declaration of %q#D", decl);
+    error ("%q#D声明为模板", decl);
 }
 
 /* Sanity check: report error if this function FUNCTION is not
@@ -820,7 +812,7 @@ check_classfn (tree ctype, tree function, tree template_parms)
      A destructor shall not be a member template.  */
   if (DECL_DESTRUCTOR_P (function) && is_template)
     {
-      error ("destructor %qD declared as member template", function);
+      error ("析构函数%qD被声明为一个成员模板", function);
       return error_mark_node;
     }
 
@@ -920,10 +912,8 @@ check_classfn (tree ctype, tree function, tree template_parms)
 	    inform (DECL_SOURCE_LOCATION (function),
 		    "no conversion operators declared");
 	  else
-	    inform (DECL_SOURCE_LOCATION (function),
-		    "no functions named %qD", function);
-	  inform (DECL_SOURCE_LOCATION (TYPE_NAME (ctype)),
-		  "%#qT defined here", ctype);
+	    inform (DECL_SOURCE_LOCATION (function),"没有名称为%qD的函数", function);
+	  inform (DECL_SOURCE_LOCATION (TYPE_NAME (ctype)),"%#qT在此定义", ctype);
 	}
       matched = error_mark_node;
     }
@@ -982,8 +972,7 @@ finish_static_data_member_decl (tree decl,
   if (LOCAL_CLASS_P (current_class_type)
       /* We already complained about the template definition.  */
       && !DECL_TEMPLATE_INSTANTIATION (decl))
-    permerror (DECL_SOURCE_LOCATION (decl),
-	       "local class %q#T shall not have static data member %q#D",
+    permerror (DECL_SOURCE_LOCATION (decl),"局部类%q#T不应当拥有静态数据成员%q#D",
 	       current_class_type, decl);
   else
     for (tree t = current_class_type; TYPE_P (t);
@@ -1078,8 +1067,7 @@ grokfield (const cp_declarator *declarator,
   if (DECL_NAME (value)
       && TREE_CODE (DECL_NAME (value)) == TEMPLATE_ID_EXPR)
     {
-      error_at (declarator->id_loc,
-		"explicit template argument list not allowed");
+      error_at (declarator->id_loc,"不允许显式模板参数列表");
       return error_mark_node;
     }
 
@@ -1121,7 +1109,7 @@ grokfield (const cp_declarator *declarator,
 
   if (!friendp && DECL_IN_AGGR_P (value))
     {
-      error ("%qD is already defined in %qT", value, DECL_CONTEXT (value));
+      error ("%qD已在%qT中定义过", value, DECL_CONTEXT (value));
       return void_type_node;
     }
 
@@ -1154,7 +1142,7 @@ grokfield (const cp_declarator *declarator,
 		}
 	    }
 	  else if (TREE_CODE (init) == DEFERRED_PARSE)
-	    error ("invalid initializer for member function %qD", value);
+	    error ("成员函数%qD的初始值设定无效", value);
 	  else if (TREE_CODE (TREE_TYPE (value)) == METHOD_TYPE)
 	    {
 	      if (integer_zerop (init))
@@ -1162,7 +1150,7 @@ grokfield (const cp_declarator *declarator,
 	      else if (error_operand_p (init))
 		; /* An error has already been reported.  */
 	      else
-		error ("invalid initializer for member function %qD",
+		error ("成员函数%qD的初始值设定无效",
 		       value);
 	    }
 	  else
@@ -1174,8 +1162,7 @@ grokfield (const cp_declarator *declarator,
 		error_at (iloc, "initializer specified for friend "
 			  "function %qD", value);
 	      else
-		error_at (iloc, "initializer specified for static "
-			  "member function %qD", value);
+		error_at (iloc,"为静态成员函数%qD指定了初始值", value);
 	    }
 	}
       else if (TREE_CODE (value) == FIELD_DECL)
@@ -1222,7 +1209,7 @@ grokfield (const cp_declarator *declarator,
 
     case FIELD_DECL:
       if (asmspec)
-	error ("%<asm%> specifiers are not permitted on non-static data members");
+	error ("%<asm%>指定不允许用于非静态数据成员");
       if (DECL_INITIAL (value) == error_mark_node)
 	init = error_mark_node;
       cp_finish_decl (value, init, /*init_const_expr_p=*/false,
@@ -1275,12 +1262,10 @@ start_initialized_static_member (const cp_declarator *declarator,
   else if (TREE_CODE (value) == FUNCTION_DECL)
     {
       if (TREE_CODE (TREE_TYPE (value)) == METHOD_TYPE)
-	error_at (declarator->init_loc,
-		  "invalid initializer for member function %qD",
+	error_at (declarator->init_loc,"成员函数%qD的初始值设定无效",
 		  value);
       else if (TREE_CODE (TREE_TYPE (value)) == FUNCTION_TYPE)
-	error_at (declarator->init_loc,
-		  "initializer specified for static member function %qD",
+	error_at (declarator->init_loc,"为静态成员函数%qD指定了初始值",
 		  value);
       else
 	gcc_unreachable ();
@@ -1390,8 +1375,7 @@ grokbitfield (const cp_declarator *declarator,
 
   if (TREE_CODE (value) == TYPE_DECL)
     {
-      error_at (DECL_SOURCE_LOCATION (value),
-		"cannot declare %qD to be a bit-field type", value);
+      error_at (DECL_SOURCE_LOCATION (value),"不能将%qD声明为位段类型", value);
       return NULL_TREE;
     }
 
@@ -1401,8 +1385,7 @@ grokbitfield (const cp_declarator *declarator,
      check here.  */
   if (TREE_CODE (value) == FUNCTION_DECL)
     {
-      error_at (DECL_SOURCE_LOCATION (value),
-		"cannot declare bit-field %qD with function type", value);
+      error_at (DECL_SOURCE_LOCATION (value),"不能将位段%qD声明为函数类型", value);
       return NULL_TREE;
     }
 
@@ -1415,15 +1398,14 @@ grokbitfield (const cp_declarator *declarator,
 
   if (DECL_IN_AGGR_P (value))
     {
-      error ("%qD is already defined in the class %qT", value,
+      error ("%qD已在类%qT中定义过", value,
 	     DECL_CONTEXT (value));
       return void_type_node;
     }
 
   if (TREE_STATIC (value))
     {
-      error_at (DECL_SOURCE_LOCATION (value),
-		"static member %qD cannot be a bit-field", value);
+      error_at (DECL_SOURCE_LOCATION (value),"静态成员%qD不能是位段", value);
       return NULL_TREE;
     }
 
@@ -2028,8 +2010,7 @@ build_anon_union_vars (tree type, tree object)
      just give an error.  */
   if (TREE_CODE (type) != UNION_TYPE)
     {
-      error_at (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),
-		"anonymous struct not inside named type");
+      error_at (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),"匿名结构不在有名类型内");
       return error_mark_node;
     }
 
@@ -2120,7 +2101,7 @@ finish_anon_union (tree anon_union_decl)
 
   if (public_p)
     {
-      error ("namespace-scope anonymous aggregates must be static");
+      error ("命名空间域的匿名聚合必须是静态的");
       return;
     }
 
@@ -2129,7 +2110,7 @@ finish_anon_union (tree anon_union_decl)
     return;
   if (main_decl == NULL_TREE)
     {
-      pedwarn (input_location, 0, "anonymous union with no members");
+      pedwarn (input_location, 0,"匿名联合没有成员");
       return;
     }
 
@@ -2166,7 +2147,7 @@ coerce_new_type (tree type, location_t loc)
   if (!same_type_p (TREE_TYPE (type), ptr_type_node))
     {
       e = 1;
-      error_at (loc, "%<operator new%> must return type %qT",
+      error_at (loc,"%<operator new%>必须返回%qT",
 		ptr_type_node);
     }
 
@@ -2178,8 +2159,7 @@ coerce_new_type (tree type, location_t loc)
 
 	     The first parameter shall not have an associated default
 	     argument.  */
-	  error_at (loc, "the first parameter of %<operator new%> cannot "
-		    "have a default argument");
+	  error_at (loc,"%<operator new%>的第一个形参不能有默认参数");
 	  /* Throw away the default argument.  */
 	  TREE_PURPOSE (args) = NULL_TREE;
 	}
@@ -2194,8 +2174,7 @@ coerce_new_type (tree type, location_t loc)
     e = 2;
 
   if (e == 2)
-    permerror (loc, "%<operator new%> takes type %<size_t%> (%qT) "
-	       "as first parameter", size_type_node);
+    permerror (loc,"%<operator new%>的第一个形参类型为%<size_t%>(%qT)", size_type_node);
 
   switch (e)
   {
@@ -2224,7 +2203,7 @@ coerce_delete_type (tree decl, location_t loc)
   if (!same_type_p (TREE_TYPE (type), void_type_node))
     {
       e = 1;
-      error_at (loc, "%<operator delete%> must return type %qT",
+      error_at (loc,"%<operator delete%>必须返回%qT",
 		void_type_node);
     }
 
@@ -2254,7 +2233,7 @@ coerce_delete_type (tree decl, location_t loc)
       e = 2;
       if (args && args != void_list_node)
 	args = TREE_CHAIN (args);
-      error_at (loc, "%<operator delete%> takes type %qT as first parameter",
+      error_at (loc,"%<operator delete%>的第一个形参类型为%qT",
 		ptrtype);
     }
   switch (e)
@@ -3322,8 +3301,7 @@ constrain_class_visibility (tree type)
 	else if (MAYBE_CLASS_TYPE_P (ftype)
 		 && vis < VISIBILITY_HIDDEN
 		 && subvis >= VISIBILITY_HIDDEN)
-	  warning (OPT_Wattributes, "\
-%qT declared with greater visibility than the type of its field %qD",
+	  warning (OPT_Wattributes,"%qT被声明为比其字段%qD的类型有更高的可见性",
 		   type, t);
       }
 
@@ -3362,8 +3340,7 @@ constrain_class_visibility (tree type)
 	}
       else if (vis < VISIBILITY_HIDDEN
 	       && subvis >= VISIBILITY_HIDDEN)
-	warning (OPT_Wattributes, "\
-%qT declared with greater visibility than its base %qT",
+	warning (OPT_Wattributes,"%qT被声明为比其基类%qT有更高的可见性",
 		 type, TREE_TYPE (t));
     }
 }
@@ -6375,13 +6352,13 @@ mark_used (tree decl, tsubst_flags_t complain /* = tf_warning_or_error */)
 		{
 		  escaped_string msg;
 		  msg.escape (TREE_STRING_POINTER (DECL_INITIAL (decl)));
-		  error ("use of deleted function %qD: %s",
+		  error ("使用了被删除的函数%qD: %s",
 			 decl, (const char *) msg);
 		}
 	      else
-		error ("use of deleted function %qD", decl);
+		error ("使用了被删除的函数%qD", decl);
 	      if (!maybe_explain_implicit_delete (decl))
-		inform (DECL_SOURCE_LOCATION (decl), "declared here");
+		inform (DECL_SOURCE_LOCATION (decl),"在此声明");
 	    }
 	  return false;
 	}
@@ -6430,7 +6407,7 @@ mark_used (tree decl, tsubst_flags_t complain /* = tf_warning_or_error */)
 	  error ("use of function %qD with unsatisfied constraints",
 		 decl);
 	  location_t loc = DECL_SOURCE_LOCATION (decl);
-	  inform (loc, "declared here");
+	  inform (loc,"在此声明");
 	  diagnose_constraints (loc, decl, NULL_TREE);
 	}
       return false;

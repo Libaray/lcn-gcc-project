@@ -50,7 +50,7 @@
 
 #undef  CC1_SPEC
 #define CC1_SPEC "\
-  %{mcpu=rx200:%{fpu:%erx200 cpu does not have FPU hardware}}"
+  %{mcpu=rx200:%{fpu:%eRX200 CPU 没有 FPU 硬件}}"
 
 #undef  ASM_SPEC
 #define ASM_SPEC "\

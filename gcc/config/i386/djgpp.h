@@ -140,7 +140,7 @@ along with GCC; see the file COPYING3.  If not see
     do {                                                                \
         if (flag_pic)                                                   \
         {                                                               \
-            fnotice(stdout, "-f%s ignored (not supported for DJGPP)\n", \
+            fnotice(stdout,"-f%s 已被忽略（不支持 DJGPP）\n", \
                 (flag_pic > 1) ? "PIC" : "pic");                        \
             flag_pic = 0;                                               \
         }                                                               \

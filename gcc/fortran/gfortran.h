@@ -3560,7 +3560,7 @@ bool gfc_notify_std (int, const char *, ...) ATTRIBUTE_GCC_GFC(2,3);
 
 /* A general purpose syntax error.  */
 #define gfc_syntax_error(ST)	\
-  gfc_error ("Syntax error in %s statement at %C", gfc_ascii_statement (ST));
+  gfc_error ("%s 语句在%C处语法错误", gfc_ascii_statement (ST));
 
 #include "diagnostic-buffer.h"  /* For diagnostic_buffer.  */
 struct gfc_error_buffer

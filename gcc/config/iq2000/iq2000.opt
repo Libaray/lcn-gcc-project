@@ -48,7 +48,7 @@ Specify CPU for scheduling purposes.
 
 Enum
 Name(iq2000_tune) Type(enum processor_type)
-Known IQ2000 CPUs (for use with the -mcpu= option):
+已知 IQ2000 处理器 (用于 -mcpu= 选项)：
 
 EnumValue
 Enum(iq2000_tune) String(iq10) Value(PROCESSOR_IQ10)
@@ -58,7 +58,7 @@ Enum(iq2000_tune) String(iq2000) Value(PROCESSOR_IQ2000)
 
 membedded-data
 Target Mask(EMBEDDED_DATA)
-Use ROM instead of RAM.
+使用 ROM 而不是 RAM。
 
 mgpopt
 Target Mask(GPOPT)

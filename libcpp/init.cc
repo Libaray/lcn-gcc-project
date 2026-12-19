@@ -673,40 +673,31 @@ static void sanity_checks (cpp_reader *pfile)
      type precisions made by cpplib.  */
   test--;
   if (test < 1)
-    cpp_error (pfile, CPP_DL_ICE, "%<cppchar_t%> must be an unsigned type");
+    cpp_error (pfile, CPP_DL_ICE,"%<cppchar_t%> 必须是无符号型");
 
   if (CPP_OPTION (pfile, precision) > max_precision)
-    cpp_error (pfile, CPP_DL_ICE,
-	       "preprocessor arithmetic has maximum precision of %lu bits;"
-	       " target requires %lu bits",
+    cpp_error (pfile, CPP_DL_ICE,"预处理算术的最高精度为 %lu 位；目标需要 %lu 位",
 	       (unsigned long) max_precision,
 	       (unsigned long) CPP_OPTION (pfile, precision));
 
   if (CPP_OPTION (pfile, precision) < CPP_OPTION (pfile, int_precision))
-    cpp_error (pfile, CPP_DL_ICE,
-	       "CPP arithmetic must be at least as precise as a target "
-	       "%<int%>");
+    cpp_error (pfile, CPP_DL_ICE,"CPP 算术必须至少具有目标 %<int%> 的精度");
 
   if (CPP_OPTION (pfile, char_precision) < 8)
-    cpp_error (pfile, CPP_DL_ICE, "target %<char%> is less than 8 bits wide");
+    cpp_error (pfile, CPP_DL_ICE,"目标 %<char%> 短于 8 位");
 
   if (CPP_OPTION (pfile, wchar_precision) < CPP_OPTION (pfile, char_precision))
-    cpp_error (pfile, CPP_DL_ICE,
-	       "target %<wchar_t%> is narrower than target %<char%>");
+    cpp_error (pfile, CPP_DL_ICE,"目标 %<wchar_t%> 短于目标 %<char%>");
 
   if (CPP_OPTION (pfile, int_precision) < CPP_OPTION (pfile, char_precision))
-    cpp_error (pfile, CPP_DL_ICE,
-	       "target %<int%> is narrower than target %<char%>");
+    cpp_error (pfile, CPP_DL_ICE,"目标 %<int%> 短于目标 %<char%>");
 
   /* This is assumed in eval_token() and could be fixed if necessary.  */
   if (sizeof (cppchar_t) > sizeof (cpp_num_part))
-    cpp_error (pfile, CPP_DL_ICE,
-	       "CPP half-integer narrower than CPP character");
+    cpp_error (pfile, CPP_DL_ICE,"CPP 半整数短于 CPP 字符");
 
   if (CPP_OPTION (pfile, wchar_precision) > BITS_PER_CPPCHAR_T)
-    cpp_error (pfile, CPP_DL_ICE,
-	       "CPP on this host cannot handle wide character constants over"
-	       " %lu bits, but the target requires %lu bits",
+    cpp_error (pfile, CPP_DL_ICE,"在此宿主机上，CPP 不能处理长于 %lu 位的宽字符常量，但目标需要 %lu 位",
 	       (unsigned long) BITS_PER_CPPCHAR_T,
 	       (unsigned long) CPP_OPTION (pfile, wchar_precision));
 }

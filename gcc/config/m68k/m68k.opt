@@ -27,68 +27,68 @@ const char *m68k_library_id_string = "_current_shared_library_a5_offset_"
 
 m5200
 Target RejectNegative Alias(mcpu=, 5206)
-Generate code for a 520X.
+为 520X 生成代码。
 
 m5206e
 Target RejectNegative Alias(mcpu=, 5206e)
-Generate code for a 5206e.
+为 5206e 生成代码。
 
 m528x
 Target RejectNegative Alias(mcpu=, 528x)
-Generate code for a 528x.
+为 528x 生成代码。
 
 m5307
 Target RejectNegative Alias(mcpu=, 5307)
-Generate code for a 5307.
+为 5307 生成代码。
 
 m5407
 Target RejectNegative Alias(mcpu=, 5407)
-Generate code for a 5407.
+为 5407 生成代码。
 
 m68000
 Target RejectNegative Alias(mcpu=, 68000)
-Generate code for a 68000.
+为 68000 生成代码。
 
 m68010
 Target RejectNegative Alias(mcpu=, 68010)
-Generate code for a 68010.
+为 68010 生成代码。
 
 m68020
 Target RejectNegative Alias(mcpu=, 68020)
-Generate code for a 68020.
+为 68020 生成代码。
 
 m68020-40
 Target RejectNegative
-Generate code for a 68040, without any new instructions.
+为 68040 生成代码，不使用新指令。
 
 m68020-60
 Target RejectNegative
-Generate code for a 68060, without any new instructions.
+为 68060 生成代码，不使用新指令。
 
 m68030
 Target RejectNegative Alias(mcpu=, 68030)
-Generate code for a 68030.
+为 68030 生成代码。
 
 m68040
 Target RejectNegative Alias(mcpu=, 68040)
-Generate code for a 68040.
+为 68040 生成代码。
 
 m68060
 Target RejectNegative Alias(mcpu=, 68060)
-Generate code for a 68060.
+为 68060 生成代码。
 
 m68302
 Target RejectNegative Alias(mcpu=, 68302)
-Generate code for a 68302.
+为 68302 生成代码。
 
 m68332
 Target RejectNegative Alias(mcpu=, 68332)
-Generate code for a 68332.
+为 68332 生成代码。
 
 ; Has no effect on gcc
 m68851
 Target
-Generate code for a 68851.
+为 68851 生成代码。
 
 m68881
 Target RejectNegative Mask(HARD_FLOAT)
@@ -108,11 +108,11 @@ Use the bit-field instructions.
 
 mc68000
 Target RejectNegative Alias(mcpu=, 68000)
-Generate code for a 68000.
+为 68000 生成代码。
 
 mc68020
 Target RejectNegative Alias(mcpu=, 68020)
-Generate code for a 68020.
+为 68020 生成代码。
 
 mcfv4e
 Target RejectNegative Alias(mcpu=, 547x)
@@ -120,7 +120,7 @@ Generate code for a ColdFire v4e.
 
 mcpu=
 Target RejectNegative Joined Enum(target_device) Var(m68k_cpu_option) Init(unk_device)
-Specify the target CPU.
+指定目标 CPU。
 
 mcpu32
 Target RejectNegative Alias(mcpu=, 68332)
@@ -161,7 +161,7 @@ Use normal calling convention.
 
 mnoshort
 Target RejectNegative InverseMask(SHORT)
-Consider type 'int' to be 32 bits wide.
+认为‘int’类型有 32 位宽。
 
 mpcrel
 Target Mask(PCREL)

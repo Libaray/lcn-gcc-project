@@ -2930,24 +2930,21 @@ function_vector_handler (tree * node ATTRIBUTE_UNUSED,
   if (TARGET_R8C)
     {
       /* The attribute is not supported for R8C target.  */
-      warning (OPT_Wattributes,
-                "%qE attribute is not supported for R8C target",
+      warning (OPT_Wattributes,"%qE属性在 R8C 目标机上不受支持",
                 name);
       *no_add_attrs = true;
     }
   else if (TREE_CODE (*node) != FUNCTION_DECL)
     {
       /* The attribute must be applied to functions only.  */
-      warning (OPT_Wattributes,
-                "%qE attribute applies only to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
                 name);
       *no_add_attrs = true;
     }
   else if (TREE_CODE (TREE_VALUE (args)) != INTEGER_CST)
     {
       /* The argument must be a constant integer.  */
-      warning (OPT_Wattributes,
-                "%qE attribute argument not an integer constant",
+      warning (OPT_Wattributes,"%qE属性需要一个整常量作为实参",
                 name);
       *no_add_attrs = true;
     }
@@ -2955,8 +2952,7 @@ function_vector_handler (tree * node ATTRIBUTE_UNUSED,
            || TREE_INT_CST_LOW (TREE_VALUE (args)) > 255)
     {
       /* The argument value must be between 18 to 255.  */
-      warning (OPT_Wattributes,
-                "%qE attribute argument should be between 18 to 255",
+      warning (OPT_Wattributes,"%qE属性的参数应当在 18 和 255 之间",
                 name);
       *no_add_attrs = true;
     }
@@ -4078,8 +4074,7 @@ m32c_emit_prologue (void)
       complex_prologue = 1;
     }
   else if (bank_switch_p (cfun->decl))
-    warning (OPT_Wattributes,
-	     "%<bank_switch%> has no effect on non-interrupt functions");
+    warning (OPT_Wattributes,"%<bank_switch%>对非中断函数不起作用");
 
   reg_save_size = m32c_pushm_popm (PP_justcount);
 
@@ -4185,8 +4180,7 @@ m32c_emit_epilogue (void)
              instruction.  */
           else
 	    {
-	      warning (OPT_Wattributes,
-		       "%<fast_interrupt%> attribute directive ignored");
+	      warning (OPT_Wattributes,"忽略%<fast_interrupt%>属性指定");
 	      emit_jump_insn (gen_epilogue_reit_16 ());
 	    }
         }

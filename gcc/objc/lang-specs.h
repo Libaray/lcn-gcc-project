@@ -27,7 +27,7 @@ along with GCC; see the file COPYING3.  If not see
           %(cpp_options) %(cpp_debug_options)}\
       %{!E:%{!M:%{!MM:\
 	%{traditional|traditional-cpp:\
-%eGNU Objective C no longer supports traditional compilation}\
+%eGNU Objective C 不再支持传统编译}\
 	%{save-temps*|no-integrated-cpp:cc1obj -E %(cpp_options) -o %{save-temps*:%b.mi} %{!save-temps*:%g.mi} \n\
 	    cc1obj -fpreprocessed %{save-temps*:%b.mi} %{!save-temps*:%g.mi} %(cc1_options) %{print-objc-runtime-info} %{gen-decls}}\
 	%{!save-temps*:%{!no-integrated-cpp:\
@@ -38,7 +38,7 @@ along with GCC; see the file COPYING3.  If not see
           %(cpp_options) %(cpp_debug_options)}\
       %{!E:%{!M:%{!MM:\
 	%{traditional|traditional-cpp:\
-%eGNU Objective C no longer supports traditional compilation}\
+%eGNU Objective C 不再支持传统编译}\
 	%{save-temps*|no-integrated-cpp:cc1obj -E %(cpp_options) -o %{save-temps*:%b.mi} %{!save-temps*:%g.mi} \n\
 	    cc1obj -fpreprocessed %b.mi %(cc1_options) %{print-objc-runtime-info} %{gen-decls}\
                         -o %g.s %{!o*:--output-pch %i.gch}\
@@ -52,6 +52,6 @@ along with GCC; see the file COPYING3.  If not see
      "%{!M:%{!MM:%{!E:cc1obj -fpreprocessed %i %(cc1_options) %{print-objc-runtime-info} %{gen-decls}\
 			     %{!fsyntax-only:%(invoke_as)}}}}", 0, 0, 0},
   {"@objc-cpp-output",
-      "%nobjc-cpp-output is deprecated; please use objective-c-cpp-output instead\n\
+      "%nobjc-cpp-output 已被弃用；请使用 objective-c-cpp-output 作为替代\n\
        %{!M:%{!MM:%{!E:cc1obj -fpreprocessed %i %(cc1_options) %{print-objc-runtime-info} %{gen-decls}\
 			     %{!fsyntax-only:%(invoke_as)}}}}", 0, 0, 0},

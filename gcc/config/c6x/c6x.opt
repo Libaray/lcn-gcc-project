@@ -27,15 +27,15 @@ config/c6x/c6x-opts.h
 
 mbig-endian
 Target RejectNegative Mask(BIG_ENDIAN)
-Use big-endian byte order.
+使用大端字节序。
 
 mlittle-endian
 Target RejectNegative InverseMask(BIG_ENDIAN, LITTLE_ENDIAN)
-Use little-endian byte order.
+使用小端字节序。
 
 msim
 Target RejectNegative
-Use simulator runtime.
+使用仿真器运行时。
 
 msdata=
 Target RejectNegative Enum(c6x_sdata) Joined Var(c6x_sdata_mode) Init(C6X_SDATA_DEFAULT)

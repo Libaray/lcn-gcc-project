@@ -1909,7 +1909,7 @@ gfc_get_symbol_decl (gfc_symbol * sym)
 		     &sym->declared_at);
 
   if (sym->attr.intrinsic)
-    gfc_internal_error ("intrinsic variable which isn't a procedure");
+    gfc_internal_error ("内建函数变量不是一个过程");
 
   /* Create string length decl first so that they can be used in the
      type declaration.  For associate names, the target character
@@ -6435,13 +6435,10 @@ generate_local_decl (gfc_symbol * sym)
            && !sym->attr.referenced)
 	{
            if (!sym->attr.use_assoc)
-	     gfc_warning (OPT_Wunused_parameter,
-			  "Unused parameter %qs declared at %L", sym->name,
+	     gfc_warning (OPT_Wunused_parameter,"%2$L处声明了未使用的参数‘%1$qs’", sym->name,
 			  &sym->declared_at);
 	   else if (sym->attr.use_only)
-	     gfc_warning (OPT_Wunused_parameter,
-			  "Unused parameter %qs which has been explicitly "
-			  "imported at %L", sym->name, &sym->declared_at);
+	     gfc_warning (OPT_Wunused_parameter,"未使用的参数 %qs，它已在 %L 处显式导入", sym->name, &sym->declared_at);
 	}
 
       if (sym->ns && sym->ns->construct_entities)
@@ -6615,16 +6612,14 @@ add_argument_checking (stmtblock_t *block, gfc_symbol *sym)
 			     || fsym->as->type == AS_ASSUMED_RANK)))
 	  {
 	    comparison = NE_EXPR;
-	    message = _("Actual string length does not match the declared one"
-			" for dummy argument '%s' (%ld/%ld)");
+	    message = _("字符串的实际长度不匹配其虚参声明‘%s’(%ld/%ld)");
 	  }
 	else if ((fsym->as && fsym->as->rank != 0) || fsym->attr.artificial)
 	  continue;
 	else
 	  {
 	    comparison = LT_EXPR;
-	    message = _("Actual string length is shorter than the declared one"
-			" for dummy argument '%s' (%ld/%ld)");
+	    message = _("字符串的实际长度短于其虚参声明‘%s’(%ld/%ld)");
 	  }
 
 	/* Build the condition.  For optional arguments, an actual length

@@ -729,7 +729,7 @@ fix_register (const char *name, int fixed, int call_used)
     }
   else
     {
-      warning (0, "unknown register name: %s", name);
+      warning (0,"未知的寄存器名：%s", name);
     }
 }
 
@@ -748,7 +748,7 @@ globalize_reg (tree decl, int i)
 #endif
 
   if (fixed_regs[i] == 0 && no_global_reg_vars)
-    error_at (loc, "global register variable follows a function definition");
+    error_at (loc,"全局寄存器变量出现在函数定义后");
 
   if (global_regs[i])
     {
@@ -756,13 +756,12 @@ globalize_reg (tree decl, int i)
       warning_at (loc, 0,
 		  "register of %qD used for multiple global register variables",
 		  decl);
-      inform (DECL_SOURCE_LOCATION (global_regs_decl[i]),
-	      "conflicts with %qD", global_regs_decl[i]);
+      inform (DECL_SOURCE_LOCATION (global_regs_decl[i]),"与 %qD 冲突", global_regs_decl[i]);
       return;
     }
 
   if (call_used_regs[i] && ! fixed_regs[i])
-    warning_at (loc, 0, "call-clobbered register used for global register variable");
+    warning_at (loc, 0,"调用篡改寄存器用作全局寄存器变量");
 
   global_regs[i] = 1;
   global_regs_decl[i] = decl;

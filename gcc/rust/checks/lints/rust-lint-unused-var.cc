@@ -47,8 +47,7 @@ check_decl (tree *t)
     {
       warning_at (DECL_SOURCE_LOCATION (*t),
 		  is_constant ? OPT_Wunused_const_variable_
-			      : OPT_Wunused_variable,
-		  "unused name %qE", *t);
+			      : OPT_Wunused_variable,"未使用的名称 %qE", *t);
     }
 }
 

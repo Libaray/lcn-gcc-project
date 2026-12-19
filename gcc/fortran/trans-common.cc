@@ -934,7 +934,7 @@ calculate_offset (gfc_expr *e)
 	    break;
 
           default:
-	    gfc_error ("Bad array reference at %L", &e->where);
+	    gfc_error ("%L处数组引用错误", &e->where);
           }
         break;
       case REF_SUBSTRING:
@@ -942,7 +942,7 @@ calculate_offset (gfc_expr *e)
 	  offset += mpz_get_ui (*get_mpz (reference->u.ss.start)) - 1;
         break;
       default:
-        gfc_error ("Illegal reference type at %L as EQUIVALENCE object",
+        gfc_error ("%L处的非法引用类型作为 EQUIVALENCE 对象",
                    &e->where);
     }
   return offset;

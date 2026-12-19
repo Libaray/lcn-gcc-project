@@ -196,7 +196,7 @@ handle_format_arg_attribute (tree *node, tree atname,
   if (!valid_format_string_type_p (TREE_TYPE (type)))
     {
       if (!(flags & (int) ATTR_FLAG_BUILT_IN))
-	error ("function does not return string type");
+	error ("函数不返回字符串类型");
       *no_add_attrs = true;
       return NULL_TREE;
     }
@@ -345,7 +345,7 @@ decode_format_attr (const_tree fn, tree atname, tree args,
   if (TREE_CODE (format_type_id) != IDENTIFIER_NODE)
     {
       gcc_assert (!validated_p);
-      error ("unrecognized format specifier");
+      error ("无法识别的格式限定符");
       return false;
     }
   else
@@ -367,7 +367,7 @@ decode_format_attr (const_tree fn, tree atname, tree args,
       if (info->format_type == format_type_error)
 	{
 	  gcc_assert (!validated_p);
-	  warning (OPT_Wformat_, "%qE is an unrecognized format function type",
+	  warning (OPT_Wformat_,"%qE是一个无法识别的格式字符串函数类型",
 		   format_type_id);
 	  return false;
 	}
@@ -432,8 +432,8 @@ enum format_specifier_kind {
 
 static const char *kind_descriptions[] = {
   N_("format"),
-  N_("field width specifier"),
-  N_("field precision specifier")
+  N_("字段宽度限定"),
+  N_("字段精度限定")
 };
 
 /* Structure describing details of a type expected in format checking,
@@ -570,16 +570,16 @@ static const format_length_info gcc_gfc_length_specs[] =
 
 static const format_flag_spec printf_flag_specs[] =
 {
-  { ' ',  0, 0, 0, N_("' ' flag"),        N_("the ' ' printf flag"),              STD_C89 },
-  { '+',  0, 0, 0, N_("'+' flag"),        N_("the '+' printf flag"),              STD_C89 },
-  { '#',  0, 0, 0, N_("'#' flag"),        N_("the '#' printf flag"),              STD_C89 },
-  { '0',  0, 0, 0, N_("'0' flag"),        N_("the '0' printf flag"),              STD_C89 },
-  { '-',  0, 0, 0, N_("'-' flag"),        N_("the '-' printf flag"),              STD_C89 },
-  { '\'', 0, 0, 0, N_("''' flag"),        N_("the ''' printf flag"),              STD_EXT },
-  { 'I',  0, 0, 0, N_("'I' flag"),        N_("the 'I' printf flag"),              STD_EXT },
-  { 'w',  0, 0, 0, N_("field width"),     N_("field width in printf format"),     STD_C89 },
-  { 'p',  0, 0, 0, N_("precision"),       N_("precision in printf format"),       STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"), N_("length modifier in printf format"), STD_C89 },
+  { ' ',  0, 0, 0, N_("‘ ’标记"),        N_("‘ ’printf 标记"),              STD_C89 },
+  { '+',  0, 0, 0, N_("‘+’标记"),        N_("‘+’printf 标记"),              STD_C89 },
+  { '#',  0, 0, 0, N_("‘#’标记"),        N_("‘#’printf 标记"),              STD_C89 },
+  { '0',  0, 0, 0, N_("‘0’标记"),        N_("‘0’printf 标记"),              STD_C89 },
+  { '-',  0, 0, 0, N_("‘-’标记"),        N_("‘-’printf 标记"),              STD_C89 },
+  { '\'', 0, 0, 0, N_("‘'’标记"),        N_("‘'’printf 标记"),              STD_EXT },
+  { 'I',  0, 0, 0, N_("‘I’标记"),        N_("‘I’printf 标记"),              STD_EXT },
+  { 'w',  0, 0, 0, N_("域宽"),     N_("printf 格式的字段宽度"),     STD_C89 },
+  { 'p',  0, 0, 0, N_("precision"),       N_("printf 格式的精度"),       STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"), N_("printf 格式的长度修饰符"), STD_C89 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -594,14 +594,14 @@ static const format_flag_pair printf_flag_pairs[] =
 
 static const format_flag_spec asm_fprintf_flag_specs[] =
 {
-  { ' ',  0, 0, 0, N_("' ' flag"),        N_("the ' ' printf flag"),              STD_C89 },
-  { '+',  0, 0, 0, N_("'+' flag"),        N_("the '+' printf flag"),              STD_C89 },
-  { '#',  0, 0, 0, N_("'#' flag"),        N_("the '#' printf flag"),              STD_C89 },
-  { '0',  0, 0, 0, N_("'0' flag"),        N_("the '0' printf flag"),              STD_C89 },
-  { '-',  0, 0, 0, N_("'-' flag"),        N_("the '-' printf flag"),              STD_C89 },
-  { 'w',  0, 0, 0, N_("field width"),     N_("field width in printf format"),     STD_C89 },
-  { 'p',  0, 0, 0, N_("precision"),       N_("precision in printf format"),       STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"), N_("length modifier in printf format"), STD_C89 },
+  { ' ',  0, 0, 0, N_("‘ ’标记"),        N_("‘ ’printf 标记"),              STD_C89 },
+  { '+',  0, 0, 0, N_("‘+’标记"),        N_("‘+’printf 标记"),              STD_C89 },
+  { '#',  0, 0, 0, N_("‘#’标记"),        N_("‘#’printf 标记"),              STD_C89 },
+  { '0',  0, 0, 0, N_("‘0’标记"),        N_("‘0’printf 标记"),              STD_C89 },
+  { '-',  0, 0, 0, N_("‘-’标记"),        N_("‘-’printf 标记"),              STD_C89 },
+  { 'w',  0, 0, 0, N_("域宽"),     N_("printf 格式的字段宽度"),     STD_C89 },
+  { 'p',  0, 0, 0, N_("precision"),       N_("printf 格式的精度"),       STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"), N_("printf 格式的长度修饰符"), STD_C89 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -626,11 +626,11 @@ static const format_flag_pair gcc_diag_flag_pairs[] =
 
 static const format_flag_spec gcc_diag_flag_specs[] =
 {
-  { '+',  0, 0, 0, N_("'+' flag"),        N_("the '+' printf flag"),              STD_C89 },
-  { '#',  0, 0, 0, N_("'#' flag"),        N_("the '#' printf flag"),              STD_C89 },
-  { 'q',  0, 0, 1, N_("'q' flag"),        N_("the 'q' diagnostic flag"),          STD_C89 },
-  { 'p',  0, 0, 0, N_("precision"),       N_("precision in printf format"),       STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"), N_("length modifier in printf format"), STD_C89 },
+  { '+',  0, 0, 0, N_("‘+’标记"),        N_("‘+’printf 标记"),              STD_C89 },
+  { '#',  0, 0, 0, N_("‘#’标记"),        N_("‘#’printf 标记"),              STD_C89 },
+  { 'q',  0, 0, 1, N_("‘q’标记"),        N_("‘q’诊断标记"),          STD_C89 },
+  { 'p',  0, 0, 0, N_("precision"),       N_("printf 格式的精度"),       STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"), N_("printf 格式的长度修饰符"), STD_C89 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -642,13 +642,13 @@ static const format_flag_spec gcc_diag_flag_specs[] =
 
 static const format_flag_spec scanf_flag_specs[] =
 {
-  { '*',  0, 0, 0, N_("assignment suppression"), N_("the assignment suppression scanf feature"), STD_C89 },
-  { 'a',  0, 0, 0, N_("'a' flag"),               N_("the 'a' scanf flag"),                       STD_EXT },
-  { 'm',  0, 0, 0, N_("'m' flag"),               N_("the 'm' scanf flag"),                       STD_EXT },
-  { 'w',  0, 0, 0, N_("field width"),            N_("field width in scanf format"),              STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"),        N_("length modifier in scanf format"),          STD_C89 },
-  { '\'', 0, 0, 0, N_("''' flag"),               N_("the ''' scanf flag"),                       STD_EXT },
-  { 'I',  0, 0, 0, N_("'I' flag"),               N_("the 'I' scanf flag"),                       STD_EXT },
+  { '*',  0, 0, 0, N_("取消赋值"), N_("scanf 的取消赋值特性"), STD_C89 },
+  { 'a',  0, 0, 0, N_("‘a’标记"),               N_("‘a’scanf 标记"),                       STD_EXT },
+  { 'm',  0, 0, 0, N_("‘m’标记"),               N_("‘m’scanf 标记"),                       STD_EXT },
+  { 'w',  0, 0, 0, N_("域宽"),            N_("scanf 格式的字段宽"),              STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"),        N_("scanf 格式的长度修饰符"),          STD_C89 },
+  { '\'', 0, 0, 0, N_("‘'’标记"),               N_("‘'’scanf 标记"),                       STD_EXT },
+  { 'I',  0, 0, 0, N_("‘I’标记"),               N_("‘I’scanf 标记"),                       STD_EXT },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -663,16 +663,16 @@ static const format_flag_pair scanf_flag_pairs[] =
 
 static const format_flag_spec strftime_flag_specs[] =
 {
-  { '_', 0,   0, 0, N_("'_' flag"),     N_("the '_' strftime flag"),          STD_EXT },
-  { '-', 0,   0, 0, N_("'-' flag"),     N_("the '-' strftime flag"),          STD_EXT },
-  { '0', 0,   0, 0, N_("'0' flag"),     N_("the '0' strftime flag"),          STD_EXT },
-  { '^', 0,   0, 0, N_("'^' flag"),     N_("the '^' strftime flag"),          STD_EXT },
-  { '#', 0,   0, 0, N_("'#' flag"),     N_("the '#' strftime flag"),          STD_EXT },
-  { 'w', 0,   0, 0, N_("field width"),  N_("field width in strftime format"), STD_EXT },
-  { 'E', 0,   0, 0, N_("'E' modifier"), N_("the 'E' strftime modifier"),      STD_C99 },
-  { 'O', 0,   0, 0, N_("'O' modifier"), N_("the 'O' strftime modifier"),      STD_C99 },
-  { 'O', 'o', 0, 0, NULL,               N_("the 'O' modifier"),               STD_EXT },
-  { 'O', 'p', 0, 0, NULL,               N_("the 'O' modifier"),               STD_C23 },
+  { '_', 0,   0, 0, N_("‘_’标记"),     N_("‘_’strftime 标记"),          STD_EXT },
+  { '-', 0,   0, 0, N_("‘-’标记"),     N_("‘-’strftime 标记"),          STD_EXT },
+  { '0', 0,   0, 0, N_("‘0’标记"),     N_("‘0’strftime 标记"),          STD_EXT },
+  { '^', 0,   0, 0, N_("‘^’标记"),     N_("‘^’strftime 标记"),          STD_EXT },
+  { '#', 0,   0, 0, N_("‘#’标记"),     N_("‘#’strftime 标记"),          STD_EXT },
+  { 'w', 0,   0, 0, N_("域宽"),  N_("strftime 格式的字段宽度"), STD_EXT },
+  { 'E', 0,   0, 0, N_("‘E’修饰符"), N_("‘E’strftime 修饰符"),      STD_C99 },
+  { 'O', 0,   0, 0, N_("‘O’修饰符"), N_("‘O’strftime 修饰符"),      STD_C99 },
+  { 'O', 'o', 0, 0, NULL,               N_("‘O’修饰符"),               STD_EXT },
+  { 'O', 'p', 0, 0, NULL,               N_("‘O’修饰符"),               STD_C23 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -690,16 +690,16 @@ static const format_flag_pair strftime_flag_pairs[] =
 
 static const format_flag_spec strfmon_flag_specs[] =
 {
-  { '=',  0, 1, 0, N_("fill character"),  N_("fill character in strfmon format"),  STD_C89 },
-  { '^',  0, 0, 0, N_("'^' flag"),        N_("the '^' strfmon flag"),              STD_C89 },
-  { '+',  0, 0, 0, N_("'+' flag"),        N_("the '+' strfmon flag"),              STD_C89 },
-  { '(',  0, 0, 0, N_("'(' flag"),        N_("the '(' strfmon flag"),              STD_C89 },
-  { '!',  0, 0, 0, N_("'!' flag"),        N_("the '!' strfmon flag"),              STD_C89 },
-  { '-',  0, 0, 0, N_("'-' flag"),        N_("the '-' strfmon flag"),              STD_C89 },
-  { 'w',  0, 0, 0, N_("field width"),     N_("field width in strfmon format"),     STD_C89 },
-  { '#',  0, 0, 0, N_("left precision"),  N_("left precision in strfmon format"),  STD_C89 },
-  { 'p',  0, 0, 0, N_("right precision"), N_("right precision in strfmon format"), STD_C89 },
-  { 'L',  0, 0, 0, N_("length modifier"), N_("length modifier in strfmon format"), STD_C89 },
+  { '=',  0, 1, 0, N_("填充字符"),  N_("strfmon 格式的填充字符"),  STD_C89 },
+  { '^',  0, 0, 0, N_("‘^’标记"),        N_("‘^’strfmon 标记"),              STD_C89 },
+  { '+',  0, 0, 0, N_("‘+’标记"),        N_("‘+’strfmon 标记"),              STD_C89 },
+  { '(',  0, 0, 0, N_("‘(’标记"),        N_("‘(’strfmon 标记"),              STD_C89 },
+  { '!',  0, 0, 0, N_("‘!’标记"),        N_("‘!’strfmon 标记"),              STD_C89 },
+  { '-',  0, 0, 0, N_("‘-’标记"),        N_("‘-’strfmon 标记"),              STD_C89 },
+  { 'w',  0, 0, 0, N_("域宽"),     N_("strfmon 格式的字段宽度"),     STD_C89 },
+  { '#',  0, 0, 0, N_("左精度"),  N_("strfmon 格式的左精度"),  STD_C89 },
+  { 'p',  0, 0, 0, N_("右精度"), N_("strfmon 格式的右精度"), STD_C89 },
+  { 'L',  0, 0, 0, N_("长度修饰符"), N_("strfmon 格式的长度修饰符"), STD_C89 },
   { 0, 0, 0, 0, NULL, NULL, STD_C89 }
 };
 
@@ -1401,7 +1401,7 @@ maybe_read_dollar_number (const char **format,
     {
       if (dollar_needed)
 	{
-	  warning (OPT_Wformat_, "missing $ operand number in format");
+	  warning (OPT_Wformat_,"格式字符串缺少 $ 操作数号");
 	  return -1;
 	}
       else
@@ -1422,7 +1422,7 @@ maybe_read_dollar_number (const char **format,
     {
       if (dollar_needed)
 	{
-	  warning (OPT_Wformat_, "missing $ operand number in format");
+	  warning (OPT_Wformat_,"格式字符串缺少 $ 操作数号");
 	  return -1;
 	}
       else
@@ -1431,14 +1431,14 @@ maybe_read_dollar_number (const char **format,
   *format = fcp + 1;
   if (pedantic && !dollar_format_warned)
     {
-      warning (OPT_Wformat_, "%s does not support %%n$ operand number formats",
+      warning (OPT_Wformat_,"%s 不支持 %%n$ 操作数号格式字符串",
 	       C_STD_NAME (STD_EXT));
       dollar_format_warned = 1;
     }
   if (overflow_flag || argnum == 0
       || (dollar_first_arg_num && argnum > dollar_arguments_count))
     {
-      warning (OPT_Wformat_, "operand number out of range in format");
+      warning (OPT_Wformat_,"格式字符中操作数号越界");
       return -1;
     }
   if (argnum > dollar_max_arg_used)
@@ -1461,7 +1461,7 @@ maybe_read_dollar_number (const char **format,
       && dollar_arguments_used[argnum - 1] == 1)
     {
       dollar_arguments_used[argnum - 1] = 2;
-      warning (OPT_Wformat_, "format argument %d used more than once in %s format",
+      warning (OPT_Wformat_,"格式实参 %d 在 %s 格式字符串中使用不止一次",
 	       argnum, fki->name);
     }
   else
@@ -1614,8 +1614,7 @@ check_format_info (function_format_info *info, tree params,
 	{
 	  /* For strftime-like formats, warn for not checking the format
 	     string; but there are no arguments to check.  */
-	  warning_at (loc, OPT_Wformat_nonliteral,
-		      "format not a string literal, format string not checked");
+	  warning_at (loc, OPT_Wformat_nonliteral,"格式字符串不是一个字面字符串，格式字符串未被检查");
 	}
       else if (info->first_arg_num != 0)
 	{
@@ -1629,14 +1628,11 @@ check_format_info (function_format_info *info, tree params,
 	      ++arg_num;
 	    }
 	  if (params == 0 && warn_format_security)
-	    warning_at (loc, OPT_Wformat_security,
-			"format not a string literal and no format arguments");
+	    warning_at (loc, OPT_Wformat_security,"格式字符串不是一个字面字符串而且没有待格式化的实参");
 	  else if (params == 0 && warn_format_nonliteral)
-	    warning_at (loc, OPT_Wformat_nonliteral,
-			"format not a string literal and no format arguments");
+	    warning_at (loc, OPT_Wformat_nonliteral,"格式字符串不是一个字面字符串而且没有待格式化的实参");
 	  else
-	    warning_at (loc, OPT_Wformat_nonliteral,
-			"format not a string literal, argument types not checked");
+	    warning_at (loc, OPT_Wformat_nonliteral,"格式字符串不是一个字面字符串，没有进行实参类型检查");
 	}
     }
 
@@ -1652,8 +1648,7 @@ check_format_info (function_format_info *info, tree params,
     {
       if (res.extra_arg_loc == UNKNOWN_LOCATION)
 	res.extra_arg_loc = loc;
-      warning_at (res.extra_arg_loc, OPT_Wformat_extra_args,
-		  "too many arguments for format");
+      warning_at (res.extra_arg_loc, OPT_Wformat_extra_args,"提供给格式字符串的实参太多");
     }
   if (res.number_dollar_extra_args > 0 && res.number_non_literal == 0
       && res.number_other == 0)
@@ -1661,18 +1656,18 @@ check_format_info (function_format_info *info, tree params,
 		"unused arguments in %<$%>-style format");
   if (res.number_empty > 0 && res.number_non_literal == 0
       && res.number_other == 0)
-    warning_at (loc, OPT_Wformat_zero_length, "zero-length %s format string",
+    warning_at (loc, OPT_Wformat_zero_length,"格式字符串 %s 长度为 0",
 	     format_types[info->format_type].name);
 
   if (res.number_wide > 0)
-    warning_at (loc, OPT_Wformat_, "format is a wide character string");
+    warning_at (loc, OPT_Wformat_,"格式字符串是一个宽字符串");
 
   if (res.number_non_char > 0)
     warning_at (loc, OPT_Wformat_,
 		"format string is not an array of type %qs", "char");
 
   if (res.number_unterminated > 0)
-    warning_at (loc, OPT_Wformat_, "unterminated format string");
+    warning_at (loc, OPT_Wformat_,"未终止的格式字符串");
 }
 
 /* Callback from check_function_arguments_recurse to check a
@@ -2090,8 +2085,7 @@ flag_chars_t::validate (const format_kind_info *fki,
 	{
 	  format_warning_at_char (format_string_loc, format_string_cst,
 				  format_chars - orig_format_chars,
-				  OPT_Wformat_,
-				  "%s used with %<%%%c%> %s format",
+				  OPT_Wformat_,"%s 与%<%%%c%>%s 格式并用",
 				  _(s->name), format_char, fki->name);
 	  d++;
 	  continue;
@@ -2100,8 +2094,7 @@ flag_chars_t::validate (const format_kind_info *fki,
 	{
 	  const format_flag_spec *t;
 	  if (ADJ_STD (s->std) > C_STD_VER)
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"%s does not support %s",
+	    warning_at (format_string_loc, OPT_Wformat_,"%s 不支持 %s",
 			C_STD_NAME (s->std), _(s->long_name));
 	  t = get_flag_spec (flag_specs, m_flag_chars[i], fci->flags2);
 	  if (t != NULL && ADJ_STD (t->std) > ADJ_STD (s->std))
@@ -2110,9 +2103,7 @@ flag_chars_t::validate (const format_kind_info *fki,
 				       ? t->long_name
 				       : s->long_name);
 	      if (ADJ_STD (t->std) > C_STD_VER)
-		warning_at (format_string_loc, OPT_Wformat_,
-			    "%s does not support %s with"
-			    " the %<%%%c%> %s format",
+		warning_at (format_string_loc, OPT_Wformat_,"%s 不支持 %s 出现在%<%%%c%>%s 格式字符串中",
 			    C_STD_NAME (t->std), _(long_name),
 			    format_char, fki->name);
 	    }
@@ -2257,8 +2248,7 @@ argument_parser::read_format_flags ()
 	{
 	  format_warning_at_char (format_string_loc, format_string_cst,
 				  format_chars + 1 - orig_format_chars,
-				  OPT_Wformat_,
-				  "repeated %s in format", _(s->name));
+				  OPT_Wformat_,"格式字符串中有重复的 %s", _(s->name));
 	}
       else
 	flag_chars.add_char (*format_chars);
@@ -2268,8 +2258,7 @@ argument_parser::read_format_flags ()
 	  ++format_chars;
 	  if (*format_chars == 0)
 	    {
-	      warning_at (format_string_loc, OPT_Wformat_,
-			  "missing fill character at end of strfmon format");
+	      warning_at (format_string_loc, OPT_Wformat_,"strfmon 格式字符串末尾缺少填充字符");
 	      return false;
 	    }
 	}
@@ -2370,8 +2359,7 @@ read_any_format_width (tree &params,
 	}
       if (found_width && !non_zero_width_char &&
 	  (fki->flags & (int) FMT_FLAG_ZERO_WIDTH_BAD))
-	warning_at (format_string_loc, OPT_Wformat_,
-		    "zero width in %s format", fki->name);
+	warning_at (format_string_loc, OPT_Wformat_,"%s 格式字符串中域宽为 0", fki->name);
       if (found_width)
 	flag_chars.add_char (fki->width_char);
     }
@@ -2393,8 +2381,7 @@ argument_parser::read_any_format_left_precision ()
   if (!ISDIGIT (*format_chars))
     format_warning_at_char (format_string_loc, format_string_cst,
 			    format_chars - orig_format_chars,
-			    OPT_Wformat_,
-			    "empty left precision in %s format", fki->name);
+			    OPT_Wformat_,"%s 格式字符串中左精度为空", fki->name);
   while (ISDIGIT (*format_chars))
     ++format_chars;
 }
@@ -2484,8 +2471,7 @@ read_any_format_precision (tree &params,
 	  && !ISDIGIT (*format_chars))
 	format_warning_at_char (format_string_loc, format_string_cst,
 				format_chars - orig_format_chars,
-				OPT_Wformat_,
-				"empty precision in %s format", fki->name);
+				OPT_Wformat_,"%s 格式字符串中精度为空", fki->name);
       while (ISDIGIT (*format_chars))
 	++format_chars;
     }
@@ -2562,8 +2548,7 @@ argument_parser::read_any_length_modifier ()
     {
       /* Warn if the length modifier is non-standard.  */
       if (ADJ_STD (result.std) > C_STD_VER)
-	warning_at (format_string_loc, OPT_Wformat_,
-		    "%s does not support the %qs %s length modifier",
+	warning_at (format_string_loc, OPT_Wformat_,"%s 不支持%qs%s 长度修饰符",
 		    C_STD_NAME (result.std), result.chars,
 		    fki->name);
     }
@@ -2588,8 +2573,7 @@ argument_parser::read_any_other_modifier ()
 						     *format_chars, NULL);
 	  format_warning_at_char (format_string_loc, format_string_cst,
 				  format_chars - orig_format_chars,
-				  OPT_Wformat_,
-				  "repeated %s in format", _(s->name));
+				  OPT_Wformat_,"格式字符串中有重复的 %s", _(s->name));
 	}
       else
 	flag_chars.add_char (*format_chars);
@@ -2618,9 +2602,7 @@ argument_parser::find_format_char_info (char format_char)
     {
       format_warning_at_char (format_string_loc, format_string_cst,
 			      format_chars - orig_format_chars,
-			      OPT_Wformat_,
-			      "unknown conversion type character"
-			      " %qc in format",
+			      OPT_Wformat_,"格式字符串中出现无效的类型转换字符%qc",
 			      format_char);
       return NULL;
     }
@@ -2630,8 +2612,7 @@ argument_parser::find_format_char_info (char format_char)
       if (ADJ_STD (fci->std) > C_STD_VER)
 	format_warning_at_char (format_string_loc, format_string_cst,
 				format_chars - orig_format_chars,
-				OPT_Wformat_,
-				"%s does not support the %<%%%c%> %s format",
+				OPT_Wformat_,"%s 不支持%<%%%c%>%s 格式",
 				C_STD_NAME (fci->std), format_char, fki->name);
     }
 
@@ -2662,25 +2643,21 @@ argument_parser::validate_flag_pairs (const format_char_info *fci,
       if (bad_flag_pairs[i].ignored)
 	{
 	  if (bad_flag_pairs[i].predicate != 0)
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"%s ignored with %s and %<%%%c%> %s format",
+	    warning_at (format_string_loc, OPT_Wformat_,"%s 与 %s 和%<%%%c%>%s 格式字符串合用时被忽略",
 			_(s->name), _(t->name), format_char,
 			fki->name);
 	  else
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"%s ignored with %s in %s format",
+	    warning_at (format_string_loc, OPT_Wformat_,"%s 和 %s 出现在 %s 格式字符串中时被忽略",
 			_(s->name), _(t->name), fki->name);
 	}
       else
 	{
 	  if (bad_flag_pairs[i].predicate != 0)
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"use of %s and %s together with %<%%%c%> %s format",
+	    warning_at (format_string_loc, OPT_Wformat_,"同时使用 %s 和 %s，在%<%%%c%>%s 格式字符串中",
 			_(s->name), _(t->name), format_char,
 			fki->name);
 	  else
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"use of %s and %s together in %s format",
+	    warning_at (format_string_loc, OPT_Wformat_,"同时使用 %s 和 %s，在 %s 格式字符串中",
 			_(s->name), _(t->name), fki->name);
 	}
     }
@@ -2706,12 +2683,9 @@ argument_parser::give_y2k_warnings (const format_char_info *fci,
   else if (strchr (fci->flags2, '2') != 0)
     y2k_level = 2;
   if (y2k_level == 3)
-    warning_at (format_string_loc, OPT_Wformat_y2k,
-		"%<%%%c%> yields only last 2 digits of "
-		"year in some locales", format_char);
+    warning_at (format_string_loc, OPT_Wformat_y2k,"%<%%%c%>在某些区域设定下只给出 2 位表示的年份", format_char);
   else if (y2k_level == 2)
-    warning_at (format_string_loc, OPT_Wformat_y2k,
-		"%<%%%c%> yields only last 2 digits of year",
+    warning_at (format_string_loc, OPT_Wformat_y2k,"%<%%%c%>只给出 2 位表示的年份",
 		format_char);
 }
 
@@ -2737,8 +2711,7 @@ argument_parser::parse_any_scan_set (const format_char_info *fci)
     /* The end of the format string was reached.  */
     format_warning_at_char (format_string_loc, format_string_cst,
 			    format_chars - orig_format_chars,
-			    OPT_Wformat_,
-			    "no closing %<]%> for %<%%[%> format");
+			    OPT_Wformat_,"%<%%[%>格式没有相应的%<]%>");
 }
 
 /* Return true if this argument is to be continued to be parsed,
@@ -2788,8 +2761,7 @@ argument_parser::handle_conversions (const format_char_info *fci,
       if (ADJ_STD (wanted_type_std) > C_STD_VER)
 	format_warning_at_char (format_string_loc, format_string_cst,
 				format_chars - orig_format_chars,
-				OPT_Wformat_,
-				"%s does not support the %<%%%s%c%> %s format",
+				OPT_Wformat_,"%s 不支持%<%%%s%c%>%s 格式",
 				C_STD_NAME (wanted_type_std),
 				len_modifier.chars,
 				format_char, fki->name);
@@ -2826,13 +2798,9 @@ check_argument_type (const format_char_info *fci,
       if (main_arg_num != 0)
 	{
 	  if (suppressed)
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"operand number specified with "
-			"suppressed assignment");
+	    warning_at (format_string_loc, OPT_Wformat_,"为格式字符串指定的操作数号取消了赋值");
 	  else
-	    warning_at (format_string_loc, OPT_Wformat_,
-			"operand number specified for format "
-			"taking no argument");
+	    warning_at (format_string_loc, OPT_Wformat_,"为格式字符串指定的操作数号不带参数");
 	}
     }
   else
@@ -2849,8 +2817,7 @@ check_argument_type (const format_char_info *fci,
 	  ++arg_num;
 	  if (has_operand_number > 0)
 	    {
-	      warning_at (format_string_loc, OPT_Wformat_,
-			  "missing $ operand number in format");
+	      warning_at (format_string_loc, OPT_Wformat_,"格式字符串缺少 $ 操作数号");
 	      return false;
 	    }
 	  else
@@ -3905,7 +3872,7 @@ check_format_info_main (format_check_results *res,
 	  format_warning_at_char (format_string_loc, format_string_cst,
 				  format_chars - orig_format_chars,
 				  OPT_Wformat_,
-				  "spurious trailing %<%%%> in format");
+				  "格式字符串尾有可疑的%<%%%>");
 	  continue;
 	}
       if (*format_chars == '%')
@@ -3966,7 +3933,7 @@ check_format_info_main (format_check_results *res,
 	  format_warning_at_char (format_string_loc, format_string_cst,
 			     format_chars - orig_format_chars,
 			     OPT_Wformat_,
-			     "conversion lacks type at end of format");
+			     "格式字符串末尾的转换缺少类型");
 	  continue;
 	}
       format_chars++;
@@ -4078,8 +4045,7 @@ check_format_info_main (format_check_results *res,
   if (format_chars - orig_format_chars != format_length)
     format_warning_at_char (format_string_loc, format_string_cst,
 			    format_chars + 1 - orig_format_chars,
-			    OPT_Wformat_contains_nul,
-			    "embedded %<\\0%> in format");
+			    OPT_Wformat_contains_nul,"格式字符串嵌有%<\\0%>");
   if (info->first_arg_num != 0 && params != 0
       && has_operand_number <= 0)
     {
@@ -4243,8 +4209,7 @@ check_format_types (const substring_loc &fmt_loc,
 		  && i == 0
 		  && cur_param != 0
 		  && integer_zerop (cur_param))
-		warning (OPT_Wformat_, "writing through null pointer "
-			 "(argument %d)", arg_num);
+		warning (OPT_Wformat_,"对空指针指向内容的写操作(实参 %d)", arg_num);
 
 	      /* Check for reading through a NULL pointer.  Ignore
 		 printf-family of functions as they are checked for
@@ -4254,8 +4219,7 @@ check_format_types (const substring_loc &fmt_loc,
 		  && i == 0
 		  && cur_param != 0
 		  && integer_zerop (cur_param))
-		warning (OPT_Wformat_, "reading through null pointer "
-			 "(argument %d)", arg_num);
+		warning (OPT_Wformat_,"对空指针指向内容的读操作(实参 %d)", arg_num);
 
 	      if (cur_param != 0 && TREE_CODE (cur_param) == ADDR_EXPR)
 		cur_param = TREE_OPERAND (cur_param, 0);
@@ -4274,8 +4238,7 @@ check_format_types (const substring_loc &fmt_loc,
 			  && (CONSTANT_CLASS_P (cur_param)
 			      || (DECL_P (cur_param)
 				  && TREE_READONLY (cur_param))))))
-		warning (OPT_Wformat_, "writing into constant object "
-			 "(argument %d)", arg_num);
+		warning (OPT_Wformat_,"对常量对象的写操作(实参 %d)", arg_num);
 
 	      /* If there are extra type qualifiers beyond the first
 		 indirection, then this makes the types technically
@@ -4286,8 +4249,7 @@ check_format_types (const substring_loc &fmt_loc,
 		      || TYPE_VOLATILE (cur_type)
 		      || TYPE_ATOMIC (cur_type)
 		      || TYPE_RESTRICT (cur_type)))
-		warning (OPT_Wformat_, "extra type qualifiers in format "
-			 "argument (argument %d)",
+		warning (OPT_Wformat_,"格式字符串实参 %d 有多余的类型限定",
 			 arg_num);
 
 	    }
@@ -4974,21 +4936,20 @@ init_dynamic_asm_fprintf_info (void)
       hwi = maybe_get_identifier ("__gcc_host_wide_int__");
       if (!hwi)
 	{
-	  error ("%<__gcc_host_wide_int__%> is not defined as a type");
+	  error ("%<__gcc_host_wide_int__%>未被定义为一个类型");
 	  return;
 	}
       hwi = identifier_global_value (hwi);
       if (!hwi || TREE_CODE (hwi) != TYPE_DECL)
 	{
-	  error ("%<__gcc_host_wide_int__%> is not defined as a type");
+	  error ("%<__gcc_host_wide_int__%>未被定义为一个类型");
 	  return;
 	}
       hwi = DECL_ORIGINAL_TYPE (hwi);
       gcc_assert (hwi);
       if (hwi != long_integer_type_node && hwi != long_long_integer_type_node)
 	{
-	  error ("%<__gcc_host_wide_int__%> is not defined as %<long%>"
-		 " or %<long long%>");
+	  error ("%<__gcc_host_wide_int__%>未被定义为%<long%>或%<long long%>");
 	  return;
 	}
 
@@ -5034,7 +4995,7 @@ get_init_dynamic_hwi (void)
 	    {
 	      if (TREE_CODE (hwi) != TYPE_DECL)
 		{
-		  error ("%<__gcc_host_wide_int__%> is not defined as a type");
+		  error ("%<__gcc_host_wide_int__%>未被定义为一个类型");
 		  hwi = 0;
 		}
 	      else
@@ -5044,8 +5005,7 @@ get_init_dynamic_hwi (void)
 		  if (hwi != long_integer_type_node
 		      && hwi != long_long_integer_type_node)
 		    {
-		      error ("%<__gcc_host_wide_int__%> is not defined"
-			     " as %<long%> or %<long long%>");
+		      error ("%<__gcc_host_wide_int__%>未被定义为%<long%>或%<long long%>");
 		      hwi = 0;
 		    }
 		}
@@ -5096,7 +5056,7 @@ init_dynamic_gfc_info (void)
 	      if (TREE_CODE (locus) != TYPE_DECL
 		  || TREE_TYPE (locus) == error_mark_node)
 		{
-		  error ("%<locus%> is not defined as a type");
+		  error ("%<locus%>未被定义为一个类型");
 		  locus = 0;
 		}
 	      else
@@ -5140,7 +5100,7 @@ get_named_type (const char *name)
 	    result = TREE_TYPE (result);
 	  else
 	    {
-	      error ("%qs is not defined as a type", name);
+	      error ("%qs 没有被定义为一个类型", name);
 	      result = NULL_TREE;
 	    }
 	}
@@ -5166,7 +5126,7 @@ init_dynamic_diag_info (void)
     {
       loc = identifier_global_value (loc);
       if (loc && TREE_CODE (loc) != TYPE_DECL)
-	error ("%<location_t%> is not defined as a type");
+	error ("%<location_t%>未被定义为一个类型");
     }
 
   /* Initialize the global tree node type local to this file.  */
@@ -5183,13 +5143,13 @@ init_dynamic_diag_info (void)
 	    {
 	      if (TREE_CODE (local_tree_type_node) != TYPE_DECL)
 		{
-		  error ("%<tree%> is not defined as a type");
+		  error ("%<tree%>未被定义为一个类型");
 		  local_tree_type_node = NULL_TREE;
 		}
 	      else if (TREE_CODE (TREE_TYPE (local_tree_type_node))
 		       != POINTER_TYPE)
 		{
-		  error ("%<tree%> is not defined as a pointer type");
+		  error ("%<tree%>未被定义为一个指针类型");
 		  local_tree_type_node = NULL_TREE;
 		}
 	      else
@@ -5392,7 +5352,7 @@ handle_format_attribute (tree node[3], tree atname, tree args,
   if ((format_types[info.format_type].flags & (int) FMT_FLAG_ARG_CONVERT) == 0
       && info.first_arg_num != 0)
     {
-      error ("strftime formats cannot format arguments");
+      error ("strftime 格式字符串无法格式化实参");
       *no_add_attrs = true;
       return NULL_TREE;
     }

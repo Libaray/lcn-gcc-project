@@ -6456,7 +6456,7 @@ csky_handle_fndecl_attribute (tree *node, tree name, tree args ATTRIBUTE_UNUSED,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -6484,7 +6484,7 @@ csky_handle_isr_attribute (tree *node, tree name, tree args, int flags,
     {
       if (TREE_CODE (*node) != FUNCTION_DECL)
 	{
-	  warning (OPT_Wattributes, "%qE attribute only applies to functions",
+	  warning (OPT_Wattributes,"%qE属性只能用于函数",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -6495,7 +6495,7 @@ csky_handle_isr_attribute (tree *node, tree name, tree args, int flags,
 	{
 	  if (csky_isr_value (args) == CSKY_FT_UNKNOWN)
 	    {
-	      warning (OPT_Wattributes, "%qE attribute ignored", name);
+	      warning (OPT_Wattributes,"%qE属性被忽略", name);
 	      *no_add_attrs = true;
 	    }
 	}
@@ -6516,7 +6516,7 @@ csky_handle_isr_attribute (tree *node, tree name, tree args, int flags,
 	  return tree_cons (name, args, NULL_TREE);
 	}
       else
-	warning (OPT_Wattributes, "%qE attribute ignored", name);
+	warning (OPT_Wattributes,"%qE属性被忽略", name);
     }
   return NULL_TREE;
 }

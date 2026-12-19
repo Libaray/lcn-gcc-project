@@ -91,7 +91,7 @@ maybe_unlink (const char *file)
     {
       if (unlink_if_ordinary (file)
 	  && errno != ENOENT)
-	fatal_error (input_location, "deleting file %s: %m", file);
+	fatal_error (input_location,"正在删除文件 %s: %m", file);
     }
   else if (verbose)
     fprintf (stderr, "[Leaving %s]\n", file);
@@ -116,7 +116,7 @@ record_id (const char *p1, id_map ***where)
   const char *end = strchr (p1, '"');
   const char *end2 = strchr (p1, '\n');
   if (!end || !end2 || end >= end2)
-    fatal_error (input_location, "malformed ptx file");
+    fatal_error (input_location,"格式错误的 ptx 文件");
 
   id_map *v = XNEW (id_map);
   size_t len = end - p1;
@@ -594,8 +594,7 @@ compile_native (const char *infile, const char *outfile, const char *compiler,
 {
   const char *collect_gcc_options = getenv ("COLLECT_GCC_OPTIONS");
   if (!collect_gcc_options)
-    fatal_error (input_location,
-		 "environment variable COLLECT_GCC_OPTIONS must be set");
+    fatal_error (input_location,"环境变量 COLLECT_GCC_OPTIONS 必须被设置");
 
   struct obstack argv_obstack;
   obstack_init (&argv_obstack);
@@ -643,7 +642,7 @@ main (int argc, char **argv)
   diagnostic_color_init (global_dc);
 
   if (atexit (mkoffload_cleanup) != 0)
-    fatal_error (input_location, "atexit failed");
+    fatal_error (input_location,"atexit 失败");
 
   char *collect_gcc = getenv ("COLLECT_GCC");
   if (collect_gcc == NULL)
@@ -807,7 +806,7 @@ main (int argc, char **argv)
 
   out = fopen (ptx_cfile_name, "w");
   if (!out)
-    fatal_error (input_location, "cannot open '%s'", ptx_cfile_name);
+    fatal_error (input_location,"无法打开“%s”", ptx_cfile_name);
 
   /* PR libgomp/65099: Currently, we only support offloading in 64-bit
      configurations.  */
@@ -863,7 +862,7 @@ main (int argc, char **argv)
 
       in = fopen (ptx_name, "r");
       if (!in)
-	fatal_error (input_location, "cannot open intermediate ptx file");
+	fatal_error (input_location,"无法打开中间的 ptx 文件");
 
       process (in, out, omp_requires);
       fclose (in);

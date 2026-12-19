@@ -350,8 +350,7 @@ unpack_ts_function_decl_value_fields (struct bitpack_d *bp, tree expr)
 	{
           tree result = targetm.builtin_decl (fcode, true);
 	  if (!result || result == error_mark_node)
-	    fatal_error (input_location,
-			 "target specific builtin not available");
+	    fatal_error (input_location,"目标相关的内建函数不可用");
 	}
     }
   set_decl_built_in_function (expr, cl, fcode);

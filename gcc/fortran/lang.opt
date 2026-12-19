@@ -143,7 +143,7 @@ Fortran Joined Separate
 
 J
 Fortran Joined Separate
--J<directory>	Put MODULE files in 'directory'.
+-J<directory>	将 MODULE 文件放入指定目录。
 
 M
 Fortran
@@ -211,11 +211,11 @@ Warn about creation of array temporaries.
 
 Wargument-mismatch
 Fortran WarnRemoved
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 Wc-binding-type
 Fortran Var(warn_c_binding_type) Warning LangEnabledBy(Fortran,Wall)
-Warn if the type of a variable might be not interoperable with C.
+对可能不与C语言互通的类型给出警告。
 
 Wdate-time
 Fortran
@@ -223,7 +223,7 @@ Fortran
 
 Wcharacter-truncation
 Fortran Var(warn_character_truncation) Warning LangEnabledBy(Fortran,Wall)
-Warn about truncated character expressions.
+对被截断的字符表达式给出警告。
 
 Wcompare-reals
 Fortran Warning Var(warn_compare_reals) LangEnabledBy(Fortran,Wextra)
@@ -235,7 +235,7 @@ Fortran Var(warn_conversion) Warning LangEnabledBy(Fortran,Wall)
 
 Wconversion-extra
 Fortran Var(warn_conversion_extra) Warning
-Warn about most implicit conversions.
+对大多数隐式类型转换给出警告。
 
 Wdo-subscript
 Fortran Var(warn_do_subscript) Warning LangEnabledBy(Fortran,Wextra)
@@ -251,7 +251,7 @@ Fortran Warning
 
 Wfrontend-loop-interchange
 Fortran Var(flag_warn_frontend_loop_interchange)
-Warn if loops have been interchanged.
+当循环被互换时给出警告。
 
 Wfunction-elimination
 Fortran Warning Var(warn_function_elimination) LangEnabledBy(Fortran,Wextra)
@@ -303,7 +303,7 @@ Fortran
 
 Woverwrite-recursive
 Fortran Warning Var(warn_overwrite_recursive) Init(1)
-Warn that -fno-automatic may break recursion.
+当 -fno-automatic 可能破坏递归时给警告。
 
 Wpedantic
 Fortran
@@ -339,7 +339,7 @@ Permit nonconforming uses of the tab character.
 
 Wundefined-do-loop
 Fortran Warning Var(warn_undefined_do_loop) LangEnabledBy(Fortran,Wall)
-Warn about an invalid DO loop.
+对无效的 DO 循环给出警告。
 
 Wunderflow
 Fortran Warning Var(warn_underflow) Init(1)
@@ -359,7 +359,7 @@ LangEnabledBy(Fortran,Wall)
 
 Wunused-dummy-argument
 Fortran Warning Var(warn_unused_dummy_argument) LangEnabledBy(Fortran,Wall)
-Warn about unused dummy arguments.
+对未使用的哑元给出警告。
 
 Wzerotrip
 Fortran Warning Var(warn_zerotrip) LangEnabledBy(Fortran,Wall)
@@ -367,7 +367,7 @@ Warn about zero-trip DO loops.
 
 cpp
 Fortran Negative(nocpp)
-Enable preprocessing.
+启用预处理。
 
 cpp=
 Fortran Joined Negative(nocpp) Undocumented NoDWARFRecord
@@ -375,7 +375,7 @@ Fortran Joined Negative(nocpp) Undocumented NoDWARFRecord
 
 nocpp
 Fortran Negative(cpp)
-Disable preprocessing.
+禁用预处理。
 
 d
 Fortran Joined
@@ -399,7 +399,7 @@ All intrinsics procedures are available regardless of selected standard.
 
 fallow-invalid-boz
 Fortran RejectNegative Var(flag_allow_invalid_boz)
-Allow a BOZ literal constant to appear in an invalid context and with X instead of Z.
+允许 BOZ 字面常量在无效上下文中出现，并且使用 X 代替 Z.
 
 fallow-leading-underscore
 Fortran Undocumented Var(flag_allow_leading_underscore)
@@ -419,7 +419,7 @@ Produce a backtrace when a runtime error is encountered.
 
 fblas-matmul-limit=
 Fortran RejectNegative Joined UInteger Var(flag_blas_matmul_limit) Init(30)
--fblas-matmul-limit=<n>	Size of the smallest matrix for which matmul will use BLAS.
+-fblas-matmul-limit=<n>	使用 BLAS 进行矩阵乘法的矩阵大小下限。
 
 fbuilding-libgfortran
 Fortran Undocumented Var(flag_building_libgfortran)
@@ -434,7 +434,7 @@ Produce a warning at runtime if a array temporary has been created for a procedu
 
 fconvert=
 Fortran RejectNegative Joined Enum(gfc_convert) EnumSet Var(flag_convert) Init(GFC_FLAG_CONVERT_NATIVE)
--fconvert=<big-endian|little-endian|native|swap|r16_ieee|r16_ibm>	The endianness used for unformatted files.
+-fconvert=<big-endian|little-endian|native|swap|r16_ieee|r16_ibm>	用于非格式化文件的字节序。
 
 Enum
 Name(gfc_convert) Type(enum gfc_convert) UnknownError(Unrecognized option to endianness value: %qs)
@@ -483,7 +483,7 @@ Issue debug information for compiler-generated auxiliary variables.
 
 fdec
 Fortran Var(flag_dec)
-Enable all DEC language extensions.
+启用所有 DEC 语言扩展。
 
 fdec-blank-format-item
 Fortran Var(flag_dec_blank_format_item)
@@ -512,7 +512,7 @@ Enable legacy math intrinsics for compatibility.
 
 fdec-structure
 Fortran Var(flag_dec_structure)
-Enable support for DEC STRUCTURE/RECORD.
+启用对 DEC STRUCTURE/RECORD 的支持。
 
 fdec-static
 Fortran Var(flag_dec_static)
@@ -540,11 +540,11 @@ Set the default real kind to an 16 byte wide type.
 
 fdollar-ok
 Fortran Var(flag_dollar_ok)
-Allow dollar signs in entity names.
+允许在实体名中使用美元符号。
 
 fdump-core
 Fortran Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fdump-fortran-original
 Fortran Var(flag_dump_fortran_original)
@@ -568,7 +568,7 @@ Specify that an external BLAS library should be used for matmul calls on large-s
 
 ff2c
 Fortran Var(flag_f2c)
-Use f2c calling convention.
+使用 f2c 调用约定。
 
 ffixed-form
 Fortran RejectNegative
@@ -628,7 +628,7 @@ Try to interchange loops if profitable.
 
 ffrontend-optimize
 Fortran Var(flag_frontend_optimize) Init(-1)
-Enable front end optimization.
+启用前端优化。
 
 fimplicit-none
 Fortran Var(flag_implicit_none)
@@ -678,7 +678,7 @@ Enum(gfc_init_local_real) String(-inf) Value(GFC_INIT_REAL_NEG_INF)
 
 finline-arg-packing
 Fortran  Var(flag_inline_arg_packing) Init(-1)
--finline-arg-packing	Perform argument packing inline.
+-finline-arg-packing	内联执行参数打包。
 
 finline-intrinsics
 Fortran RejectNegative Enum(gfc_inlineable_intrinsics) Var(flag_inline_intrinsics, GFC_FLAG_INLINE_INTRINSIC_ALL) Undocumented
@@ -733,7 +733,7 @@ Put all local arrays on stack.
 
 fmodule-private
 Fortran Var(flag_module_private)
-Set default accessibility of module entities to PRIVATE.
+将模块实体的默认访问权限设置为 PRIVATE。
 
 fopenacc
 Fortran LTO
@@ -777,27 +777,27 @@ Enable range checking during compilation.
 
 freal-4-real-8
 Fortran RejectNegative Var(flag_real4_kind,8)
-Interpret any REAL(4) as a REAL(8).
+将所有 REAL(4) 解译为 REAL(8)。
 
 freal-4-real-10
 Fortran RejectNegative Var(flag_real4_kind,10)
-Interpret any REAL(4) as a REAL(10).
+将所有 REAL(4) 解译为 REAL(10)。
 
 freal-4-real-16
 Fortran RejectNegative Var(flag_real4_kind,16)
-Interpret any REAL(4) as a REAL(16).
+将所有 REAL(4) 解译为 REAL(16)。
 
 freal-8-real-4
 Fortran RejectNegative Var(flag_real8_kind,4)
-Interpret any REAL(8) as a REAL(4).
+将所有 REAL(8) 解译为 REAL(4)。
 
 freal-8-real-10
 Fortran RejectNegative Var(flag_real8_kind,10)
-Interpret any REAL(8) as a REAL(10).
+将所有 REAL(8) 解译为 REAL(10)。
 
 freal-8-real-16
 Fortran RejectNegative Var(flag_real8_kind,16)
-Interpret any REAL(8) as a REAL(16).
+将所有 REAL(8) 解译为 REAL(16)。
 
 frealloc-lhs
 Fortran Var(flag_realloc_lhs) Init(-1)
@@ -841,7 +841,7 @@ Enum(gfc_fcoarray) String(lib) Value(GFC_FCOARRAY_LIB)
 
 fcheck=
 Fortran RejectNegative JoinedOrMissing
--fcheck=[...]	Specify which runtime checks are to be performed.
+-fcheck=[...]	指定要进行哪种运行时检查。
 
 fsecond-underscore
 Fortran Var(flag_second_underscore) Init(-1)
@@ -868,7 +868,7 @@ Append underscores to externally visible names.
 
 fwhole-file
 Fortran Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fworking-directory
 Fortran
@@ -908,7 +908,7 @@ Fortran Joined Separate
 
 static-libgfortran
 Driver
-Statically link the GNU Fortran helper library (libgfortran).
+静态链接 GNU Fortran 助手库(libgfortran)。
 
 static-libquadmath
 Driver
@@ -916,35 +916,35 @@ Statically link the GCC Quad-Precision Math Library (libquadmath).
 
 std=f2003
 Fortran
-Conform to the ISO Fortran 2003 standard.
+遵循 ISO Fortran 2003 标准。
 
 std=f2008
 Fortran
-Conform to the ISO Fortran 2008 standard.
+遵循 ISO Fortran 2008 标准。
 
 std=f2008ts
 Fortran
-Conform to the ISO Fortran 2008 standard including TS 29113.
+遵循 ISO Fortran 2008 标准，包括 TS 29113.
 
 std=f2018
 Fortran
-Conform to the ISO Fortran 2018 standard.
+遵循 ISO Fortran 2008 标准。
 
 std=f2023
 Fortran
-Conform to the ISO Fortran 2023 standard.
+遵循 ISO Fortran 2023 标准。
 
 std=f202y
 Fortran
-Enable experimental Fortran 202y features.
+启用实验性的 Fortuan 202y 特性。
 
 std=f95
 Fortran
-Conform to the ISO Fortran 95 standard.
+遵循 ISO Fortran 95 标准。
 
 std=gnu
 Fortran
-Conform to nothing in particular.
+不特别遵循任何标准。
 
 std=legacy
 Fortran

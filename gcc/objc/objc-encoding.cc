@@ -126,8 +126,7 @@ encode_method_prototype (tree method_decl)
       /* If a type size is not known, bail out.  */
       if (sz < 0)
 	{
-	  error_at (DECL_SOURCE_LOCATION (method_decl),
-		    "type %qT does not have a known size",
+	  error_at (DECL_SOURCE_LOCATION (method_decl),"类型 %qT 大小未知",
 		    type);
 	  /* Pretend that the encoding succeeded; the compilation will
 	     fail nevertheless.  */

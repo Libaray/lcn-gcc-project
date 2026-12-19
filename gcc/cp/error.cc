@@ -564,7 +564,7 @@ dump_template_bindings (cxx_pretty_printer *pp, tree parms, tree args,
 		pp_cxx_right_brace (pp);
 	    }
 	  else
-	    pp_string (pp, M_("<missing>"));
+	    pp_string (pp, M_("<丢失>"));
 
 	  ++arg_idx;
 	}
@@ -666,9 +666,9 @@ dump_type (cxx_pretty_printer *pp, tree t, int flags)
     {
     case LANG_TYPE:
       if (t == init_list_type_node)
-	pp_string (pp, M_("<brace-enclosed initializer list>"));
+	pp_string (pp, M_("<花括号内的初始值列表>"));
       else if (t == unknown_type_node)
-	pp_string (pp, M_("<unresolved overloaded function type>"));
+	pp_string (pp, M_("<未解决的重载函数类型>"));
       else
 	{
 	  pp_cxx_cv_qualifier_seq (pp, t);
@@ -842,7 +842,7 @@ dump_type (cxx_pretty_printer *pp, tree t, int flags)
       /* Fall through.  */
 
     case ERROR_MARK:
-      pp_string (pp, M_("<type error>"));
+      pp_string (pp, M_("<类型错误>"));
       break;
     }
 }
@@ -963,7 +963,7 @@ dump_aggr_type (cxx_pretty_printer *pp, tree t, int flags)
   else if (!decl || IDENTIFIER_ANON_P (DECL_NAME (decl)))
     {
       if (flags & TFF_CLASS_KEY_OR_ENUM)
-	pp_string (pp, M_("<unnamed>"));
+	pp_string (pp, M_("<无名>"));
       else
 	pp_printf (pp, M_("<unnamed %s>"), variety);
     }
@@ -1104,7 +1104,7 @@ dump_type_prefix (cxx_pretty_printer *pp, tree t, int flags)
       pp_unsupported_tree (pp, t);
       /* fall through.  */
     case ERROR_MARK:
-      pp_string (pp, M_("<typeprefixerror>"));
+      pp_string (pp, M_("<类型前缀错误>"));
       break;
     }
 }
@@ -1246,9 +1246,9 @@ dump_global_iord (cxx_pretty_printer *pp, tree t)
   const char *p = NULL;
 
   if (DECL_GLOBAL_CTOR_P (t))
-    p = M_("(static initializers for %s)");
+    p = M_("(%s 的静态初始值设定)");
   else if (DECL_GLOBAL_DTOR_P (t))
-    p = M_("(static destructors for %s)");
+    p = M_("(%s 的静态析构函数)");
   else
     gcc_unreachable ();
 
@@ -1298,7 +1298,7 @@ dump_simple_decl (cxx_pretty_printer *pp, tree t, tree type, int flags)
   else if (TREE_CODE (t) == FIELD_DECL && DECL_FIELD_IS_BASE (t))
     dump_type (pp, TREE_TYPE (t), flags);
   else
-    pp_string (pp, M_("<anonymous>"));
+    pp_string (pp, M_("<匿名>"));
 
   dump_module_suffix (pp, t);
 
@@ -1444,7 +1444,7 @@ dump_decl (cxx_pretty_printer *pp, tree t, int flags)
       break;
 
     case RESULT_DECL:
-      pp_string (pp, M_("<return value> "));
+      pp_string (pp, M_("<返回值> "));
       dump_simple_decl (pp, t, TREE_TYPE (t), flags);
       break;
 
@@ -1461,7 +1461,7 @@ dump_decl (cxx_pretty_printer *pp, tree t, int flags)
               if (!(pp->flags & pp_c_flag_gnu_v3))
                 pp_cxx_ws_string (pp, M_("{anonymous}"));
               else
-                pp_cxx_ws_string (pp, M_("(anonymous namespace)"));
+                pp_cxx_ws_string (pp, M_("(匿名命名空间)"));
             }
 	  else
 	    pp_cxx_tree_identifier (pp, DECL_NAME (t));
@@ -1580,7 +1580,7 @@ dump_decl (cxx_pretty_printer *pp, tree t, int flags)
       else if (DECL_INITIAL (t))
 	dump_expr (pp, DECL_INITIAL (t), flags | TFF_EXPR_IN_PARENS);
       else
-	pp_string (pp, M_("<enumerator>"));
+	pp_string (pp, M_("<枚举值>"));
       break;
 
     case USING_DECL:
@@ -1640,7 +1640,7 @@ dump_decl (cxx_pretty_printer *pp, tree t, int flags)
       /* Fall through.  */
 
     case ERROR_MARK:
-      pp_string (pp, M_("<declaration error>"));
+      pp_string (pp, M_("<声明错误>"));
       break;
     }
 }
@@ -2211,7 +2211,7 @@ dump_template_parms (cxx_pretty_printer *pp, tree info,
             pp_separate_with_comma (pp);
 
           if (!arg)
-            pp_string (pp, M_("<template parameter error>"));
+            pp_string (pp, M_("<模板参数数错误>"));
           else
             dump_template_argument (pp, arg, flags);
         }
@@ -2231,7 +2231,7 @@ dump_template_parms (cxx_pretty_printer *pp, tree info,
 
           if (TREE_VEC_ELT (parms, ix) == error_mark_node)
             {
-              pp_string (pp, M_("<template parameter error>"));
+              pp_string (pp, M_("<模板参数数错误>"));
               continue;
             }
 
@@ -2349,7 +2349,7 @@ dump_expr (cxx_pretty_printer *pp, tree t, int flags)
 
   if (STATEMENT_CLASS_P (t))
     {
-      pp_cxx_ws_string (pp, M_("<statement>"));
+      pp_cxx_ws_string (pp, M_("<语句>"));
       return;
     }
 
@@ -2378,7 +2378,7 @@ dump_expr (cxx_pretty_printer *pp, tree t, int flags)
 	  && !DECL_ARTIFICIAL (SSA_NAME_VAR (t)))
 	dump_expr (pp, SSA_NAME_VAR (t), flags);
       else
-	pp_cxx_ws_string (pp, M_("<unknown>"));
+	pp_cxx_ws_string (pp, M_("<未知>"));
       break;
 
     case VOID_CST:
@@ -2396,7 +2396,7 @@ dump_expr (cxx_pretty_printer *pp, tree t, int flags)
     case THROW_EXPR:
       /* While waiting for caret diagnostics, avoid printing
 	 __cxa_allocate_exception, __cxa_throw, and the like.  */
-      pp_cxx_ws_string (pp, M_("<throw-expression>"));
+      pp_cxx_ws_string (pp, M_("<throw 表达式>"));
       break;
 
     case PTRMEM_CST:
@@ -2997,7 +2997,7 @@ dump_expr (cxx_pretty_printer *pp, tree t, int flags)
       break;
 
     case DEFERRED_PARSE:
-      pp_string (pp, M_("<unparsed>"));
+      pp_string (pp, M_("<未解析>"));
       break;
 
     case TRY_CATCH_EXPR:
@@ -3245,7 +3245,7 @@ dump_expr (cxx_pretty_printer *pp, tree t, int flags)
       pp_unsupported_tree (pp, t);
       /* Fall through.  */
     case ERROR_MARK:
-      pp_string (pp, M_("<expression error>"));
+      pp_string (pp, M_("<表达式错误>"));
       break;
     }
 }
@@ -3260,7 +3260,7 @@ dump_binary_op (cxx_pretty_printer *pp, const char *opstring, tree t,
   if (opstring)
     pp_cxx_ws_string (pp, opstring);
   else
-    pp_string (pp, M_("<unknown operator>"));
+    pp_string (pp, M_("<未知的运算符>"));
   pp_cxx_whitespace (pp);
   tree op1 = TREE_OPERAND (t, 1);
   if (TREE_CODE (t) == POINTER_PLUS_EXPR
@@ -3521,7 +3521,7 @@ static const char *
 op_to_string (bool assop, enum tree_code p)
 {
   tree id = ovl_op_identifier (assop, p);
-  return id ? IDENTIFIER_POINTER (id) : M_("<unknown>");
+  return id ? IDENTIFIER_POINTER (id) : M_("<未知>");
 }
 
 /* Return a GC-allocated representation of type TYP, with verbosity VERBOSE.
@@ -3750,7 +3750,7 @@ cp_print_error_function (diagnostic_text_output_format &text_output,
       pp_set_prefix (pp, new_prefix);
 
       if (current_function_decl == NULL)
-	pp_string (pp, _("At global scope:"));
+	pp_string (pp, _("在全局域："));
       else
 	{
 	  tree fndecl, ao;
@@ -3809,18 +3809,18 @@ cp_print_error_function (diagnostic_text_output_format &text_output,
 		    {
 		      if (text_output.show_column_p () && s.column != 0)
 			pp_printf (pp,
-				   G_("    inlined from %qD at %r%s:%d:%d%R"),
+				   G_("    内联自%qD于 %r%s:%d:%d%R"),
 				   fndecl,
 				   "locus", s.file, s.line, s.column);
 		      else
 			pp_printf (pp,
-				   G_("    inlined from %qD at %r%s:%d%R"),
+				   G_("    内联自%qD于 %r%s:%d%R"),
 				   fndecl,
 				   "locus", s.file, s.line);
 
 		    }
 		  else
-		    pp_printf (pp, G_("    inlined from %qD"),
+		    pp_printf (pp, G_("    内联自%qD"),
 			       fndecl);
 		}
 	    }
@@ -3848,20 +3848,20 @@ function_category (tree fn)
       if (DECL_STATIC_FUNCTION_P (fn))
 	return G_("In static member function %qD");
       else if (DECL_COPY_CONSTRUCTOR_P (fn))
-	return G_("In copy constructor %qD");
+	return G_("在复制构造函数%qD");
       else if (DECL_CONSTRUCTOR_P (fn))
-	return G_("In constructor %qD");
+	return G_("在构造函数%qD中");
       else if (DECL_DESTRUCTOR_P (fn))
-	return G_("In destructor %qD");
+	return G_("在析构函数%qD中");
       else if (LAMBDA_FUNCTION_P (fn))
-	return G_("In lambda function");
+	return G_("在 lambda 函数中");
       else if (DECL_XOBJ_MEMBER_FUNCTION_P (fn))
 	return G_("In explicit object member function %qD");
       else
 	return G_("In member function %qD");
     }
   else
-    return G_("In function %qD");
+    return G_("在函数%qD中");
 }
 
 /* Disable warnings about missing quoting in GCC diagnostics for
@@ -4012,7 +4012,7 @@ print_instantiation_partial_context_line (diagnostic_text_output_format &text_ou
 	pp_verbatim (pp,
 		     recursive_p
 		     ? G_("recursively required from %q#D\n")
-		     : G_("required from %q#D\n"),
+		     : G_("在 %q#D 中的要求\n"),
 		     t->get_node ());
     }
   else
@@ -4020,7 +4020,7 @@ print_instantiation_partial_context_line (diagnostic_text_output_format &text_ou
       pp_verbatim (pp,
 		   recursive_p
 		   ? G_("recursively required from here\n")
-		   : G_("required from here\n"));
+		   : G_("在此处的要求\n"));
     }
 }
 
@@ -4322,7 +4322,7 @@ print_nonequal_arg (pretty_printer *pp, tree arg, bool verbose,
 	     highlight_color,
 	     (arg
 	      ? arg_to_string (arg, verbose)
-	      : G_("(no argument)")));
+	      : G_("（没有参数）")));
 }
 
 /* Recursively print template TYPE_A to PP, as compared to template TYPE_B.
@@ -4787,9 +4787,7 @@ maybe_warn_cpp0x (cpp0x_warn_str str, location_t loc/*=input_location*/)
 		  "only available with %<-std=c++11%> or %<-std=gnu++11%>");
 	break;
       case CPP0X_AUTO:
-	pedwarn (loc, OPT_Wc__11_extensions,
-		 "C++11 auto only available with %<-std=c++11%> or "
-		 "%<-std=gnu++11%>");
+	pedwarn (loc, OPT_Wc__11_extensions,"C++11 auto 只在 %<-std=c++11%> 或 %<-std=gnu++11%> 下可用");
 	break;
       case CPP0X_SCOPED_ENUMS:
 	pedwarn (loc, OPT_Wc__11_extensions,
@@ -4893,12 +4891,12 @@ qualified_name_lookup_error (tree scope, tree name,
     {
       if (!COMPLETE_TYPE_P (scope)
 	  && !currently_open_class (scope))
-	error_at (location, "incomplete type %qT used in nested name specifier",
+	error_at (location,"嵌套名指定中使用了不完全的类型%qT",
 		  scope);
       else if (TREE_CODE (decl) == TREE_LIST)
 	{
 	  auto_diagnostic_group d;
-	  error_at (location, "reference to %<%T::%D%> is ambiguous",
+	  error_at (location,"对%<%T::%D%>的引用有歧义",
 		    scope, name);
 	  print_candidates (decl);
 	}
@@ -4912,12 +4910,11 @@ qualified_name_lookup_error (tree scope, tree name,
 	    {
 	      gcc_rich_location richloc (location);
 	      richloc.add_fixit_replace (suggestion);
-	      error_at (&richloc,
-			"%qD is not a member of %qT; did you mean %qs?",
+	      error_at (&richloc,"%qD 不是 %qT 的成员；你是说 %qs 吗？",
 			name, scope, suggestion);
 	    }
 	  else
-	    error_at (location, "%qD is not a member of %qT", name, scope);
+	    error_at (location,"%qD不是%qT的成员", name, scope);
 	}
     }
   else if (scope != global_namespace)
@@ -4939,11 +4936,11 @@ qualified_name_lookup_error (tree scope, tree name,
 	  gcc_rich_location richloc (location);
 	  if (emit_fixit)
 	    richloc.add_fixit_replace (suggestion);
-	  error_at (&richloc, "%qD is not a member of %qD; did you mean %qs?",
+	  error_at (&richloc,"%qD 不是 %qD 的成员；你是说 %qs 吗？",
 		    name, scope, suggestion);
 	}
       else
-	error_at (location, "%qD is not a member of %qD", name, scope);
+	error_at (location,"%qD不是%qD的成员", name, scope);
     }
   else
     {
@@ -4958,7 +4955,7 @@ qualified_name_lookup_error (tree scope, tree name,
 		    name, suggestion);
 	}
       else
-	error_at (location, "%<::%D%> has not been declared", name);
+	error_at (location,"%<::%D%>未被声明", name);
     }
 }
 

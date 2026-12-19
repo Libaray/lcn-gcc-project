@@ -238,7 +238,7 @@ c_finish_omp_atomic (location_t loc, enum tree_code code,
       && !POINTER_TYPE_P (type)
       && !SCALAR_FLOAT_TYPE_P (type))
     {
-      error_at (loc, "invalid expression type for %<#pragma omp atomic%>");
+      error_at (loc,"%<#pragma omp atomic%>表达式类型无效");
       return error_mark_node;
     }
   if (TYPE_ATOMIC (type))
@@ -999,7 +999,7 @@ c_finish_omp_for (location_t locus, enum tree_code code, tree declv,
       if (!INTEGRAL_TYPE_P (TREE_TYPE (decl))
 	  && TREE_CODE (TREE_TYPE (decl)) != POINTER_TYPE)
 	{
-	  error_at (elocus, "invalid type for iteration variable %qE", decl);
+	  error_at (elocus,"迭代变量%qE类型无效", decl);
 	  fail = true;
 	}
       else if (TYPE_ATOMIC (TREE_TYPE (decl)))
@@ -1020,7 +1020,7 @@ c_finish_omp_for (location_t locus, enum tree_code code, tree declv,
 	  init = DECL_INITIAL (decl);
 	  if (init == NULL)
 	    {
-	      error_at (elocus, "%qE is not initialized", decl);
+	      error_at (elocus,"%qE未经初始化", decl);
 	      init = integer_zero_node;
 	      fail = true;
 	    }
@@ -1041,7 +1041,7 @@ c_finish_omp_for (location_t locus, enum tree_code code, tree declv,
 
       if (cond == NULL_TREE)
 	{
-	  error_at (elocus, "missing controlling predicate");
+	  error_at (elocus,"缺少控制谓词");
 	  fail = true;
 	}
       else
@@ -1147,14 +1147,14 @@ c_finish_omp_for (location_t locus, enum tree_code code, tree declv,
 
 	  if (!cond_ok)
 	    {
-	      error_at (elocus, "invalid controlling predicate");
+	      error_at (elocus,"无效的控制谓词");
 	      fail = true;
 	    }
 	}
 
       if (incr == NULL_TREE)
 	{
-	  error_at (elocus, "missing increment expression");
+	  error_at (elocus,"缺少自增语句");
 	  fail = true;
 	}
       else
@@ -1286,7 +1286,7 @@ c_finish_omp_for (location_t locus, enum tree_code code, tree declv,
 	    }
 	  if (!incr_ok)
 	    {
-	      error_at (elocus, "invalid increment expression");
+	      error_at (elocus,"无效的自增语句");
 	      fail = true;
 	    }
 	}
@@ -3160,8 +3160,7 @@ c_omp_declare_simd_clauses_to_numbers (tree parms, tree clauses)
 	      break;
 	  if (arg == NULL_TREE)
 	    {
-	      error_at (OMP_CLAUSE_LOCATION (c),
-			"%qD is not a function argument", decl);
+	      error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是一个函数参数", decl);
 	      continue;
 	    }
 	  OMP_CLAUSE_DECL (c) = build_int_cst (integer_type_node, idx);
@@ -3175,8 +3174,7 @@ c_omp_declare_simd_clauses_to_numbers (tree parms, tree clauses)
 		  break;
 	      if (arg == NULL_TREE)
 		{
-		  error_at (OMP_CLAUSE_LOCATION (c),
-			    "%qD is not a function argument", decl);
+		  error_at (OMP_CLAUSE_LOCATION (c),"%qD 不是一个函数参数", decl);
 		  continue;
 		}
 	      OMP_CLAUSE_LINEAR_STEP (c)

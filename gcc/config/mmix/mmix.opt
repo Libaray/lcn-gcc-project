@@ -92,8 +92,8 @@ Do not generate a single exit point for each function.
 
 mset-program-start=
 Target RejectNegative Joined
-Set start-address of the program.
+设定程序的起始地址。
 
 mset-data-start=
 Target RejectNegative Joined
-Set start-address of data.
+设定数据的起始地址。

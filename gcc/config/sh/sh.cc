@@ -1226,7 +1226,7 @@ sh_print_operand (FILE *stream, rtx x, int code)
 	  if (sub)
 	    sh_print_operand (stream, sub, 0);
 	  else
-	    output_operand_lossage ("invalid operand to %%R");
+	    output_operand_lossage ("%%R 的操作数无效");
 	}
       break;
     case 'S':
@@ -1253,7 +1253,7 @@ sh_print_operand (FILE *stream, rtx x, int code)
 	  if (sub)
 	    sh_print_operand (stream, sub, 0);
 	  else
-	    output_operand_lossage ("invalid operand to %%S");
+	    output_operand_lossage ("%%S 的操作数无效");
 	}
       break;
     case 'T':
@@ -8288,14 +8288,14 @@ sh_fix_range (const char *const_str)
       int first = decode_reg_name (str);
       if (first < 0)
 	{
-	  warning (0, "unknown register name: %s", str);
+	  warning (0,"未知的寄存器名：%s", str);
 	  return;
 	}
 
       int last = decode_reg_name (dash + 1);
       if (last < 0)
 	{
-	  warning (0, "unknown register name: %s", dash + 1);
+	  warning (0,"未知的寄存器名：%s", dash + 1);
 	  return;
 	}
 
@@ -8303,7 +8303,7 @@ sh_fix_range (const char *const_str)
 
       if (first > last)
 	{
-	  warning (0, "%s-%s is an empty range", str, dash + 1);
+	  warning (0,"%s-%s 是一个空的范围", str, dash + 1);
 	  return;
 	}
 
@@ -8362,8 +8362,7 @@ sh_insert_attributes (tree node, tree *attributes)
 		  || is_attribute_p ("trap_exit", TREE_PURPOSE (attrs))
 		  || is_attribute_p ("nosave_low_regs", TREE_PURPOSE (attrs))
 		  || is_attribute_p ("resbank", TREE_PURPOSE (attrs)))
-		warning (OPT_Wattributes,
-			 "%qE attribute only applies to interrupt functions",
+		warning (OPT_Wattributes,"%qE属性只能用于中断函数",
 			 TREE_PURPOSE (attrs));
 	      else
 		{
@@ -8433,13 +8432,13 @@ sh_handle_resbank_handler_attribute (tree * node, tree name,
 {
   if (!TARGET_SH2A)
     {
-      warning (OPT_Wattributes, "%qE attribute is supported only for SH2A",
+      warning (OPT_Wattributes,"%qE属性只为 SH2A 所支持",
 	       name);
       *no_add_attrs = true;
     }
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -8457,7 +8456,7 @@ sh_handle_interrupt_handler_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -8475,29 +8474,27 @@ sh2a_handle_function_vector_handler_attribute (tree * node, tree name,
 {
   if (!TARGET_SH2A)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to SH2A",
+      warning (OPT_Wattributes,"%qE属性只能用于 SH2A",
 	       name);
       *no_add_attrs = true;
     }
   else if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
   else if (TREE_CODE (TREE_VALUE (args)) != INTEGER_CST)
     {
       /* The argument must be a constant integer.  */
-      warning (OPT_Wattributes,
-	       "%qE attribute argument not an integer constant",
+      warning (OPT_Wattributes,"%qE属性需要一个整常量作为实参",
 	       name);
       *no_add_attrs = true;
     }
   else if (TREE_INT_CST_LOW (TREE_VALUE (args)) > 255)
     {
       /* The argument value must be between 0 to 255.  */
-      warning (OPT_Wattributes,
-	       "%qE attribute argument should be between 0 to 255",
+      warning (OPT_Wattributes,"%qE属性的参数应当在 0 和 255 之间",
 	       name);
       *no_add_attrs = true;
     }
@@ -8552,14 +8549,14 @@ sh_handle_sp_switch_attribute (tree *node, tree name, tree args,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
   else if (TREE_CODE (TREE_VALUE (args)) != STRING_CST)
     {
       /* The argument must be a constant string.  */
-      warning (OPT_Wattributes, "%qE attribute argument not a string constant",
+      warning (OPT_Wattributes,"%qE属性需要一个字符串常量作为实参",
 	       name);
       *no_add_attrs = true;
     }
@@ -8575,7 +8572,7 @@ sh_handle_trap_exit_attribute (tree *node, tree name, tree args,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -8584,8 +8581,7 @@ sh_handle_trap_exit_attribute (tree *node, tree name, tree args,
   else if (TREE_CODE (TREE_VALUE (args)) != INTEGER_CST)
     {
       /* The argument must be a constant integer.  */
-      warning (OPT_Wattributes, "%qE attribute argument not an "
-	       "integer constant", name);
+      warning (OPT_Wattributes,"%qE属性需要一个整常量作为实参", name);
       *no_add_attrs = true;
     }
 
@@ -8677,11 +8673,11 @@ sh_check_pch_target_flags (int old_flags)
   if ((old_flags ^ target_flags) & (MASK_SH1 | MASK_SH2 | MASK_SH3
 				    | MASK_SH_E | MASK_HARD_SH4
 				    | MASK_FPU_SINGLE | MASK_SH4))
-    return _("created and used with different architectures / ABIs");
+    return _("创建和使用时使用了不同的架构/ABI");
   if ((old_flags ^ target_flags) & MASK_HITACHI)
-    return _("created and used with different ABIs");
+    return _("创建和使用时使用了不同的 ABI");
   if ((old_flags ^ target_flags) & MASK_LITTLE_ENDIAN)
-    return _("created and used with different endianness");
+    return _("创建和使用时使用了不同的大小端设定");
   return NULL;
 }
 
@@ -10856,7 +10852,7 @@ sh_output_mi_thunk (FILE *file, tree thunk_fndecl ATTRIBUTE_UNUSED,
   /* We need to check call_used_regs / fixed_regs in case -fcall_saved-reg /
      -ffixed-reg has been used.  */
   if (! call_used_or_fixed_reg_p (0) || fixed_regs[0])
-    error ("r0 needs to be available as a call-clobbered register");
+    error ("r0 需要用作调用篡改的寄存器");
   scratch0 = scratch1 = scratch2 = gen_rtx_REG (Pmode, 0);
 
     {

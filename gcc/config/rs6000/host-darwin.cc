@@ -58,7 +58,7 @@ extern int sigaltstack(const struct sigaltstack *, struct sigaltstack *);
 static void
 segv_crash_handler (int sig ATTRIBUTE_UNUSED)
 {
-  internal_error ("segmentation fault (code)");
+  internal_error ("段错误（代码）");
 }
 
 static void
@@ -93,7 +93,7 @@ segv_handler (int sig ATTRIBUTE_UNUSED,
     {
       char *shell_name;
 
-      fnotice (stderr, "Out of stack space.\n");
+      fnotice (stderr,"堆栈溢出。\n");
       shell_name = getenv ("SHELL");
       if (shell_name != NULL)
 	shell_name = strrchr (shell_name, '/');
@@ -113,8 +113,7 @@ segv_handler (int sig ATTRIBUTE_UNUSED,
 	  for (i = 0; i < ARRAY_SIZE (shell_commands); i++)
 	    if (strcmp (shell_commands[i][0], shell_name + 1) == 0)
 	      {
-		fnotice (stderr,
-			 "Try running '%s' in the shell to raise its limit.\n",
+		fnotice (stderr,"尝试在命令解释器中运行‘%s’以提升它的极限。\n",
 			 shell_commands[i][1]);
 	      }
 	}
@@ -128,7 +127,7 @@ segv_handler (int sig ATTRIBUTE_UNUSED,
   fprintf (stderr, "[address=%08lx pc=%08x]\n",
 	   uc->uc_mcontext->MC_FLD(es).MC_FLD(dar),
 	   uc->uc_mcontext->MC_FLD(ss).MC_FLD(srr0));
-  internal_error ("segmentation fault");
+  internal_error ("段错误");
   exit (FATAL_EXIT_CODE);
 }
 
@@ -142,13 +141,13 @@ darwin_rs6000_extra_signals (void)
   sigstk.ss_size = SIGSTKSZ;
   sigstk.ss_flags = 0;
   if (sigaltstack (&sigstk, NULL) < 0)
-    fatal_error (input_location, "While setting up signal stack: %m");
+    fatal_error (input_location,"当设定信号栈时：%m");
 
   sigemptyset(&sact.sa_mask);
   sact.sa_flags = SA_ONSTACK | SA_SIGINFO;
   sact.sa_sigaction = segv_handler;
   if (sigaction (SIGSEGV, &sact, 0) < 0)
-    fatal_error (input_location, "While setting up signal handler: %m");
+    fatal_error (input_location,"当设置信号处理者时：%m");
 }
 
 

@@ -223,7 +223,7 @@ void debug (diagnostic_path *path)
 {
   rich_location richloc (line_table, UNKNOWN_LOCATION);
   richloc.set_path (path);
-  inform (&richloc, "debug path");
+  inform (&richloc,"调试路径");
 }
 
 /* Anonymous namespace for path-printing code.  */

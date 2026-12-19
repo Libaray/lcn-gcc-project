@@ -940,29 +940,29 @@ s390_resolve_overloaded_builtin (location_t loc, tree ob_fndecl,
     }
 
   if (ob_flags & B_DEP)
-    warning_at (loc, 0, "builtin %qF is deprecated", ob_fndecl);
+    warning_at (loc, 0,"内建的 %qF 已被弃用", ob_fndecl);
 
   if (!TARGET_VX && (ob_flags & B_VX))
     {
-      error_at (loc, "%qF requires %<-mvx%>", ob_fndecl);
+      error_at (loc,"%qF 需要 %<-mvx%>", ob_fndecl);
       return error_mark_node;
     }
 
   if (!TARGET_VXE && (ob_flags & B_VXE))
     {
-      error_at (loc, "%qF requires z14 or higher", ob_fndecl);
+      error_at (loc,"%qF 需要 z14 或更高", ob_fndecl);
       return error_mark_node;
     }
 
   if (!TARGET_VXE2 && (ob_flags & B_VXE2))
     {
-      error_at (loc, "%qF requires z15 or higher", ob_fndecl);
+      error_at (loc,"%qF 需要 z15 或更高", ob_fndecl);
       return error_mark_node;
     }
 
   if (!TARGET_VXE3 && (ob_flags & B_VXE3))
     {
-      error_at (loc, "%qF requires z17 or higher", ob_fndecl);
+      error_at (loc,"%qF 需要 z17 或更高", ob_fndecl);
       return error_mark_node;
     }
 

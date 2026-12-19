@@ -1749,7 +1749,7 @@ sarif_builder::on_report_diagnostic (const diagnostic_info &diagnostic,
 	 stderr.  Hopefully this will be helpful to the user in
 	 indicating what's gone wrong (also for DejaGnu, for pruning
 	 those messages).   */
-      fnotice (stderr, "Internal compiler error:\n");
+      fnotice (stderr, "编译器内部错误：\n");
 
       return;
     }

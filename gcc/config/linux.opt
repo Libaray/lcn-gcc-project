@@ -21,16 +21,16 @@
 
 mbionic
 Target RejectNegative Var(linux_libc,LIBC_BIONIC) Init(DEFAULT_LIBC) Negative(mglibc)
-Use Bionic C library.
+使用 Bionic C 标准库。
 
 mglibc
 Target RejectNegative Var(linux_libc,LIBC_GLIBC) Negative(muclibc)
-Use GNU C library.
+使用 GNU C 标准库。
 
 muclibc
 Target RejectNegative Var(linux_libc,LIBC_UCLIBC) Negative(mmusl)
-Use uClibc C library.
+使用 uClibc C 标准库。
 
 mmusl
 Target RejectNegative Var(linux_libc,LIBC_MUSL) Negative(mbionic)
-Use musl C library.
+使用 musl C 标准库。

@@ -510,7 +510,7 @@ fr30_print_operand_address (FILE *stream, rtx address)
     default:
       fprintf (stderr, "code = %x\n", GET_CODE (address));
       debug_rtx (address);
-      output_operand_lossage ("fr30_print_operand_address: unhandled address");
+      output_operand_lossage ("fr30_print_operand：未处理的指针");
       break;
     }
 }
@@ -534,7 +534,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
       /* Compute the register name of the second register in a hi/lo
 	 register pair.  */
       if (GET_CODE (x) != REG)
-	output_operand_lossage ("fr30_print_operand: unrecognized %%p code");
+	output_operand_lossage ("fr30_print_operand：无法识别的 %%p 代码");
       else
 	fprintf (file, "r%d", REGNO (x) + 1);
       return;
@@ -554,7 +554,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 	case GTU: fprintf (file, "hi"); break;
 	case GEU: fprintf (file, "nc");  break;
 	default:
-	  output_operand_lossage ("fr30_print_operand: unrecognized %%b code");
+	  output_operand_lossage ("fr30_print_operand：无法识别的 %%b 代码");
 	  break;
 	}
       return;
@@ -575,7 +575,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 	case GTU: fprintf (file, "ls"); break;
 	case GEU: fprintf (file, "c"); break;
 	default:
-	  output_operand_lossage ("fr30_print_operand: unrecognized %%B code");
+	  output_operand_lossage ("fr30_print_operand：无法识别的 %%B 代码");
 	  break;
 	}
       return;
@@ -583,7 +583,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
     case 'A':
       /* Print a signed byte value as an unsigned value.  */
       if (GET_CODE (x) != CONST_INT)
-	output_operand_lossage ("fr30_print_operand: invalid operand to %%A code");
+	output_operand_lossage ("fr30_print_operand：%%A 代码操作数无效");
       else
 	{
 	  HOST_WIDE_INT val;
@@ -600,14 +600,14 @@ fr30_print_operand (FILE *file, rtx x, int code)
       if (GET_CODE (x) != CONST_INT
 	  || INTVAL (x) < 16
 	  || INTVAL (x) > 32)
-	output_operand_lossage ("fr30_print_operand: invalid %%x code");
+	output_operand_lossage ("fr30_print_operand：无效的 %%x 代码");
       else
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (x) - 16);
       return;
 
     case 'F':
       if (GET_CODE (x) != CONST_DOUBLE)
-	output_operand_lossage ("fr30_print_operand: invalid %%F code");
+	output_operand_lossage ("fr30_print_operand：无效的 %%F 代码");
       else
 	{
 	  char str[30];
@@ -624,7 +624,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 
     default:
       fprintf (stderr, "unknown code = %x\n", code);
-      output_operand_lossage ("fr30_print_operand: unknown code");
+      output_operand_lossage ("fr30_print_operand：未知代码");
       return;
     }
 
@@ -652,7 +652,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 	    {
 	      fprintf (stderr, "bad INDEXed address:");
 	      debug_rtx (x);
-	      output_operand_lossage ("fr30_print_operand: unhandled MEM");
+	      output_operand_lossage ("fr30_print_operand：未处理的 MEM");
 	    }
 	  else if (REGNO (XEXP (x0, 0)) == FRAME_POINTER_REGNUM)
 	    {
@@ -661,7 +661,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 		{
 		  fprintf (stderr, "frame INDEX out of range:");
 		  debug_rtx (x);
-		  output_operand_lossage ("fr30_print_operand: unhandled MEM");
+		  output_operand_lossage ("fr30_print_operand：未处理的 MEM");
 		}
 	      fprintf (file, "@(r14, #" HOST_WIDE_INT_PRINT_DEC ")", val);
 	    }
@@ -672,7 +672,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 		{
 		  fprintf (stderr, "stack INDEX out of range:");
 		  debug_rtx (x);
-		  output_operand_lossage ("fr30_print_operand: unhandled MEM");
+		  output_operand_lossage ("fr30_print_operand：未处理的 MEM");
 		}
 	      fprintf (file, "@(r15, #" HOST_WIDE_INT_PRINT_DEC ")", val);
 	    }
@@ -685,7 +685,7 @@ fr30_print_operand (FILE *file, rtx x, int code)
 	default:
 	  fprintf (stderr, "bad MEM code = %x\n", GET_CODE (x0));
 	  debug_rtx (x);
-	  output_operand_lossage ("fr30_print_operand: unhandled MEM");
+	  output_operand_lossage ("fr30_print_operand：未处理的 MEM");
 	  break;
 	}
       break;

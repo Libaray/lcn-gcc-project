@@ -1018,8 +1018,7 @@ gfc_check_argument_var_dependency (gfc_expr *var, sym_intent intent,
 		  if (var->expr_type == EXPR_VARIABLE
 		      && expr->expr_type == EXPR_VARIABLE
 		      && strcmp(var->symtree->name, expr->symtree->name) == 0)
-		    gfc_warning (0, "INTENT(%s) actual argument at %L might "
-				 "interfere with actual argument at %L.",
+		    gfc_warning (0,"INTENT(%s) %L处的实参可能干涉%L处的实参。",
 				 intent == INTENT_OUT ? "OUT" : "INOUT",
 				 &var->where, &expr->where);
 		}

@@ -153,8 +153,7 @@ gfc_trans_goto (gfc_code * code)
   tmp = GFC_DECL_STRING_LEN (se.expr);
   tmp = fold_build2_loc (input_location, NE_EXPR, logical_type_node, tmp,
 			 build_int_cst (TREE_TYPE (tmp), -1));
-  gfc_trans_runtime_check (true, false, tmp, &se.pre, &loc,
-			   "Assigned label is not a target label");
+  gfc_trans_runtime_check (true, false, tmp, &se.pre, &loc,"赋值标号不是目标标号");
 
   assigned_goto = GFC_DECL_ASSIGN_ADDR (se.expr);
 
@@ -572,8 +571,7 @@ gfc_trans_return (gfc_code * code)
       result = gfc_get_fake_result_decl (NULL, 0);
       if (!result)
 	{
-	  gfc_warning (0,
-		       "An alternate return at %L without a * dummy argument",
+	  gfc_warning (0,"%L 不带 * 虚参的替代返回",
 		       &code->expr1->where);
 	  return gfc_generate_return ();
 	}
@@ -2608,8 +2606,7 @@ gfc_trans_simple_do (gfc_code * code, stmtblock_t *pblock, tree dovar,
 
       tmp = fold_build2_loc (loc, EQ_EXPR, logical_type_node,
 			     dovar, boundary);
-      gfc_trans_runtime_check (true, false, tmp, &body, &code->loc,
-			       "Loop iterates infinitely");
+      gfc_trans_runtime_check (true, false, tmp, &body, &code->loc,"循环无限次迭代");
     }
 
   /* Main loop body.  */
@@ -2628,8 +2625,7 @@ gfc_trans_simple_do (gfc_code * code, stmtblock_t *pblock, tree dovar,
     {
       tmp = fold_build2_loc (loc, NE_EXPR, logical_type_node,
 			     dovar, saved_dovar);
-      gfc_trans_runtime_check (true, false, tmp, &body, &code->loc,
-			       "Loop variable has been modified");
+      gfc_trans_runtime_check (true, false, tmp, &body, &code->loc,"循环变量已被修改");
     }
 
   /* Increment the loop variable.  */
@@ -2737,8 +2733,7 @@ gfc_trans_do (gfc_code * code, tree exit_cond)
     {
       tmp = fold_build2_loc (input_location, EQ_EXPR, logical_type_node, step,
 			     build_zero_cst (type));
-      gfc_trans_runtime_check (true, false, tmp, &block, &code->loc,
-			       "DO step value is zero");
+      gfc_trans_runtime_check (true, false, tmp, &block, &code->loc,"DO 步进值为零");
     }
 
   /* Special case simple loops.  */
@@ -2884,8 +2879,7 @@ gfc_trans_do (gfc_code * code, tree exit_cond)
     {
       tmp = fold_build2_loc (loc, NE_EXPR, logical_type_node, dovar,
 			     saved_dovar);
-      gfc_trans_runtime_check (true, false, tmp, &body, &code->loc,
-			       "Loop variable has been modified");
+      gfc_trans_runtime_check (true, false, tmp, &body, &code->loc,"循环变量已被修改");
     }
 
   /* Exit the loop if there is an I/O result condition or error.  */

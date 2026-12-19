@@ -43,8 +43,8 @@ along with GCC; see the file COPYING3.  If not see
 
 #define LIB_SPEC "%{g:-lg}\
  %{mg:%{lm:-lmg} -lcg \
-  %{p:%eprofiling not supported with -mg\n}\
-  %{pg:%eprofiling not supported with -mg\n}}\
+  %{p:%e取样不支持 -mg\n}\
+  %{pg:%e取样不支持 -mg\n}}\
  %{!mg:%{!p:%{!pg:-lc}}%{p:-lc_p}%{pg:-lc_p}}"
 
 /* Run-time compilation parameters selecting different hardware subsets.  */

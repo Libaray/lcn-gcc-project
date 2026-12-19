@@ -101,7 +101,7 @@ lto_obj_file_open (const char *filename, bool writable)
 		  : O_RDONLY | O_BINARY),
 		 0666);
   if (lo->fd == -1)
-    fatal_error (input_location, "open %s failed: %s", fname, xstrerror (errno));
+    fatal_error (input_location,"打开 %s 失败：%s", fname, xstrerror (errno));
 
   if (!writable)
     {

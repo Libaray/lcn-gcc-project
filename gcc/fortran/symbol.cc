@@ -195,7 +195,7 @@ gfc_merge_new_implicit (gfc_typespec *ts)
 
   if (gfc_current_ns->seen_implicit_none)
     {
-      gfc_error ("Cannot specify IMPLICIT at %C after IMPLICIT NONE");
+      gfc_error ("在 IMPLICIT NONE 后不能在%C处指定 IMPLICIT");
       return false;
     }
 
@@ -415,8 +415,7 @@ conflict_std (int standard, const char *a1, const char *a2, const char *name,
 {
   if (name == NULL)
     {
-      return gfc_notify_std (standard, "%s attribute conflicts "
-			     "with %s attribute at %L", a1, a2,
+      return gfc_notify_std (standard,"%s 属性与 %s 属性在%L处冲突", a1, a2,
 			     where);
     }
   else
@@ -503,7 +502,7 @@ gfc_check_conflict (symbol_attribute *attr, const char *name, locus *where)
       if (a1 != NULL)
 	{
 	  gfc_error
-	    ("%s attribute not allowed in BLOCK DATA program unit at %L",
+	    ("%s 属性在%L处不允许出现在 BLOCAK DATA 程序单元中",
 	     a1, where);
 	  return false;
 	}
@@ -792,14 +791,14 @@ gfc_check_conflict (symbol_attribute *attr, const char *name, locus *where)
       if (attr->access == ACCESS_PUBLIC || attr->access == ACCESS_PRIVATE)
 	{
 	  a2 = attr->access == ACCESS_PUBLIC ? publik : privat;
-	  gfc_error ("%s attribute applied to %s %s at %L", a2, a1,
+	  gfc_error ("%1$s 属性应用于%4$L处的 %2$s %3$s", a2, a1,
 	    name, where);
 	  return false;
 	}
 
       if (attr->is_bind_c)
 	{
-	  gfc_error_now ("BIND(C) applied to %s %s at %L", a1, name, where);
+	  gfc_error_now ("BIND(C) 应用于%3$L处的 %1$s %2$s", a1, name, where);
 	  return false;
 	}
 
@@ -920,7 +919,7 @@ gfc_check_conflict (symbol_attribute *attr, const char *name, locus *where)
 
 conflict:
   if (name == NULL)
-    gfc_error ("%s attribute conflicts with %s attribute at %L",
+    gfc_error ("%s 属性与 %s 属性在%L处冲突",
 	       a1, a2, where);
   else
     gfc_error ("%s attribute conflicts with %s attribute in %qs at %L",
@@ -965,10 +964,10 @@ check_used (symbol_attribute *attr, const char *name, locus *where)
     where = &gfc_current_locus;
 
   if (name == NULL)
-    gfc_error ("Cannot change attributes of USE-associated symbol at %L",
+    gfc_error ("不能改变%L处 USE 关联的符号的属性",
 	       where);
   else
-    gfc_error ("Cannot change attributes of USE-associated symbol %s at %L",
+    gfc_error ("不能改变%2$L处 USE 关联的符号‘%1$s’的属性",
 	       name, where);
 
   return 1;
@@ -984,7 +983,7 @@ duplicate_attr (const char *attr, locus *where)
   if (where == NULL)
     where = &gfc_current_locus;
 
-  gfc_error ("Duplicate %s attribute specified at %L", attr, where);
+  gfc_error ("重复的 %s 属性在%L处被指定", attr, where);
 }
 
 
@@ -1026,7 +1025,7 @@ gfc_add_allocatable (symbol_attribute *attr, locus *where)
   if (attr->flavor == FL_PROCEDURE && attr->if_source == IFSRC_IFBODY
       && !gfc_find_state (COMP_INTERFACE))
     {
-      gfc_error ("ALLOCATABLE specified outside of INTERFACE body at %L",
+      gfc_error ("%L 处 ALLOCATABLE 指定在 INTERFACE 体之外",
 		 where);
       return false;
     }
@@ -1256,8 +1255,7 @@ gfc_add_cray_pointee (symbol_attribute *attr, locus *where)
 
   if (attr->cray_pointee)
     {
-      gfc_error ("Cray Pointee at %L appears in multiple pointer()"
-		 " statements", where);
+      gfc_error ("%L处 Cray 指针指向的对象出现在多个 pointer() 语句中", where);
       return false;
     }
 
@@ -1274,8 +1272,7 @@ gfc_add_protected (symbol_attribute *attr, const char *name, locus *where)
 
   if (attr->is_protected)
     {
-	if (!gfc_notify_std (GFC_STD_LEGACY,
-			     "Duplicate PROTECTED attribute specified at %L",
+	if (!gfc_notify_std (GFC_STD_LEGACY,"%L处指定了重复的 PROTECTED 属性",
 			     where))
 	  return false;
     }
@@ -1307,8 +1304,7 @@ gfc_add_save (symbol_attribute *attr, save_state s, const char *name,
 
   if (s == SAVE_EXPLICIT && gfc_pure (NULL))
     {
-      gfc_error ("SAVE attribute at %L cannot be specified in a PURE "
-		 "procedure", where);
+      gfc_error ("%L处 PURE 过程不能指定 SAVE 属性", where);
       return false;
     }
 
@@ -1324,8 +1320,7 @@ gfc_add_save (symbol_attribute *attr, save_state s, const char *name,
 	  return false;
 	}
 
-      if (!gfc_notify_std (GFC_STD_LEGACY, "Duplicate SAVE attribute "
-			   "specified at %L", where))
+      if (!gfc_notify_std (GFC_STD_LEGACY,"%L 指定了重复的 SAVE 属性", where))
 	return false;
     }
 
@@ -1343,8 +1338,7 @@ gfc_add_value (symbol_attribute *attr, const char *name, locus *where)
 
   if (attr->value)
     {
-	if (!gfc_notify_std (GFC_STD_LEGACY,
-			     "Duplicate VALUE attribute specified at %L",
+	if (!gfc_notify_std (GFC_STD_LEGACY,"%L处指定了重复的 VALUE 属性",
 			     where))
 	  return false;
     }
@@ -1362,8 +1356,7 @@ gfc_add_volatile (symbol_attribute *attr, const char *name, locus *where)
      given a VOLATILE attribute - unless it is a coarray (F2008, C560).  */
 
   if (attr->volatile_ && attr->volatile_ns == gfc_current_ns)
-    if (!gfc_notify_std (GFC_STD_LEGACY,
-			 "Duplicate VOLATILE attribute specified at %L",
+    if (!gfc_notify_std (GFC_STD_LEGACY,"%L处指定了重复的 VOLATILE 属性",
 			 where))
       return false;
 
@@ -1395,8 +1388,7 @@ gfc_add_asynchronous (symbol_attribute *attr, const char *name, locus *where)
      given a ASYNCHRONOUS attribute.  */
 
   if (attr->asynchronous && attr->asynchronous_ns == gfc_current_ns)
-    if (!gfc_notify_std (GFC_STD_LEGACY,
-			 "Duplicate ASYNCHRONOUS attribute specified at %L",
+    if (!gfc_notify_std (GFC_STD_LEGACY,"%L处指定了重复的 ASYNCHRONOUS 属性",
 			 where))
       return false;
 
@@ -1799,7 +1791,7 @@ gfc_add_flavor (symbol_attribute *attr, sym_flavor f, const char *name,
 		   gfc_code2string (flavors, attr->flavor), name,
 		   gfc_code2string (flavors, f), where);
       else
-        gfc_error ("%s attribute conflicts with %s attribute at %L",
+        gfc_error ("%s 属性与 %s 属性在%L处冲突",
 		   gfc_code2string (flavors, attr->flavor),
 		   gfc_code2string (flavors, f), where);
 
@@ -1840,8 +1832,7 @@ gfc_add_procedure (symbol_attribute *attr, procedure_type t,
 		 gfc_code2string (procedures, t), where,
 		 gfc_code2string (procedures, attr->proc));
       else
-	gfc_error ("%s procedure at %L is already declared as %s "
-		   "procedure", gfc_code2string (procedures, t), where,
+	gfc_error ("%2$L处的 %1$s 过程已经被声明为 %3$s 过程", gfc_code2string (procedures, t), where,
 		   gfc_code2string (procedures, attr->proc));
 
       return false;
@@ -1875,7 +1866,7 @@ gfc_add_intent (symbol_attribute *attr, sym_intent intent, locus *where)
   if (where == NULL)
     where = &gfc_current_locus;
 
-  gfc_error ("INTENT (%s) conflicts with INTENT(%s) at %L",
+  gfc_error ("INTENT (%s) 与 INTENT(%s) 在 %L 冲突",
 	     gfc_intent_string (attr->intent),
 	     gfc_intent_string (intent), where);
 
@@ -1899,7 +1890,7 @@ gfc_add_access (symbol_attribute *attr, gfc_access access,
 
   if (where == NULL)
     where = &gfc_current_locus;
-  gfc_error ("ACCESS specification at %L was already specified", where);
+  gfc_error ("%L处的 ACCESS 规格已经被指定", where);
 
   return false;
 }
@@ -1913,10 +1904,9 @@ gfc_add_is_bind_c (symbol_attribute *attr, const char *name, locus *where,
 {
 
   if (is_proc_lang_bind_spec == 0 && attr->flavor == FL_PROCEDURE)
-    gfc_error_now ("BIND(C) attribute at %L can only be used for "
-		   "variables or common blocks", where);
+    gfc_error_now ("%L处的 BIND(C) 属性只能用于变量或公共块", where);
   else if (attr->is_bind_c)
-    gfc_error_now ("Duplicate BIND attribute specified at %L", where);
+    gfc_error_now ("%L处指定了重复的 BIND 属性", where);
   else
     attr->is_bind_c = 1;
 
@@ -1939,7 +1929,7 @@ gfc_add_extension (symbol_attribute *attr, locus *where)
     where = &gfc_current_locus;
 
   if (attr->extension)
-    gfc_error_now ("Duplicate EXTENDS attribute specified at %L", where);
+    gfc_error_now ("%L处指定了重复的 EXTENDS 属性", where);
   else
     attr->extension = 1;
 
@@ -2819,7 +2809,7 @@ gfc_define_st_label (gfc_st_label *lp, gfc_sl_type type, locus *label_locus)
   labelno = lp->value;
 
   if (lp->defined != ST_LABEL_UNKNOWN)
-    gfc_error ("Duplicate statement label %d at %L and %L", labelno,
+    gfc_error ("重复的语句标号 %d 出现在 %L 和%L处", labelno,
 	       &lp->where, label_locus);
   else
     {
@@ -2830,7 +2820,7 @@ gfc_define_st_label (gfc_st_label *lp, gfc_sl_type type, locus *label_locus)
 	case ST_LABEL_FORMAT:
 	  if (lp->referenced == ST_LABEL_TARGET
 	      || lp->referenced == ST_LABEL_DO_TARGET)
-	    gfc_error ("Label %d at %C already referenced as branch target",
+	    gfc_error ("%2$C处的标号 %1$d 已作为分支目标引用",
 		       labelno);
 	  else
 	    lp->defined = ST_LABEL_FORMAT;
@@ -2840,7 +2830,7 @@ gfc_define_st_label (gfc_st_label *lp, gfc_sl_type type, locus *label_locus)
 	case ST_LABEL_TARGET:
 	case ST_LABEL_DO_TARGET:
 	  if (lp->referenced == ST_LABEL_FORMAT)
-	    gfc_error ("Label %d at %C already referenced as a format label",
+	    gfc_error ("%2$C处的标号 %1$d 已作为格式标号引用",
 		       labelno);
 	  else
 	    lp->defined = type;
@@ -2888,7 +2878,7 @@ gfc_reference_st_label (gfc_st_label *lp, gfc_sl_type type)
   if (label_type == ST_LABEL_FORMAT
       && (type == ST_LABEL_TARGET || type == ST_LABEL_DO_TARGET))
     {
-      gfc_error ("Label %d at %C previously used as a FORMAT label", labelno);
+      gfc_error ("%2$C处的标号 %1$d 先前用作 FORMAT 标号", labelno);
       rc = false;
       goto done;
     }
@@ -2897,7 +2887,7 @@ gfc_reference_st_label (gfc_st_label *lp, gfc_sl_type type)
        || label_type == ST_LABEL_BAD_TARGET)
       && type == ST_LABEL_FORMAT)
     {
-      gfc_error ("Label %d at %C previously used as branch target", labelno);
+      gfc_error ("%2$C处的标号 %1$d 先前用作分支目标", labelno);
       rc = false;
       goto done;
     }

@@ -21,7 +21,7 @@
 
 mhalf-reg-file
 Target Mask(HALF_REG_FILE)
-Don't use any of r32..r63.
+不使用 r32..r63 中的任何一个。
 
 mprefer-short-insn-regs
 Target Mask(PREFER_SHORT_INSN_REGS)
@@ -29,7 +29,7 @@ Preferentially allocate registers that allow short instruction generation.
 
 mbranch-cost=
 Target RejectNegative Joined UInteger Var(epiphany_branch_cost) Init(3)
-Set branch cost.
+设定分支的开销。
 
 mcmove
 Target Mask(CMOVE)
@@ -49,7 +49,7 @@ Set number of nops to emit before each insn pattern.
 ; equal.
 msoft-cmpsf
 Target Mask(SOFT_CMPSF)
-Use software floating point comparisons.
+使用软件浮点比较。
 
 msplit-lohi
 Target Mask(SPLIT_LOHI)

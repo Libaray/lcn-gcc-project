@@ -717,8 +717,7 @@ expr_to_char (gfc_expr *e, locus *loc,
       if (chk[i] && (buffer[i] != data[i]))
 	{
 	  if (loc)
-	    gfc_error ("Overlapping unequal initializers in EQUIVALENCE "
-			"at %L", loc);
+	    gfc_error ("%L 处  EQUIVALENCE 中不等的初始值设定重叠", loc);
 	  else
 	    gfc_error ("Overlapping unequal initializers in EQUIVALENCE "
 			"at %C");

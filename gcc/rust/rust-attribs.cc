@@ -168,7 +168,7 @@ handle_leaf_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   if (!TREE_PUBLIC (*node))

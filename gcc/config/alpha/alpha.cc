@@ -515,12 +515,12 @@ alpha_option_override (void)
     {
       if (alpha_fprm == ALPHA_FPRM_MINF || alpha_fprm == ALPHA_FPRM_DYN)
 	{
-	  warning (0, "rounding mode not supported for VAX floats");
+	  warning (0,"舍入模式不为 VAX 浮点数所支持");
 	  alpha_fprm = ALPHA_FPRM_NORM;
 	}
       if (alpha_fptm == ALPHA_FPTM_SUI)
 	{
-	  warning (0, "trap mode not supported for VAX floats");
+	  warning (0,"陷阱模式不为 VAX 浮点数所支持");
 	  alpha_fptm = ALPHA_FPTM_SU;
 	}
       if (target_flags_explicit & MASK_LONG_DOUBLE_128)
@@ -552,7 +552,7 @@ alpha_option_override (void)
 	lat = alpha_mlat_string[1] - '0';
 	if (lat <= 0 || lat > 3 || cache_latency[alpha_tune][lat-1] == -1)
 	  {
-	    warning (0, "L%d cache latency unknown for %s",
+	    warning (0,"L%d 缓存延迟未知，对 %s 来说",
 		     lat, alpha_cpu_name[alpha_tune]);
 	    lat = 3;
 	  }
@@ -5777,8 +5777,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
       if (const char *name = get_some_local_dynamic_name ())
 	assemble_name (file, name);
       else
-	output_operand_lossage ("'%%&' used without any "
-				"local dynamic TLS references");
+	output_operand_lossage ("使用‘%%&’ 时没有指定任何动态 TLS 引用");
       break;
 
     case '/':
@@ -5835,7 +5834,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
 	  lituse = "lituse_jsr";
 	else
 	  {
-	    output_operand_lossage ("invalid %%J value");
+	    output_operand_lossage ("无效 %%J 值");
 	    break;
 	  }
 
@@ -5865,7 +5864,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
       else if (x == CONST0_RTX (GET_MODE (x)))
 	fprintf (file, "$31");
       else
-	output_operand_lossage ("invalid %%r value");
+	output_operand_lossage ("无效 %%r 值");
       break;
 
     case 'R':
@@ -5875,13 +5874,13 @@ alpha_print_operand (FILE *file, rtx x, int code)
       else if (x == CONST0_RTX (GET_MODE (x)))
 	fprintf (file, "$f31");
       else
-	output_operand_lossage ("invalid %%R value");
+	output_operand_lossage ("无效 %%R 值");
       break;
 
     case 'N':
       /* Write the 1's complement of a constant.  */
       if (!CONST_INT_P (x))
-	output_operand_lossage ("invalid %%N value");
+	output_operand_lossage ("无效 %%N 值");
 
       fprintf (file, HOST_WIDE_INT_PRINT_DEC, ~ INTVAL (x));
       break;
@@ -5889,7 +5888,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
     case 'P':
       /* Write 1 << C, for a constant C.  */
       if (!CONST_INT_P (x))
-	output_operand_lossage ("invalid %%P value");
+	output_operand_lossage ("无效 %%P 值");
 
       fprintf (file, HOST_WIDE_INT_PRINT_DEC, HOST_WIDE_INT_1 << INTVAL (x));
       break;
@@ -5897,7 +5896,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
     case 'h':
       /* Write the high-order 16 bits of a constant, sign-extended.  */
       if (!CONST_INT_P (x))
-	output_operand_lossage ("invalid %%h value");
+	output_operand_lossage ("无效 %%h 值");
 
       fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (x) >> 16);
       break;
@@ -5905,7 +5904,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
     case 'L':
       /* Write the low-order 16 bits of a constant, sign-extended.  */
       if (!CONST_INT_P (x))
-	output_operand_lossage ("invalid %%L value");
+	output_operand_lossage ("无效 %%L 值");
 
       fprintf (file, HOST_WIDE_INT_PRINT_DEC,
 	       (INTVAL (x) & 0xffff) - 2 * (INTVAL (x) & 0x8000));
@@ -5924,13 +5923,13 @@ alpha_print_operand (FILE *file, rtx x, int code)
 	  fprintf (file, HOST_WIDE_INT_PRINT_DEC, mask);
 	}
       else
-	output_operand_lossage ("invalid %%m value");
+	output_operand_lossage ("无效 %%m 值");
       break;
 
     case 'M':
       /* 'b', 'w', 'l', or 'q' as the value of the constant.  */
       if (!mode_width_operand (x, VOIDmode))
-	output_operand_lossage ("invalid %%M value");
+	output_operand_lossage ("无效 %%M 值");
 
       fprintf (file, "%s",
 	       (INTVAL (x) == 8 ? "b"
@@ -5967,7 +5966,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
 	    }
 	}
 
-      output_operand_lossage ("invalid %%U value");
+      output_operand_lossage ("无效 %%U 值");
       break;
 
     case 's':
@@ -5975,7 +5974,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
       if (!CONST_INT_P (x)
 	  || (unsigned HOST_WIDE_INT) INTVAL (x) >= 64
 	  || (INTVAL (x) & 7) != 0)
-	output_operand_lossage ("invalid %%s value");
+	output_operand_lossage ("无效 %%s 值");
 
       fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (x) / 8);
       break;
@@ -5986,7 +5985,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
 	enum rtx_code c = GET_CODE (x);
 
         if (!COMPARISON_P (x))
-	  output_operand_lossage ("invalid %%C value");
+	  output_operand_lossage ("无效 %%C 值");
 
 	else if (code == 'D')
 	  c = reverse_condition (c);
@@ -6023,7 +6022,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
 	  fprintf (file, "rem%su", GET_MODE (x) == SImode ? "l" : "q");
 	  break;
 	default:
-	  output_operand_lossage ("invalid %%E value");
+	  output_operand_lossage ("无效 %%E 值");
 	  break;
 	}
       break;
@@ -6048,7 +6047,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
 	      output_addr_const (file, XVECEXP (XEXP (x, 0), 0, 0));
 	      break;
 	    default:
-	      output_operand_lossage ("unknown relocation unspec");
+	      output_operand_lossage ("未指定未知的重定位方式");
 	      break;
 	    }
 	}
@@ -6057,7 +6056,7 @@ alpha_print_operand (FILE *file, rtx x, int code)
       break;
 
     default:
-      output_operand_lossage ("invalid %%xn code");
+      output_operand_lossage ("无效的 %%xn 代码");
     }
 }
 
@@ -6098,7 +6097,7 @@ alpha_print_operand_address (FILE *file, machine_mode /*mode*/, rtx addr)
 	      reloclo = (alpha_tls_size == 16 ? "tprel" : "tprello");
 	      break;
 	    default:
-	      output_operand_lossage ("unknown relocation unspec");
+	      output_operand_lossage ("未指定未知的重定位方式");
 	      return;
 	    }
 
@@ -7354,10 +7353,10 @@ alpha_expand_builtin (tree exp, rtx target,
   bool nonvoid;
 
   if (fcode >= ALPHA_BUILTIN_max)
-    internal_error ("bad builtin fcode");
+    internal_error ("错误的内建 fcode");
   icode = code_for_builtin[fcode];
   if (icode == 0)
-    internal_error ("bad builtin fcode");
+    internal_error ("错误的内建 fcode");
 
   nonvoid = TREE_TYPE (TREE_TYPE (fndecl)) != void_type_node;
 

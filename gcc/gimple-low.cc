@@ -109,7 +109,7 @@ diagnose_assume_labels (tree *tp, int *, void *data)
       error_at (gimple_location (gsi_stmt (wi->gsi)),
 		"reference to label %qD defined inside of %<assume%> "
 		"attribute expression from outside of the attribute", *tp);
-      inform (DECL_SOURCE_LOCATION (*tp), "%qD defined here", *tp);
+      inform (DECL_SOURCE_LOCATION (*tp),"%qD 不是 %<const char *%> 类型", *tp);
     }
   return NULL_TREE;
 }

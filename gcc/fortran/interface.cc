@@ -251,7 +251,7 @@ gfc_match_generic_spec (interface_type *type,
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in generic specification at %C");
+  gfc_error ("%C处泛型规格语法错误");
   return MATCH_ERROR;
 }
 
@@ -278,8 +278,7 @@ gfc_match_interface (void)
   if (gfc_match_eos () != MATCH_YES
       || (type != INTERFACE_NAMELESS && m != MATCH_YES))
     {
-      gfc_error ("Syntax error: Trailing garbage in INTERFACE statement "
-		 "at %C");
+      gfc_error ("语法错误：在 %C处 INTERFACE 语句后有垃圾字符");
       return MATCH_ERROR;
     }
 
@@ -338,7 +337,7 @@ gfc_match_abstract_interface (void)
 
   if (m != MATCH_YES)
     {
-      gfc_error ("Syntax error in ABSTRACT INTERFACE statement at %C");
+      gfc_error ("%C处 ABSTRACT INTERFACE 语句语法错误");
       return MATCH_ERROR;
     }
 
@@ -369,8 +368,7 @@ gfc_match_end_interface (void)
   if (gfc_match_eos () != MATCH_YES
       || (type != INTERFACE_NAMELESS && m != MATCH_YES))
     {
-      gfc_error ("Syntax error: Trailing garbage in END INTERFACE "
-		 "statement at %C");
+      gfc_error ("语法错误：%C处 END INTERFACE 语句后有垃圾字符");
       return MATCH_ERROR;
     }
 
@@ -382,7 +380,7 @@ gfc_match_end_interface (void)
     case INTERFACE_ABSTRACT:
       if (type != INTERFACE_NAMELESS)
 	{
-	  gfc_error ("Expected a nameless interface at %C");
+	  gfc_error ("%C 需要一个无名接口");
 	  m = MATCH_ERROR;
 	}
 
@@ -949,8 +947,7 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
       gfc_symbol *fsym = formal->sym;
       if (fsym == NULL)
 	{
-	  gfc_error ("Alternate return cannot appear in operator "
-		     "interface at %L", &sym->declared_at);
+	  gfc_error ("替代返回不能出现在%L处的运算符接口中", &sym->declared_at);
 	  return false;
 	}
       if (args == 0)
@@ -978,10 +975,9 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
       || (args == 2 && op == INTRINSIC_NOT))
     {
       if (op == INTRINSIC_ASSIGN)
-	gfc_error ("Assignment operator interface at %L must have "
-		   "two arguments", &sym->declared_at);
+	gfc_error ("%L处的赋值运算符接口必须有两个实参", &sym->declared_at);
       else
-	gfc_error ("Operator interface at %L has the wrong number of arguments",
+	gfc_error ("%L处的运算符接口实参数错误",
 		   &sym->declared_at);
       return false;
     }
@@ -994,8 +990,7 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
 
       if (!sym->attr.subroutine)
 	{
-	  gfc_error ("Assignment operator interface at %L must be "
-		     "a SUBROUTINE", &sym->declared_at);
+	  gfc_error ("%L处的运算符接口必须是一个 SUBROUTINE", &sym->declared_at);
 	  return false;
 	}
 
@@ -1012,8 +1007,7 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
 	      || (gfc_numeric_ts (&dummy_args->sym->ts)
 		  && gfc_numeric_ts (&dummy_args->next->sym->ts))))
 	{
-	  gfc_error ("Assignment operator interface at %L must not redefine "
-		     "an INTRINSIC type assignment", &sym->declared_at);
+	  gfc_error ("%L处的赋值运算符接口不能重复定义一个 INTRINSIC 类型赋值", &sym->declared_at);
 	  return false;
 	}
     }
@@ -1021,7 +1015,7 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
     {
       if (!sym->attr.function)
 	{
-	  gfc_error ("Intrinsic operator interface at %L must be a FUNCTION",
+	  gfc_error ("%L处内建运算符接口必须是一个 FUNCTION",
 		     &sym->declared_at);
 	  return false;
 	}
@@ -1032,15 +1026,13 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
     {
       if (i1 != INTENT_OUT && i1 != INTENT_INOUT)
 	{
-	  gfc_error ("First argument of defined assignment at %L must be "
-		     "INTENT(OUT) or INTENT(INOUT)", &sym->declared_at);
+	  gfc_error ("%L处定义赋值的第一个参数必须是 INTENT(OUT) 或 INTENT(INOUT)", &sym->declared_at);
 	  return false;
 	}
 
       if (i2 != INTENT_IN)
 	{
-	  gfc_error ("Second argument of defined assignment at %L must be "
-		     "INTENT(IN)", &sym->declared_at);
+	  gfc_error ("%L处定义赋值的第二个参数必须是 INTENT(IN)", &sym->declared_at);
 	  return false;
 	}
     }
@@ -1048,15 +1040,13 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
     {
       if (i1 != INTENT_IN)
 	{
-	  gfc_error ("First argument of operator interface at %L must be "
-		     "INTENT(IN)", &sym->declared_at);
+	  gfc_error ("%L处运算符接口的第一个参数必须是 INTENT(IN)", &sym->declared_at);
 	  return false;
 	}
 
       if (args == 2 && i2 != INTENT_IN)
 	{
-	  gfc_error ("Second argument of operator interface at %L must be "
-		     "INTENT(IN)", &sym->declared_at);
+	  gfc_error ("%L处运算符接口的第二个参数必须是 INTENT(IN)", &sym->declared_at);
 	  return false;
 	}
     }
@@ -1160,7 +1150,7 @@ gfc_check_operator_interface (gfc_symbol *sym, gfc_intrinsic_op op,
 #undef IS_NUMERIC_TYPE
 
 bad_repl:
-  gfc_error ("Operator interface at %L conflicts with intrinsic interface",
+  gfc_error ("%L处运算符接口与内建接口冲突",
 	     &opwhere);
   return false;
 }
@@ -2488,7 +2478,7 @@ compare_parameter (gfc_symbol *formal, gfc_expr *actual,
       if (formal->attr.flavor != FL_PROCEDURE && !act_sym->ts.interface)
 	{
 	  if (where)
-	    gfc_error ("Invalid procedure argument at %L", &actual->where);
+	    gfc_error ("%L过程参数无效", &actual->where);
 	  return false;
 	}
       else if (act_sym->ts.interface
@@ -3411,8 +3401,7 @@ gfc_compare_actual_formal (gfc_actual_arglist **ap, gfc_formal_arglist *formal,
       if (f == NULL)
 	{
 	  if (where)
-	    gfc_error ("More actual than formal arguments in procedure "
-		       "call at %L", where);
+	    gfc_error ("%L处调用过程时实参比形参多", where);
 	  return false;
 	}
 
@@ -4066,8 +4055,7 @@ gfc_compare_actual_formal (gfc_actual_arglist **ap, gfc_formal_arglist *formal,
       if (f->sym == NULL)
 	{
 	  if (where)
-	    gfc_error ("Missing alternate return spec in subroutine call "
-		       "at %L", where);
+	    gfc_error ("%L处子进程调用缺少替代返回限定", where);
 	  return false;
 	}
       /* For CLASS, the optional attribute might be set at either location. */
@@ -4322,8 +4310,7 @@ check_intents (gfc_formal_arglist *f, gfc_actual_arglist *a)
 	       && CLASS_DATA (f->sym)->attr.class_pointer)
 	      || (f->sym->ts.type != BT_CLASS && f->sym->attr.pointer))
 	    {
-	      gfc_error ("Procedure argument at %L is local to a PURE "
-			 "procedure and has the POINTER attribute",
+	      gfc_error ("%L处的过程参数对于 PURE 过程是局部的，但是有 POINTER 属性",
 			 &expr->where);
 	      return false;
 	    }

@@ -647,21 +647,15 @@ composite_pointer_error (const op_location_t &location,
   switch (operation)
     {
     case CPO_COMPARISON:
-      emit_diagnostic (kind, location, 0,
-		       "comparison between "
-		       "distinct pointer types %qT and %qT lacks a cast",
+      emit_diagnostic (kind, location, 0,"在不同的指针类型%qT和%qT之间的比较需要一个类型转换",
 		       t1, t2);
       break;
     case CPO_CONVERSION:
-      emit_diagnostic (kind, location, 0,
-		       "conversion between "
-		       "distinct pointer types %qT and %qT lacks a cast",
+      emit_diagnostic (kind, location, 0,"在不同的指针类型%qT和%qT之间的转换要一个类型转换",
 		       t1, t2);
       break;
     case CPO_CONDITIONAL_EXPR:
-      emit_diagnostic (kind, location, 0,
-		       "conditional expression between "
-		       "distinct pointer types %qT and %qT lacks a cast",
+      emit_diagnostic (kind, location, 0,"不同的指针类型%qT和%qT组成的条件表达式中需要一个类型转换",
 		       t1, t2);
       break;
     default:
@@ -807,20 +801,13 @@ composite_pointer_type (const op_location_t &location,
 	      switch (operation)
 		{
 		case CPO_COMPARISON:
-		  pedwarn (location, OPT_Wpedantic,
-			   "ISO C++ forbids comparison between pointer "
-			   "of type %<void *%> and pointer-to-function");
+		  pedwarn (location, OPT_Wpedantic,"ISO C++ 不允许在%<void *%>和函数指针间比较");
 		  break;
 		case CPO_CONVERSION:
-		  pedwarn (location, OPT_Wpedantic,
-			   "ISO C++ forbids conversion between pointer "
-			   "of type %<void *%> and pointer-to-function");
+		  pedwarn (location, OPT_Wpedantic,"ISO C++ 不允许在%<void *%>和函数指针间转换");
 		  break;
 		case CPO_CONDITIONAL_EXPR:
-		  pedwarn (location, OPT_Wpedantic,
-			   "ISO C++ forbids conditional expression between "
-			   "pointer of type %<void *%> and "
-			   "pointer-to-function");
+		  pedwarn (location, OPT_Wpedantic,"ISO C++ 不允许%<void *%>和函数指针组成的条件表达式");
 		  break;
 		default:
 		  gcc_unreachable ();
@@ -897,18 +884,15 @@ composite_pointer_type (const op_location_t &location,
             switch (operation)
               {
               case CPO_COMPARISON:
-                error_at (location, "comparison between distinct "
-			  "pointer-to-member types %qT and %qT lacks a cast",
+                error_at (location,"在不同的成员指针类型%qT和%qT之间的比较需要一个类型转换",
 			  t1, t2);
                 break;
               case CPO_CONVERSION:
-                error_at (location, "conversion between distinct "
-			  "pointer-to-member types %qT and %qT lacks a cast",
+                error_at (location,"在不同的成员指针类型%qT和%qT之间的转换需要一个类型转换",
 			  t1, t2);
                 break;
               case CPO_CONDITIONAL_EXPR:
-                error_at (location, "conditional expression between distinct "
-			  "pointer-to-member types %qT and %qT lacks a cast",
+                error_at (location,"不同的成员指针类型%qT和%qT组成的条件表达式中需要一个类型转换",
 			  t1, t2);
                 break;
               default:
@@ -2094,8 +2078,7 @@ cxx_sizeof_or_alignof_type (location_t loc, tree type, enum tree_code op,
     {
       if (complain)
 	{
-	  pedwarn (loc, OPT_Wpointer_arith,
-		   "invalid application of %qs to a member function",
+	  pedwarn (loc, OPT_Wpointer_arith,"%qs用于成员函数无效",
 		   OVL_OP_INFO (false, op)->name);
 	  return size_one_node;
 	}
@@ -2105,7 +2088,7 @@ cxx_sizeof_or_alignof_type (location_t loc, tree type, enum tree_code op,
   else if (VOID_TYPE_P (type) && std_alignof)
     {
       if (complain)
-	error_at (loc, "invalid application of %qs to a void type",
+	error_at (loc,"%qs不能用于 void 类型",
 		  OVL_OP_INFO (false, op)->name);
       return error_mark_node;
     }
@@ -2184,7 +2167,7 @@ cxx_sizeof_expr (location_t loc, tree e, tsubst_flags_t complain)
       if (warning_at (e_loc, OPT_Wsizeof_array_argument,
 		      "%<sizeof%> on array function parameter %qE "
 		      "will return size of %qT", e, TREE_TYPE (e)))
-	inform (DECL_SOURCE_LOCATION (e), "declared here");
+	inform (DECL_SOURCE_LOCATION (e),"在此声明");
     }
 
   e = mark_type_use (e);
@@ -2192,8 +2175,7 @@ cxx_sizeof_expr (location_t loc, tree e, tsubst_flags_t complain)
   if (bitfield_p (e))
     {
       if (complain & tf_error)
-	error_at (e_loc,
-		  "invalid application of %<sizeof%> to a bit-field");
+	error_at (e_loc,"对位段使用%<sizeof%>无效");
       else
         return error_mark_node;
       e = char_type_node;
@@ -2201,8 +2183,7 @@ cxx_sizeof_expr (location_t loc, tree e, tsubst_flags_t complain)
   else if (is_overloaded_fn (e))
     {
       if (complain & tf_error)
-	permerror (e_loc, "ISO C++ forbids applying %<sizeof%> to "
-		   "an expression of function type");
+	permerror (e_loc,"ISO C++ 不允许将%<sizeof%>应用到函数类型的表达式上");
       else
         return error_mark_node;
       e = char_type_node;
@@ -2265,8 +2246,7 @@ cxx_alignof_expr (location_t loc, tree e, bool std_alignof,
   else if (bitfield_p (e))
     {
       if (complain & tf_error)
-	error_at (e_loc,
-		  "invalid application of %<__alignof%> to a bit-field");
+	error_at (e_loc,"对位段使用%<__alignof%>无效");
       else
         return error_mark_node;
       t = size_one_node;
@@ -2277,8 +2257,7 @@ cxx_alignof_expr (location_t loc, tree e, bool std_alignof,
   else if (is_overloaded_fn (e))
     {
       if (complain & tf_error)
-	permerror (e_loc, "ISO C++ forbids applying %<__alignof%> to "
-		   "an expression of function type");
+	permerror (e_loc,"ISO C++ 不允许将%<__alignof%>应用到函数类型的表达式上");
       else
         return error_mark_node;
       if (TREE_CODE (e) == FUNCTION_DECL)
@@ -2403,9 +2382,9 @@ invalid_nonstatic_memfn_p (location_t loc, tree expr, tsubst_flags_t complain)
 	  if (DECL_P (expr))
 	    {
 	      auto_diagnostic_group d;
-	      error_at (loc, "invalid use of non-static member function %qD",
+	      error_at (loc,"对非静态成员函数%qD的使用无效",
 			expr);
-	      inform (DECL_SOURCE_LOCATION (expr), "declared here");
+	      inform (DECL_SOURCE_LOCATION (expr),"在此声明");
 	    }
 	  else
 	    error_at (loc, "invalid use of non-static member function of "
@@ -2540,7 +2519,7 @@ decay_conversion (tree exp,
   if (code == VOID_TYPE)
     {
       if (complain & tf_error)
-	error_at (loc, "void value not ignored as it ought to be");
+	error_at (loc,"void 值未如预期地被忽略");
       return error_mark_node;
     }
   if (invalid_nonstatic_memfn_p (loc, exp, complain))
@@ -2576,7 +2555,7 @@ decay_conversion (tree exp,
 	  && ! (TREE_CODE (exp) == CONSTRUCTOR && TREE_STATIC (exp)))
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "invalid use of non-lvalue array");
+	    error_at (loc,"对非左值数组的使用无效");
 	  return error_mark_node;
 	}
 
@@ -2761,8 +2740,7 @@ string_conv_p (const_tree totype, const_tree exp, int warn)
 		 "ISO C++ forbids converting a string constant to %qT",
 		 totype);
       else
-	warning_at (loc, OPT_Wwrite_strings,
-		    "deprecated conversion from string constant to %qT",
+	warning_at (loc, OPT_Wwrite_strings,"已弃用从字符串常量到%qT的转换",
 		    totype);
     }
 
@@ -2881,8 +2859,7 @@ build_class_member_access_expr (cp_expr object, tree member,
 		   "type %qT (maybe you meant to use %<->%> ?)",
 		   member, object.get_value (), object_type);
 	  else
-	    error ("request for member %qD in %qE, which is of non-class "
-		   "type %qT", member, object.get_value (), object_type);
+	    error ("对成员%qD的请求出现在%qE中，而后者具有非类类型%qT", member, object.get_value (), object_type);
 	}
       return error_mark_node;
     }
@@ -2917,7 +2894,7 @@ build_class_member_access_expr (cp_expr object, tree member,
 	  if (TREE_CODE (member) == FIELD_DECL)
 	    error ("invalid use of non-static data member %qE", member);
 	  else
-	    error ("%qD is not a member of %qT", member, object_type);
+	    error ("%qD不是%qT的成员", member, object_type);
 	}
       return error_mark_node;
     }
@@ -3097,7 +3074,7 @@ build_class_member_access_expr (cp_expr object, tree member,
   else
     {
       if (complain & tf_error)
-	error ("invalid use of %qD", member);
+	error ("错误地使用了%qD", member);
       return error_mark_node;
     }
 
@@ -3129,7 +3106,7 @@ lookup_destructor (tree object, tree scope, tree dtor_name,
   if (scope && !check_dtor_name (scope, dtor_type))
     {
       if (complain & tf_error)
-	error ("qualified type %qT does not match destructor name ~%qT",
+	error ("限定的类型%qT不匹配析构函数名 ~%qT",
 	       scope, dtor_type);
       return error_mark_node;
     }
@@ -3144,7 +3121,7 @@ lookup_destructor (tree object, tree scope, tree dtor_name,
       else
 	{
 	  if (complain & tf_error)
-	    error ("object type %qT does not match destructor name ~%qT",
+	    error ("对象类型%qT的析构函数名~%qT不匹配",
 		   object_type, dtor_type);
 	  return error_mark_node;
 	}
@@ -3153,8 +3130,7 @@ lookup_destructor (tree object, tree scope, tree dtor_name,
   else if (!DERIVED_FROM_P (dtor_type, TYPE_MAIN_VARIANT (object_type)))
     {
       if (complain & tf_error)
-	error ("the type being destroyed is %qT, but the destructor "
-	       "refers to %qT", TYPE_MAIN_VARIANT (object_type), dtor_type);
+	error ("被析构的类型是%qT，但析构函数却使用了%qT", TYPE_MAIN_VARIANT (object_type), dtor_type);
       return error_mark_node;
     }
   expr = lookup_member (dtor_type, complete_dtor_identifier,
@@ -3209,10 +3185,10 @@ check_template_keyword (tree decl)
 	      && PRIMARY_TEMPLATE_P (DECL_TI_TEMPLATE (decl)))
 	    ;
 	  else
-	    permerror (input_location, "%qD is not a template", decl);
+	    permerror (input_location,"%qD不是一个模板", decl);
 	}
       else if (!is_overloaded_fn (decl))
-	permerror (input_location, "%qD is not a template", decl);
+	permerror (input_location,"%qD不是一个模板", decl);
       else
 	{
 	  bool found = false;
@@ -3229,7 +3205,7 @@ check_template_keyword (tree decl)
 		found = true;
 	    }
 	  if (!found)
-	    permerror (input_location, "%qD is not a template", decl);
+	    permerror (input_location,"%qD不是一个模板", decl);
 	}
     }
 }
@@ -3448,8 +3424,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 		   "type %qT (maybe you meant to use %<->%> ?)",
 		   name, object.get_value (), object_type);
 	  else
-	    error ("request for member %qD in %qE, which is of non-class "
-		   "type %qT", name, object.get_value (), object_type);
+	    error ("对成员%qD的请求出现在%qE中，而后者具有非类类型%qT", name, object.get_value (), object_type);
 	}
       return error_mark_node;
     }
@@ -3478,7 +3453,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 	  if (TREE_CODE (scope) == NAMESPACE_DECL)
 	    {
 	      if (complain & tf_error)
-		error ("%<%D::%D%> is not a member of %qT",
+		error ("%<%D::%D%>不是%qT的成员",
 		       scope, name, object_type);
 	      return error_mark_node;
 	    }
@@ -3504,7 +3479,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 		  || !DERIVED_FROM_P (TYPE_CONTEXT (scope), object_type))
 		{
 		  if (complain & tf_error)
-		    error ("%<%D::%D%> is not a member of %qT",
+		    error ("%<%D::%D%>不是%qT的成员",
 			   scope, name, object_type);
 		  return error_mark_node;
 		}
@@ -3512,7 +3487,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 	      if (!val)
 		{
 		  if (complain & tf_error)
-		    error ("%qD is not a member of %qD",
+		    error ("%qD不是%qD的成员",
 			   name, scope);
 		  return error_mark_node;
 		}
@@ -3528,7 +3503,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 	  if (constructor_name_p (name, scope))
 	    {
 	      if (complain & tf_error)
-		error ("cannot call constructor %<%T::%D%> directly",
+		error ("不能直接调用构造函数%<%T::%D%>",
 		       scope, name);
 	      return error_mark_node;
 	    }
@@ -3558,7 +3533,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 	      if (any_dependent_bases_p (object_type))
 		goto dependent;
 	      if (complain & tf_error)
-		error ("%qT is not a base of %qT", scope, object_type);
+		error ("%qT不是%qT的基类", scope, object_type);
 	      return error_mark_node;
 	    }
 	}
@@ -3624,7 +3599,7 @@ finish_class_member_access_expr (cp_expr object, tree name, bool template_p,
 	  else
 	    {
 	      if (complain & tf_error)
-		error ("%qD is not a member template function", name);
+		error ("%qD不是一个成员模板函数", name);
 	      return error_mark_node;
 	    }
 	}
@@ -3889,7 +3864,7 @@ cp_build_indirect_ref_1 (location_t loc, tree ptr, ref_operator errorstring,
 	  /* A pointer to incomplete type (other than cv void) can be
 	     dereferenced [expr.unary.op]/1  */
           if (complain & tf_error)
-            error_at (loc, "%qT is not a pointer-to-object type", type);
+            error_at (loc,"%qT不是一个指向对象的类型", type);
 	  return error_mark_node;
 	}
       else if (do_fold && TREE_CODE (pointer) == ADDR_EXPR
@@ -3922,15 +3897,13 @@ cp_build_indirect_ref_1 (location_t loc, tree ptr, ref_operator errorstring,
     switch (errorstring)
       {
          case RO_ARRAY_INDEXING:
-           error_at (loc,
-		     "invalid use of array indexing on pointer to member");
+           error_at (loc,"对成员指针数组索引的使用无效");
            break;
          case RO_UNARY_STAR:
-           error_at (loc, "invalid use of unary %<*%> on pointer to member");
+           error_at (loc,"对成员指针使用一元%<*%>非法");
            break;
          case RO_IMPLICIT_CONVERSION:
-           error_at (loc, "invalid use of implicit conversion on pointer "
-		     "to member");
+           error_at (loc,"隐式转换成员指针用法无效");
            break;
          case RO_ARROW_STAR:
            error_at (loc, "left hand operand of %<->*%> must be a pointer to "
@@ -3999,7 +3972,7 @@ cp_build_array_ref (location_t loc, tree array, tree idx,
   if (idx == 0)
     {
       if (complain & tf_error)
-	error_at (loc, "subscript missing in array reference");
+	error_at (loc,"数组引用缺少下标");
       return error_mark_node;
     }
 
@@ -4171,7 +4144,7 @@ cp_build_array_ref (location_t loc, tree array, tree idx,
       if (!INTEGRAL_OR_UNSCOPED_ENUMERATION_TYPE_P (TREE_TYPE (idx)))
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "array subscript is not an integer");
+	    error_at (loc,"数组下标不是一个整数");
 	  return error_mark_node;
 	}
 
@@ -4219,8 +4192,7 @@ cp_build_array_ref (location_t loc, tree array, tree idx,
 	    foo = TREE_OPERAND (foo, 0);
 	  if (VAR_P (foo) && DECL_REGISTER (foo)
 	      && (complain & tf_warning))
-	    warning_at (loc, OPT_Wextra,
-			"subscripting array declared %<register%>");
+	    warning_at (loc, OPT_Wextra,"按下标访问声明为%<register%>的数组");
 	}
 
       type = TREE_TYPE (TREE_TYPE (array));
@@ -4260,13 +4232,13 @@ cp_build_array_ref (location_t loc, tree array, tree idx,
     if (!TYPE_PTR_P (TREE_TYPE (ar)))
       {
 	if (complain & tf_error)
-	  error_at (loc, "subscripted value is neither array nor pointer");
+	  error_at (loc,"下标运算的左操作数既非数组也非指针");
 	return error_mark_node;
       }
     if (TREE_CODE (TREE_TYPE (ind)) != INTEGER_TYPE)
       {
 	if (complain & tf_error)
-	  error_at (loc, "array subscript is not an integer");
+	  error_at (loc,"数组下标不是一个整数");
 	return error_mark_node;
       }
 
@@ -4332,7 +4304,7 @@ get_member_function_from_ptrfunc (tree *instance_ptrptr, tree function,
 	  else
 	    {
 	      if (complain & tf_error)
-		error ("object missing in use of %qE", function);
+		error ("使用%qE时缺少对象", function);
 	      return error_mark_node;
 	    }
 	}
@@ -4582,8 +4554,7 @@ cp_build_function_call_vec (tree function, vec<tree, va_gc> **params,
       if (DECL_MAIN_P (function))
 	{
 	  if (complain & tf_error)
-	    pedwarn (input_location, OPT_Wpedantic,
-		     "ISO C++ forbids calling %<::main%> from within program");
+	    pedwarn (input_location, OPT_Wpedantic,"ISO C++ 不允许在程序里调用%<::main%>");
 	  else
 	    return error_mark_node;
 	}
@@ -4604,8 +4575,7 @@ cp_build_function_call_vec (tree function, vec<tree, va_gc> **params,
   if (TYPE_PTRMEMFUNC_P (fntype))
     {
       if (complain & tf_error)
-	error ("must use %<.*%> or %<->*%> to call pointer-to-member "
-	       "function in %<%E (...)%>, e.g. %<(... ->* %E) (...)%>",
+	error ("必须用%<.*%>or%<->*%>调用%<%E (...)%>中的成员函数指针，例如%<(... ->* %E) (...)%>",
 	       original, original);
       return error_mark_node;
     }
@@ -4620,11 +4590,9 @@ cp_build_function_call_vec (tree function, vec<tree, va_gc> **params,
       if (complain & tf_error)
 	{
 	  if (!flag_diagnostics_show_caret)
-	    error_at (input_location,
-		      "%qE cannot be used as a function", original);
+	    error_at (input_location,"%qE不能用作函数", original);
 	  else if (DECL_P (original))
-	    error_at (input_location,
-		      "%qD cannot be used as a function", original);
+	    error_at (input_location,"%qD 不能用作函数", original);
 	  else
 	    error_at (input_location,
 		      "expression cannot be used as a function");
@@ -4702,11 +4670,11 @@ error_args_num (location_t loc, tree fndecl, bool too_many_p)
       else
 	error_at (loc,
 		  too_many_p
-		  ? G_("too many arguments to function %q#D")
-		  : G_("too few arguments to function %q#D"),
+		  ? G_("给予函数的实参太多 %q#D")
+		  : G_("给予函数的实参太少 %q#D"),
 		  fndecl);
       if (!DECL_IS_UNDECLARED_BUILTIN (fndecl))
-	inform (DECL_SOURCE_LOCATION (fndecl), "declared here");
+	inform (DECL_SOURCE_LOCATION (fndecl),"在此声明");
     }
   else
     {
@@ -4717,8 +4685,8 @@ error_args_num (location_t loc, tree fndecl, bool too_many_p)
 		  : G_("too few arguments to method %q#D"),
 		  objc_message_selector ());
       else
-	error_at (loc, too_many_p ? G_("too many arguments to function")
-		                  : G_("too few arguments to function"));
+	error_at (loc, too_many_p ? G_("给予函数的实参太多")
+		                  : G_("给予函数的实参太少"));
     }
 }
 
@@ -4799,14 +4767,12 @@ convert_arguments (tree typelist, vec<tree, va_gc> **values, tree fndecl,
                   if (fndecl)
 		    {
 		      auto_diagnostic_group d;
-		      error_at (loc,
-				"parameter %P of %qD has incomplete type %qT",
+		      error_at (loc,"%2$qD的第 %1$P 个形参的类型%3$qT不完全",
 				i, fndecl, type);
-		      inform (get_fndecl_argument_location (fndecl, i),
-			      "  declared here");
+		      inform (get_fndecl_argument_location (fndecl, i),"在此声明");
 		    }
                   else
-		    error_at (loc, "parameter %P has incomplete type %qT", i,
+		    error_at (loc,"形参 %P 的类型%qT不完全", i,
 			      type);
                 }
 	      parmval = error_mark_node;
@@ -5166,8 +5132,7 @@ warn_for_null_address (location_t location, tree op, tsubst_flags_t complain)
 	  || warning_suppressed_p (cop, OPT_Waddress))
 	return;
 
-      warned = warning_at (location, OPT_Waddress,
-			   "the address of %qD will never be NULL", cop);
+      warned = warning_at (location, OPT_Waddress,"%qD的地址永远不会为 NULL", cop);
       op = cop;
     }
   else if (TREE_CODE (cop) == POINTER_PLUS_EXPR)
@@ -5205,7 +5170,7 @@ warn_for_null_address (location_t location, tree op, tsubst_flags_t complain)
     }
 
   if (warned && DECL_P (op))
-    inform (DECL_SOURCE_LOCATION (op), "%qD declared here", op);
+    inform (DECL_SOURCE_LOCATION (op),"%qD在此声明", op);
 }
 
 /* Warn about [expr.arith.conv]/2: If one operand is of enumeration type and
@@ -5471,8 +5436,7 @@ cp_build_binary_op (const op_location_t &location,
       if (t != error_mark_node)
 	{
 	  if (complain & tf_error)
-	    permerror (location,
-		       "assuming cast to type %qT from overloaded function",
+	    permerror (location,"假定从重载函数转换到类型%qT",
 		       TREE_TYPE (t));
 	  op0 = t;
 	}
@@ -5483,8 +5447,7 @@ cp_build_binary_op (const op_location_t &location,
       if (t != error_mark_node)
 	{
 	  if (complain & tf_error)
-	    permerror (location,
-		       "assuming cast to type %qT from overloaded function",
+	    permerror (location,"假定从重载函数转换到类型%qT",
 		       TREE_TYPE (t));
 	  op1 = t;
 	}
@@ -5598,7 +5561,7 @@ cp_build_binary_op (const op_location_t &location,
       location_t loc =
 	expansion_point_location_if_in_system_header (input_location);
 
-      warning_at (loc, OPT_Wpointer_arith, "NULL used in arithmetic");
+      warning_at (loc, OPT_Wpointer_arith,"算术表达式中使用了 NULL");
     }
 
   /* In case when one of the operands of the binary operation is
@@ -5885,8 +5848,7 @@ cp_build_binary_op (const op_location_t &location,
 		{
 		  if ((complain & tf_warning)
 		      && c_inhibit_evaluation_warnings == 0)
-		    warning_at (location, OPT_Wshift_count_negative,
-				"right shift count is negative");
+		    warning_at (location, OPT_Wshift_count_negative,"右移次数为负");
 		}
 	      else
 		{
@@ -5896,8 +5858,7 @@ cp_build_binary_op (const op_location_t &location,
 		  if (compare_tree_int (const_op1, TYPE_PRECISION (type0)) >= 0
 		      && (complain & tf_warning)
 		      && c_inhibit_evaluation_warnings == 0)
-		    warning_at (location, OPT_Wshift_count_overflow,
-				"right shift count >= width of type");
+		    warning_at (location, OPT_Wshift_count_overflow,"右移次数大于或等于类型宽度");
 		}
 	    }
 	  /* Avoid converting op1 to result_type later.  */
@@ -5946,16 +5907,14 @@ cp_build_binary_op (const op_location_t &location,
 		{
 		  if ((complain & tf_warning)
 		      && c_inhibit_evaluation_warnings == 0)
-		    warning_at (location, OPT_Wshift_count_negative,
-				"left shift count is negative");
+		    warning_at (location, OPT_Wshift_count_negative,"左移次数为负");
 		}
 	      else if (compare_tree_int (const_op1,
 					 TYPE_PRECISION (type0)) >= 0)
 		{
 		  if ((complain & tf_warning)
 		      && c_inhibit_evaluation_warnings == 0)
-		    warning_at (location, OPT_Wshift_count_overflow,
-				"left shift count >= width of type");
+		    warning_at (location, OPT_Wshift_count_overflow,"左移次数大于或等于类型宽度");
 		}
 	      else if (TREE_CODE (const_op0) == INTEGER_CST
 		       && (complain & tf_warning))
@@ -5984,9 +5943,7 @@ cp_build_binary_op (const op_location_t &location,
 		 && !integer_zerop (cp_fully_fold (op1)))
 		|| (TREE_CODE (stripped_orig_op1) == STRING_CST
 		    && !integer_zerop (cp_fully_fold (op0)))))
-	  warning_at (location, OPT_Waddress,
-		      "comparison with string literal results in "
-		      "unspecified behavior");
+	  warning_at (location, OPT_Waddress,"与字面字符串比较的结构是不可预测的");
 	else if (TREE_CODE (TREE_TYPE (orig_op0)) == ARRAY_TYPE
 		 && TREE_CODE (TREE_TYPE (orig_op1)) == ARRAY_TYPE)
 	  {
@@ -6065,8 +6022,7 @@ cp_build_binary_op (const op_location_t &location,
 	{
 	  result_type = type0;
 	  if (complain & tf_error)
-	    permerror (location, "ISO C++ forbids comparison between "
-		       "pointer and integer");
+	    permerror (location,"ISO C++ 不允许比较指针和整数的值");
           else
             return error_mark_node;
 	}
@@ -6074,8 +6030,7 @@ cp_build_binary_op (const op_location_t &location,
 	{
 	  result_type = type1;
 	  if (complain & tf_error)
-	    permerror (location, "ISO C++ forbids comparison between "
-		       "pointer and integer");
+	    permerror (location,"ISO C++ 不允许比较指针和整数的值");
           else
             return error_mark_node;
 	}
@@ -6272,9 +6227,7 @@ cp_build_binary_op (const op_location_t &location,
 	  || TREE_CODE (orig_op1) == STRING_CST)
 	{
 	  if (complain & tf_warning)
-	    warning_at (location, OPT_Waddress,
-			"comparison with string literal results "
-			"in unspecified behavior");
+	    warning_at (location, OPT_Waddress,"与字面字符串比较的结构是不可预测的");
 	}
       else if (TREE_CODE (TREE_TYPE (orig_op0)) == ARRAY_TYPE
 	       && TREE_CODE (TREE_TYPE (orig_op1)) == ARRAY_TYPE
@@ -6331,8 +6284,7 @@ cp_build_binary_op (const op_location_t &location,
 		op0 = build1 (VIEW_CONVERT_EXPR, type1, op0);
 	      else
 		op1 = build1 (VIEW_CONVERT_EXPR, type0, op1);
-	      warning_at (location, OPT_Wsign_compare, "comparison between "
-			  "types %qT and %qT", type0, type1);
+	      warning_at (location, OPT_Wsign_compare,"在类型%qT和%qT间比较", type0, type1);
 	    }
 
 	  if (resultcode == SPACESHIP_EXPR)
@@ -6380,8 +6332,7 @@ cp_build_binary_op (const op_location_t &location,
 	{
 	  result_type = type0;
 	  if (complain & tf_error)
-	    permerror (location, "ISO C++ forbids comparison between "
-		       "pointer and integer");
+	    permerror (location,"ISO C++ 不允许比较指针和整数的值");
 	  else
             return error_mark_node;
 	}
@@ -6389,8 +6340,7 @@ cp_build_binary_op (const op_location_t &location,
 	{
 	  result_type = type1;
 	  if (complain & tf_error)
-	    permerror (location, "ISO C++ forbids comparison between "
-		       "pointer and integer");
+	    permerror (location,"ISO C++ 不允许比较指针和整数的值");
 	  else
             return error_mark_node;
 	}
@@ -6593,8 +6543,7 @@ cp_build_binary_op (const op_location_t &location,
 	{
 	  binary_op_rich_location richloc (location,
 					   orig_op0, orig_op1, true);
-	  error_at (&richloc,
-		    "invalid operands of types %qT and %qT to binary %qO",
+	  error_at (&richloc,"操作数类型%qT和%qT对双目%qO而言无效",
 		    TREE_TYPE (orig_op0), TREE_TYPE (orig_op1), code);
 	}
       return error_mark_node;
@@ -6995,24 +6944,21 @@ pointer_diff (location_t loc, tree op0, tree op1, tree ptrtype,
   if (VOID_TYPE_P (target_type))
     {
       if (complain & tf_error)
-	permerror (loc, "ISO C++ forbids using pointer of "
-		   "type %<void *%> in subtraction");
+	permerror (loc,"ISO C++ 不允许在减法中使用类型为%<void *%>的指针");
       else
 	return error_mark_node;
     }
   if (TREE_CODE (target_type) == FUNCTION_TYPE)
     {
       if (complain & tf_error)
-	permerror (loc, "ISO C++ forbids using pointer to "
-		   "a function in subtraction");
+	permerror (loc,"ISO C++ 不允许在减法中使用函数指针");
       else
 	return error_mark_node;
     }
   if (TREE_CODE (target_type) == METHOD_TYPE)
     {
       if (complain & tf_error)
-	permerror (loc, "ISO C++ forbids using pointer to "
-		   "a method in subtraction");
+	permerror (loc,"ISO C++ 不允许在减法中使用指向方法的指针");
       else
 	return error_mark_node;
     }
@@ -7064,8 +7010,7 @@ pointer_diff (location_t loc, tree op0, tree op1, tree ptrtype,
   if (!COMPLETE_TYPE_P (TREE_TYPE (TREE_TYPE (op1))))
     {
       if (complain & tf_error)
-	error_at (loc, "invalid use of a pointer to an incomplete type in "
-		  "pointer arithmetic");
+	error_at (loc,"在指针算术中使用指向不完全类型的指针无效");
       else
 	return error_mark_node;
     }
@@ -7159,18 +7104,16 @@ build_x_unary_op (location_t loc, enum tree_code code, cp_expr xarg,
 	      if (complain & tf_error)
 		{
 		  auto_diagnostic_group d;
-		  error_at (loc, "invalid use of %qE to form a "
-			    "pointer-to-member-function", xarg.get_value ());
+		  error_at (loc,"用%qE形成成员函数指针的用法无效", xarg.get_value ());
 		  if (TREE_CODE (xarg) != OFFSET_REF)
-		    inform (loc, "  a qualified-id is required");
+		    inform (loc,"需要一个限定的标识符");
 		}
 	      return error_mark_node;
 	    }
 	  else
 	    {
 	      if (complain & tf_error)
-		error_at (loc, "parentheses around %qE cannot be used to "
-			  "form a pointer-to-member-function",
+		error_at (loc,"%qE两边的括号不能用来构造一个成员函数指针",
 			  xarg.get_value ());
 	      else
 		return error_mark_node;
@@ -7363,10 +7306,7 @@ cp_build_addr_expr_1 (tree arg, bool strict_lvalue, tsubst_flags_t complain)
 		   && TREE_OPERAND (arg, 0) == current_class_ref)
 	    /* An expression like &memfn.  */
 	    if (!DECL_XOBJ_MEMBER_FUNCTION_P (fn))
-	      permerror (loc,
-			 "ISO C++ forbids taking the address of an unqualified"
-			 " or parenthesized non-static member function to form"
-			 " a pointer to member function.  Say %<&%T::%D%>",
+	      permerror (loc,"ISO C++ 不允许通过提取一个未限定的或带括号的非静态成员函数的地址来形成一个成员函数指针。请使用%<&%T::%D%>",
 			 base, name);
 	    else
 	      error_at (loc,
@@ -7375,10 +7315,7 @@ cp_build_addr_expr_1 (tree arg, bool strict_lvalue, tsubst_flags_t complain)
 			" a pointer to explicit object member function");
 	  else
 	    if (!DECL_XOBJ_MEMBER_FUNCTION_P (fn))
-	      permerror (loc,
-			 "ISO C++ forbids taking the address of a bound member"
-			 " function to form a pointer to member function."
-			 "  Say %<&%T::%D%>",
+	      permerror (loc,"ISO C++ 不允许通过取已绑定的成员函数的地址来构造成员函数指针。请改用%<&%T::%D%>",
 			 base, name);
 	    else
 	      error_at (loc,
@@ -7436,8 +7373,7 @@ cp_build_addr_expr_1 (tree arg, bool strict_lvalue, tsubst_flags_t complain)
       /* Apparently a lot of autoconf scripts for C++ packages do this,
 	 so only complain if -Wpedantic.  */
       if (complain & (flag_pedantic_errors ? tf_error : tf_warning))
-	pedwarn (loc, OPT_Wpedantic,
-		 "ISO C++ forbids taking address of function %<::main%>");
+	pedwarn (loc, OPT_Wpedantic,"ISO C++ 不允许取函数%<::main%>的地址");
       else if (flag_pedantic_errors)
 	return error_mark_node;
     }
@@ -7494,8 +7430,7 @@ cp_build_addr_expr_1 (tree arg, bool strict_lvalue, tsubst_flags_t complain)
 	if (TYPE_REF_P (TREE_TYPE (t)))
 	  {
 	    if (complain & tf_error)
-	      error_at (loc,
-			"cannot create pointer to reference member %qD", t);
+	      error_at (loc,"不能创建指向引用成员%qD的指针", t);
 	    return error_mark_node;
 	  }
 
@@ -7660,8 +7595,8 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
 	arg = build_expr_type_conversion (flags, arg, true);
 	if (!arg)
 	  errstring = (code == NEGATE_EXPR
-		       ? _("wrong type argument to unary minus")
-		       : _("wrong type argument to unary plus"));
+		       ? _("单目减的操作数类型错误")
+		       : _("单目加的操作数类型错误"));
 	else
 	  {
 	    if (!noconvert && INTEGRAL_OR_ENUMERATION_TYPE_P (TREE_TYPE (arg)))
@@ -7688,7 +7623,7 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
       else if (!(arg = build_expr_type_conversion (WANT_INT | WANT_ENUM
 						   | WANT_VECTOR_OR_COMPLEX,
 						   arg, true)))
-	errstring = _("wrong type argument to bit-complement");
+	errstring = _("按位取反的参数类型错误");
       else if (!noconvert && INTEGRAL_OR_ENUMERATION_TYPE_P (TREE_TYPE (arg)))
 	{
 	  /* Warn if the expression has boolean value.  */
@@ -7708,7 +7643,7 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
 
     case ABS_EXPR:
       if (!(arg = build_expr_type_conversion (WANT_ARITH | WANT_ENUM, arg, true)))
-	errstring = _("wrong type argument to abs");
+	errstring = _("不能对该类型的参数求绝对值");
       else if (!noconvert)
 	{
 	  arg = cp_default_conversion (arg, complain);
@@ -7720,7 +7655,7 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
     case CONJ_EXPR:
       /* Conjugating a real value is a no-op, but allow it anyway.  */
       if (!(arg = build_expr_type_conversion (WANT_ARITH | WANT_ENUM, arg, true)))
-	errstring = _("wrong type argument to conjugation");
+	errstring = _("不能对该类型的参数求共轭");
       else if (!noconvert)
 	{
 	  arg = cp_default_conversion (arg, complain);
@@ -7744,7 +7679,7 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
 	    val = non_lvalue_loc (location, val);
 	  return val;
 	}
-      errstring = _("in argument to unary !");
+      errstring = _("单目 ! 的参数中");
       break;
 
     case NOP_EXPR:
@@ -7793,13 +7728,13 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
 					      arg, true)))
 	{
 	  if (code == PREINCREMENT_EXPR)
-	    errstring = _("no pre-increment operator for type");
+	    errstring = _("类型没有前自增运算符");
 	  else if (code == POSTINCREMENT_EXPR)
-	    errstring = _("no post-increment operator for type");
+	    errstring = _("类型没有后自增运算符");
 	  else if (code == PREDECREMENT_EXPR)
-	    errstring = _("no pre-decrement operator for type");
+	    errstring = _("类型没有前自减运算符");
 	  else
-	    errstring = _("no post-decrement operator for type");
+	    errstring = _("类型没有后自减运算符");
 	  break;
 	}
       else if (arg == error_mark_node)
@@ -7831,8 +7766,8 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
             if (complain & tf_error)
               permerror (location, (code == PREINCREMENT_EXPR
 				    || code == POSTINCREMENT_EXPR)
-                         ? G_("ISO C++ forbids incrementing an enum")
-                         : G_("ISO C++ forbids decrementing an enum"));
+                         ? G_("ISO C++ 不允许枚举自增")
+                         : G_("ISO C++ 不允许枚举自减"));
             else
               return error_mark_node;
           }
@@ -7848,10 +7783,8 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
                 if (complain & tf_error)
                   error_at (location, ((code == PREINCREMENT_EXPR
 					|| code == POSTINCREMENT_EXPR))
-			    ? G_("cannot increment a pointer to incomplete "
-				 "type %qT")
-			    : G_("cannot decrement a pointer to incomplete "
-				 "type %qT"),
+			    ? G_("指向不完全类型%qT的指针不能自增")
+			    : G_("指向不完全类型%qT的指针不能自减"),
 			    TREE_TYPE (argtype));
                 else
                   return error_mark_node;
@@ -7862,10 +7795,8 @@ cp_build_unary_op (enum tree_code code, tree xarg, bool noconvert,
                   pedwarn (location, OPT_Wpointer_arith,
 			   (code == PREINCREMENT_EXPR
                               || code == POSTINCREMENT_EXPR)
-			   ? G_("ISO C++ forbids incrementing a pointer "
-				"of type %qT")
-			   : G_("ISO C++ forbids decrementing a pointer "
-				"of type %qT"),
+			   ? G_("ISO C++ 不允许对类型为%qT的指针自增")
+			   : G_("ISO C++ 不允许对类型为%qT的指针自减"),
 			   argtype);
                 else
                   return error_mark_node;
@@ -8124,7 +8055,7 @@ cxx_mark_addressable (tree exp, bool array_ref_p)
       case PARM_DECL:
 	if (x == current_class_ptr)
 	  {
-	    error ("cannot take the address of %<this%>, which is an rvalue expression");
+	    error ("无法取右值表达式%<this%>的地址");
 	    TREE_ADDRESSABLE (x) = 1; /* so compiler doesn't die later.  */
 	    return true;
 	  }
@@ -8150,12 +8081,12 @@ cxx_mark_addressable (tree exp, bool array_ref_p)
 	    if (VAR_P (x) && DECL_HARD_REGISTER (x))
 	      {
 		error
-		  ("address of explicit register variable %qD requested", x);
+		  ("要求显式寄存器变量%qD的地址", x);
 		return false;
 	      }
 	    else if (extra_warnings)
 	      warning
-		(OPT_Wextra, "address requested for %qD, which is declared %<register%>", x);
+		(OPT_Wextra,"请求声明为%<register%>的%qD的地址", x);
 	  }
 	TREE_ADDRESSABLE (x) = 1;
 	return true;
@@ -8283,8 +8214,7 @@ build_x_compound_expr_from_vec (vec<tree, va_gc> *vec, const char *msg,
       if (msg != NULL)
 	{
 	  if (complain & tf_error)
-	    permerror (input_location,
-		       "%s expression list treated as compound expression",
+	    permerror (input_location,"%s 表达式列表被看作复合表达式",
 		       msg);
 	  else
 	    return error_mark_node;
@@ -8386,8 +8316,7 @@ cp_build_compound_expr (tree lhs, tree rhs, tsubst_flags_t complain)
   if (type_unknown_p (rhs))
     {
       if (complain & tf_error)
-	error_at (cp_expr_loc_or_input_loc (rhs),
-		  "no context to resolve type of %qE", rhs);
+	error_at (cp_expr_loc_or_input_loc (rhs),"缺少用以解析%qE类型的上下文", rhs);
       return error_mark_node;
     }
 
@@ -8423,8 +8352,7 @@ check_for_casting_away_constness (location_t loc, tree src_type,
     {
     case CAST_EXPR:
       if (complain & tf_warning)
-	warning_at (loc, OPT_Wcast_qual,
-		    "cast from type %qT to type %qT casts away qualifiers",
+	warning_at (loc, OPT_Wcast_qual,"从类型%qT到类型%qT的类型转换丢失了限定符",
 		    src_type, dest_type);
       return false;
 
@@ -9054,7 +8982,7 @@ build_reinterpret_cast_1 (location_t loc, tree type, tree expr,
           && (complain & tf_warning)
 	  && (comptypes (TREE_TYPE (intype), TREE_TYPE (type),
 			 COMPARE_BASE | COMPARE_DERIVED)))
-	warning_at (loc, 0, "casting %qT to %qT does not dereference pointer",
+	warning_at (loc, 0, "从%qT转换到%qT并未提领指针",
 		    intype, type);
 
       expr = cp_build_addr_expr (expr, complain);
@@ -9199,7 +9127,7 @@ build_reinterpret_cast_1 (location_t loc, tree type, tree expr,
       if (valid_p)
 	*valid_p = false;
       if (complain & tf_error)
-        error_at (loc, "invalid cast from type %qT to type %qT",
+        error_at (loc, "从类型%qT到类型%qT的转换无效",
 		  intype, type);
       return error_mark_node;
     }
@@ -9494,7 +9422,7 @@ cp_build_c_cast (location_t loc, tree type, tree expr,
       if (TYPE_PTR_P (TREE_TYPE (expr)))
 	{
           if (complain & tf_error)
-            permerror (loc, "ISO C++ forbids casting to an array type %qT",
+            permerror (loc, "ISO C++ 不允许转换为数组类型%qT",
 		       type);
           else
             return error_mark_node;
@@ -9503,7 +9431,7 @@ cp_build_c_cast (location_t loc, tree type, tree expr,
       else
 	{
           if (complain & tf_error)
-            error_at (loc, "ISO C++ forbids casting to an array type %qT",
+            error_at (loc, "ISO C++ 不允许转换为数组类型%qT",
 		      type);
 	  return error_mark_node;
 	}
@@ -9512,7 +9440,7 @@ cp_build_c_cast (location_t loc, tree type, tree expr,
   if (FUNC_OR_METHOD_TYPE_P (type))
     {
       if (complain & tf_error)
-        error_at (loc, "invalid cast to function type %qT", type);
+        error_at (loc, "向函数类型%qT的转换无效", type);
       return error_mark_node;
     }
 
@@ -9523,7 +9451,7 @@ cp_build_c_cast (location_t loc, tree type, tree expr,
       /* Don't warn about converting any constant.  */
       && !TREE_CONSTANT (value))
     warning_at (loc, OPT_Wint_to_pointer_cast,
-		"cast to pointer from integer of different size");
+		"将一个整数转换为大小不同的指针");
 
   /* A C-style cast can be a const_cast.  */
   result = build_const_cast_1 (loc, type, value, complain & tf_warning,
@@ -9893,7 +9821,7 @@ cp_build_modify_expr (location_t loc, tree lhs, enum tree_code modifycode,
 	    if (newrhs == error_mark_node)
 	      {
 		if (complain & tf_error)
-		  inform (loc, "  in evaluation of %<%Q(%#T, %#T)%>",
+		  inform (loc, "在求%<%Q(%#T, %#T)%>值时",
 			  modifycode, TREE_TYPE (lhs), TREE_TYPE (rhs));
 		return error_mark_node;
 	      }
@@ -9981,7 +9909,7 @@ cp_build_modify_expr (location_t loc, tree lhs, enum tree_code modifycode,
 				     TYPE_MAIN_VARIANT (TREE_TYPE (newrhs))))
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "incompatible types in assignment of %qT to %qT",
+	    error_at (loc, "将%qT赋值给%qT时类型不兼容",
 		      TREE_TYPE (rhs), lhstype);
 	  return error_mark_node;
 	}
@@ -9997,9 +9925,9 @@ cp_build_modify_expr (location_t loc, tree lhs, enum tree_code modifycode,
 	  if (complain & tf_error)
 	    {
 	      if (modifycode == INIT_EXPR)
-		error_at (loc, "array used as initializer");
+		error_at (loc, "数组被用作初始值设定");
 	      else
-		error_at (loc, "invalid array assignment");
+		error_at (loc, "无效的数组赋值");
 	    }
 	  return error_mark_node;
 	}
@@ -10135,7 +10063,7 @@ get_delta_difference_1 (tree from, tree to, bool c_cast_p,
       if (!(complain & tf_error))
 	return error_mark_node;
 
-      inform (input_location, "   in pointer to member function conversion");
+      inform (input_location, "在成员函数指针转换中");
       return size_zero_node;
     }
   else if (binfo)
@@ -10149,7 +10077,7 @@ get_delta_difference_1 (tree from, tree to, bool c_cast_p,
 	  if (!(complain & tf_error))
 	    return error_mark_node;
 
-	  error ("pointer to member conversion via virtual base %qT",
+	  error ("成员指针转换经由虚基类%qT",
 		 BINFO_TYPE (binfo_from_vbase (binfo)));
 
 	  return size_zero_node;
@@ -10197,7 +10125,7 @@ get_delta_difference (tree from, tree to,
 	  return error_mark_node;
 
 	error_not_base_type (from, to);
-	inform (input_location, "   in pointer to member conversion");
+	inform (input_location, "在成员指针转换中");
       	result = size_zero_node;
       }
     else
@@ -10216,7 +10144,7 @@ get_delta_difference (tree from, tree to,
 	      return error_mark_node;
 
 	    error_not_base_type (from, to);
-	    inform (input_location, "   in pointer to member conversion");
+	    inform (input_location, "在成员指针转换中");
 	    result = size_zero_node;
 	  }
       }
@@ -10297,7 +10225,7 @@ build_ptrmemfunc (tree type, tree pfn, int force, bool c_cast_p,
 			       LOOKUP_NORMAL, complain))
 	{
 	  if (complain & tf_error)
-	    error ("invalid conversion to type %qT from type %qT",
+	    error ("到类型%qT的转换无效，从类型%qT",
 		   to_type, pfn_type);
 	  else
 	    return error_mark_node;
@@ -10621,30 +10549,30 @@ convert_for_assignment (tree type, tree rhs,
 		    {
 		    case ICR_DEFAULT_ARGUMENT:
 		      error_at (&richloc,
-				"cannot convert %qH to %qI in default argument",
+				"不能在参数默认时将%qH转换为%qI",
 				rhstype, type);
 		      break;
 		    case ICR_ARGPASS:
 		      error_at (&richloc,
-				"cannot convert %qH to %qI in argument passing",
+				"不能在传参时将%qH转换为%qI",
 				rhstype, type);
 		      break;
 		    case ICR_CONVERTING:
-		      error_at (&richloc, "cannot convert %qH to %qI",
+		      error_at (&richloc, "不能将%qH转换为%qI",
 				rhstype, type);
 		      break;
 		    case ICR_INIT:
 		      error_at (&richloc,
-				"cannot convert %qH to %qI in initialization",
+				"不能在初始化时将%qH转换为%qI",
 				rhstype, type);
 		      break;
 		    case ICR_RETURN:
-		      error_at (&richloc, "cannot convert %qH to %qI in return",
+		      error_at (&richloc, "不能在返回时将%qH转换为%qI",
 				rhstype, type);
 		      break;
 		    case ICR_ASSIGN:
 		      error_at (&richloc,
-				"cannot convert %qH to %qI in assignment",
+				"不能在赋值时将%qH转换为%qI",
 				rhstype, type);
 		      break;
 		    default:
@@ -10699,8 +10627,7 @@ convert_for_assignment (tree type, tree rhs,
 	      break;
 	    case ICR_RETURN:
 	      warning (OPT_Wsuggest_attribute_format,
-		       "return type might be a candidate "
-		       "for a format attribute");
+		       "返回类型可能是 format 属性的备选");
 	      break;
 	    case ICR_ASSIGN:
 	      warning (OPT_Wsuggest_attribute_format,
@@ -10874,7 +10801,7 @@ maybe_warn_about_returning_address_of_local (tree retval, location_t loc)
 	/* P2748 made this an error in C++26.  */
 	emit_diagnostic (cxx_dialect >= cxx26 ? DK_PERMERROR : DK_WARNING,
 			 loc, OPT_Wreturn_local_addr,
-			 "returning reference to temporary");
+			 "返回临时变量的引用");
       else if (TYPE_PTR_P (valtype))
 	warning_at (loc, OPT_Wreturn_local_addr,
 		    "returning pointer to temporary");
@@ -11299,13 +11226,13 @@ check_return_expr (tree retval, bool *no_warning, bool *dangling)
      (This is a G++ extension, used to get better code for functions
      that call the `volatile' function.)  */
   if (TREE_THIS_VOLATILE (current_function_decl))
-    warning (0, "function declared %<noreturn%> has a %<return%> statement");
+    warning (0, "被声明为%<noreturn%>的函数却有%<return%>语句");
 
   /* Check for various simple errors.  */
   if (DECL_DESTRUCTOR_P (current_function_decl))
     {
       if (retval)
-	error_at (loc, "returning a value from a destructor");
+	error_at (loc, "析构函数返回值");
 
       if (targetm.cxx.cdtor_returns_this () && !processing_template_decl)
 	retval = current_class_ptr;
@@ -11317,10 +11244,10 @@ check_return_expr (tree retval, bool *no_warning, bool *dangling)
       if (in_function_try_handler)
 	/* If a return statement appears in a handler of the
 	   function-try-block of a constructor, the program is ill-formed.  */
-	error ("cannot return from a handler of a function-try-block of a constructor");
+	error ("不能从构造函数的异常处理中返回");
       else if (retval)
 	/* You can't return a value from a constructor.  */
-	error_at (loc, "returning a value from a constructor");
+	error_at (loc, "构造函数返回值");
 
       if (targetm.cxx.cdtor_returns_this () && !processing_template_decl)
 	retval = current_class_ptr;
@@ -11360,7 +11287,7 @@ check_return_expr (tree retval, bool *no_warning, bool *dangling)
 	{
 	  /* Give a helpful error message.  */
 	  auto_diagnostic_group d;
-	  error ("return-statement with no value, in function returning %qT",
+	  error ("在返回%qT的函数中，返回语句不带返回值",
 		 pattern);
 	  inform (input_location, "only plain %<auto%> return type can be "
 		  "deduced to %<void%>");
@@ -11387,8 +11314,7 @@ check_return_expr (tree retval, bool *no_warning, bool *dangling)
       else if (!same_type_p (type, functype))
 	{
 	  if (LAMBDA_FUNCTION_P (current_function_decl))
-	    error_at (loc, "inconsistent types %qT and %qT deduced for "
-		      "lambda return type", functype, type);
+	    error_at (loc, "Lambda 返回类型演绎得到不一致的类型%qT和%qT", functype, type);
 	  else
 	    error_at (loc, "inconsistent deduction for auto return type: "
 		      "%qT and then %qT", functype, type);
@@ -11484,7 +11410,7 @@ check_return_expr (tree retval, bool *no_warning, bool *dangling)
 
       if (warn)
 	warning_at (loc, OPT_Weffc__,
-		    "%<operator=%> should return a reference to %<*this%>");
+		    "%<operator=%>应当返回一个对%<*this%>的引用");
     }
 
   if (dependent_type_p (functype)

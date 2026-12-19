@@ -124,8 +124,7 @@ fixed_from_string (FIXED_VALUE_TYPE *f, const char *str, scalar_mode mode)
   if (temp == FIXED_UNDERFLOW
       || temp == FIXED_GT_MAX_EPS
       || (temp == FIXED_MAX_EPS && ALL_ACCUM_MODE_P (f->mode)))
-    warning (OPT_Woverflow,
-	     "large fixed-point constant implicitly truncated to fixed-point type");
+    warning (OPT_Woverflow,"大定点常量隐式截断为定点类型");
   real_2expN (&base_value, fbit, VOIDmode);
   real_arithmetic (&fixed_value, MULT_EXPR, &real_value, &base_value);
   wide_int w = real_to_integer (&fixed_value, &fail,

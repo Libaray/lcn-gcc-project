@@ -638,7 +638,7 @@ try_init_one_plugin (struct plugin_name_args *plugin)
   if (!dl_handle)
     {
       char *err = win32_error_msg ();
-      error ("cannot load plugin %s\n%s", plugin->full_name, err);
+      error ("无法加载插件 %s\n%s", plugin->full_name, err);
       LocalFree (err);
       return false;
     }
@@ -648,9 +648,7 @@ try_init_one_plugin (struct plugin_name_args *plugin)
   if (GetProcAddress (dl_handle, str_license) == NULL)
     {
       char *err = win32_error_msg ();
-      fatal_error (input_location,
-		   "plugin %s is not licensed under a GPL-compatible license\n"
-		   "%s", plugin->full_name, err);
+      fatal_error (input_location,"插件 %s 带有与 GPL 不兼容的许可\n%s", plugin->full_name, err);
     }
 
   /* Unlike dlsym(), GetProcAddress() returns a pointer to a function so we
@@ -662,7 +660,7 @@ try_init_one_plugin (struct plugin_name_args *plugin)
     {
       char *err = win32_error_msg ();
       FreeLibrary (dl_handle);
-      error ("cannot find %s in plugin %s\n%s", str_plugin_init_func_name,
+      error ("在插件 %2$s 中找不到 %1$s\n%3$s", str_plugin_init_func_name,
              plugin->full_name, err);
       LocalFree (err);
       return false;
@@ -672,7 +670,7 @@ try_init_one_plugin (struct plugin_name_args *plugin)
   if ((*plugin_init) (plugin, &gcc_version))
     {
       FreeLibrary (dl_handle);
-      error ("fail to initialize plugin %s", plugin->full_name);
+      error ("无法初始化插件 %s", plugin->full_name);
       return false;
     }
   /* Leak dl_handle on purpose to ensure the plugin is loaded for the
@@ -705,7 +703,7 @@ try_init_one_plugin (struct plugin_name_args *plugin)
   dl_handle = dlopen (plugin->full_name, RTLD_NOW | RTLD_GLOBAL);
   if (!dl_handle)
     {
-      error ("cannot load plugin %s: %s", plugin->full_name, dlerror ());
+      error ("无法加载插件 %s：%s", plugin->full_name, dlerror ());
       return false;
     }
 
@@ -734,7 +732,7 @@ try_init_one_plugin (struct plugin_name_args *plugin)
   if ((*plugin_init) (plugin, &gcc_version))
     {
       dlclose(dl_handle);
-      error ("failed to initialize plugin %s", plugin->full_name);
+      error ("初始化插件 %s 失败", plugin->full_name);
       return false;
     }
   /* leak dl_handle on purpose to ensure the plugin is loaded for the
@@ -995,9 +993,7 @@ warn_if_plugins (void)
 {
   if (plugins_active_p ())
     {
-      fnotice (stderr, "*** WARNING *** there are active plugins, do not report"
-	       " this as a bug unless you can reproduce it without enabling"
-	       " any plugins.\n");
+      fnotice (stderr,"***警告*** 存在活跃的插件；除非可以在不加载任何插件的情况下重现，请勿向 gcc 报告软件问题。\n");
       dump_active_plugins (stderr);
     }
 

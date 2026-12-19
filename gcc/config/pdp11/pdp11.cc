@@ -1869,7 +1869,7 @@ output_addr_const_pdp11 (FILE *file, rtx x)
       break;
 
     default:
-      output_operand_lossage ("invalid expression as operand");
+      output_operand_lossage ("无效的表达式用作操作数");
     }
 }
 

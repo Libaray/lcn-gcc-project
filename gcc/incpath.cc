@@ -74,14 +74,14 @@ free_path (struct cpp_dir *path, int reason)
     {
     case REASON_DUP:
     case REASON_DUP_SYS:
-      fprintf (stderr, _("ignoring duplicate directory \"%s\"\n"), path->name);
+      fprintf (stderr, _("忽略重复的目录“%s”\n"), path->name);
       if (reason == REASON_DUP_SYS)
 	fprintf (stderr,
- _("  as it is a non-system directory that duplicates a system directory\n"));
+ _("  因为它是一个重复了系统目录的非系统目录\n"));
       break;
 
     case REASON_NOENT:
-      fprintf (stderr, _("ignoring nonexistent directory \"%s\"\n"),
+      fprintf (stderr, _("忽略不存在的目录“%s”\n"),
 	       path->name);
       break;
 
@@ -393,16 +393,16 @@ merge_include_chains (const char *sysroot, cpp_reader *pfile, int verbose)
     {
       struct cpp_dir *p;
 
-      fprintf (stderr, _("#include \"...\" search starts here:\n"));
+      fprintf (stderr, _("#include \"...\" 搜索从这里开始：\n"));
       for (p = heads[INC_QUOTE];; p = p->next)
 	{
 	  if (p == heads[INC_BRACKET])
-	    fprintf (stderr, _("#include <...> search starts here:\n"));
+	    fprintf (stderr, _("#include <...> 搜索从这里开始：\n"));
 	  if (!p)
 	    break;
 	  fprintf (stderr, " %s\n", p->name);
 	}
-      fprintf (stderr, _("End of search list.\n"));
+      fprintf (stderr, _("搜索列表结束。\n"));
       if (heads[INC_EMBED])
 	{
 	  fprintf (stderr, _("#embed <...> search starts here:\n"));

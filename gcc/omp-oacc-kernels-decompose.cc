@@ -1292,7 +1292,7 @@ decompose_kernels_region_body (gimple *kernels_region, tree kernels_clauses)
 	       necessary.  */
 	    ;
 	  else
-	    sorry_at (loc, "%qs not yet supported",
+	    sorry_at (loc,"%qs 尚未被支持",
 		      gimple_code_name[gimple_code (stmt)]);
 	}
       gimple *omp_for = top_level_omp_for_in_stmt (stmt);

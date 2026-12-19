@@ -2038,7 +2038,7 @@ lto_read_decls (struct lto_file_decl_data *decl_data, const void *data,
     }
 
   if (data_ptr != data_end)
-    internal_error ("bytecode stream: garbage at the end of symbols section");
+    internal_error ("字节码流：符号节结尾有垃圾字符");
 
   /* Set the current decl state to be the global state.  */
   decl_data->current_decl_state = decl_data->global_decl_state;
@@ -2065,7 +2065,7 @@ lto_parse_hex (const char *p)
       else if (c >= 'A' && c <= 'F')
 	part = c - 'A' + 10;
       else
-	internal_error ("could not parse hex number");
+	internal_error ("不能解析 16 进制数");
       ret |= part;
     }
 
@@ -2097,8 +2097,7 @@ lto_resolution_read (splay_tree file_ids, FILE *resolution, lto_file *file)
   fread (obj_name, sizeof (char), name_len, resolution);
   obj_name[name_len] = '\0';
   if (filename_cmp (obj_name, file->filename) != 0)
-    internal_error ("unexpected file name %s in linker resolution file. "
-		    "Expected %s", obj_name, file->filename);
+    internal_error ("符号解析文件中有非预期的文件名 %s。需要 %s", obj_name, file->filename);
   if (file->offset != 0)
     {
       int t;
@@ -2106,10 +2105,10 @@ lto_resolution_read (splay_tree file_ids, FILE *resolution, lto_file *file)
       int64_t offset;
       t = fscanf (resolution, "@0x%16s", offset_p);
       if (t != 1)
-	internal_error ("could not parse file offset");
+	internal_error ("不能解析文件偏移量");
       offset = lto_parse_hex (offset_p);
       if (offset != file->offset)
-	internal_error ("unexpected offset");
+	internal_error ("非预期的偏移");
     }
 
   free (obj_name);
@@ -2423,7 +2422,7 @@ lto_read_section_data (struct lto_file_decl_data *file_data,
       fd = open (file_data->file_name, O_RDONLY|O_BINARY);
       if (fd == -1)
 	{
-	  fatal_error (input_location, "Cannot open %s", file_data->file_name);
+	  fatal_error (input_location,"无法打开 %s", file_data->file_name);
 	  return NULL;
 	}
       fd_name = xstrdup (file_data->file_name);
@@ -2450,7 +2449,7 @@ lto_read_section_data (struct lto_file_decl_data *file_data,
 			  fd, computed_offset);
   if (result == MAP_FAILED)
     {
-      fatal_error (input_location, "Cannot map %s", file_data->file_name);
+      fatal_error (input_location,"无法映射 %s", file_data->file_name);
       return NULL;
     }
 
@@ -2461,7 +2460,7 @@ lto_read_section_data (struct lto_file_decl_data *file_data,
       || read (fd, result, len) != (ssize_t) len)
     {
       free (result);
-      fatal_error (input_location, "Cannot read %s", file_data->file_name);
+      fatal_error (input_location,"无法读取 %s", file_data->file_name);
       result = NULL;
     }
 #ifdef __MINGW32__

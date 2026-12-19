@@ -3376,7 +3376,7 @@ verify_types_in_gimple_reference (tree expr, bool require_lvalue)
   if (TREE_CODE (expr) != TARGET_MEM_REF
       && TREE_CODE (expr) != MEM_REF)
     {
-      error ("invalid expression for min lvalue");
+      error ("无效的最小左值表达式");
       return true;
     }
 
@@ -3436,14 +3436,14 @@ verify_gimple_call (gcall *stmt)
     {
       if (!fn)
 	{
-	  error ("gimple call has no target");
+	  error ("gimple 调用无目标");
 	  return true;
 	}
     }
 
   if (fn && !is_gimple_call_addr (fn))
     {
-      error ("invalid function in gimple call");
+      error ("gimple 调用中有非法函数");
       debug_generic_stmt (fn);
       return true;
     }
@@ -3453,7 +3453,7 @@ verify_gimple_call (gcall *stmt)
 	  || (TREE_CODE (TREE_TYPE (TREE_TYPE (fn))) != FUNCTION_TYPE
 	      && TREE_CODE (TREE_TYPE (TREE_TYPE (fn))) != METHOD_TYPE)))
     {
-      error ("non-function in gimple call");
+      error ("gimple 调用了非函数");
       return true;
     }
 
@@ -3464,7 +3464,7 @@ verify_gimple_call (gcall *stmt)
        && !DECL_PURE_P (fndecl)
        && !TREE_READONLY (fndecl))
      {
-       error ("invalid pure const state for function");
+       error ("纯常函数状态无效");
        return true;
      }
 
@@ -3476,7 +3476,7 @@ verify_gimple_call (gcall *stmt)
 		   (TREE_CODE (lhs) == WITH_SIZE_EXPR
 		    ? TREE_OPERAND (lhs, 0) : lhs, true))))
     {
-      error ("invalid LHS in gimple call");
+      error ("gimple 调用中左操作数无效");
       return true;
     }
 
@@ -3498,7 +3498,7 @@ verify_gimple_call (gcall *stmt)
       && !(POINTER_TYPE_P (TREE_TYPE (lhs))
 	   && POINTER_TYPE_P (TREE_TYPE (fntype))))
     {
-      error ("invalid conversion in gimple call");
+      error ("gimple 调用中转换无效");
       debug_generic_stmt (TREE_TYPE (lhs));
       debug_generic_stmt (TREE_TYPE (fntype));
       return true;
@@ -3507,7 +3507,7 @@ verify_gimple_call (gcall *stmt)
   if (gimple_call_chain (stmt)
       && !is_gimple_val (gimple_call_chain (stmt)))
     {
-      error ("invalid static chain in gimple call");
+      error ("gimple 调用中静态链无效");
       debug_generic_stmt (gimple_call_chain (stmt));
       return true;
     }
@@ -3586,7 +3586,7 @@ verify_gimple_call (gcall *stmt)
 	  || (!is_gimple_reg_type (TREE_TYPE (arg))
 	      && !is_gimple_lvalue (arg)))
 	{
-	  error ("invalid argument to gimple call");
+	  error ("gimple 调用中参数无效");
 	  debug_generic_expr (arg);
 	  return true;
 	}
@@ -3613,7 +3613,7 @@ verify_gimple_comparison (tree type, tree op0, tree op1, enum tree_code code)
 
   if (!is_gimple_val (op0) || !is_gimple_val (op1))
     {
-      error ("invalid operands in gimple comparison");
+      error ("gimple 比较中操作数无效");
       return true;
     }
 
@@ -3694,13 +3694,13 @@ verify_gimple_assign_unary (gassign *stmt)
 
   if (!is_gimple_reg (lhs))
     {
-      error ("non-register as LHS of unary operation");
+      error ("非寄存器作为单目操作的左操作数");
       return true;
     }
 
   if (!is_gimple_val (rhs1))
     {
-      error ("invalid operand in unary operation");
+      error ("单目操作中操作数无效");
       return true;
     }
 
@@ -3760,7 +3760,7 @@ verify_gimple_assign_unary (gassign *stmt)
 	   same kind.  */
 	if (INTEGRAL_TYPE_P (lhs_type) != INTEGRAL_TYPE_P (rhs1_type))
 	  {
-	    error ("invalid types in nop conversion");
+	    error ("空转换中类型无效");
 	    debug_generic_expr (lhs_type);
 	    debug_generic_expr (rhs1_type);
 	    return true;
@@ -3775,7 +3775,7 @@ verify_gimple_assign_unary (gassign *stmt)
 	    || (TYPE_ADDR_SPACE (TREE_TYPE (rhs1_type))
 		== TYPE_ADDR_SPACE (TREE_TYPE (lhs_type))))
 	  {
-	    error ("invalid types in address space conversion");
+	    error ("地址空间转换中类型无效");
 	    debug_generic_expr (lhs_type);
 	    debug_generic_expr (rhs1_type);
 	    return true;
@@ -3789,7 +3789,7 @@ verify_gimple_assign_unary (gassign *stmt)
 	if (!valid_fixed_convert_types_p (lhs_type, rhs1_type)
 	    && !valid_fixed_convert_types_p (rhs1_type, lhs_type))
 	  {
-	    error ("invalid types in fixed-point conversion");
+	    error ("整点转换中类型无效");
 	    debug_generic_expr (lhs_type);
 	    debug_generic_expr (rhs1_type);
 	    return true;
@@ -3819,7 +3819,7 @@ verify_gimple_assign_unary (gassign *stmt)
             && (!VECTOR_INTEGER_TYPE_P (lhs_type)
                 || !VECTOR_FLOAT_TYPE_P (rhs1_type)))
 	  {
-	    error ("invalid types in conversion to integer");
+	    error ("向整数转换时类型无效");
 	    debug_generic_expr (lhs_type);
 	    debug_generic_expr (rhs1_type);
 	    return true;
@@ -3915,7 +3915,7 @@ verify_gimple_assign_unary (gassign *stmt)
   /* For the remaining codes assert there is no conversion involved.  */
   if (!useless_type_conversion_p (lhs_type, rhs1_type))
     {
-      error ("non-trivial conversion in unary operation");
+      error ("单目操作时不平凡的转换");
       debug_generic_expr (lhs_type);
       debug_generic_expr (rhs1_type);
       return true;
@@ -3940,14 +3940,14 @@ verify_gimple_assign_binary (gassign *stmt)
 
   if (!is_gimple_reg (lhs))
     {
-      error ("non-register as LHS of binary operation");
+      error ("非寄存器作为二元操作的左操作数");
       return true;
     }
 
   if (!is_gimple_val (rhs1)
       || !is_gimple_val (rhs2))
     {
-      error ("invalid operands in binary operation");
+      error ("二元操作中中操作数无效");
       return true;
     }
 
@@ -4311,7 +4311,7 @@ verify_gimple_assign_binary (gassign *stmt)
   if (!useless_type_conversion_p (lhs_type, rhs1_type)
       || !useless_type_conversion_p (lhs_type, rhs2_type))
     {
-      error ("type mismatch in binary expression");
+      error ("二元表达式中类型不匹配");
       debug_generic_stmt (lhs_type);
       debug_generic_stmt (rhs1_type);
       debug_generic_stmt (rhs2_type);
@@ -4888,7 +4888,7 @@ verify_gimple_return (greturn *stmt)
   if (!is_gimple_val (op)
       && TREE_CODE (op) != RESULT_DECL)
     {
-      error ("invalid operand in return statement");
+      error ("返回语句操作数无效");
       debug_generic_stmt (op);
       return true;
     }
@@ -4898,7 +4898,7 @@ verify_gimple_return (greturn *stmt)
 
   if (!useless_type_conversion_p (restype, TREE_TYPE (op)))
     {
-      error ("invalid conversion in return statement");
+      error ("返回语句转换无效");
       debug_generic_stmt (restype);
       debug_generic_stmt (TREE_TYPE (op));
       return true;
@@ -4922,7 +4922,7 @@ verify_gimple_goto (ggoto *stmt)
       && (!is_gimple_val (dest)
 	  || !POINTER_TYPE_P (TREE_TYPE (dest))))
     {
-      error ("goto destination is neither a label nor a pointer");
+      error ("goto 的目标既非标号亦非指针");
       return true;
     }
 
@@ -4941,7 +4941,7 @@ verify_gimple_switch (gswitch *stmt)
 
   if (!is_gimple_val (gimple_switch_index (stmt)))
     {
-      error ("invalid operand to switch statement");
+      error ("开关语句操作数无效");
       debug_generic_stmt (gimple_switch_index (stmt));
       return true;
     }
@@ -5072,7 +5072,7 @@ verify_gimple_label (glabel *stmt)
       eh_landing_pad lp = get_eh_landing_pad_from_number (uid);
       if (decl != lp->post_landing_pad)
 	{
-	  error ("incorrect setting of landing pad number");
+	  error ("着陆场号码设置不正确");
 	  err |= true;
 	}
     }
@@ -5088,7 +5088,7 @@ verify_gimple_cond (gcond *stmt)
 {
   if (TREE_CODE_CLASS (gimple_cond_code (stmt)) != tcc_comparison)
     {
-      error ("invalid comparison code in gimple cond");
+      error ("gimple 条件中比较代码无效");
       return true;
     }
   if (!(!gimple_cond_true_label (stmt)
@@ -5096,7 +5096,7 @@ verify_gimple_cond (gcond *stmt)
       || !(!gimple_cond_false_label (stmt)
 	   || TREE_CODE (gimple_cond_false_label (stmt)) == LABEL_DECL))
     {
-      error ("invalid labels in gimple cond");
+      error ("gimple 条件中的标号无效");
       return true;
     }
 
@@ -5552,7 +5552,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 
 	  if (gimple_bb (phi) != bb)
 	    {
-	      error ("gimple_bb (phi) is set to a wrong basic block");
+	      error ("gimple_bb (phi) 设置为一个错误的基本块");
 	      err2 = true;
 	    }
 
@@ -5572,7 +5572,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 				     &visited, NULL);
 	      if (addr)
 		{
-		  error ("incorrect sharing of tree nodes");
+		  error ("对树结节的共享不正确");
 		  debug_generic_expr (addr);
 		  err2 |= true;
 		}
@@ -5607,7 +5607,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 
 	  if (gimple_bb (stmt) != bb)
 	    {
-	      error ("gimple_bb (stmt) is set to a wrong basic block");
+	      error ("gimple_bb (stmt) 设置为一个错误的基本块");
 	      err2 = true;
 	    }
 
@@ -5619,7 +5619,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 	  addr = walk_gimple_op (stmt, verify_node_sharing, &wi);
 	  if (addr)
 	    {
-	      error ("incorrect sharing of tree nodes");
+	      error ("对树结节的共享不正确");
 	      debug_generic_expr (addr);
 	      err2 |= true;
 	    }
@@ -5647,13 +5647,13 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
 		{
 		  if (verify_nothrow)
 		    {
-		      error ("statement marked for throw, but doesn%'t");
+		      error ("语句被标记为抛出异常，但实际上并未抛出");
 		      err2 |= true;
 		    }
 		}
 	      else if (!gsi_one_before_end_p (gsi))
 		{
-		  error ("statement marked for throw in middle of block");
+		  error ("语句在块中被标记为抛出");
 		  err2 |= true;
 		}
 	    }
@@ -5675,7 +5675,7 @@ verify_gimple_in_cfg (struct function *fn, bool verify_nothrow, bool ice)
       (&visited_throwing_stmts);
 
   if (ice && (err || eh_error_found))
-    internal_error ("verify_gimple failed");
+    internal_error ("verify_gimple 失败");
 
   verify_histograms ();
   timevar_pop (TV_TREE_STMT_VERIFY);
@@ -5699,21 +5699,21 @@ gimple_verify_flow_info (void)
   if (ENTRY_BLOCK_PTR_FOR_FN (cfun)->il.gimple.seq
       || ENTRY_BLOCK_PTR_FOR_FN (cfun)->il.gimple.phi_nodes)
     {
-      error ("ENTRY_BLOCK has IL associated with it");
+      error ("ENTRY_BLOCK 有与之关联的 IL");
       err = true;
     }
 
   if (EXIT_BLOCK_PTR_FOR_FN (cfun)->il.gimple.seq
       || EXIT_BLOCK_PTR_FOR_FN (cfun)->il.gimple.phi_nodes)
     {
-      error ("EXIT_BLOCK has IL associated with it");
+      error ("EXIT_BLOCK 有与之关联的 IL");
       err = true;
     }
 
   FOR_EACH_EDGE (e, ei, EXIT_BLOCK_PTR_FOR_FN (cfun)->preds)
     if (e->flags & EDGE_FALLTHRU)
       {
-	error ("fallthru to exit from bb %d", e->src->index);
+	error ("直通边从基本块 %d 退出", e->src->index);
 	err = true;
       }
   if (cfun->cfg->full_profile
@@ -5809,7 +5809,7 @@ gimple_verify_flow_info (void)
 	  /* Do NOT disregard debug stmts after found_ctrl_stmt.  */
 	  if (found_ctrl_stmt)
 	    {
-	      error ("control flow in the middle of basic block %d",
+	      error ("基本块 %d 中出现流程控制",
 		     bb->index);
 	      err = true;
 	    }
@@ -5879,7 +5879,7 @@ gimple_verify_flow_info (void)
 	  FOR_EACH_EDGE (e, ei, bb->succs)
 	    if (e->flags & EDGE_FALLTHRU)
 	      {
-		error ("fallthru edge after a control statement in bb %d",
+		error ("在基本块 %d 中控制语句后的直通边",
 		       bb->index);
 		err = true;
 	      }
@@ -5892,7 +5892,7 @@ gimple_verify_flow_info (void)
 	  FOR_EACH_EDGE (e, ei, bb->succs)
 	    if (e->flags & (EDGE_TRUE_VALUE | EDGE_FALSE_VALUE))
 	      {
-		error ("true/false edge after a non-GIMPLE_COND in bb %d",
+		error ("基本块 %d 中非 GIMPLE_COND 后的真假边",
 		       bb->index);
 		err = true;
 	      }
@@ -5915,7 +5915,7 @@ gimple_verify_flow_info (void)
 		|| (false_edge->flags & (EDGE_FALLTHRU | EDGE_ABNORMAL))
 		|| EDGE_COUNT (bb->succs) >= 3)
 	      {
-		error ("wrong outgoing edge flags at end of bb %d",
+		error ("基本块 %d 结尾处有错误的出边标记",
 		       bb->index);
 		err = true;
 	      }
@@ -5925,7 +5925,7 @@ gimple_verify_flow_info (void)
 	case GIMPLE_GOTO:
 	  if (simple_goto_p (stmt))
 	    {
-	      error ("explicit goto at end of bb %d", bb->index);
+	      error ("基本块 %d 末尾显式的 goto", bb->index);
 	      err = true;
 	    }
 	  else
@@ -5937,7 +5937,7 @@ gimple_verify_flow_info (void)
 				 | EDGE_FALSE_VALUE))
 		    || !(e->flags & EDGE_ABNORMAL))
 		  {
-		    error ("wrong outgoing edge flags at end of bb %d",
+		    error ("基本块 %d 结尾处有错误的出边标记",
 			   bb->index);
 		    err = true;
 		  }
@@ -5954,12 +5954,12 @@ gimple_verify_flow_info (void)
 		  & (EDGE_FALLTHRU | EDGE_ABNORMAL
 		     | EDGE_TRUE_VALUE | EDGE_FALSE_VALUE)))
 	    {
-	      error ("wrong outgoing edge flags at end of bb %d", bb->index);
+	      error ("基本块 %d 结尾处有错误的出边标记", bb->index);
 	      err = true;
 	    }
 	  if (single_succ (bb) != EXIT_BLOCK_PTR_FOR_FN (cfun))
 	    {
-	      error ("return edge does not point to exit in bb %d",
+	      error ("基本块 %d 中，返回边并不指向退出",
 		     bb->index);
 	      err = true;
 	    }
@@ -5989,15 +5989,14 @@ gimple_verify_flow_info (void)
 		tree c = gimple_switch_label (switch_stmt, i);
 		if (!CASE_LOW (c))
 		  {
-		    error ("found default case not at the start of "
-			   "case vector");
+		    error ("默认 case 不在 case 向量的开头");
 		    err = true;
 		    continue;
 		  }
 		if (CASE_LOW (prev)
 		    && !tree_int_cst_lt (CASE_LOW (prev), CASE_LOW (c)))
 		  {
-		    error ("case labels not sorted: ");
+		    error ("case 标号未排序： ");
 		    print_generic_expr (stderr, prev);
 		    fprintf (stderr," is greater than ");
 		    print_generic_expr (stderr, c);
@@ -6014,7 +6013,7 @@ gimple_verify_flow_info (void)
 	      {
 		if (!e->dest->aux)
 		  {
-		    error ("extra outgoing edge %d->%d",
+		    error ("多余的出边 %d->%d",
 			   bb->index, e->dest->index);
 		    err = true;
 		  }
@@ -6023,7 +6022,7 @@ gimple_verify_flow_info (void)
 		if ((e->flags & (EDGE_FALLTHRU | EDGE_ABNORMAL
 				 | EDGE_TRUE_VALUE | EDGE_FALSE_VALUE)))
 		  {
-		    error ("wrong outgoing edge flags at end of bb %d",
+		    error ("基本块 %d 结尾处有错误的出边标记",
 			   bb->index);
 		    err = true;
 		  }
@@ -6037,7 +6036,7 @@ gimple_verify_flow_info (void)
 
 		if (label_bb->aux != (void *)2)
 		  {
-		    error ("missing edge %i->%i", bb->index, label_bb->index);
+		    error ("缺少边 %i->%i", bb->index, label_bb->index);
 		    err = true;
 		  }
 	      }
@@ -9819,7 +9818,7 @@ pass_warn_function_return::execute (function *fun)
 	}
       if (location == UNKNOWN_LOCATION)
 	location = cfun->function_end_locus;
-      warning_at (location, 0, "%<noreturn%> function does return");
+      warning_at (location, 0,"%<noreturn%>函数返回了");
     }
 
   /* If we see "return;" in some basic block, then we do reach the end
@@ -9838,8 +9837,7 @@ pass_warn_function_return::execute (function *fun)
 	      location = gimple_location (return_stmt);
 	      if (LOCATION_LOCUS (location) == UNKNOWN_LOCATION)
 		location = fun->function_end_locus;
-	      if (warning_at (location, OPT_Wreturn_type,
-			      "control reaches end of non-void function"))
+	      if (warning_at (location, OPT_Wreturn_type,"在有返回值的函数中，控制流程到达函数尾"))
 		suppress_warning (fun->decl, OPT_Wreturn_type);
 	      break;
 	    }
@@ -9873,8 +9871,7 @@ pass_warn_function_return::execute (function *fun)
 		    location = gimple_location (prev);
 		  if (LOCATION_LOCUS (location) == UNKNOWN_LOCATION)
 		    location = fun->function_end_locus;
-		  if (warning_at (location, OPT_Wreturn_type,
-				  "control reaches end of non-void function"))
+		  if (warning_at (location, OPT_Wreturn_type,"在有返回值的函数中，控制流程到达函数尾"))
 		    suppress_warning (fun->decl, OPT_Wreturn_type);
 		  break;
 		}

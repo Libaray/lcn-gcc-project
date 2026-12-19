@@ -1503,11 +1503,11 @@ mips_insert_attributes (tree decl, tree *attributes)
   if (TREE_CODE (decl) != FUNCTION_DECL)
     {
       if (nocompression_flags)
-	error ("%qs attribute only applies to functions",
+	error ("%qs属性只能应用于函数",
 	       mips_get_compress_off_name (nocompression_flags));
 
       if (compression_flags)
-	error ("%qs attribute only applies to functions",
+	error ("%qs属性只能应用于函数",
 	       mips_get_compress_on_name (nocompression_flags));
     }
   else
@@ -1552,13 +1552,13 @@ mips_merge_decl_attributes (tree olddecl, tree newdecl)
   diff = (mips_get_compress_on_flags (DECL_ATTRIBUTES (olddecl))
 	  ^ mips_get_compress_on_flags (DECL_ATTRIBUTES (newdecl)));
   if (diff)
-    error ("%qE redeclared with conflicting %qs attributes",
+    error ("%qE重声明有冲突的属性%qs",
 	   DECL_NAME (newdecl), mips_get_compress_on_name (diff));
 
   diff = (mips_get_compress_off_flags (DECL_ATTRIBUTES (olddecl))
 	  ^ mips_get_compress_off_flags (DECL_ATTRIBUTES (newdecl)));
   if (diff)
-    error ("%qE redeclared with conflicting %qs attributes",
+    error ("%qE重声明有冲突的属性%qs",
 	   DECL_NAME (newdecl), mips_get_compress_off_name (diff));
 
   return merge_attributes (DECL_ATTRIBUTES (olddecl),
@@ -8175,7 +8175,7 @@ mips16_build_call_stub (rtx retval, rtx *fn_ptr, rtx args_size, int fp_code)
      Fortunately, this case is illegal, since it means that a function
      was declared in two different ways in a single compilation.  */
   if (fp_ret_p && !l->fp_ret_p)
-    error ("cannot handle inconsistent calls to %qs", fnname);
+    error ("无法处理对%qs不一致的调用", fnname);
 
   if (retval == NULL_RTX)
     pattern = gen_call_internal_direct (fn, args_size);
@@ -9375,7 +9375,7 @@ mips_print_int_branch_condition (FILE *file, enum rtx_code code, int letter)
       break;
 
     default:
-      output_operand_lossage ("'%%%c' is not a valid operand prefix", letter);
+      output_operand_lossage ("‘%%%c’不是一个有效的操作数前缀", letter);
       break;
     }
 }
@@ -9402,7 +9402,7 @@ mips_print_float_branch_condition (FILE *file, enum rtx_code code, int letter)
       break;
 
     default:
-      output_operand_lossage ("'%%%c' is not a valid operand prefix", letter);
+      output_operand_lossage ("‘%%%c’不是一个有效的操作数前缀", letter);
       break;
     }
 }
@@ -9474,28 +9474,28 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (op));
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'X':
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_HEX, INTVAL (op));
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'x':
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_HEX, INTVAL (op) & 0xffff);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'd':
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (op));
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'B':
@@ -9508,14 +9508,14 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, HOST_WIDE_INT_PRINT_UNSIGNED, val8);
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'm':
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (op) - 1);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'y':
@@ -9525,10 +9525,10 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	  if (val != -1)
 	    fprintf (file, "%d", val);
 	  else
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'V':
@@ -9540,10 +9540,10 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	  if (vlog2 != -1)
 	    fprintf (file, "%d", vlog2);
 	  else
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'h':
@@ -9585,7 +9585,7 @@ mips_print_operand (FILE *file, rtx op, int letter)
       if (code == CONST_INT && UINTVAL (op) < ARRAY_SIZE (mips_fp_conditions))
 	fputs (mips_fp_conditions[UINTVAL (op)], file);
       else
-	output_operand_lossage ("'%%%c' is not a valid operand prefix",
+	output_operand_lossage ("‘%%%c’不是一个有效的操作数前缀",
 				letter);
       break;
 
@@ -9603,14 +9603,14 @@ mips_print_operand (FILE *file, rtx op, int letter)
       else if (code == REG && DSP_ACC_REG_P (REGNO (op)))
 	fprintf (file, "$ac%c", reg_names[REGNO (op)][3]);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'w':
       if (code == REG && MSA_REG_P (REGNO (op)))
 	fprintf (file, "$w%s", &reg_names[REGNO (op)][2]);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'v':
@@ -9631,7 +9631,7 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, "d");
 	  break;
 	default:
-	  output_operand_lossage ("invalid use of '%%%c'", letter);
+	  output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	}
       break;
 
@@ -9646,7 +9646,7 @@ mips_print_operand (FILE *file, rtx op, int letter)
 		|| letter == 'D')
 	      regno++;
 	    else if (letter && letter != 'z' && letter != 'M' && letter != 'L')
-	      output_operand_lossage ("invalid use of '%%%c'", letter);
+	      output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	    /* We need to print $0 .. $31 for COP0 registers.  */
 	    if (COP0_REG_P (regno))
 	      fprintf (file, "$%s", &reg_names[regno][4]);
@@ -9665,7 +9665,7 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	      mips_print_operand (file, XEXP (op, 0), 0);
 	    }
 	  else if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  else
 	    output_address (GET_MODE (op), XEXP (op, 0));
 	  break;
@@ -9674,7 +9674,7 @@ mips_print_operand (FILE *file, rtx op, int letter)
 	  if (letter == 'z' && op == CONST0_RTX (GET_MODE (op)))
 	    fputs (reg_names[GP_REG_FIRST], file);
 	  else if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  else if (CONST_GP_P (op))
 	    fputs (reg_names[GLOBAL_POINTER_REGNUM], file);
 	  else
@@ -11433,7 +11433,7 @@ mips_compute_frame_info (void)
       if (mips_isa_rev < 2)
 	error ("the %<interrupt%> attribute requires a MIPS32r2 processor or greater");
       else if (TARGET_MIPS16)
-	error ("interrupt handlers cannot be MIPS16 functions");
+	error ("中断处理程序不能是 MIPS16 函数");
       else
 	{
 	  cfun->machine->interrupt_handler_p = true;
@@ -17554,7 +17554,7 @@ mips_expand_builtin_insn (enum insn_code icode, unsigned int nops,
     }
   else if (!maybe_expand_insn (icode, nops, ops))
     {
-      error ("invalid argument to built-in function");
+      error ("内建函数实参无效");
       return has_target_p ? gen_reg_rtx (ops[0].mode) : const0_rtx;
     }
   return has_target_p ? ops[0].value : const0_rtx;
@@ -17800,7 +17800,7 @@ mips_expand_builtin (tree exp, rtx target, rtx subtarget ATTRIBUTE_UNUSED,
   if (TARGET_MIPS16 && !(avail & BUILTIN_AVAIL_MIPS16)
       && (!TARGET_MIPS16E2 || !(avail & BUILTIN_AVAIL_MIPS16E2)))
     {
-      error ("built-in function %qE not supported for MIPS16",
+      error ("MIPS16 不支持内建函数%qE",
 	     DECL_NAME (fndecl));
       return ignore ? const0_rtx : CONST0_RTX (mode);
     }
@@ -18408,7 +18408,7 @@ r10k_insert_cache_barriers (void)
 
   if (TARGET_MIPS16)
     {
-      sorry ("%qs does not support MIPS16 code", "-mr10k-cache-barrier");
+      sorry ("%qs不支持 MIPS16 代码", "-mr10k-cache-barrier");
       return;
     }
 
@@ -20221,7 +20221,7 @@ mips_set_compression_mode (unsigned int compression_mode)
       target_flags &= ~MASK_FIX_R4000;
 
       if (flag_pic && !TARGET_OLDABI)
-	sorry ("MIPS16 PIC for ABIs other than o32 and o64");
+	sorry ("MIPS16 PIC 代码的 ABI 不是 o32 或 o64");
 
       if (TARGET_XGOT)
 	sorry ("MIPS16 %<-mxgot%> code");
@@ -20424,12 +20424,12 @@ mips_option_override (void)
 
   /* MIPS16 and microMIPS cannot coexist.  */
   if (TARGET_MICROMIPS && TARGET_MIPS16)
-    error ("unsupported combination: %s", "-mips16 -mmicromips");
+    error ("不支持的组合：%s", "-mips16 -mmicromips");
 
   /* Prohibit Paired-Single and MSA combination.  This is software restriction
      rather than architectural.  */
   if (ISA_HAS_MSA && TARGET_PAIRED_SINGLE_FLOAT)
-    error ("unsupported combination: %s", "-mmsa -mpaired-single");
+    error ("不支持的组合：%s", "-mmsa -mpaired-single");
 
   /* Save the base compression state and process flags as though we
      were generating uncompressed code.  */
@@ -20464,8 +20464,7 @@ mips_option_override (void)
       if (mips_arch_info == 0)
 	mips_set_architecture (mips_isa_option_info);
       else if (mips_arch_info->isa != mips_isa_option_info->isa)
-	error ("%<-%s%> conflicts with the other architecture options, "
-	       "which specify a %s processor",
+	error ("%<-%s%>与指定了 %s 处理器的其他架构选项冲突",
 	       mips_isa_option_info->name,
 	       mips_cpu_info_from_isa (mips_arch_info->isa)->name);
     }
@@ -20474,7 +20473,7 @@ mips_option_override (void)
     mips_set_architecture (mips_default_arch ());
 
   if (ABI_NEEDS_64BIT_REGS && !ISA_HAS_64BIT_REGS)
-    error ("%<-march=%s%> is not compatible with the selected ABI",
+    error ("%<-march=%s%>与所选 ABI 不兼容",
 	   mips_arch_info->name);
 
   /* Optimize for mips_arch, unless -mtune selects a different processor.  */
@@ -20489,11 +20488,11 @@ mips_option_override (void)
       /* The user specified the size of the integer registers.  Make sure
 	 it agrees with the ABI and ISA.  */
       if (TARGET_64BIT && !ISA_HAS_64BIT_REGS)
-	error ("%<-mgp64%> used with a 32-bit processor");
+	error ("%<-mgp64%>与 32 位处理器一起使用");
       else if (!TARGET_64BIT && ABI_NEEDS_64BIT_REGS)
-	error ("%<-mgp32%> used with a 64-bit ABI");
+	error ("%<-mgp32%>与 64 位 ABI 一起使用");
       else if (TARGET_64BIT && ABI_NEEDS_32BIT_REGS)
-	error ("%<-mgp64%> used with a 32-bit ABI");
+	error ("%<-mgp64%>与 32 位 ABI 一起使用");
     }
   else
     {
@@ -20516,20 +20515,18 @@ mips_option_override (void)
   if ((target_flags_explicit & MASK_FLOAT64) != 0)
     {
       if (mips_isa_rev >= 6 && !TARGET_FLOAT64)
-	error ("the %qs architecture does not support %<-mfp32%>",
+	error ("%qs 架构不支持 %<-mfp32%>",
 	       mips_arch_info->name);
       else if (TARGET_SINGLE_FLOAT && TARGET_FLOAT64)
-	error ("unsupported combination: %s", "-mfp64 -msingle-float");
+	error ("不支持的组合：%s", "-mfp64 -msingle-float");
       else if (TARGET_64BIT && TARGET_DOUBLE_FLOAT && !TARGET_FLOAT64)
-	error ("unsupported combination: %s", "-mgp64 -mfp32 -mdouble-float");
+	error ("不支持的组合：%s", "-mgp64 -mfp32 -mdouble-float");
       else if (!TARGET_64BIT && TARGET_FLOAT64)
 	{
 	  if (!ISA_HAS_MXHC1)
-	    error ("%<-mgp32%> and %<-mfp64%> can only be combined if"
-		   " the target supports the mfhc1 and mthc1 instructions");
+	    error ("%<-mgp32%>和%<-mfp64%>只有当目标机支持 mfhc1 和 mthc1 指令时才能一起使用");
 	  else if (mips_abi != ABI_32)
-	    error ("%<-mgp32%> and %<-mfp64%> can only be combined when using"
-		   " the o32 ABI");
+	    error ("%<-mgp32%>和%<-mfp64%>只有当使用 o32 ABI 时才能一起使用");
 	}
     }
   else
@@ -20551,7 +20548,7 @@ mips_option_override (void)
   if (mips_abi != ABI_32 && TARGET_FLOATXX)
     error ("%<-mfpxx%> can only be used with the o32 ABI");
   else if (TARGET_FLOAT64 && TARGET_FLOATXX)
-    error ("unsupported combination: %s", "-mfp64 -mfpxx");
+    error ("不支持的组合：%s", "-mfp64 -mfpxx");
   else if (ISA_MIPS1 && !TARGET_FLOAT32)
     error ("%<-march=%s%> requires %<-mfp32%>", mips_arch_info->name);
 
@@ -20559,7 +20556,7 @@ mips_option_override (void)
 
   /* The R5900 FPU only supports single precision.  */
   if (TARGET_MIPS5900 && TARGET_HARD_FLOAT_ABI && TARGET_DOUBLE_FLOAT)
-    error ("unsupported combination: %s",
+    error ("不支持的组合：%s",
 	   "-march=r5900 -mhard-float -mdouble-float");
 
   /* If a -mlong* option was given, check that it matches the ABI,
@@ -20631,8 +20628,7 @@ mips_option_override (void)
 	target_flags &= ~MASK_BRANCHLIKELY;
     }
   else if (TARGET_BRANCHLIKELY && !ISA_HAS_BRANCHLIKELY)
-    warning (0, "the %qs architecture does not support branch-likely"
-	     " instructions", mips_arch_info->name);
+    warning (0,"%qs架构不支持 Branch-Likely 指令", mips_arch_info->name);
 
   /* If the user hasn't specified -mimadd or -mno-imadd set
      MASK_IMADD based on the target architecture and tuning
@@ -20646,8 +20642,7 @@ mips_option_override (void)
 	target_flags &= ~MASK_IMADD;
     }
   else if (TARGET_IMADD && !ISA_HAS_MADD_MSUB)
-    warning (0, "the %qs architecture does not support madd or msub"
-	     " instructions", mips_arch_info->name);
+    warning (0,"%qs 架构不支持 madd 或 msub 指令", mips_arch_info->name);
 
   /* If neither -modd-spreg nor -mno-odd-spreg was given on the command
      line, set MASK_ODD_SPREG based on the ISA and ABI.  */
@@ -20665,7 +20660,7 @@ mips_option_override (void)
 
   if (!TARGET_ODD_SPREG && TARGET_64BIT)
     {
-      error ("unsupported combination: %s", "-mgp64 -mno-odd-spreg");
+      error ("不支持的组合：%s", "-mgp64 -mno-odd-spreg");
       /* Allow compilation to continue further even though invalid output
          will be produced.  */
       target_flags |= MASK_ODD_SPREG;
@@ -20689,7 +20684,7 @@ mips_option_override (void)
   /* The effect of -mabicalls isn't defined for the EABI.  */
   if (mips_abi == ABI_EABI && TARGET_ABICALLS)
     {
-      error ("unsupported combination: %s", "-mabicalls -mabi=eabi");
+      error ("不支持的组合：%s", "-mabicalls -mabi=eabi");
       target_flags &= ~MASK_ABICALLS;
     }
 
@@ -20733,7 +20728,7 @@ mips_option_override (void)
       if (!TARGET_GPOPT)
 	{
 	  if (!TARGET_EXPLICIT_RELOCS)
-	    error ("%<-mno-gpopt%> needs %<-mexplicit-relocs%>");
+	    error ("%<-mno-gpopt%>需要%<-mexplicit-relocs%>");
 
 	  TARGET_LOCAL_SDATA = false;
 	  TARGET_EXTERN_SDATA = false;
@@ -20741,10 +20736,10 @@ mips_option_override (void)
       else
 	{
 	  if (TARGET_VXWORKS_RTP)
-	    warning (0, "cannot use small-data accesses for %qs", "-mrtp");
+	    warning (0,"不能为%qs使用小数据访问", "-mrtp");
 
 	  if (TARGET_ABICALLS)
-	    warning (0, "cannot use small-data accesses for %qs",
+	    warning (0,"不能为%qs使用小数据访问",
 		     "-mabicalls");
 	}
     }
@@ -20761,14 +20756,14 @@ mips_option_override (void)
   if ((mips_nan == MIPS_IEEE_754_LEGACY
        || mips_abs == MIPS_IEEE_754_LEGACY)
       && !ISA_HAS_IEEE_754_LEGACY)
-    warning (0, "the %qs architecture does not support %<-m%s=legacy%>",
+    warning (0,"%qs 架构不支持 %<-m%s=legacy%>",
 	     mips_arch_info->name,
 	     mips_nan == MIPS_IEEE_754_LEGACY ? "nan" : "abs");
 
   if ((mips_nan == MIPS_IEEE_754_2008
        || mips_abs == MIPS_IEEE_754_2008)
       && !ISA_HAS_IEEE_754_2008)
-    warning (0, "the %qs architecture does not support %<-m%s=2008%>",
+    warning (0,"%qs 架构不支持 %<-m%s=2008%>",
 	     mips_arch_info->name,
 	     mips_nan == MIPS_IEEE_754_2008 ? "nan" : "abs");
 
@@ -20786,7 +20781,7 @@ mips_option_override (void)
   if (TARGET_MIPS3D
       && (target_flags_explicit & MASK_PAIRED_SINGLE_FLOAT)
       && !TARGET_PAIRED_SINGLE_FLOAT)
-    error ("%<-mips3d%> requires %<-mpaired-single%>");
+    error ("%<-mips3d%>需要%<-mpaired-single%>");
 
   /* If TARGET_MIPS3D, enable MASK_PAIRED_SINGLE_FLOAT.  */
   if (TARGET_MIPS3D)
@@ -20796,7 +20791,7 @@ mips_option_override (void)
      and TARGET_HARD_FLOAT_ABI are both true.  */
   if (TARGET_PAIRED_SINGLE_FLOAT && !(TARGET_FLOAT64 && TARGET_HARD_FLOAT_ABI))
     {
-      error ("%qs must be used with %qs",
+      error ("%qs必须与%qs一起使用",
 	     TARGET_MIPS3D ? "-mips3d" : "-mpaired-single",
 	     TARGET_HARD_FLOAT_ABI ? "-mfp64" : "-mhard-float");
       target_flags &= ~MASK_PAIRED_SINGLE_FLOAT;
@@ -20813,8 +20808,7 @@ mips_option_override (void)
      like ISA_HAS_8CC having their normal values.  */
   if (TARGET_PAIRED_SINGLE_FLOAT && !ISA_HAS_PAIRED_SINGLE)
     {
-      error ("the %qs architecture does not support paired-single"
-	     " instructions", mips_arch_info->name);
+      error ("%qs架构不支持配对单精度指令", mips_arch_info->name);
       target_flags &= ~MASK_PAIRED_SINGLE_FLOAT;
       TARGET_MIPS3D = 0;
     }
@@ -20822,7 +20816,7 @@ mips_option_override (void)
   if (mips_r10k_cache_barrier != R10K_CACHE_BARRIER_NONE
       && !TARGET_CACHE_BUILTIN)
     {
-      error ("%qs requires a target that provides the %qs instruction",
+      error ("%qs需要一个能提供%qs指令的目标机",
 	     "-mr10k-cache-barrier", "cache");
       mips_r10k_cache_barrier = R10K_CACHE_BARRIER_NONE;
     }
@@ -20833,7 +20827,7 @@ mips_option_override (void)
 
   if (TARGET_DSP && mips_isa_rev >= 6)
     {
-      error ("the %qs architecture does not support DSP instructions",
+      error ("%qs 架构不支持 DSP 诸指令",
 	     mips_arch_info->name);
       TARGET_DSP = false;
       TARGET_DSPR2 = false;
@@ -20948,12 +20942,11 @@ mips_option_override (void)
       && ((target_flags_explicit & MASK_BRANCHLIKELY) == 0
           ? !ISA_HAS_BRANCHLIKELY
           : !TARGET_BRANCHLIKELY))
-    sorry ("%qs requires branch-likely instructions", "-mfix-r10000");
+    sorry ("%qs需要 Branch-Likely 指令", "-mfix-r10000");
 
   if (TARGET_SYNCI && !ISA_HAS_SYNCI)
     {
-      warning (0, "the %qs architecture does not support the synci "
-	       "instruction", mips_arch_info->name);
+      warning (0,"%qs架构不支持 synci 指令", mips_arch_info->name);
       target_flags &= ~MASK_SYNCI;
     }
 
@@ -21788,7 +21781,7 @@ mips_trampoline_init (rtx m_tramp, tree fndecl, rtx chain_value)
 void mips_function_profiler (FILE *file)
 {
   if (TARGET_MIPS16)
-    sorry ("mips16 function profiling");
+    sorry ("mips16 函数取样");
   if (TARGET_LONG_CALLS)
     {
       /* For TARGET_LONG_CALLS use $3 for the address of _mcount.  */

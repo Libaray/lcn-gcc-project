@@ -7475,7 +7475,7 @@ build_array_type_1 (tree elt_type, tree index_type, bool typeless_storage,
 
   if (TREE_CODE (elt_type) == FUNCTION_TYPE)
     {
-      error ("arrays of functions are not meaningful");
+      error ("函数数组是没有意义的");
       elt_type = integer_type_node;
     }
 
@@ -7641,7 +7641,7 @@ build_function_type (tree value_type, tree arg_types,
 
   if (TREE_CODE (value_type) == FUNCTION_TYPE)
     {
-      error ("function return type cannot be function");
+      error ("函数不能返回函数");
       value_type = integer_type_node;
     }
 
@@ -9125,7 +9125,7 @@ tree_check_failed (const_tree node, const char *file,
   else
     buffer = "unexpected node";
 
-  internal_error ("tree check: %s, have %s in %s, at %s:%d",
+  internal_error ("树检查：%s，得到 %s 在 %s，于 %s:%d",
 		  buffer, get_tree_code_name (TREE_CODE (node)),
 		  function, trim_filename (file), line);
 }
@@ -9162,7 +9162,7 @@ tree_not_check_failed (const_tree node, const char *file,
     }
   va_end (args);
 
-  internal_error ("tree check: expected none of %s, have %s in %s, at %s:%d",
+  internal_error ("树检查：不需要 %s，得到 %s 在 %s，于 %s:%d",
 		  buffer, get_tree_code_name (TREE_CODE (node)),
 		  function, trim_filename (file), line);
 }
@@ -9175,7 +9175,7 @@ tree_class_check_failed (const_tree node, const enum tree_code_class cl,
 			 const char *file, int line, const char *function)
 {
   internal_error
-    ("tree check: expected class %qs, have %qs (%s) in %s, at %s:%d",
+    ("树检查：需要类%qs，得到%qs(%s) 在 %s，于 %s:%d",
      TREE_CODE_CLASS_STRING (cl),
      TREE_CODE_CLASS_STRING (TREE_CODE_CLASS (TREE_CODE (node))),
      get_tree_code_name (TREE_CODE (node)), function, trim_filename (file), line);
@@ -9210,7 +9210,7 @@ tree_range_check_failed (const_tree node, const char *file, int line,
       length += strlen (get_tree_code_name ((enum tree_code) c));
     }
 
-  internal_error ("tree check: %s, have %s in %s, at %s:%d",
+  internal_error ("树检查：%s，得到 %s 在 %s，于 %s:%d",
 		  buffer, get_tree_code_name (TREE_CODE (node)),
 		  function, trim_filename (file), line);
 }
@@ -9224,7 +9224,7 @@ tree_not_class_check_failed (const_tree node, const enum tree_code_class cl,
 			     const char *file, int line, const char *function)
 {
   internal_error
-    ("tree check: did not expect class %qs, have %qs (%s) in %s, at %s:%d",
+    ("树检查：不需要类%qs，得到%qs(%s) 在 %s，于 %s:%d",
      TREE_CODE_CLASS_STRING (cl),
      TREE_CODE_CLASS_STRING (TREE_CODE_CLASS (TREE_CODE (node))),
      get_tree_code_name (TREE_CODE (node)), function, trim_filename (file), line);
@@ -9273,7 +9273,7 @@ omp_clause_range_check_failed (const_tree node, const char *file, int line,
       length += strlen (omp_clause_code_name[c]);
     }
 
-  internal_error ("tree check: %s, have %s in %s, at %s:%d",
+  internal_error ("树检查：%s，得到 %s 在 %s，于 %s:%d",
 		  buffer, omp_clause_code_name[TREE_CODE (node)],
 		  function, trim_filename (file), line);
 }
@@ -9299,7 +9299,7 @@ tree_contains_struct_check_failed (const_tree node,
 				   const char *function)
 {
   internal_error
-    ("tree check: expected tree that contains %qs structure, have %qs in %s, at %s:%d",
+    ("树检查：需要包含%qs结构的树，得到%qs在 %s，于 %s:%d",
      TS_ENUM_NAME (en),
      get_tree_code_name (TREE_CODE (node)), function, trim_filename (file), line);
 }
@@ -9339,7 +9339,7 @@ tree_operand_check_failed (int idx, const_tree exp, const char *file,
 {
   enum tree_code code = TREE_CODE (exp);
   internal_error
-    ("tree check: accessed operand %d of %s with %d operands in %s, at %s:%d",
+    ("树检查：在 %4$s 中访问有 %3$d 个操作数的 %2$s 的第 %1$d 个操作数，于 %5$s:%6$d",
      idx + 1, get_tree_code_name (code), TREE_OPERAND_LENGTH (exp),
      function, trim_filename (file), line);
 }
@@ -12620,13 +12620,11 @@ warn_deprecated_use (tree node, tree attr)
     {
       auto_diagnostic_group d;
       if (msg)
-	w = warning (OPT_Wdeprecated_declarations,
-		     "%qD is deprecated: %s", node, (const char *) msg);
+	w = warning (OPT_Wdeprecated_declarations,"%qD 已被弃用: %s", node, (const char *) msg);
       else
-	w = warning (OPT_Wdeprecated_declarations,
-		     "%qD is deprecated", node);
+	w = warning (OPT_Wdeprecated_declarations,"%qD 已被弃用", node);
       if (w)
-	inform (DECL_SOURCE_LOCATION (node), "declared here");
+	inform (DECL_SOURCE_LOCATION (node),"在此声明");
     }
   else if (TYPE_P (node))
     {
@@ -12646,24 +12644,20 @@ warn_deprecated_use (tree node, tree attr)
       if (what)
 	{
 	  if (msg)
-	    w = warning (OPT_Wdeprecated_declarations,
-			 "%qE is deprecated: %s", what, (const char *) msg);
+	    w = warning (OPT_Wdeprecated_declarations,"已弃用%qE：%s", what, (const char *) msg);
 	  else
-	    w = warning (OPT_Wdeprecated_declarations,
-			 "%qE is deprecated", what);
+	    w = warning (OPT_Wdeprecated_declarations,"已弃用%qE", what);
 	}
       else
 	{
 	  if (msg)
-	    w = warning (OPT_Wdeprecated_declarations,
-			 "type is deprecated: %s", (const char *) msg);
+	    w = warning (OPT_Wdeprecated_declarations,"已弃用类型：%s", (const char *) msg);
 	  else
-	    w = warning (OPT_Wdeprecated_declarations,
-			 "type is deprecated");
+	    w = warning (OPT_Wdeprecated_declarations,"已弃用此类型");
 	}
 
       if (w && decl)
-	inform (DECL_SOURCE_LOCATION (decl), "declared here");
+	inform (DECL_SOURCE_LOCATION (decl),"在此声明");
     }
 
   return w;
@@ -12704,7 +12698,7 @@ error_unavailable_use (tree node, tree attr)
 	error ("%qD is unavailable: %s", node, (const char *) msg);
       else
 	error ("%qD is unavailable", node);
-      inform (DECL_SOURCE_LOCATION (node), "declared here");
+      inform (DECL_SOURCE_LOCATION (node),"在此声明");
     }
   else if (TYPE_P (node))
     {
@@ -12737,7 +12731,7 @@ error_unavailable_use (tree node, tree attr)
 	}
 
       if (decl)
-	inform (DECL_SOURCE_LOCATION (decl), "declared here");
+	inform (DECL_SOURCE_LOCATION (decl),"在此声明");
     }
 }
 
@@ -14647,7 +14641,7 @@ verify_type (const_tree t)
   if (error_found)
     {
       debug_tree (const_cast <tree> (t));
-      internal_error ("%qs failed", __func__);
+      internal_error ("%qs 失败", __func__);
     }
 }
 

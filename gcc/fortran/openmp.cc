@@ -603,7 +603,7 @@ gfc_match_omp_variable_list (const char *str, gfc_omp_namelist **list,
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in OpenMP variable list at %C");
+  gfc_error ("%C处的 OpenMP 变量列表语法错误");
 
 cleanup:
   gfc_free_omp_namelist (head, false, false, false, false);
@@ -665,7 +665,7 @@ gfc_match_omp_to_link (const char *str, gfc_omp_namelist **list)
       st = gfc_find_symtree (gfc_current_ns->common_root, n);
       if (st == NULL)
 	{
-	  gfc_error ("COMMON block /%s/ not found at %C", n);
+	  gfc_error ("%2$C处未发现 COMMON 块 /%1$s/", n);
 	  goto cleanup;
 	}
       p = gfc_get_omp_namelist ();
@@ -693,7 +693,7 @@ gfc_match_omp_to_link (const char *str, gfc_omp_namelist **list)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in OpenMP variable list at %C");
+  gfc_error ("%C处的 OpenMP 变量列表语法错误");
 
 cleanup:
   gfc_free_omp_namelist (head, false, false, false, false);
@@ -1001,7 +1001,7 @@ gfc_match_oacc_clause_link (const char *str, gfc_omp_namelist **list)
       st = gfc_find_symtree (gfc_current_ns->common_root, n);
       if (st == NULL)
 	{
-	  gfc_error ("COMMON block /%s/ not found at %C", n);
+	  gfc_error ("%2$C处未发现 COMMON 块 /%1$s/", n);
 	  goto cleanup;
 	}
 
@@ -1673,7 +1673,7 @@ gfc_omp_absent_contains_clause (gfc_omp_assumptions **assume, bool is_absent)
 	continue;
       if (gfc_match(")") == MATCH_YES)
 	break;
-      gfc_error ("Expected %<,%> or %<)%> at %C");
+      gfc_error ("在%C处需要%<,%>或%<)%>");
       return MATCH_ERROR;
     }
   while (true);
@@ -1841,7 +1841,7 @@ gfc_match_omp_clause_uses_allocators (gfc_omp_clauses *c)
 	gfc_match ("( %S ) ", &p->u2.traits_sym);
       else if (gfc_peek_ascii_char () == '(')
 	{
-	  gfc_error ("Unexpected %<(%> at %C");
+	  gfc_error ("Un在%C处需要%<(%>");
 	  goto error;
 	}
       else
@@ -2028,7 +2028,7 @@ gfc_match_omp_prefer_type (char **type_str, int *type_str_len)
 		      continue;
 		    if (gfc_match (") ") == MATCH_YES)
 		      break;
-		    gfc_error ("Expected %<,%> or %<)%> at %C");
+		    gfc_error ("在%C处需要%<,%>或%<)%>");
 		    return MATCH_ERROR;
 		  }
 		while (true);
@@ -2053,7 +2053,7 @@ gfc_match_omp_prefer_type (char **type_str, int *type_str_len)
 	  continue;
 	if (gfc_match (") ") == MATCH_YES)
 	  break;
-	gfc_error ("Expected %<,%> or %<)%> at %C");
+	gfc_error ("在%C处需要%<,%>或%<)%>");
 	return MATCH_ERROR;
       }
     while (true);
@@ -2122,7 +2122,7 @@ gfc_match_omp_prefer_type (char **type_str, int *type_str_len)
 	  continue;
 	if (gfc_match (") ") == MATCH_YES)
 	  break;
-	gfc_error ("Expected %<,%> or %<)%> at %C");
+	gfc_error ("在%C处需要%<,%>或%<)%>");
 	return MATCH_ERROR;
       }
     while (true);
@@ -2176,7 +2176,7 @@ gfc_parser_omp_clause_init_modifiers (bool &target, bool &targetsync,
 	    {
 	      if (gfc_match (") ") == MATCH_YES)
 		break;
-	      gfc_error ("Expected %<,%> or %<)%> at %C");
+	      gfc_error ("在%C处需要%<,%>或%<)%>");
 	    }
 	  return MATCH_ERROR;
 	}
@@ -2201,7 +2201,7 @@ gfc_parser_omp_clause_init_modifiers (bool &target, bool &targetsync,
 	    {
 	      if (gfc_match (") ") == MATCH_YES)
 		break;
-	      gfc_error ("Expected %<,%> or %<)%> at %C");
+	      gfc_error ("在%C处需要%<,%>或%<)%>");
 	      return MATCH_ERROR;
 	    }
 	  if (gfc_match (": ") == MATCH_YES)
@@ -2223,7 +2223,7 @@ gfc_parser_omp_clause_init_modifiers (bool &target, bool &targetsync,
 	    {
 	      if (gfc_match (") ") == MATCH_YES)
 		break;
-	      gfc_error ("Expected %<,%> or %<)%> at %C");
+	      gfc_error ("在%C处需要%<,%>或%<)%>");
 	      return MATCH_ERROR;
 	    }
 	  if (gfc_match (": ") == MATCH_YES)
@@ -2436,7 +2436,7 @@ gfc_match_omp_clauses (gfc_omp_clauses **cp, const omp_mask mask,
 		break;
 	      if (m == MATCH_YES && gfc_match (" : ") != MATCH_YES)
 		{
-		  gfc_error ("Expected %<:%> at %C");
+		  gfc_error ("在%C处需要%<:%>");
 		  break;
 		}
 	      if (ns_iter)
@@ -2472,7 +2472,7 @@ gfc_match_omp_clauses (gfc_omp_clauses **cp, const omp_mask mask,
 		{
 		  if (gfc_match (" : ") != MATCH_YES)
 		    {
-		      gfc_error ("Expected %<:%> at %C");
+		      gfc_error ("在%C处需要%<:%>");
 		      goto error;
 		    }
 		}
@@ -2612,8 +2612,7 @@ gfc_match_omp_clauses (gfc_omp_clauses **cp, const omp_mask mask,
 		  collapse = 1;
 		else if (collapse <= 0)
 		  {
-		    gfc_error_now ("COLLAPSE clause argument not constant "
-				   "positive integer at %C");
+		    gfc_error_now ("%C处的 COLLAPSE 分句参数不是正整数常量");
 		    collapse = 1;
 		  }
 		gfc_free_expr (cexpr);
@@ -2882,7 +2881,7 @@ gfc_match_omp_clauses (gfc_omp_clauses **cp, const omp_mask mask,
 		  m = gfc_match (": ");
 		  if (m != MATCH_YES && !is_depend)
 		    {
-		      gfc_error ("Expected %<:%> at %C");
+		      gfc_error ("在%C处需要%<:%>");
 		      goto error;
 		    }
 		  if (gfc_match (")") != MATCH_YES
@@ -2907,7 +2906,7 @@ gfc_match_omp_clauses (gfc_omp_clauses **cp, const omp_mask mask,
 		    }
 		  if (gfc_match (": ") != MATCH_YES)
 		    {
-		      gfc_error ("Expected %<:%> at %C");
+		      gfc_error ("在%C处需要%<:%>");
 		      goto error;
 		    }
 		  if (m_it == MATCH_YES)
@@ -6285,7 +6284,7 @@ gfc_ignore_trait_property_extension_list (void)
 	continue;
       if (gfc_match (" )") == MATCH_YES)
 	return MATCH_YES;
-      gfc_error ("expected %<)%> at %C");
+      gfc_error ("在%C处需要%<)%>");
       return MATCH_ERROR;
     }
 }
@@ -6369,7 +6368,7 @@ gfc_match_omp_context_selector (gfc_omp_set_selector *oss,
 		}
 	      if (gfc_match (" (") != MATCH_YES)
 		{
-		  gfc_error ("expected %<(%> at %C");
+		  gfc_error ("在%C处需要%<(%>");
 		  return MATCH_ERROR;
 		}
 	      if (gfc_match_expr (&os->score) != MATCH_YES
@@ -6391,13 +6390,13 @@ gfc_match_omp_context_selector (gfc_omp_set_selector *oss,
 
 	      if (gfc_match (" )") != MATCH_YES)
 		{
-		  gfc_error ("expected %<)%> at %C");
+		  gfc_error ("在%C处需要%<)%>");
 		  return MATCH_ERROR;
 		}
 
 	      if (gfc_match (" :") != MATCH_YES)
 		{
-		  gfc_error ("expected : at %C");
+		  gfc_error ("在%C处需要“:”");
 		  return MATCH_ERROR;
 		}
 	    }
@@ -6544,7 +6543,7 @@ gfc_match_omp_context_selector (gfc_omp_set_selector *oss,
 
 	  if (gfc_match (" )") != MATCH_YES)
 	    {
-	      gfc_error ("expected %<)%> at %C");
+	      gfc_error ("在%C处需要%<)%>");
 	      return MATCH_ERROR;
 	    }
 	}
@@ -6554,7 +6553,7 @@ gfc_match_omp_context_selector (gfc_omp_set_selector *oss,
 	{
 	  if (gfc_match (" (") != MATCH_YES)
 	    {
-	      gfc_error ("expected %<(%> at %C");
+	      gfc_error ("在%C处需要%<(%>");
 	      return MATCH_ERROR;
 	    }
 	}
@@ -6610,7 +6609,7 @@ gfc_match_omp_context_selector_specification (gfc_omp_set_selector **oss_head,
       m = gfc_match (" {");
       if (m != MATCH_YES)
 	{
-	  gfc_error ("expected %<{%> at %C");
+	  gfc_error ("在%C处需要%<{%>");
 	  return MATCH_ERROR;
 	}
 
@@ -6625,7 +6624,7 @@ gfc_match_omp_context_selector_specification (gfc_omp_set_selector **oss_head,
       m = gfc_match (" }");
       if (m != MATCH_YES)
 	{
-	  gfc_error ("expected %<}%> at %C");
+	  gfc_error ("在%C处需要%<}%>");
 	  return MATCH_ERROR;
 	}
 
@@ -6646,7 +6645,7 @@ gfc_match_omp_declare_variant (void)
 
   if (gfc_match (" (") != MATCH_YES)
     {
-      gfc_error ("expected %<(%> at %C");
+      gfc_error ("在%C处需要%<(%>");
       return MATCH_ERROR;
     }
 
@@ -6695,7 +6694,7 @@ gfc_match_omp_declare_variant (void)
 
   if (gfc_match (" )") != MATCH_YES)
     {
-      gfc_error ("expected %<)%> at %C");
+      gfc_error ("在%C处需要%<)%>");
       return MATCH_ERROR;
     }
 
@@ -6737,7 +6736,7 @@ gfc_match_omp_declare_variant (void)
 
       if (gfc_match (" ( ") != MATCH_YES)
 	{
-	  gfc_error ("expected %<(%> at %C");
+	  gfc_error ("在%C处需要%<(%>");
 	  return MATCH_ERROR;
 	}
 
@@ -6756,7 +6755,7 @@ gfc_match_omp_declare_variant (void)
 	    return MATCH_ERROR;
 	  if (gfc_match (" )") != MATCH_YES)
 	    {
-	      gfc_error ("expected %<)%> at %C");
+	      gfc_error ("在%C处需要%<)%>");
 	      return MATCH_ERROR;
 	    }
 	}
@@ -6933,7 +6932,7 @@ gfc_match_omp_declare_variant (void)
 		}
 	      if (gfc_match ("( ") != MATCH_YES)
 		{
-		  gfc_error ("expected %<(%> at %C");
+		  gfc_error ("在%C处需要%<(%>");
 		  return MATCH_ERROR;
 		}
 
@@ -6965,7 +6964,7 @@ gfc_match_omp_declare_variant (void)
 		continue;
 	      if (gfc_match_char (')') == MATCH_YES)
 		break;
-	      gfc_error ("Expected %<,%> or %<)%> at %C");
+	      gfc_error ("在%C处需要%<,%>或%<)%>");
 	      return MATCH_ERROR;
 	    }
 	  while (true);
@@ -7180,8 +7179,7 @@ gfc_match_omp_threadprivate (void)
 	{
 	case MATCH_YES:
 	  if (sym->attr.in_common)
-	    gfc_error_now ("Threadprivate variable at %C is an element of "
-			   "a COMMON block");
+	    gfc_error_now ("%C 处线程局部变量是个 COMMON 块的元素");
 	  else if (!gfc_add_threadprivate (&sym->attr, sym->name, &sym->declared_at))
 	    goto cleanup;
 	  goto next_item;
@@ -7200,7 +7198,7 @@ gfc_match_omp_threadprivate (void)
       st = gfc_find_symtree (gfc_current_ns->common_root, n);
       if (st == NULL)
 	{
-	  gfc_error ("COMMON block /%s/ not found at %C", n);
+	  gfc_error ("%2$C处未发现 COMMON 块 /%1$s/", n);
 	  goto cleanup;
 	}
       st->n.common->threadprivate = 1;
@@ -7224,7 +7222,7 @@ gfc_match_omp_threadprivate (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in !$OMP THREADPRIVATE list at %C");
+  gfc_error ("%C处 !$OMP THREADPRIVATE 列表语法错误");
 
 cleanup:
   gfc_current_locus = old_loc;
@@ -8627,7 +8625,7 @@ resolve_omp_clauses (gfc_code *code, gfc_omp_clauses *omp_clauses,
       gfc_expr *expr = omp_clauses->if_expr;
       if (!gfc_resolve_expr (expr)
 	  || expr->ts.type != BT_LOGICAL || expr->rank != 0)
-	gfc_error ("IF clause at %L requires a scalar LOGICAL expression",
+	gfc_error ("%L处的 IF 分句需要一个标量 LOGICAL 表达式",
 		   &expr->where);
       if_without_mod = true;
     }
@@ -8638,7 +8636,7 @@ resolve_omp_clauses (gfc_code *code, gfc_omp_clauses *omp_clauses,
 	bool ok = true;
 	if (!gfc_resolve_expr (expr)
 	    || expr->ts.type != BT_LOGICAL || expr->rank != 0)
-	  gfc_error ("IF clause at %L requires a scalar LOGICAL expression",
+	  gfc_error ("%L处的 IF 分句需要一个标量 LOGICAL 表达式",
 		     &expr->where);
 	else if (if_without_mod)
 	  {
@@ -8816,8 +8814,7 @@ resolve_omp_clauses (gfc_code *code, gfc_omp_clauses *omp_clauses,
       gfc_expr *expr = omp_clauses->chunk_size;
       if (!gfc_resolve_expr (expr)
 	  || expr->ts.type != BT_INTEGER || expr->rank != 0)
-	gfc_error ("SCHEDULE clause's chunk_size at %L requires "
-		   "a scalar INTEGER expression", &expr->where);
+	gfc_error ("%L处的 SCHEDULE 分句的 chunk_size 需要一个标量 INTEGER 表达式", &expr->where);
       else if (expr->expr_type == EXPR_CONSTANT
 	       && expr->ts.type == BT_INTEGER
 	       && mpz_sgn (expr->value.integer) <= 0)
@@ -10780,8 +10777,7 @@ resolve_omp_atomic (gfc_code *code)
 
   if (!is_scalar_intrinsic_expr (stmt->expr1, true, false))
     {
-      gfc_error ("!$OMP ATOMIC statement must set a scalar variable of "
-		 "intrinsic type at %L", &stmt->expr1->where);
+      gfc_error ("%L处 !$OMP ATOMIC 语句必须设定一个内建类型的标量值", &stmt->expr1->where);
       return;
     }
 
@@ -10965,8 +10961,7 @@ resolve_omp_atomic (gfc_code *code)
 
 	  if (v == NULL)
 	    {
-	      gfc_error ("!$OMP ATOMIC assignment must be var = var op expr "
-			 "or var = expr op var at %L", &stmt_expr2->where);
+	      gfc_error ("%L处 !$OMP ATOMIC 赋值形式必须为“变量 = 变量 运算符 表达式”或“变量 = 表达式 运算符 变量”", &stmt_expr2->where);
 	      return;
 	    }
 
@@ -10979,9 +10974,7 @@ resolve_omp_atomic (gfc_code *code)
 		case INTRINSIC_DIVIDE:
 		case INTRINSIC_EQV:
 		case INTRINSIC_NEQV:
-		  gfc_error ("!$OMP ATOMIC var = var op expr not "
-			     "mathematically equivalent to var = var op "
-			     "(expr) at %L", &stmt_expr2->where);
+		  gfc_error ("%L处 !$OMP ATOMIC“变量 = 变量 运算符 表达式”与“变量 = 变量 运算符 (表达式)”在数学上不等价", &stmt_expr2->where);
 		  break;
 		default:
 		  break;
@@ -11012,8 +11005,7 @@ resolve_omp_atomic (gfc_code *code)
 
       if (e->rank != 0 || expr_references_sym (stmt->expr2, var, v))
 	{
-	  gfc_error ("expr in !$OMP ATOMIC assignment var = var op expr "
-		     "must be scalar and cannot reference var at %L",
+	  gfc_error ("%L处 !$OMP ATOMIC 赋值“变量 = 变量 运算符 表达式”中的“表达式”必须是标量并且不能引用“变量”",
 		     &stmt_expr2->where);
 	  return;
 	}
@@ -11036,15 +11028,13 @@ resolve_omp_atomic (gfc_code *code)
 	case GFC_ISYM_IEOR:
 	  if (stmt_expr2->value.function.actual->next->next != NULL)
 	    {
-	      gfc_error ("!$OMP ATOMIC assignment intrinsic IAND, IOR "
-			 "or IEOR must have two arguments at %L",
+	      gfc_error ("%L处 !$OMP ATOMIC 赋值内建函数 IAND、IOR 或 IEOR 必须带两个实参",
 			 &stmt_expr2->where);
 	      return;
 	    }
 	  break;
 	default:
-	  gfc_error ("!$OMP ATOMIC assignment intrinsic must be "
-		     "MIN, MAX, IAND, IOR or IEOR at %L",
+	  gfc_error ("%L处!$OMP ATOMIC 赋值内建函数必须是 MIN、MAX、IAND、IOR 或 IEOR",
 		     &stmt_expr2->where);
 	  return;
 	}
@@ -11073,8 +11063,7 @@ resolve_omp_atomic (gfc_code *code)
 	    }
 	  if (arg->expr->rank != 0)
 	    {
-	      gfc_error ("!$OMP ATOMIC intrinsic arguments must be scalar "
-			 "at %L", &arg->expr->where);
+	      gfc_error ("%L处 !$OMP ATOMIC 内建函数的实参必须是标量", &arg->expr->where);
 	      return;
 	    }
 	}
@@ -11099,8 +11088,7 @@ resolve_omp_atomic (gfc_code *code)
 	}
     }
   else
-    gfc_error ("!$OMP ATOMIC assignment must have an operator or "
-	       "intrinsic on right hand side at %L", &stmt_expr2->where);
+    gfc_error ("%L处 !$OMP ATOMIC 赋值的右手边必须有一个运算符或内建函数", &stmt_expr2->where);
   return;
 
 unexpected:

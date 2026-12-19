@@ -58,7 +58,7 @@ rx_handle_option (struct gcc_options *opts,
 
     case OPT_fpu:
       if (opts->x_rx_cpu_type == RX200)
-	error_at (loc, "the RX200 cpu does not have FPU hardware");
+	error_at (loc,"RX200 CPU 没有 FPU 硬件");
       else if (opts->x_rx_cpu_type == RX100)
 	error_at (loc, "the RX100 cpu does not have FPU hardware");
       break;

@@ -55,8 +55,7 @@ solaris_insert_attributes (tree decl, tree *attributes)
 	  {
 	    if (lookup_attribute ("aligned", DECL_ATTRIBUTES (decl))
 		|| lookup_attribute ("aligned", *attributes))
-	      warning (0, "ignoring %<#pragma align%> for explicitly "
-		       "aligned %q+D", decl);
+	      warning (0,"为显式对齐的%q+D忽略%<#pragma align%>", decl);
 	    else
 	      *attributes = tree_cons (get_identifier ("aligned"), value,
 				       *attributes);
@@ -157,8 +156,7 @@ solaris_assemble_visibility (tree decl, int vis ATTRIBUTE_UNUSED)
   fprintf (asm_out_file, "\n");
 #else
   if (!DECL_ARTIFICIAL (decl))
-    warning (OPT_Wattributes, "visibility attribute not supported "
-			      "in this configuration; ignored");
+    warning (OPT_Wattributes,"可见性属性在此配置下不受支持；已忽略");
 #endif
 }
 

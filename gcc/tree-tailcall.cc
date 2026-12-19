@@ -489,7 +489,7 @@ maybe_error_musttail (gcall *call, const char *err, bool diag_musttail)
 {
   if (gimple_call_must_tail_p (call) && diag_musttail)
     {
-      error_at (gimple_location (call), "cannot tail-call: %s", err);
+      error_at (gimple_location (call),"无法尾调用：%s", err);
       /* Avoid another error. ??? If there are multiple reasons why tail
 	 calls fail it might be useful to report them all to avoid
 	 whack-a-mole for the user. But currently there is too much

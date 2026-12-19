@@ -91,7 +91,7 @@ struct macro_arg_saved_data {
 };
 
 static const char *vaopt_paste_error =
-  N_("'##' cannot appear at either end of __VA_OPT__");
+  N_("‘##’不能出现在__VA_OPT__的两端");
 
 static void expand_arg (cpp_reader *, macro_arg *);
 
@@ -140,8 +140,7 @@ class vaopt_state {
       {
 	if (m_state > 0)
 	  {
-	    cpp_error_at (m_pfile, CPP_DL_ERROR, token->src_loc,
-			  "%<__VA_OPT__%> may not appear in a %<__VA_OPT__%>");
+	    cpp_error_at (m_pfile, CPP_DL_ERROR, token->src_loc,"%<__VA_OPT__%> 不能出现在另一个 %<__VA_OPT__%> 中");
 	    return ERROR;
 	  }
 	++m_state;
@@ -153,9 +152,7 @@ class vaopt_state {
       {
 	if (token->type != CPP_OPEN_PAREN)
 	  {
-	    cpp_error_at (m_pfile, CPP_DL_ERROR, m_location,
-			  "%<__VA_OPT__%> must be followed by an "
-			  "open parenthesis");
+	    cpp_error_at (m_pfile, CPP_DL_ERROR, m_location,"%<__VA_OPT__%> 后面必须跟一个开括号");
 	    return ERROR;
 	  }
 	++m_state;
@@ -231,8 +228,7 @@ class vaopt_state {
   bool completed ()
   {
     if (m_variadic && m_state != 0)
-      cpp_error_at (m_pfile, CPP_DL_ERROR, m_location,
-		    "unterminated %<__VA_OPT__%>");
+      cpp_error_at (m_pfile, CPP_DL_ERROR, m_location,"未终止的 %<__VA_OPT__%>");
     return m_state == 0;
   }
 
@@ -392,8 +388,7 @@ builtin_has_include_1 (cpp_reader *pfile, const char *name, bool *paren,
 		       bool *bracket, location_t *loc)
 {
   if (!pfile->state.in_directive)
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "%qs used outside of preprocessing directive", name);
+    cpp_error (pfile, CPP_DL_ERROR,"%qs 在预处理指令外部使用", name);
 
   pfile->state.angled_headers = true;
   const auto sav_padding = pfile->state.directive_wants_padding;
@@ -403,8 +398,7 @@ builtin_has_include_1 (cpp_reader *pfile, const char *name, bool *paren,
   if (*paren)
     token = _cpp_get_token_no_padding (pfile);
   else
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "missing %<(%> before %qs operand", name);
+    cpp_error (pfile, CPP_DL_ERROR,"操作数 %qs 之前缺少 %<(%>", name);
   pfile->state.angled_headers = false;
   pfile->state.directive_wants_padding = sav_padding;
 
@@ -421,8 +415,7 @@ builtin_has_include_1 (cpp_reader *pfile, const char *name, bool *paren,
   else if (token->type == CPP_LESS)
     fname = _cpp_bracket_include (pfile);
   else
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "operator %qs requires a header-name", name);
+    cpp_error (pfile, CPP_DL_ERROR,"运算符 %qs 需要一个头文件名", name);
   return fname;
 }
 
@@ -450,8 +443,7 @@ builtin_has_include (cpp_reader *pfile, cpp_hashnode *op, bool has_next)
 
   if (paren
       && _cpp_get_token_no_padding (pfile)->type != CPP_CLOSE_PAREN)
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "missing %<)%> after %qs operand", NODE_NAME (op));
+    cpp_error (pfile, CPP_DL_ERROR,"操作数 %qs 之后缺少 %<)%>", NODE_NAME (op));
 
   return result;
 }
@@ -495,8 +487,7 @@ builtin_has_embed (cpp_reader *pfile)
 
       if (!*fname)
 	{
-	  cpp_error_with_line (pfile, CPP_DL_ERROR, params.loc, 0,
-			       "empty filename in %qs", "__has_embed");
+	  cpp_error_with_line (pfile, CPP_DL_ERROR, params.loc, 0,"%qs 中文件名为空", "__has_embed");
 	  ok = false;
 	}
 
@@ -529,8 +520,7 @@ _cpp_warn_if_unused_macro (cpp_reader *pfile, cpp_hashnode *node,
 	  && MAIN_FILE_P (linemap_check_ordinary
 			    (linemap_lookup (pfile->line_table,
 					     macro->line))))
-	cpp_warning_with_line (pfile, CPP_W_UNUSED_MACROS, macro->line, 0,
-			       "macro %qs is not used", NODE_NAME (node));
+	cpp_warning_with_line (pfile, CPP_W_UNUSED_MACROS, macro->line, 0,"宏 %qs 未被使用", NODE_NAME (node));
     }
 
   return 1;
@@ -569,15 +559,14 @@ _cpp_builtin_macro_text (cpp_reader *pfile, cpp_hashnode *node,
   switch (node->value.builtin)
     {
     default:
-      cpp_error (pfile, CPP_DL_ICE, "invalid built-in macro %qs",
+      cpp_error (pfile, CPP_DL_ICE,"无效的内建宏 %qs",
 		 NODE_NAME (node));
       break;
 
     case BT_TIMESTAMP:
       {
 	if (CPP_OPTION (pfile, warn_date_time))
-	  cpp_warning (pfile, CPP_W_DATE_TIME, "macro %qs might prevent "
-		       "reproducible builds", NODE_NAME (node));
+	  cpp_warning (pfile, CPP_W_DATE_TIME,"宏 %qs 可能会阻止可重现构建", NODE_NAME (node));
 
 	cpp_buffer *pbuffer = cpp_get_buffer (pfile);
 	if (pbuffer->timestamp == NULL)
@@ -606,8 +595,7 @@ _cpp_builtin_macro_text (cpp_reader *pfile, cpp_hashnode *node,
 		  }
 		else
 		  {
-		    cpp_errno (pfile, CPP_DL_WARNING,
-			"could not determine file timestamp");
+		    cpp_errno (pfile, CPP_DL_WARNING,"无法决定文件的时间戳");
 		    pbuffer->timestamp = UC"\"??? ??? ?? ??:??:?? ????\"";
 		  }
 	      }
@@ -684,8 +672,7 @@ _cpp_builtin_macro_text (cpp_reader *pfile, cpp_hashnode *node,
     case BT_DATE:
     case BT_TIME:
       if (CPP_OPTION (pfile, warn_date_time))
-	cpp_warning (pfile, CPP_W_DATE_TIME, "macro %qs might prevent "
-		     "reproducible builds", NODE_NAME (node));
+	cpp_warning (pfile, CPP_W_DATE_TIME,"宏 %qs 可能会阻止可重现构建", NODE_NAME (node));
       if (pfile->date == NULL)
 	{
 	  /* Allocate __DATE__ and __TIME__ strings from permanent
@@ -697,8 +684,7 @@ _cpp_builtin_macro_text (cpp_reader *pfile, cpp_hashnode *node,
 
 	  if (kind == CPP_time_kind::UNKNOWN)
 	    {
-	      cpp_errno (pfile, CPP_DL_WARNING,
-			 "could not determine date and time");
+	      cpp_errno (pfile, CPP_DL_WARNING,"无法决定日期与时间");
 
 	      pfile->date = UC"\"??? ?? ????\"";
 	      pfile->time = UC"\"??:??:??\"";
@@ -729,9 +715,7 @@ _cpp_builtin_macro_text (cpp_reader *pfile, cpp_hashnode *node,
 
     case BT_COUNTER:
       if (CPP_OPTION (pfile, directives_only) && pfile->state.in_directive)
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "%<__COUNTER__%> expanded inside directive with "
-		   "%<-fdirectives-only%>");
+	cpp_error (pfile, CPP_DL_ERROR,"带 %<-fdirectives-only%> 时 %<__COUNTER__%> 在指示中扩展");
       number = pfile->counter++;
       break;
 
@@ -756,8 +740,7 @@ _cpp_builtin_macro_text (cpp_reader *pfile, cpp_hashnode *node,
     case BT_HAS_EMBED:
       if (CPP_OPTION (pfile, traditional))
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, /* FIXME should be DL_SORRY */
-		     "%<__has_embed%> not supported in traditional C");
+	  cpp_error (pfile, CPP_DL_ERROR, /* FIXME should be DL_SORRY */"%<__has_embed%> 在传统 C 中不支持");
 	  break;
 	}
       number = builtin_has_embed (pfile);
@@ -885,7 +868,7 @@ builtin_macro (cpp_reader *pfile, cpp_hashnode *node,
   else
     _cpp_push_token_context (pfile, NULL, token, 1);
   if (pfile->buffer->cur != pfile->buffer->rlimit)
-    cpp_error (pfile, CPP_DL_ICE, "invalid built-in macro %qs",
+    cpp_error (pfile, CPP_DL_ICE,"无效的内建宏 %qs",
 	       NODE_NAME (node));
   _cpp_pop_buffer (pfile);
 
@@ -1003,8 +986,7 @@ stringify_arg (cpp_reader *pfile, const cpp_token **first, unsigned int count)
   /* Ignore the final \ of invalid string literals.  */
   if (backslash_count & 1)
     {
-      cpp_error (pfile, CPP_DL_WARNING,
-		 "invalid string literal, ignoring final %<\\%>");
+      cpp_error (pfile, CPP_DL_WARNING,"无效的字面字符串，忽略最后的 %<\\%>");
       dest--;
     }
 
@@ -1068,8 +1050,7 @@ paste_tokens (cpp_reader *pfile, location_t location,
       /* Mandatory error for all apart from assembler.  */
       if (CPP_OPTION (pfile, lang) != CLK_ASM)
 	cpp_error_with_line (pfile, CPP_DL_ERROR, location, 0,
-			     "pasting \"%.*s\" and \"%.*s\" does not give "
-			     "a valid preprocessing token",
+			     "毗连“%.*s”和“%.*s”不能给出一个有效的预处理标识符",
 			     (int) (lhsend - buf), buf,
 			     (int) (end - rhsstart), rhsstart);
       return false;
@@ -1199,28 +1180,22 @@ _cpp_arguments_ok (cpp_reader *pfile, cpp_macro *macro, const cpp_hashnode *node
 	      && ! CPP_OPTION (pfile, va_opt))
 	    {
 	      if (CPP_OPTION (pfile, cplusplus))
-		cpp_pedwarning (pfile, CPP_W_CXX20_EXTENSIONS,
-				"ISO C++11 requires at least one argument "
-				"for the %<...%> in a variadic macro");
+		cpp_pedwarning (pfile, CPP_W_CXX20_EXTENSIONS,"ISO C++11 要求在可变参数宏中的 %<...%> 至少有一个参数");
 	      else
-		cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				"ISO C99 requires at least one argument "
-				"for the %<...%> in a variadic macro");
+		cpp_pedwarning (pfile, CPP_W_PEDANTIC,"ISO C99 要求在可变参数宏中的 %<...%> 至少有一个参数");
 	    }
 	  return true;
 	}
 
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "macro %qs requires %u arguments, but only %u given",
+      cpp_error (pfile, CPP_DL_ERROR,"宏 %qs 需要 %u 个参数，但只给出了 %u 个",
 		 NODE_NAME (node), macro->paramc, argc);
     }
   else
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "macro %qs passed %u arguments, but takes just %u",
+    cpp_error (pfile, CPP_DL_ERROR,"宏 %qs 传递了 %u 个参数，但只需要 %u 个",
 	       NODE_NAME (node), argc, macro->paramc);
 
   if (macro->line > RESERVED_LOCATION_COUNT)
-    cpp_error_at (pfile, CPP_DL_NOTE, macro->line, "macro %qs defined here",
+    cpp_error_at (pfile, CPP_DL_NOTE, macro->line,"宏 %qs 在此被定义",
 		  NODE_NAME (node));
 
   return false;
@@ -1413,8 +1388,7 @@ collect_args (cpp_reader *pfile, const cpp_hashnode *node,
 	 advanced past.  */
       if (token == &pfile->endarg)
 	_cpp_backup_tokens (pfile, 1);
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "unterminated argument list invoking macro %qs",
+      cpp_error (pfile, CPP_DL_ERROR,"调用宏 %qs 时参数列表未终止",
 		 NODE_NAME (node));
     }
   else
@@ -1559,9 +1533,7 @@ enter_macro_context (cpp_reader *pfile, cpp_hashnode *node,
 	  if (buff == NULL)
 	    {
 	      if (CPP_WTRADITIONAL (pfile) && ! node->value.macro->syshdr)
-		cpp_warning (pfile, CPP_W_TRADITIONAL,
-			     "function-like macro %qs must be used with "
-			     "arguments in traditional C", NODE_NAME (node));
+		cpp_warning (pfile, CPP_W_TRADITIONAL,"类似函数的宏 %qs 在传统 C 中必须与参数一起使用", NODE_NAME (node));
 
 	      if (pragma_buff)
 		_cpp_release_buff (pfile, pragma_buff);
@@ -2394,27 +2366,18 @@ replace_args (cpp_reader *pfile, cpp_hashnode *node, cpp_macro *macro,
 	       && ! macro->syshdr && ! _cpp_in_system_header (pfile))
 	{
 	  if (CPP_OPTION (pfile, cplusplus))
-	    cpp_pedwarning (pfile, CPP_W_VARIADIC_MACROS,
-			    "invoking macro %s argument %d: "
-			    "empty macro arguments are undefined"
-			    " in ISO C++98",
+	    cpp_pedwarning (pfile, CPP_W_VARIADIC_MACROS,"调用宏 %s 的参数 %d：空的宏参数未被 ISO C++98 定义",
 			    NODE_NAME (node), src->val.macro_arg.arg_no);
 	  else if (CPP_OPTION (pfile, cpp_warn_c90_c99_compat))
 	    cpp_pedwarning (pfile,
 			    CPP_OPTION (pfile, cpp_warn_c90_c99_compat) > 0
-			    ? CPP_W_C90_C99_COMPAT : CPP_W_PEDANTIC,
-			    "invoking macro %s argument %d: "
-			    "empty macro arguments are undefined"
-			    " in ISO C90",
+			    ? CPP_W_C90_C99_COMPAT : CPP_W_PEDANTIC,"调用宏 %s 的参数 %d：空的宏参数未被 ISO C90 定义",
 			    NODE_NAME (node), src->val.macro_arg.arg_no);
 	}
       else if (CPP_OPTION (pfile, cpp_warn_c90_c99_compat) > 0
 	       && ! CPP_OPTION (pfile, cplusplus)
 	       && ! macro->syshdr && ! _cpp_in_system_header (pfile))
-	cpp_warning (pfile, CPP_W_C90_C99_COMPAT,
-		     "invoking macro %s argument %d: "
-		     "empty macro arguments are undefined"
-		     " in ISO C90",
+	cpp_warning (pfile, CPP_W_C90_C99_COMPAT,"调用宏 %s 的参数 %d：空的宏参数未被 ISO C90 定义",
 		     NODE_NAME (node), src->val.macro_arg.arg_no);
 
       /* Avoid paste on RHS (even case count == 0).  */
@@ -3235,8 +3198,7 @@ cpp_get_token_1 (cpp_reader *pfile, location_t *location)
       if (result->type == CPP_DOT || result->type == CPP_COLON)
 	cpp_error_with_line (pfile, CPP_DL_ERROR,
 			     result->src_loc, 0,
-			     "%qc in module name or partition "
-			     "comes from or after macro expansion",
+			     "在模块名称或分区中的 %qc 来自宏展开之后或其中",
 			     result->type == CPP_DOT ? '.' : ':');
       pfile->diagnose_dot_colon_from_macro_p = false;
     }
@@ -3478,7 +3440,7 @@ _cpp_save_parameter (cpp_reader *pfile, unsigned n, cpp_hashnode *node,
   /* Constraint 6.10.3.6 - duplicate parameter names.  */
   if (node->type == NT_MACRO_ARG)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "duplicate macro parameter %qs",
+      cpp_error (pfile, CPP_DL_ERROR, "重复的宏参数 %qs",
 		 NODE_NAME (node));
       return false;
     }
@@ -3560,11 +3522,11 @@ parse_params (cpp_reader *pfile, unsigned *n_ptr, bool *variadic_ptr)
 	  {
 	    const char *const msgs[5] =
 	      {
-	       N_("expected parameter name, found %qs"),
-	       N_("expected %<,%> or %<)%>, found %qs"),
-	       N_("expected parameter name before end of line"),
-	       N_("expected %<)%> before end of line"),
-	       N_("expected %<)%> after %<...%>")
+	       N_("预期为参数名称，却发现了 %qs"),
+	       N_("预期为 %<,%> 或 %<)%>, 却发现了 %qs"),
+	       N_("在行末之前预期为参数名称"),
+	       N_("在行末之前预期为 %<)%>"),
+	       N_("在 %<...%> 之后预期为 %<)%>")
 	      };
 	    unsigned ix = prev_ident;
 	    const unsigned char *as_text = NULL;
@@ -3622,19 +3584,19 @@ parse_params (cpp_reader *pfile, unsigned *n_ptr, bool *variadic_ptr)
 		cpp_pedwarning
 		  (pfile, CPP_W_VARIADIC_MACROS,
 		   CPP_OPTION (pfile, cplusplus)
-		   ? N_("anonymous variadic macros were introduced in C++11")
-		   : N_("anonymous variadic macros were introduced in C99"));
+		   ? N_("匿名可变参数宏在 C++11 中被引入")
+		   : N_("匿名可变参数宏在 C99 中被引入"));
 	      else if (CPP_OPTION (pfile, cpp_warn_c90_c99_compat) > 0
 		       && ! CPP_OPTION (pfile, cplusplus))
 		cpp_error (pfile, CPP_DL_WARNING,
-			   "anonymous variadic macros were introduced in C99");
+			   "匿名可变参数宏在 C99 中被引入");
 	    }
 	  else if (CPP_OPTION (pfile, cpp_pedantic)
 		   && CPP_OPTION (pfile, warn_variadic_macros))
 	    cpp_pedwarning (pfile, CPP_W_VARIADIC_MACROS,
 			    CPP_OPTION (pfile, cplusplus)
-			    ? N_("ISO C++ does not permit named variadic macros")
-			    : N_("ISO C does not permit named variadic macros"));
+			    ? N_("ISO C++ 不允许有名的可变参数宏")
+			    : N_("ISO C 不允许有名的可变参数宏"));
 	  break;
 	}
     }
@@ -3680,7 +3642,7 @@ create_iso_definition (cpp_reader *pfile)
 {
   bool following_paste_op = false;
   const char *paste_op_error_msg =
-    N_("%<##%> cannot appear at either end of a macro expansion");
+    N_("%<##%> 不能出现在宏展开的两端");
   unsigned int num_extra_tokens = 0;
   unsigned nparms = 0;
   cpp_hashnode **params = NULL;
@@ -3718,8 +3680,8 @@ create_iso_definition (cpp_reader *pfile)
       if (CPP_OPTION (pfile, c99))
 	cpp_error (pfile, CPP_DL_PEDWARN,
 		   CPP_OPTION (pfile, cplusplus)
-		   ? N_("ISO C++11 requires whitespace after the macro name")
-		   : N_("ISO C99 requires whitespace after the macro name"));
+		   ? N_("ISO C++11 要求宏名后必须有空白")
+		   : N_("ISO C99 要求宏名后必须有空白"));
       else
 	{
 	  enum cpp_diagnostic_level warntype = CPP_DL_WARNING;
@@ -3742,8 +3704,7 @@ create_iso_definition (cpp_reader *pfile)
 		 character set.  */
 	      break;
 	    }
-	  cpp_error (pfile, warntype,
-		     "missing whitespace after the macro name");
+	  cpp_error (pfile, warntype,"宏名后缺少空白");
 	}
     }
 
@@ -3795,8 +3756,7 @@ create_iso_definition (cpp_reader *pfile)
 	  /* Let assembler get away with murder.  */
 	  else if (CPP_OPTION (pfile, lang) != CLK_ASM)
 	    {
-	      cpp_error (pfile, CPP_DL_ERROR,
-			 "%<#%> is not followed by a macro parameter");
+	      cpp_error (pfile, CPP_DL_ERROR,"%<#%> 后没有宏参数");
 	      goto out;
 	    }
 	}
@@ -3958,13 +3918,11 @@ _cpp_create_definition (cpp_reader *pfile, cpp_hashnode *node,
 	    ? CPP_W_BUILTIN_MACRO_REDEFINED : CPP_W_NONE;
 
 	  bool warned
-	    =  cpp_pedwarning_with_line (pfile, reason, macro->line, 0,
-					 "%qs redefined", NODE_NAME (node));
+	    =  cpp_pedwarning_with_line (pfile, reason, macro->line, 0,"%qs 重定义", NODE_NAME (node));
 
 	  if (warned && cpp_user_macro_p (node))
 	    cpp_error_with_line (pfile, CPP_DL_NOTE, node->value.macro->line,
-				 0, "this is the location of the previous "
-				    "definition");
+				 0,"这是先前定义的位置");
 	}
       _cpp_free_definition (node);
     }
@@ -4100,9 +4058,7 @@ check_trad_stringification (cpp_reader *pfile, const cpp_macro *macro,
 	  if (NODE_LEN (node) == len
 	      && !memcmp (p, NODE_NAME (node), len))
 	    {
-	      cpp_warning (pfile, CPP_W_TRADITIONAL,
-			   "macro argument %qs would be stringified in "
-			   "traditional C", NODE_NAME (node));
+	      cpp_warning (pfile, CPP_W_TRADITIONAL,"宏参数 %qs 将在传统 C 中被字符串化", NODE_NAME (node));
 	      break;
 	    }
 	}

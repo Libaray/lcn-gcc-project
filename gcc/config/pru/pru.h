@@ -55,7 +55,7 @@
 #define LINK_SPEC					    \
   "%(link_device) "					    \
   "%{mabi=ti:--no-relax;:%{mno-relax:--no-relax;:--relax}} "   \
-  "%{shared:%eshared is not supported} "
+  "%{shared:%e不支持 shared} "
 
 /* CRT0 is carefully maintained to be compatible with both GNU and TI ABIs.  */
 #undef  STARTFILE_SPEC

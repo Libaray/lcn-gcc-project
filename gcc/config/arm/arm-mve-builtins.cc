@@ -1711,9 +1711,9 @@ bool
 function_resolver::check_num_arguments (unsigned int expected)
 {
   if (m_arglist.length () < expected)
-    error_at (location, "too few arguments to function %qE", fndecl);
+    error_at (location,"提供给函数%qE的实参太少", fndecl);
   else if (m_arglist.length () > expected)
-    error_at (location, "too many arguments to function %qE", fndecl);
+    error_at (location,"提供给函数%qE的实参太多", fndecl);
   return m_arglist.length () == expected;
 }
 

@@ -6535,7 +6535,7 @@ riscv_handle_fndecl_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -6737,7 +6737,7 @@ riscv_print_operand_reloc (FILE *file, rtx op, bool hi_reloc)
 	break;
 
       default:
-	output_operand_lossage ("invalid use of '%%%c'", hi_reloc ? 'h' : 'R');
+	output_operand_lossage ("对‘%%%c’的使用无效", hi_reloc ? 'h' : 'R');
 	return;
     }
 
@@ -7184,13 +7184,13 @@ riscv_print_operand (FILE *file, rtx op, int letter)
 	{
 	case REG:
 	  if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  fprintf (file, "%s", reg_names[REGNO (op)]);
 	  break;
 
 	case MEM:
 	  if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  else
 	    output_address (mode, XEXP (op, 0));
 	  break;
@@ -7206,7 +7206,7 @@ riscv_print_operand (FILE *file, rtx op, int letter)
 	    int fli_index = riscv_float_const_rtx_index_for_fli (op);
 	    if (fli_index == -1 || fli_index > 31)
 	      {
-		output_operand_lossage ("invalid use of '%%%c'", letter);
+		output_operand_lossage ("对‘%%%c’的使用无效", letter);
 		break;
 	      }
 	    asm_fprintf (file, "%s", fli_value_print[fli_index]);
@@ -7217,7 +7217,7 @@ riscv_print_operand (FILE *file, rtx op, int letter)
 	  if (letter == 'z' && op == CONST0_RTX (GET_MODE (op)))
 	    fputs (reg_names[GP_REG_FIRST], file);
 	  else if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  else
 	    output_addr_const (file, riscv_strip_unspec_address (op));
 	  break;
@@ -10662,11 +10662,11 @@ riscv_override_options_internal (struct gcc_options *opts)
     {
       if ((opts->x_flag_cf_protection & CF_RETURN) == CF_RETURN
 	  && !TARGET_ZICFISS)
-	error ("%<-fcf-protection%> is not compatible with this target");
+	error ("%<-fcf-protection%> 与此目标不兼容");
 
       if ((opts->x_flag_cf_protection & CF_BRANCH) == CF_BRANCH
 	  && !TARGET_ZICFILP)
-	error ("%<-fcf-protection%> is not compatible with this target");
+	error ("%<-fcf-protection%> 与此目标不兼容");
 
       opts->x_flag_cf_protection
       = (cf_protection_level) (opts->x_flag_cf_protection | CF_SET);
@@ -10732,9 +10732,9 @@ riscv_option_override (void)
   if (TARGET_RVE)
     {
       if (!TARGET_64BIT && riscv_abi != ABI_ILP32E)
-	error ("rv32e requires ilp32e ABI");
+	error ("rv32e 需要 ilp32e ABI");
       else if (TARGET_64BIT && riscv_abi != ABI_LP64E)
-	error ("rv64e requires lp64e ABI");
+	error ("rv64e 需要 lp64e ABI");
     }
 
   /* ILP32E does not support the 'd' extension.  */
@@ -10821,7 +10821,7 @@ riscv_option_override (void)
       long offs = strtol (riscv_stack_protector_guard_offset_str, &end, 0);
 
       if (!*str || *end || errno)
-	error ("%qs is not a valid number in %qs", str,
+	error ("在 %2$qs 中，%1$qs 不是一个有效的数字", str,
 	       "-mstack-protector-guard-offset=");
 
       if (!SMALL_OPERAND (offs))
@@ -11254,10 +11254,10 @@ riscv_set_current_function (tree decl)
 	  tree args = TYPE_ARG_TYPES (TREE_TYPE (decl));
 
 	  if (TREE_CODE (ret) != VOID_TYPE)
-	    error ("%qs function cannot return a value", "interrupt");
+	    error ("%qs 函数不能有返回值", "interrupt");
 
 	  if (args && TREE_CODE (TREE_VALUE (args)) != VOID_TYPE)
-	    error ("%qs function cannot have arguments", "interrupt");
+	    error ("%qs 函数不能有参数", "interrupt");
 
 	  cfun->machine->interrupt_mode = riscv_get_interrupt_type (decl);
 
@@ -11316,7 +11316,7 @@ riscv_merge_decl_attributes (tree olddecl, tree newdecl)
   if ((old_interrupt_type != UNKNOWN_MODE)
       && (new_interrupt_type != UNKNOWN_MODE)
       && (old_interrupt_type != new_interrupt_type))
-    error ("%qs function cannot have different interrupt type", "interrupt");
+    error ("%qs 函数不能有不同类型的中断", "interrupt");
 
   /* Create combined attributes.  */
   combined_attrs = merge_attributes (DECL_ATTRIBUTES (olddecl),

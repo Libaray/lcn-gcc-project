@@ -26,11 +26,11 @@ config/rx/rx-opts.h
 
 m64bit-doubles
 Target RejectNegative Mask(64BIT_DOUBLES)
-Store doubles in 64 bits.
+以 64 位存储双精度数。
 
 m32bit-doubles
 Target RejectNegative InverseMask(64BIT_DOUBLES)
-Stores doubles in 32 bits.  This is the default.
+以 32 位双精度数存储。这是默认值。
 
 nofpu
 Target RejectNegative Alias(mnofpu)
@@ -41,13 +41,13 @@ Target RejectNegative Mask(NO_USE_FPU) Undocumented
 
 fpu
 Target RejectNegative InverseMask(NO_USE_FPU)
-Enable the use of RX FPU instructions.  This is the default.
+启用使用 RX FPU 指令。这是默认值。
 
 ;---------------------------------------------------
 
 mcpu=
 Target RejectNegative Joined Var(rx_cpu_type) ToLower Enum(rx_cpu_types) Init(RX600)
-Specify the target RX cpu type.
+指定目标 RX CPU 的类型。
 
 Enum
 Name(rx_cpu_types) Type(enum rx_cpu_types)
@@ -68,41 +68,41 @@ Enum(rx_cpu_types) String(rx100) Value(RX100)
 
 mbig-endian-data
 Target RejectNegative Mask(BIG_ENDIAN_DATA)
-Data is stored in big-endian format.
+数据被存储为大端在前的格式。
 
 mlittle-endian-data
 Target RejectNegative InverseMask(BIG_ENDIAN_DATA)
-Data is stored in little-endian format.  (Default).
+数据被存储为小端在前的格式。(默认)
 
 ;---------------------------------------------------
 
 msmall-data-limit=
 Target RejectNegative Joined UInteger Var(rx_small_data_limit) Init(0)
-Maximum size of global and static variables which can be placed into the small data area.
+能被放在小内存区的全局和静态变量的最大尺寸。
 
 ;---------------------------------------------------
 
 mrelax
 Target
-Enable linker relaxation.
+使用更短的地址引用。
 
 ;---------------------------------------------------
 
 mmax-constant-size=
 Target RejectNegative Joined UInteger Var(rx_max_constant_size) Init(0)
-Maximum size in bytes of constant values allowed as operands.
+用字节表示的能被用作操作数的常量的最大尺寸。
 
 ;---------------------------------------------------
 
 mint-register=
 Target RejectNegative Joined UInteger Var(rx_deferred_options) Defer
-Specifies the number of registers to reserve for interrupt handlers.
+指定保留给中断处理函数使用的寄存器的数量。
 
 ;---------------------------------------------------
 
 msave-acc-in-interrupts
 Target Mask(SAVE_ACC_REGISTER)
-Specifies whether interrupt functions should save and restore the accumulator register.
+指定中断函数是否要保存和恢复累积寄存器。
 
 ;---------------------------------------------------
 

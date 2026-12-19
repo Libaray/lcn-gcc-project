@@ -154,7 +154,7 @@ gnat_handle_option (size_t scode, const char *arg, HOST_WIDE_INT value,
       break;
 
     case OPT_gant:
-      warning (0, "%<-gnat%> misspelled as %<-gant%>");
+      warning (0,"%<-gnat%>被错误地拼写为%<-gant%>");
 
       /* ... fall through ... */
 
@@ -259,7 +259,7 @@ gnat_post_options (const char **pfilename ATTRIBUTE_UNUSED)
   if (flag_excess_precision == EXCESS_PRECISION_STANDARD)
     sorry ("%<-fexcess-precision=standard%> for Ada");
   else if (flag_excess_precision == EXCESS_PRECISION_FLOAT16)
-    sorry ("%<-fexcess-precision=16%> for Ada");
+    sorry ("对 Ada 而言 %<-fexcess-precision=16%>");
 
   flag_excess_precision = EXCESS_PRECISION_FAST;
 

@@ -8580,8 +8580,7 @@ fold_truth_andor_for_ifcombine (enum tree_code code, tree truth_type,
       l_const <<= xll_bitpos;
       if (l_non_ext_bits || (l_const & ~ll_mask) != 0)
 	{
-	  warning_at (lloc, OPT_Wtautological_compare,
-		      "comparison is always %d", wanted_code == NE_EXPR);
+	  warning_at (lloc, OPT_Wtautological_compare,"比较结果始终为 %d", wanted_code == NE_EXPR);
 
 	  return constant_boolean_node (wanted_code == NE_EXPR, truth_type);
 	}
@@ -8609,8 +8608,7 @@ fold_truth_andor_for_ifcombine (enum tree_code code, tree truth_type,
       r_const <<= xrl_bitpos;
       if (r_non_ext_bits || (r_const & ~rl_mask) != 0)
 	{
-	  warning_at (rloc, OPT_Wtautological_compare,
-		      "comparison is always %d", wanted_code == NE_EXPR);
+	  warning_at (rloc, OPT_Wtautological_compare,"比较结果始终为 %d", wanted_code == NE_EXPR);
 
 	  return constant_boolean_node (wanted_code == NE_EXPR, truth_type);
 	}

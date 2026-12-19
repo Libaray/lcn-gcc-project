@@ -925,7 +925,7 @@ ix86_function_specific_post_stream_in (struct cl_target_option *ptr)
 	break;
 
       case CM_KERNEL:
-	error ("code model %s does not support PIC mode", "kernel");
+	error ("代码模式 %s 在 PIC 模式下不受支持", "kernel");
 	break;
 
       default:
@@ -2243,7 +2243,7 @@ ix86_option_override_internal (bool main_args_p,
 	  if (opts->x_flag_pic)
 	    opts->x_ix86_cmodel = CM_SMALL_PIC;
 	  if (!TARGET_64BIT_P (opts->x_ix86_isa_flags))
-	    error ("code model %qs not supported in the %s bit mode",
+	    error ("代码模式%qs在 %s 位模式下不受支持",
 		   "small", "32");
 	  break;
 
@@ -2252,7 +2252,7 @@ ix86_option_override_internal (bool main_args_p,
 	  if (opts->x_flag_pic)
 	    opts->x_ix86_cmodel = CM_MEDIUM_PIC;
 	  if (!TARGET_64BIT_P (opts->x_ix86_isa_flags))
-	    error ("code model %qs not supported in the %s bit mode",
+	    error ("代码模式%qs在 %s 位模式下不受支持",
 		   "medium", "32");
 	  else if (TARGET_X32_P (opts->x_ix86_isa_flags))
 	    error ("code model %qs not supported in x32 mode",
@@ -2264,7 +2264,7 @@ ix86_option_override_internal (bool main_args_p,
 	  if (opts->x_flag_pic)
 	    opts->x_ix86_cmodel = CM_LARGE_PIC;
 	  if (!TARGET_64BIT_P (opts->x_ix86_isa_flags))
-	    error ("code model %qs not supported in the %s bit mode",
+	    error ("代码模式%qs在 %s 位模式下不受支持",
 		   "large", "32");
 	  else if (TARGET_X32_P (opts->x_ix86_isa_flags))
 	    error ("code model %qs not supported in x32 mode",
@@ -2273,20 +2273,20 @@ ix86_option_override_internal (bool main_args_p,
 
 	case CM_32:
 	  if (opts->x_flag_pic)
-	    error ("code model %s does not support PIC mode", "32");
+	    error ("代码模式 %s 在 PIC 模式下不受支持", "32");
 	  if (TARGET_64BIT_P (opts->x_ix86_isa_flags))
-	    error ("code model %qs not supported in the %s bit mode",
+	    error ("代码模式%qs在 %s 位模式下不受支持",
 		   "32", "64");
 	  break;
 
 	case CM_KERNEL:
 	  if (opts->x_flag_pic)
 	    {
-	      error ("code model %s does not support PIC mode", "kernel");
+	      error ("代码模式 %s 在 PIC 模式下不受支持", "kernel");
 	      opts->x_ix86_cmodel = CM_32;
 	    }
 	  if (!TARGET_64BIT_P (opts->x_ix86_isa_flags))
-	    error ("code model %qs not supported in the %s bit mode",
+	    error ("代码模式%qs在 %s 位模式下不受支持",
 		   "kernel", "32");
 	  break;
 
@@ -2315,7 +2315,7 @@ ix86_option_override_internal (bool main_args_p,
     }
   if ((TARGET_64BIT_P (opts->x_ix86_isa_flags) != 0)
       != ((opts->x_ix86_isa_flags & OPTION_MASK_ISA_64BIT) != 0))
-    sorry ("%i-bit mode not compiled in",
+    sorry ("未编译入对 %i 位模式的支持",
 	   (opts->x_ix86_isa_flags & OPTION_MASK_ISA_64BIT) ? 64 : 32);
 
   /* Last processor_alias_table must point to "generic" entry.  */
@@ -2346,8 +2346,7 @@ ix86_option_override_internal (bool main_args_p,
 	if (TARGET_64BIT_P (opts->x_ix86_isa_flags)
 	    && !((processor_alias_table[i].flags & PTA_64BIT) != 0))
 	  {
-	    error ("CPU you selected does not support x86-64 "
-		   "instruction set");
+	    error ("您选择的 CPU 不支持 x86-64 指令集");
 	    return false;
 	  }
 
@@ -2487,8 +2486,7 @@ ix86_option_override_internal (bool main_args_p,
 		    ix86_tune = processor_alias_table[i].processor;
 		  }
 		else
-		  error ("CPU you selected does not support x86-64 "
-			 "instruction set");
+		  error ("您选择的 CPU 不支持 x86-64 指令集");
 	      }
 	  }
 	/* Intel CPUs have always interpreted SSE prefetch instructions as
@@ -2846,14 +2844,14 @@ ix86_option_override_internal (bool main_args_p,
 	    {
 	      if (TARGET_80387_P (opts->x_target_flags))
 		{
-		  warning (0, "SSE instruction set disabled, using 387 arithmetics");
+		  warning (0,"SSE 指令集已禁用，使用 387 指令");
 		  opts->x_ix86_fpmath = FPMATH_387;
 		}
 	    }
 	  else if ((opts->x_ix86_fpmath & FPMATH_387)
 		   && !TARGET_80387_P (opts->x_target_flags))
 	    {
-	      warning (0, "387 instruction set disabled, using SSE arithmetics");
+	      warning (0,"387 指令集已禁用，使用 SSE 指令");
 	      opts->x_ix86_fpmath = FPMATH_SSE;
 	    }
 	}
@@ -3274,7 +3272,7 @@ ix86_option_override_internal (bool main_args_p,
     {
       if ((opts->x_flag_cf_protection & CF_BRANCH) == CF_BRANCH
 	  && !cf_okay_p)
-	error ("%<-fcf-protection%> is not compatible with this target");
+	error ("%<-fcf-protection%> 与此目标不兼容");
 
       opts->x_flag_cf_protection
       = (cf_protection_level) (opts->x_flag_cf_protection | CF_SET);
@@ -3726,7 +3724,7 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
       && TREE_CODE (*node) != FIELD_DECL
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
       return NULL_TREE;
@@ -3739,7 +3737,7 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
 
       if (lookup_attribute ("fastcall", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("fastcall and regparm attributes are not compatible");
+	  error ("fastcall 和 regparm 属性互不兼容");
 	}
 
       if (lookup_attribute ("thiscall", TYPE_ATTRIBUTES (*node)))
@@ -3750,14 +3748,13 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
       cst = TREE_VALUE (args);
       if (TREE_CODE (cst) != INTEGER_CST)
 	{
-	  warning (OPT_Wattributes,
-		   "%qE attribute requires an integer constant argument",
+	  warning (OPT_Wattributes,"%qE属性需要一个整常量作为实参",
 		   name);
 	  *no_add_attrs = true;
 	}
       else if (compare_tree_int (cst, REGPARM_MAX) > 0)
 	{
-	  warning (OPT_Wattributes, "argument to %qE attribute larger than %d",
+	  warning (OPT_Wattributes,"%qE属性的实参大于 %d",
 		   name, REGPARM_MAX);
 	  *no_add_attrs = true;
 	}
@@ -3771,7 +3768,7 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
       if ((TREE_CODE (*node) != FUNCTION_TYPE
 	   && TREE_CODE (*node) != METHOD_TYPE)
 	  || ix86_function_type_abi (*node) != MS_ABI)
-	warning (OPT_Wattributes, "%qE attribute ignored",
+	warning (OPT_Wattributes,"%qE属性被忽略",
 	         name);
       *no_add_attrs = true;
       return NULL_TREE;
@@ -3782,19 +3779,19 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
     {
       if (lookup_attribute ("cdecl", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("fastcall and cdecl attributes are not compatible");
+	  error ("fastcall 和 cdecl 属性互不兼容");
 	}
       if (lookup_attribute ("stdcall", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("fastcall and stdcall attributes are not compatible");
+	  error ("fastcall 和 stdcall 属性互不兼容");
 	}
       if (lookup_attribute ("regparm", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("fastcall and regparm attributes are not compatible");
+	  error ("fastcall 和 regparm 属性互不兼容");
 	}
       if (lookup_attribute ("thiscall", TYPE_ATTRIBUTES (*node)))
 	{
-	  error ("fastcall and thiscall attributes are not compatible");
+	  error ("fastcall 和 thiscall 属性互不兼容");
 	}
     }
 
@@ -3804,15 +3801,15 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
     {
       if (lookup_attribute ("cdecl", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("stdcall and cdecl attributes are not compatible");
+	  error ("stdcall 和 cdecl 属性互不兼容");
 	}
       if (lookup_attribute ("fastcall", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("stdcall and fastcall attributes are not compatible");
+	  error ("stdcall 和 fastcall 属性互不兼容");
 	}
       if (lookup_attribute ("thiscall", TYPE_ATTRIBUTES (*node)))
 	{
-	  error ("stdcall and thiscall attributes are not compatible");
+	  error ("stdcall 和 thiscall 属性互不兼容");
 	}
     }
 
@@ -3821,15 +3818,15 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
     {
       if (lookup_attribute ("stdcall", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("stdcall and cdecl attributes are not compatible");
+	  error ("stdcall 和 cdecl 属性互不兼容");
 	}
       if (lookup_attribute ("fastcall", TYPE_ATTRIBUTES (*node)))
         {
-	  error ("fastcall and cdecl attributes are not compatible");
+	  error ("fastcall 和 cdecl 属性互不兼容");
 	}
       if (lookup_attribute ("thiscall", TYPE_ATTRIBUTES (*node)))
 	{
-	  error ("cdecl and thiscall attributes are not compatible");
+	  error ("cdecl 和 thiscall 属性互不兼容");
 	}
     }
   else if (is_attribute_p ("thiscall", name))
@@ -3839,15 +3836,15 @@ ix86_handle_cconv_attribute (tree *node, tree name, tree args, int,
 	         name);
       if (lookup_attribute ("stdcall", TYPE_ATTRIBUTES (*node)))
 	{
-	  error ("stdcall and thiscall attributes are not compatible");
+	  error ("stdcall 和 thiscall 属性互不兼容");
 	}
       if (lookup_attribute ("fastcall", TYPE_ATTRIBUTES (*node)))
 	{
-	  error ("fastcall and thiscall attributes are not compatible");
+	  error ("fastcall 和 thiscall 属性互不兼容");
 	}
       if (lookup_attribute ("cdecl", TYPE_ATTRIBUTES (*node)))
 	{
-	  error ("cdecl and thiscall attributes are not compatible");
+	  error ("cdecl 和 thiscall 属性互不兼容");
 	}
     }
 
@@ -3903,7 +3900,7 @@ ix86_handle_force_align_arg_pointer_attribute (tree *node, tree name,
       && TREE_CODE (*node) != FIELD_DECL
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -3929,7 +3926,7 @@ ix86_handle_struct_attribute (tree *node, tree name, tree, int,
 
   if (!(type && RECORD_OR_UNION_TYPE_P (*type)))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored",
+      warning (OPT_Wattributes,"%qE属性被忽略",
 	       name);
       *no_add_attrs = true;
     }
@@ -3939,7 +3936,7 @@ ix86_handle_struct_attribute (tree *node, tree name, tree, int,
 	   || ((is_attribute_p ("gcc_struct", name)
 		&& lookup_attribute ("ms_struct", TYPE_ATTRIBUTES (*type)))))
     {
-      warning (OPT_Wattributes, "%qE incompatible attribute ignored",
+      warning (OPT_Wattributes,"%qE不兼容的属性已被忽略",
                name);
       *no_add_attrs = true;
     }
@@ -3959,14 +3956,14 @@ ix86_handle_callee_pop_aggregate_return (tree *node, tree name, tree args, int,
       && TREE_CODE (*node) != FIELD_DECL
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
       return NULL_TREE;
     }
   if (TARGET_64BIT)
     {
-      warning (OPT_Wattributes, "%qE attribute only available for 32-bit",
+      warning (OPT_Wattributes,"%qE属性只能在 32 位下使用",
 	       name);
       *no_add_attrs = true;
       return NULL_TREE;
@@ -3978,8 +3975,7 @@ ix86_handle_callee_pop_aggregate_return (tree *node, tree name, tree args, int,
       cst = TREE_VALUE (args);
       if (TREE_CODE (cst) != INTEGER_CST)
 	{
-	  warning (OPT_Wattributes,
-		   "%qE attribute requires an integer constant argument",
+	  warning (OPT_Wattributes,"%qE属性需要一个整常量作为实参",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -4010,7 +4006,7 @@ ix86_handle_abi_attribute (tree *node, tree name, tree, int,
       && TREE_CODE (*node) != FIELD_DECL
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
       return NULL_TREE;
@@ -4047,7 +4043,7 @@ ix86_handle_fndecl_attribute (tree *node, tree name, tree args, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
                name);
       *no_add_attrs = true;
     }
@@ -4057,8 +4053,7 @@ ix86_handle_fndecl_attribute (tree *node, tree name, tree args, int,
       tree cst = TREE_VALUE (args);
       if (TREE_CODE (cst) != STRING_CST)
 	{
-	  warning (OPT_Wattributes,
-		   "%qE attribute requires a string constant argument",
+	  warning (OPT_Wattributes,"%qE属性需要一个字符串常量作为实参",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -4079,8 +4074,7 @@ ix86_handle_fndecl_attribute (tree *node, tree name, tree args, int,
       tree cst = TREE_VALUE (args);
       if (TREE_CODE (cst) != STRING_CST)
 	{
-	  warning (OPT_Wattributes,
-		   "%qE attribute requires a string constant argument",
+	  warning (OPT_Wattributes,"%qE属性需要一个字符串常量作为实参",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -4161,7 +4155,7 @@ ix86_handle_fentry_name (tree *node, tree name, tree args,
     ;
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -4184,14 +4178,13 @@ handle_nodirect_extern_access_attribute (tree *pnode, tree name,
       if ((!TREE_STATIC (node) && TREE_CODE (node) != FUNCTION_DECL
 	   && !DECL_EXTERNAL (node)) || !TREE_PUBLIC (node))
 	{
-	  warning (OPT_Wattributes,
-		   "%qE attribute have effect only on public objects", name);
+	  warning (OPT_Wattributes,"%qE属性只能应用到公共对象上", name);
 	  *no_add_attrs = true;
 	}
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 

@@ -1607,7 +1607,7 @@ allocate_dynamic_stack_space (rtx size, unsigned size_align,
 	  if (targetm.have_trap ())
 	    emit_insn (targetm.gen_trap ());
 	  else
-	    error ("stack limits not supported on this target");
+	    error ("堆栈限制在此目标机上不受支持");
 	  emit_barrier ();
 	  emit_label (space_available);
 	}

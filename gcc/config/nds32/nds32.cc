@@ -3516,7 +3516,7 @@ nds32_print_operand (FILE *stream, rtx x, int code)
 
     default :
       /* Unknown flag.  */
-      output_operand_lossage ("invalid operand output code");
+      output_operand_lossage ("无效的操作数输出代码");
       break;
     }
 
@@ -3542,7 +3542,7 @@ nds32_print_operand (FILE *stream, rtx x, int code)
 	  regno = REGNO (x);
 	  if (!NDS32_FPR_REGNO_OK_FOR_DOUBLE (regno))
 	    {
-	      output_operand_lossage ("invalid operand for code '%c'", code);
+	      output_operand_lossage ("代码‘%c’的操作数无效", code);
 	      break;
 	    }
 	  fprintf (stream, "$fd%d", (regno - NDS32_FIRST_FPR_REGNUM) >> 1);

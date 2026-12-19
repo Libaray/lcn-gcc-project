@@ -738,7 +738,7 @@ rtl_check_failed_bounds (const_rtx r, int n, const char *file, int line,
 			 const char *func)
 {
   internal_error
-    ("RTL check: access of elt %d of '%s' with last elt %d in %s, at %s:%d",
+    ("RTL 检查：在 %4$s 中访问了‘%2$s’的 elt %1$d，最后的 elt %3$d，于 %5$s:%6$d",
      n, GET_RTX_NAME (GET_CODE (r)), GET_RTX_LENGTH (GET_CODE (r)) - 1,
      func, trim_filename (file), line);
 }
@@ -748,7 +748,7 @@ rtl_check_failed_type1 (const_rtx r, int n, int c1, const char *file, int line,
 			const char *func)
 {
   internal_error
-    ("RTL check: expected elt %d type '%c', have '%c' (rtx %s) in %s, at %s:%d",
+    ("RTL 检查：在 %5$s 中需要 elt %1$d 类型‘%2$c’，得到了‘%3$c’(rtx %4$s)，于 %6$s:%7$d",
      n, c1, GET_RTX_FORMAT (GET_CODE (r))[n], GET_RTX_NAME (GET_CODE (r)),
      func, trim_filename (file), line);
 }
@@ -758,7 +758,7 @@ rtl_check_failed_type2 (const_rtx r, int n, int c1, int c2, const char *file,
 			int line, const char *func)
 {
   internal_error
-    ("RTL check: expected elt %d type '%c' or '%c', have '%c' (rtx %s) in %s, at %s:%d",
+    ("RTL 检查：在 %6$s 中需要 elt %1$d 类型‘%2$c’或‘%3$c’，得到了‘%4$c’(rtx %5$s)，于 %7$s:%8$d",
      n, c1, c2, GET_RTX_FORMAT (GET_CODE (r))[n], GET_RTX_NAME (GET_CODE (r)),
      func, trim_filename (file), line);
 }
@@ -767,7 +767,7 @@ void
 rtl_check_failed_code1 (const_rtx r, enum rtx_code code, const char *file,
 			int line, const char *func)
 {
-  internal_error ("RTL check: expected code '%s', have '%s' in %s, at %s:%d",
+  internal_error ("RTL 检查：需要代码‘%s’，却得到‘%s’在 %s，于 %s:%d",
 		  GET_RTX_NAME (code), GET_RTX_NAME (GET_CODE (r)), func,
 		  trim_filename (file), line);
 }
@@ -777,7 +777,7 @@ rtl_check_failed_code2 (const_rtx r, enum rtx_code code1, enum rtx_code code2,
 			const char *file, int line, const char *func)
 {
   internal_error
-    ("RTL check: expected code '%s' or '%s', have '%s' in %s, at %s:%d",
+    ("RTL 检查：需要代码‘%s’或‘%s’，却得到‘%s’在 %s，于 %s:%d",
      GET_RTX_NAME (code1), GET_RTX_NAME (code2), GET_RTX_NAME (GET_CODE (r)),
      func, trim_filename (file), line);
 }
@@ -819,8 +819,7 @@ void
 rtl_check_failed_block_symbol (const char *file, int line, const char *func)
 {
   internal_error
-    ("RTL check: attempt to treat non-block symbol as a block symbol "
-     "in %s, at %s:%d", func, trim_filename (file), line);
+    ("RTL 检查：在 %s 中试图将非块符号处理为块符号，于 %s:%d", func, trim_filename (file), line);
 }
 
 /* XXX Maybe print the vector?  */
@@ -839,7 +838,7 @@ rtvec_check_failed_bounds (const_rtvec r, int n, const char *file, int line,
 			   const char *func)
 {
   internal_error
-    ("RTL check: access of elt %d of vector with last elt %d in %s, at %s:%d",
+    ("RTL 检查：在 %3$s 中访问了向量 elt %1$d，最后的 elt %2$d，于 %4$s:%5$d",
      n, GET_NUM_ELEM (r) - 1, func, trim_filename (file), line);
 }
 #endif /* ENABLE_RTL_CHECKING */
@@ -850,7 +849,7 @@ rtl_check_failed_flag (const char *name, const_rtx r, const char *file,
 		       int line, const char *func)
 {
   internal_error
-    ("RTL flag check: %s used with unexpected rtx code '%s' in %s, at %s:%d",
+    ("RTL 标记检查：%3$s 中与非预期 rtx 代码‘%2$s’一起使用的 %1$s，于 %4$s:%5$d",
      name, GET_RTX_NAME (GET_CODE (r)), func, trim_filename (file), line);
 }
 #endif /* ENABLE_RTL_FLAG_CHECKING */

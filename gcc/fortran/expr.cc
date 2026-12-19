@@ -684,18 +684,18 @@ gfc_extract_int (gfc_expr *expr, int *result, int report_error)
   if (expr->expr_type != EXPR_CONSTANT)
     {
       if (report_error > 0)
-	gfc_error ("Constant expression required at %C");
+	gfc_error ("%C处需要常量表达式");
       else if (report_error < 0)
-	gfc_error_now ("Constant expression required at %C");
+	gfc_error_now ("%C处需要常量表达式");
       return true;
     }
 
   if (expr->ts.type != BT_INTEGER)
     {
       if (report_error > 0)
-	gfc_error ("Integer expression required at %C");
+	gfc_error ("%C处需要整数表达式");
       else if (report_error < 0)
-	gfc_error_now ("Integer expression required at %C");
+	gfc_error_now ("%C处需要整数表达式");
       return true;
     }
 
@@ -703,9 +703,9 @@ gfc_extract_int (gfc_expr *expr, int *result, int report_error)
       || (mpz_cmp_si (expr->value.integer, INT_MIN) < 0))
     {
       if (report_error > 0)
-	gfc_error ("Integer value too large in expression at %C");
+	gfc_error ("%C处表达式中整数值太大");
       else if (report_error < 0)
-	gfc_error_now ("Integer value too large in expression at %C");
+	gfc_error_now ("%C处表达式中整数值太大");
       return true;
     }
 
@@ -736,18 +736,18 @@ gfc_extract_hwi (gfc_expr *expr, HOST_WIDE_INT *result, int report_error)
   if (expr->expr_type != EXPR_CONSTANT)
     {
       if (report_error > 0)
-	gfc_error ("Constant expression required at %C");
+	gfc_error ("%C处需要常量表达式");
       else if (report_error < 0)
-	gfc_error_now ("Constant expression required at %C");
+	gfc_error_now ("%C处需要常量表达式");
       return true;
     }
 
   if (expr->ts.type != BT_INTEGER)
     {
       if (report_error > 0)
-	gfc_error ("Integer expression required at %C");
+	gfc_error ("%C处需要整数表达式");
       else if (report_error < 0)
-	gfc_error_now ("Integer expression required at %C");
+	gfc_error_now ("%C处需要整数表达式");
       return true;
     }
 
@@ -758,9 +758,9 @@ gfc_extract_hwi (gfc_expr *expr, HOST_WIDE_INT *result, int report_error)
   if (!wi::fits_shwi_p (val))
     {
       if (report_error > 0)
-	gfc_error ("Integer value too large in expression at %C");
+	gfc_error ("%C处表达式中整数值太大");
       else if (report_error < 0)
-	gfc_error_now ("Integer value too large in expression at %C");
+	gfc_error_now ("%C处表达式中整数值太大");
       return true;
     }
 
@@ -1442,8 +1442,7 @@ find_array_element (gfc_constructor_base base, gfc_array_ref *ar,
 	  || (mpz_cmp (e->value.integer,
 		       ar->as->lower[i]->value.integer) < 0))
 	{
-	  gfc_error ("Index in dimension %d is out of bounds "
-		     "at %L", i + 1, &ar->c_where[i]);
+	  gfc_error ("%2$L处第 %1$d 维下标越界", i + 1, &ar->c_where[i]);
 	  cons = NULL;
 	  t = false;
 	  goto depart;
@@ -1641,8 +1640,7 @@ find_array_section (gfc_expr *expr, gfc_ref *ref)
 		  || mpz_cmp (ci->expr->value.integer,
 			      lower->value.integer) < 0)
 		{
-		  gfc_error ("index in dimension %d is out of bounds "
-			     "at %L", d + 1, &ref->u.ar.c_where[d]);
+		  gfc_error ("%2$L处第 %1$d 维下标越界", d + 1, &ref->u.ar.c_where[d]);
 		  t = false;
 		  goto cleanup;
 		}
@@ -1692,8 +1690,7 @@ find_array_section (gfc_expr *expr, gfc_ref *ref)
 	      || mpz_cmp (ctr[d], lower->value.integer) < 0
 	      || mpz_cmp (end[d], lower->value.integer) < 0)
 	    {
-	      gfc_error ("index in dimension %d is out of bounds "
-			 "at %L", d + 1, &ref->u.ar.c_where[d]);
+	      gfc_error ("%2$L处第 %1$d 维下标越界", d + 1, &ref->u.ar.c_where[d]);
 	      t = false;
 	      goto cleanup;
 	    }
@@ -2693,7 +2690,7 @@ scalarize_intrinsic_call (gfc_expr *e, bool init_flag)
   return true;
 
 compliance:
-  gfc_error_now ("elemental function arguments at %C are not compliant");
+  gfc_error_now ("%C处基本函数的实参不兼容");
 
 cleanup:
   gfc_free_expr (expr);
@@ -2737,8 +2734,7 @@ check_intrinsic_op (gfc_expr *e, bool (*check_function) (gfc_expr *))
       if (!(et0 (op1) == BT_CHARACTER && et0 (op2) == BT_CHARACTER)
 	  && !(numeric_type (et0 (op1)) && numeric_type (et0 (op2))))
 	{
-	  gfc_error ("Numeric or CHARACTER operands are required in "
-		     "expression at %L", &e->where);
+	  gfc_error ("%L处的表达式中需要数字或 CHARACTER 操作数", &e->where);
 	 return false;
 	}
       break;
@@ -2762,15 +2758,13 @@ check_intrinsic_op (gfc_expr *e, bool (*check_function) (gfc_expr *))
 
       if (et0 (op1) != BT_CHARACTER || et0 (op2) != BT_CHARACTER)
 	{
-	  gfc_error ("Concatenation operator in expression at %L "
-		     "must have two CHARACTER operands", &op1->where);
+	  gfc_error ("%L处表达式中的毗连运算符必须有两个 CHARACTER 操作数", &op1->where);
 	  return false;
 	}
 
       if (op1->ts.kind != op2->ts.kind)
 	{
-	  gfc_error ("Concat operator at %L must concatenate strings of the "
-		     "same kind", &e->where);
+	  gfc_error ("%L处的毗连运算符必须毗连同一种别的字符串", &e->where);
 	  return false;
 	}
 
@@ -2779,8 +2773,7 @@ check_intrinsic_op (gfc_expr *e, bool (*check_function) (gfc_expr *))
     case INTRINSIC_NOT:
       if (et0 (op1) != BT_LOGICAL)
 	{
-	  gfc_error (".NOT. operator in expression at %L must have a LOGICAL "
-		     "operand", &op1->where);
+	  gfc_error ("%L处的表达式中的 .NOT. 运算符必须带 LOGICAL 操作数", &op1->where);
 	  return false;
 	}
 
@@ -2795,7 +2788,7 @@ check_intrinsic_op (gfc_expr *e, bool (*check_function) (gfc_expr *))
 
       if (et0 (op1) != BT_LOGICAL || et0 (op2) != BT_LOGICAL)
 	{
-	  gfc_error ("LOGICAL operands are required in expression at %L",
+	  gfc_error ("%L处的表达式需要 LOGICAL 操作数",
 		     &e->where);
 	  return false;
 	}
@@ -2806,7 +2799,7 @@ check_intrinsic_op (gfc_expr *e, bool (*check_function) (gfc_expr *))
       break;
 
     default:
-      gfc_error ("Only intrinsic operators can be used in expression at %L",
+      gfc_error ("%L处只有内建运算符才能用于表达式中",
 		 &e->where);
       return false;
     }
@@ -2814,7 +2807,7 @@ check_intrinsic_op (gfc_expr *e, bool (*check_function) (gfc_expr *))
   return true;
 
 not_numeric:
-  gfc_error ("Numeric operands are required in expression at %L", &e->where);
+  gfc_error ("%L处的表达式需要数字操作数", &e->where);
 
   return false;
 }
@@ -3166,8 +3159,7 @@ gfc_check_init_expr (gfc_expr *e)
 	if (!conversion && (!gfc_is_intrinsic (sym, 0, e->where)
 	    || (m = gfc_intrinsic_func_interface (e, 0)) == MATCH_NO))
 	  {
-	    gfc_error ("Function %qs in initialization expression at %L "
-		       "must be an intrinsic function",
+	    gfc_error ("%2$L 处初始化表达式中的函数 ‘%1$qs’ 必须是一个内建函数",
 		       e->symtree->n.sym->name, &e->where);
 	    break;
 	  }
@@ -3729,7 +3721,7 @@ gfc_specification_expr (gfc_expr *e)
 
   if (e->ts.type != BT_INTEGER)
     {
-      gfc_error ("Expression at %L must be of INTEGER type, found %s",
+      gfc_error ("%L处的表达式必须具有 INTEGER 类型而不是 %s",
 		 &e->where, gfc_basic_typename (e->ts.type));
       return false;
     }
@@ -3750,7 +3742,7 @@ gfc_specification_expr (gfc_expr *e)
 
   if (e->rank != 0)
     {
-      gfc_error ("Expression at %L must be scalar", &e->where);
+      gfc_error ("%L处的表达式必须具有标量类型", &e->where);
       return false;
     }
 
@@ -3786,7 +3778,7 @@ gfc_check_conformance (gfc_expr *op1, gfc_expr *op2, const char *optype_msgid, .
 
   if (op1->rank != op2->rank)
     {
-      gfc_error ("Incompatible ranks in %s (%d and %d) at %L", _(buffer),
+      gfc_error ("%4$L%1$s 中秩(%2$d 和 %3$d)不兼容", _(buffer),
 		 op1->rank, op2->rank, &op1->where);
       return false;
     }
@@ -3800,8 +3792,7 @@ gfc_check_conformance (gfc_expr *op1, gfc_expr *op2, const char *optype_msgid, .
 
       if (op1_flag && op2_flag && mpz_cmp (op1_size, op2_size) != 0)
 	{
-	  gfc_error ("Different shape for %s at %L on dimension %d "
-		     "(%d and %d)", _(buffer), &op1->where, d + 1,
+	  gfc_error ("%2$L处 %1$s 在第 %3$d 维上外形不同(%4$d 和 %5$d)", _(buffer), &op1->where, d + 1,
 		     (int) mpz_get_si (op1_size),
 		     (int) mpz_get_si (op2_size));
 
@@ -3904,7 +3895,7 @@ gfc_check_assign (gfc_expr *lvalue, gfc_expr *rvalue, int conform,
 
       if (bad_proc)
 	{
-	  gfc_error ("%qs at %L is not a VALUE", sym->name, &lvalue->where);
+	  gfc_error ("%2$L 处的 %1$qs 不是一个 VALUE", sym->name, &lvalue->where);
 	  return false;
 	}
     }
@@ -3923,14 +3914,14 @@ gfc_check_assign (gfc_expr *lvalue, gfc_expr *rvalue, int conform,
 
   if (rvalue->rank != 0 && lvalue->rank != rvalue->rank)
     {
-      gfc_error ("Incompatible ranks %d and %d in assignment at %L",
+      gfc_error ("赋值中有不兼容的秩 %d 和 %d，位于 %L",
 		 lvalue->rank, rvalue->rank, &lvalue->where);
       return false;
     }
 
   if (lvalue->ts.type == BT_UNKNOWN)
     {
-      gfc_error ("Variable type is UNKNOWN in assignment at %L",
+      gfc_error ("%L处赋值中的变量类型是 UNKNOWN",
 		 &lvalue->where);
       return false;
     }
@@ -3942,7 +3933,7 @@ gfc_check_assign (gfc_expr *lvalue, gfc_expr *rvalue, int conform,
         return true;
       else
 	{
-	  gfc_error ("NULL appears on right-hand side in assignment at %L",
+	  gfc_error ("%L处赋值右手边出现 NULL",
 		     &rvalue->where);
 	  return false;
 	}
@@ -3957,7 +3948,7 @@ gfc_check_assign (gfc_expr *lvalue, gfc_expr *rvalue, int conform,
 
   /* Check size of array assignments.  */
   if (lvalue->rank != 0 && rvalue->rank != 0
-      && !gfc_check_conformance (lvalue, rvalue, _("array assignment")))
+      && !gfc_check_conformance (lvalue, rvalue, _("数组赋值")))
     return false;
 
   /* Handle the case of a BOZ literal on the RHS.  */
@@ -4033,8 +4024,7 @@ gfc_check_assign (gfc_expr *lvalue, gfc_expr *rvalue, int conform,
 
       where = (GFC_LOCUS_IS_SET (lvalue->where)
 	       ? &lvalue->where : &rvalue->where);
-      gfc_error ("Incompatible types in DATA statement at %L; attempted "
-		 "conversion of %s to %s", where,
+      gfc_error ("%L处 DATA 语句中类型不兼容；试图从 %s 转换到 %s", where,
 		 gfc_typename (rvalue), gfc_typename (lvalue));
 
       return false;
@@ -4077,7 +4067,7 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
   lhs_attr = gfc_expr_attr (lvalue);
   if (lvalue->ts.type == BT_UNKNOWN && !lhs_attr.proc_pointer)
     {
-      gfc_error ("Pointer assignment target is not a POINTER at %L",
+      gfc_error ("%L处指针赋值的目标不是一个 POINTER",
 		 &lvalue->where);
       return false;
     }
@@ -4224,7 +4214,7 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
 	    || (rvalue->expr_type == EXPR_VARIABLE
 		&& attr.flavor == FL_PROCEDURE)))
 	{
-	  gfc_error ("Invalid procedure pointer assignment at %L",
+	  gfc_error ("%L处过程指针赋值非法",
 		     &rvalue->where);
 	  return false;
 	}
@@ -4312,8 +4302,7 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
 	  if ((calls.ext_attr & lvalue->symtree->n.sym->attr.ext_attr)
 	      != (calls.ext_attr & rvalue->symtree->n.sym->attr.ext_attr))
 	    {
-	      gfc_error ("Mismatch in the procedure pointer assignment "
-			 "at %L: mismatch in the calling convention",
+	      gfc_error ("%L处过程指针赋值不匹配：调用约定不匹配",
 			 &rvalue->where);
 	  return false;
 	    }
@@ -4408,8 +4397,7 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
       if (!gfc_compare_interfaces (s1, s2, name, 0, 1,
 				   err, sizeof(err), NULL, NULL))
 	{
-	  gfc_error ("Interface mismatch in procedure pointer assignment "
-		     "at %L: %s", &rvalue->where, err);
+	  gfc_error ("%L处过程指针赋值中接口不匹配：%s", &rvalue->where, err);
 	  return false;
 	}
 
@@ -4449,22 +4437,20 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
 		   "attribute, to be compatible with an unlimited "
 		   "polymorphic target", &lvalue->where);
       else if (!suppress_type_test)
-	gfc_error ("Different types in pointer assignment at %L; "
-		   "attempted assignment of %s to %s", &lvalue->where,
+	gfc_error ("%L处指针赋值时类型不同；试图将 %s 赋值给 %s", &lvalue->where,
 		   gfc_typename (rvalue), gfc_typename (lvalue));
       return false;
     }
 
   if (lvalue->ts.type != BT_CLASS && lvalue->ts.kind != rvalue->ts.kind)
     {
-      gfc_error ("Different kind type parameters in pointer "
-		 "assignment at %L", &lvalue->where);
+      gfc_error ("%L处指针赋值时参数种别类型不同", &lvalue->where);
       return false;
     }
 
   if (lvalue->rank != rvalue->rank && !rank_remap)
     {
-      gfc_error ("Different ranks in pointer assignment at %L", &lvalue->where);
+      gfc_error ("%L处指针赋值时秩不同", &lvalue->where);
       return false;
     }
 
@@ -4638,8 +4624,7 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
     {
       if (!attr.target && !attr.pointer)
 	{
-	  gfc_error ("Pointer assignment target is neither TARGET "
-		     "nor POINTER at %L", &rvalue->where);
+	  gfc_error ("%L处指针赋值的目标既不是 TARGET 也不是 POINTER", &rvalue->where);
 	  return false;
 	}
     }
@@ -4653,8 +4638,7 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
 
   if (is_pure && gfc_impure_variable (rvalue->symtree->n.sym))
     {
-      gfc_error ("Bad target in pointer assignment in PURE "
-		 "procedure at %L", &rvalue->where);
+      gfc_error ("%L处 PURE 过程中指针赋值目标错误", &rvalue->where);
     }
 
   if (is_implicit_pure && gfc_impure_variable (rvalue->symtree->n.sym))
@@ -4662,16 +4646,14 @@ gfc_check_pointer_assign (gfc_expr *lvalue, gfc_expr *rvalue,
 
   if (gfc_has_vector_index (rvalue))
     {
-      gfc_error ("Pointer assignment with vector subscript "
-		 "on rhs at %L", &rvalue->where);
+      gfc_error ("%L处指针赋值的右手边带有向量下标", &rvalue->where);
       return false;
     }
 
   if (attr.is_protected && attr.use_assoc
       && !(attr.pointer || attr.proc_pointer))
     {
-      gfc_error ("Pointer assignment target has PROTECTED "
-		 "attribute at %L", &rvalue->where);
+      gfc_error ("%L处指针赋值目标对象有 PROTECTED 属性", &rvalue->where);
       return false;
     }
 

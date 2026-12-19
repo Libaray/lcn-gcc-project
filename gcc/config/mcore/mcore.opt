@@ -32,15 +32,15 @@ Force functions to be aligned to a 4 byte boundary.
 
 mbig-endian
 Target RejectNegative InverseMask(LITTLE_END)
-Generate big-endian code.
+生成大端在前的代码。
 
 mcallgraph-data
 Target Mask(CG_DATA)
-Emit call graph information.
+生成调用图信息。
 
 mdiv
 Target Mask(DIV)
-Use the divide instruction.
+使用除法指令。
 
 mhardlit
 Target Mask(HARDLIT)
@@ -48,7 +48,7 @@ Inline constants if it can be done in 2 insns or less.
 
 mlittle-endian
 Target RejectNegative Mask(LITTLE_END)
-Generate little-endian code.
+生成小端在前的代码。
 
 ; Not used by the compiler proper.
 mno-lsim
@@ -72,4 +72,4 @@ Set the maximum amount for a single stack increment operation.
 
 mwide-bitfields
 Target Mask(W_FIELD)
-Always treat bitfields as int-sized.
+总认为位段长与 int 相同。

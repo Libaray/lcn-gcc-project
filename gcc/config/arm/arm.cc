@@ -2973,20 +2973,20 @@ arm_option_check_internal (struct gcc_options *opts)
   /* iWMMXt and NEON are incompatible.  */
   if (TARGET_IWMMXT
       && bitmap_bit_p (arm_active_target.isa, isa_bit_neon))
-    error ("iWMMXt and NEON are incompatible");
+    error ("iWMMXt 与 NEON 互不兼容");
 
   /* Make sure that the processor choice does not conflict with any of the
      other command line choices.  */
   if (TARGET_ARM_P (flags)
       && !bitmap_bit_p (arm_active_target.isa, isa_bit_notm))
-    error ("target CPU does not support ARM mode");
+    error ("目标 CPU 不支持 ARM 模式");
 
   /* TARGET_BACKTRACE cannot be used here as crtl->is_leaf is not set yet.  */
   if ((TARGET_TPCS_FRAME || TARGET_TPCS_LEAF_FRAME) && TARGET_ARM_P (flags))
-    warning (0, "enabling backtrace support is only meaningful when compiling for the Thumb");
+    warning (0,"函数调用回溯支持只在为 Thumb 编译时有意义");
 
   if (TARGET_ARM_P (flags) && TARGET_CALLEE_INTERWORKING)
-    warning (0, "enabling callee interworking support is only meaningful when compiling for the Thumb");
+    warning (0,"被调用者协作只在为 Thumb 编译时有意义");
 
   /* If this target is normally configured to use APCS frames, warn if they
      are turned off and debugging is turned on.  */
@@ -2994,8 +2994,7 @@ arm_option_check_internal (struct gcc_options *opts)
       && write_symbols != NO_DEBUG
       && !TARGET_APCS_FRAME
       && (TARGET_DEFAULT & MASK_APCS_FRAME))
-    warning (0, "%<-g%> with %<-mno-apcs-frame%> may not give sensible "
-	     "debugging");
+    warning (0,"%<-g%> 与 %<-mno-apcs-frame%> 并用可能不能给出有意义的调试信息");
 
   /* iWMMXt unsupported under Thumb mode.  */
   if (TARGET_THUMB_P (flags) && TARGET_IWMMXT)
@@ -3006,7 +3005,7 @@ arm_option_check_internal (struct gcc_options *opts)
 
   if (TARGET_THUMB_P (flags) && TARGET_VXWORKS_RTP && flag_pic)
     {
-      error ("RTP PIC is incompatible with Thumb");
+      error ("RTP PIC 与 Thumb 不兼容");
       flag_pic = 0;
     }
 
@@ -3131,7 +3130,7 @@ arm_option_override_internal (struct gcc_options *opts,
   if (TARGET_THUMB_P (opts->x_target_flags)
       && !bitmap_bit_p (arm_active_target.isa, isa_bit_thumb))
     {
-      warning (0, "target CPU does not support THUMB instructions");
+      warning (0,"目标 CPU 不支持 THUMB 指令");
       opts->x_target_flags &= ~MASK_THUMB;
     }
 
@@ -3181,7 +3180,7 @@ arm_option_override_internal (struct gcc_options *opts,
   else if (opts->x_unaligned_access == 1
 	   && !(arm_arch6 && (arm_arch_notm || arm_arch7)))
     {
-      warning (0, "target CPU does not support unaligned accesses");
+      warning (0,"目标 CPU 不支持未对齐的访问");
      opts->x_unaligned_access = 0;
     }
 
@@ -3645,10 +3644,10 @@ arm_option_override (void)
     target_flags |= MASK_APCS_FRAME;
 
   if (TARGET_APCS_REENT && flag_pic)
-    error ("%<-fpic%> and %<-mapcs-reent%> are incompatible");
+    error ("%<-fpic%> 和 %<-mapcs-reent%> 互不兼容");
 
   if (TARGET_APCS_REENT)
-    warning (0, "APCS reentrant code not supported.  Ignored");
+    warning (0,"不支持 APCS 重入代码。已忽略");
 
   /* Set up some tuning parameters.  */
   arm_ld_sched = (tune_flags & TF_LDSCHED) != 0;
@@ -3998,10 +3997,10 @@ arm_options_perform_arch_sanity_checks (void)
     target_flags &= ~MASK_INTERWORK;
 
   if (TARGET_IWMMXT && !ARM_DOUBLEWORD_ALIGN)
-    error ("iwmmxt requires an AAPCS compatible ABI for proper operation");
+    error ("iwmmxt 需要与 AAPCS 兼容的 ABI 方能正确操作");
 
   if (TARGET_IWMMXT_ABI && !TARGET_IWMMXT)
-    error ("iwmmxt abi requires an iwmmxt capable cpu");
+    error ("iwmmxt abi 需要相应 CPU 的支持");
 
   /* BPABI targets use linker tricks to allow interworking on cores
      without thumb support.  */
@@ -4009,7 +4008,7 @@ arm_options_perform_arch_sanity_checks (void)
       && !TARGET_BPABI
       && !bitmap_bit_p (arm_active_target.isa, isa_bit_thumb))
     {
-      warning (0, "target CPU does not support interworking" );
+      warning (0,"目标 CPU 不支持交互工作");
       target_flags &= ~MASK_INTERWORK;
     }
 
@@ -6370,7 +6369,7 @@ arm_get_pcs_model (const_tree type, const_tree decl ATTRIBUTE_UNUSED)
 #endif
     }
   else if (user_convention && user_pcs != arm_pcs_default)
-    sorry ("PCS variant");
+    sorry ("PCS 变动");
 
   /* For everything else we use the target's default.  */
   return arm_pcs_default;
@@ -7492,7 +7491,7 @@ arm_handle_fndecl_attribute (tree *node, tree name, tree args ATTRIBUTE_UNUSED,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -7510,7 +7509,7 @@ arm_handle_isr_attribute (tree *node, tree name, tree args, int flags,
     {
       if (TREE_CODE (*node) != FUNCTION_DECL)
 	{
-	  warning (OPT_Wattributes, "%qE attribute only applies to functions",
+	  warning (OPT_Wattributes,"%qE属性只能用于函数",
 		   name);
 	  *no_add_attrs = true;
 	}
@@ -7528,7 +7527,7 @@ arm_handle_isr_attribute (tree *node, tree name, tree args, int flags,
 	{
 	  if (arm_isr_value (args) == ARM_FT_UNKNOWN)
 	    {
-	      warning (OPT_Wattributes, "%qE attribute ignored",
+	      warning (OPT_Wattributes,"%qE属性被忽略",
 		       name);
 	      *no_add_attrs = true;
 	    }
@@ -7555,7 +7554,7 @@ arm_handle_isr_attribute (tree *node, tree name, tree args, int flags,
 	    }
 	  else
 	    {
-	      warning (OPT_Wattributes, "%qE attribute ignored",
+	      warning (OPT_Wattributes,"%qE属性被忽略",
 		       name);
 	    }
 	}
@@ -7572,7 +7571,7 @@ arm_handle_pcs_attribute (tree *node ATTRIBUTE_UNUSED, tree name, tree args,
 {
   if (arm_pcs_from_attribute (args) == ARM_PCS_UNKNOWN)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   return NULL_TREE;
@@ -7689,7 +7688,7 @@ arm_handle_cmse_nonsecure_entry (tree *node, tree name,
   /* Ignore attribute for function types.  */
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
       return NULL_TREE;
@@ -21179,7 +21178,7 @@ shift_op (rtx op, HOST_WIDE_INT *amountp)
     case ROTATE:
       if (!CONST_INT_P (XEXP (op, 1)))
 	{
-	  output_operand_lossage ("invalid shift operand");
+	  output_operand_lossage ("无效的移位操作数");
 	  return NULL;
 	}
 
@@ -21204,7 +21203,7 @@ shift_op (rtx op, HOST_WIDE_INT *amountp)
 	}
       else
 	{
-	  output_operand_lossage ("invalid shift operand");
+	  output_operand_lossage ("无效的移位操作数");
 	  return NULL;
 	}
       break;
@@ -21214,7 +21213,7 @@ shift_op (rtx op, HOST_WIDE_INT *amountp)
 	 power of 2, since this case can never be reloaded from a reg.  */
       if (!CONST_INT_P (XEXP (op, 1)))
 	{
-	  output_operand_lossage ("invalid shift operand");
+	  output_operand_lossage ("无效的移位操作数");
 	  return NULL;
 	}
 
@@ -21223,7 +21222,7 @@ shift_op (rtx op, HOST_WIDE_INT *amountp)
       /* Amount must be a power of two.  */
       if (*amountp & (*amountp - 1))
 	{
-	  output_operand_lossage ("invalid shift operand");
+	  output_operand_lossage ("无效的移位操作数");
 	  return NULL;
 	}
 
@@ -21232,7 +21231,7 @@ shift_op (rtx op, HOST_WIDE_INT *amountp)
       return ARM_LSL_NAME;
 
     default:
-      output_operand_lossage ("invalid shift operand");
+      output_operand_lossage ("无效的移位操作数");
       return NULL;
     }
 
@@ -24204,13 +24203,13 @@ arm_print_condition (FILE *stream)
       /* Branch conversion is not implemented for Thumb-2.  */
       if (TARGET_THUMB)
 	{
-	  output_operand_lossage ("predicated Thumb instruction");
+	  output_operand_lossage ("预测到的 Thumb 指令");
 	  return;
 	}
       if (current_insn_predicate != NULL)
 	{
 	  output_operand_lossage
-	    ("predicated instruction in conditional sequence");
+	    ("在条件序列中预测到的指令");
 	  return;
 	}
 
@@ -24222,7 +24221,7 @@ arm_print_condition (FILE *stream)
 
       if (TARGET_THUMB1)
 	{
-	  output_operand_lossage ("predicated Thumb instruction");
+	  output_operand_lossage ("预测到的 Thumb 指令");
 	  return;
 	}
 
@@ -24441,7 +24440,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
       if (!REG_P (x) || REGNO (x) > LAST_ARM_REGNUM)
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24463,7 +24462,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
       if (!REG_P (x) || REGNO (x) > LAST_ARM_REGNUM)
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24473,7 +24472,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
     case 'H':
       if (!REG_P (x) || REGNO (x) > LAST_ARM_REGNUM)
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24483,7 +24482,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
     case 'J':
       if (!REG_P (x) || REGNO (x) > LAST_ARM_REGNUM)
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24493,7 +24492,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
     case 'K':
       if (!REG_P (x) || REGNO (x) > LAST_ARM_REGNUM)
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24532,7 +24531,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
       if (!COMPARISON_P (x))
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24545,12 +24544,12 @@ arm_print_operand (FILE *stream, rtx x, int code)
 	 want to do that.  */
       if (x == const_true_rtx)
 	{
-	  output_operand_lossage ("instruction never executed");
+	  output_operand_lossage ("指令从不被执行");
 	  return;
 	}
       if (!COMPARISON_P (x))
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24568,7 +24567,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 	   Eg. For 0b1...1110001, the result is #1, #3.  */
 	if (!CONST_INT_P (x))
 	  {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
 	  }
 
@@ -24601,7 +24600,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 	  || REGNO (x) > LAST_IWMMXT_GR_REGNUM)
 	/* Bad value for wCG register number.  */
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24616,7 +24615,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 	  || INTVAL (x) >= 16)
 	/* Bad value for wC register number.  */
 	{
-	  output_operand_lossage ("invalid operand for code '%c'", code);
+	  output_operand_lossage ("代码‘%c’的操作数无效", code);
 	  return;
 	}
 
@@ -24643,14 +24642,14 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
         if (GET_MODE_SIZE (mode) != 8 || !REG_P (x))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
         regno = REGNO (x);
         if (!VFP_REGNO_OK_FOR_DOUBLE (regno))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
@@ -24668,14 +24667,14 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
 	if (GET_MODE_SIZE (mode) != (is_quad ? 16 : 8))
 	  {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
 	  }
 
 	if (!REG_P (x)
 	    || !IS_VFP_REGNUM (REGNO (x)))
 	  {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
 	  }
 
@@ -24683,7 +24682,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
 	if ((is_quad && !NEON_REGNO_OK_FOR_QUAD (regno))
             || (!is_quad && !VFP_REGNO_OK_FOR_DOUBLE (regno)))
 	  {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
 	  }
 
@@ -24704,14 +24703,14 @@ arm_print_operand (FILE *stream, rtx x, int code)
         if ((GET_MODE_SIZE (mode) != 16
 	     && GET_MODE_SIZE (mode) != 32) || !REG_P (x))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
         regno = REGNO (x);
         if (!NEON_REGNO_OK_FOR_QUAD (regno))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
@@ -24902,14 +24901,14 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
         if (GET_MODE_SIZE (mode) != 4 || !REG_P (x))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
         regno = REGNO (x);
         if (!VFP_REGNO_OK_FOR_SINGLE (regno))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
@@ -24936,14 +24935,14 @@ arm_print_operand (FILE *stream, rtx x, int code)
 
         if (GET_MODE_SIZE (mode) != 2 || !REG_P (x))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
         regno = REGNO (x);
         if (!VFP_REGNO_OK_FOR_SINGLE (regno))
           {
-	    output_operand_lossage ("invalid operand for code '%c'", code);
+	    output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    return;
           }
 
@@ -24955,7 +24954,7 @@ arm_print_operand (FILE *stream, rtx x, int code)
     default:
       if (x == 0)
 	{
-	  output_operand_lossage ("missing operand");
+	  output_operand_lossage ("缺少操作数");
 	  return;
 	}
 
@@ -26166,7 +26165,7 @@ arm_debugger_arg_offset (int value, rtx addr)
   if (value == 0)
     {
       debug_rtx (addr);
-      warning (0, "unable to compute real location of stacked parameter");
+      warning (0,"无法计算出栈中参数的真实地址");
       value = 8; /* XXX magic hack */
     }
 
@@ -27084,7 +27083,7 @@ thumb1_unexpanded_epilogue (void)
 	/* Oh dear!  We have no low registers into which we can pop
            high registers!  */
 	internal_error
-	  ("no low registers available for popping high registers");
+	  ("高寄存器弹栈时没有可用的低寄存器");
 
       for (next_hi_reg = 12; next_hi_reg > LAST_LO_REGNUM; next_hi_reg--)
 	if (live_regs_mask & (1 << next_hi_reg))

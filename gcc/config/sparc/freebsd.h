@@ -42,7 +42,7 @@ along with GCC; see the file COPYING3.  If not see
 
 #define LINK_SPEC "%(link_arch)						\
   %{!mno-relax:%{!r:-relax}}						\
-  %{p:%nconsider using '-pg' instead of '-p' with gprof(1)}		\
+  %{p:%n与 gprof(1) 一起使用时请考虑使用‘-pg’以代替‘-p’}		\
   %{assert*} %{R*} %{rpath*} %{defsym*}					\
   %{shared:-Bshareable %{h*} %{soname*}}				\
   %{symbolic:-Bsymbolic}						\

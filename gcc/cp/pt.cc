@@ -308,8 +308,7 @@ finish_member_template_decl (tree decl)
       return NULL_TREE;
     }
   else if (TREE_CODE (decl) == FIELD_DECL)
-    error_at (DECL_SOURCE_LOCATION (decl),
-	      "data member %qD cannot be a member template", decl);
+    error_at (DECL_SOURCE_LOCATION (decl),"数据成员%qD不能是成员模板", decl);
   else if (DECL_TEMPLATE_INFO (decl))
     {
       if (!DECL_TEMPLATE_SPECIALIZATION (decl))
@@ -321,8 +320,7 @@ finish_member_template_decl (tree decl)
 	return NULL_TREE;
     }
   else
-    error_at (DECL_SOURCE_LOCATION (decl),
-	      "invalid member template declaration %qD", decl);
+    error_at (DECL_SOURCE_LOCATION (decl),"无效的成员模板声明%qD", decl);
 
   return error_mark_node;
 }
@@ -776,7 +774,7 @@ check_specialization_scope (void)
      is a member.  */
   if (scope && TREE_CODE (scope) != NAMESPACE_DECL)
     {
-      error ("explicit specialization in non-namespace scope %qD", scope);
+      error ("显式特例化出现在非命名空间作用域%qD中", scope);
       return false;
     }
 
@@ -790,7 +788,7 @@ check_specialization_scope (void)
      class templates are not explicitly specialized as well.  */
   if (current_template_parms)
     {
-      error ("enclosing class templates are not explicitly specialized");
+      error ("所包含的类模板并未被显式特例化");
       return false;
     }
 
@@ -874,7 +872,7 @@ check_specialization_namespace (tree tmpl)
   if (current_scope() != DECL_CONTEXT (tmpl)
       && !at_namespace_scope_p ())
     {
-      error ("specialization of %qD must appear at namespace scope", tmpl);
+      error ("%qD的特例化必须出现在命名空间内", tmpl);
       return false;
     }
 
@@ -884,10 +882,8 @@ check_specialization_namespace (tree tmpl)
   else
     {
       auto_diagnostic_group d;
-      if (permerror (input_location,
-		     "specialization of %qD in different namespace", tmpl))
-	inform (DECL_SOURCE_LOCATION (tmpl),
-		"  from definition of %q#D", tmpl);
+      if (permerror (input_location,"在不同命名空间内对%qD的特例化", tmpl))
+	inform (DECL_SOURCE_LOCATION (tmpl),"  从%q#D的定义", tmpl);
       return false;
     }
 }
@@ -904,8 +900,7 @@ check_explicit_instantiation_namespace (tree spec)
      namespace of its template.  */
   ns = decl_namespace_context (spec);
   if (!is_nested_namespace (current_namespace, ns))
-    permerror (input_location, "explicit instantiation of %qD in namespace %qD "
-	       "(which does not enclose namespace %qD)",
+    permerror (input_location,"%qD的显式实例化出现在命名空间%qD中，而后者并不包含命名空间%qD",
 	       spec, current_namespace, ns);
 }
 
@@ -1038,7 +1033,7 @@ maybe_process_partial_specialization (tree type)
 
   if (TREE_CODE (type) == BOUND_TEMPLATE_TEMPLATE_PARM)
     {
-      error ("name of class shadows template template parameter %qD",
+      error ("类名隐藏了模板的模板形参%qD",
 	     TYPE_NAME (type));
       return error_mark_node;
     }
@@ -1053,7 +1048,7 @@ maybe_process_partial_specialization (tree type)
 	error ("specialization of alias template %qD",
 	       TI_TEMPLATE (tinfo));
       else
-	error ("explicit specialization of non-template %qT", type);
+	error ("显式特例化非模板%qT", type);
       return error_mark_node;
     }
   else if (CLASS_TYPE_P (type) && CLASSTYPE_USE_TEMPLATE (type))
@@ -1085,7 +1080,7 @@ maybe_process_partial_specialization (tree type)
 	    }
 	}
       else if (CLASSTYPE_TEMPLATE_INSTANTIATION (type))
-	error ("specialization of %qT after instantiation", type);
+	error ("%qT的实例化在特例化之后", type);
       else if (errorcount && !processing_specialization
 	        && CLASSTYPE_TEMPLATE_SPECIALIZATION (type)
 	       && !uses_template_parms (CLASSTYPE_TI_ARGS (type)))
@@ -1126,11 +1121,9 @@ maybe_process_partial_specialization (tree type)
 	      != decl_namespace_context (tmpl))
 	    {
 	      auto_diagnostic_group d;
-	      if (permerror (input_location,
-			     "specialization of %qD in different namespace",
+	      if (permerror (input_location,"在不同命名空间内对%qD的特例化",
 			     type))
-		inform (DECL_SOURCE_LOCATION (tmpl),
-			"from definition of %q#D", tmpl);
+		inform (DECL_SOURCE_LOCATION (tmpl),"  从%q#D的定义", tmpl);
 	    }
 
 	  /* Check for invalid specialization after instantiation:
@@ -1172,7 +1165,7 @@ maybe_process_partial_specialization (tree type)
 	      else
 		/* But if we've had an implicit instantiation, that's a
 		   problem ([temp.expl.spec]/6).  */
-		error ("specialization %qT after instantiation %qT",
+		error ("%qT的实例化在%qT的特例化之后",
 		       type, inst);
 	    }
 
@@ -1199,7 +1192,7 @@ maybe_process_partial_specialization (tree type)
 		 "of %qD not allowed by ISO C++", type);
       else
 	{
-	  error ("explicit specialization of non-template %qT", type);
+	  error ("显式特例化非模板%qT", type);
 	  return error_mark_node;
 	}
     }
@@ -1568,7 +1561,7 @@ register_specialization (tree spec, tree tmpl, tree args, bool is_friend,
 	  if (DECL_ODR_USED (fn)
 	      || DECL_EXPLICIT_INSTANTIATION (fn))
 	    {
-	      error ("specialization of %qD after instantiation",
+	      error ("%qD的特例化在实例化之后",
 		     fn);
 	      return error_mark_node;
 	    }
@@ -2059,7 +2052,7 @@ print_candidates_1 (tree fns, char **str, bool more = false)
 	if (!pfx)
 	  {
 	    if (more || iter)
-	      pfx = _("candidates are:");
+	      pfx = _("备选为:");
 	    else
 	      pfx = _("candidate is:");
 	    *str = get_spaces (pfx);
@@ -2203,13 +2196,12 @@ determine_specialization (tree template_id,
 
   if (TREE_CODE (decl) == FUNCTION_DECL && !is_overloaded_fn (fns))
     {
-      error_at (DECL_SOURCE_LOCATION (decl),
-		"%qD is not a function template", fns);
+      error_at (DECL_SOURCE_LOCATION (decl),"%qD不是一个函数模板", fns);
       return error_mark_node;
     }
   else if (VAR_P (decl) && !variable_template_p (fns))
     {
-      error ("%qD is not a variable template", fns);
+      error ("%qD 不是一个变量模板", fns);
       return error_mark_node;
     }
 
@@ -2493,12 +2485,9 @@ determine_specialization (tree template_id,
   if (templates == NULL_TREE && candidates == NULL_TREE)
     {
       auto_diagnostic_group d;
-      error ("template-id %qD for %q+D does not match any template "
-	     "declaration", template_id, decl);
+      error ("%2$q+D的模板标识符%1$qD不匹配任何模板声明", template_id, decl);
       if (header_mismatch)
-	inform (DECL_SOURCE_LOCATION (decl),
-		"saw %d %<template<>%>, need %d for "
-		"specializing a member function template",
+	inform (DECL_SOURCE_LOCATION (decl),"发现 %d 个%<template<>%>，需要 %d 来特例化一个成员函数模板",
 		header_count, template_count + 1);
       print_candidates (orig_fns);
       return error_mark_node;
@@ -2508,7 +2497,7 @@ determine_specialization (tree template_id,
 	   || (templates && candidates))
     {
       auto_diagnostic_group d;
-      error ("ambiguous template specialization %qD for %q+D",
+      error ("有歧义的模板特例化%qD(为%q+D)",
 	     template_id, decl);
       candidates = chainon (candidates, templates);
       print_candidates (candidates);
@@ -2906,13 +2895,13 @@ check_explicit_specialization (tree declarator,
       return error_mark_node;
 
     case tsk_invalid_expl_inst:
-      error ("template parameter list used in explicit instantiation");
+      error ("显式初始化中出现了模板参数列表");
 
       /* Fall through.  */
 
     case tsk_expl_inst:
       if (have_def)
-	error ("definition provided for explicit instantiation");
+	error ("为显式实例化提供的定义");
 
       explicit_instantiation = 1;
       break;
@@ -2920,13 +2909,12 @@ check_explicit_specialization (tree declarator,
     case tsk_excessive_parms:
     case tsk_insufficient_parms:
       if (tsk == tsk_excessive_parms)
-	error ("too many template parameter lists in declaration of %qD",
+	error ("%qD声明时模板参数表太多",
 	       decl);
       else if (template_header_count)
-	error("too few template parameter lists in declaration of %qD", decl);
+	error("%qD声明时模板参数表太少", decl);
       else
-	error("explicit specialization of %qD must be introduced by "
-	      "%<template <>%>", decl);
+	error("%qD的显式特例化必须由%<template <>%>引入", decl);
 
       /* Fall through.  */
     case tsk_expl_spec:
@@ -2999,8 +2987,7 @@ check_explicit_specialization (tree declarator,
       for (; t; t = TREE_CHAIN (t))
 	if (TREE_PURPOSE (t))
 	  {
-	    permerror (input_location,
-		       "default argument specified in explicit specialization");
+	    permerror (input_location,"显式特例化时指定了默认参数");
 	    break;
 	  }
     }
@@ -3043,7 +3030,7 @@ check_explicit_specialization (tree declarator,
 
 	      if (fns == error_mark_node || !is_overloaded_fn (fns))
 		{
-		  error ("%qD is not a template function", dname);
+		  error ("%qD不是一个模板函数", dname);
 		  fns = error_mark_node;
 		}
 	    }
@@ -3105,7 +3092,7 @@ check_explicit_specialization (tree declarator,
 		     program is ill-formed.
 
 		     Similar language is found in [temp.explicit].  */
-		  error ("specialization of implicitly-declared special member function");
+		  error ("特例化了隐式声明的特殊成员函数");
 		  return error_mark_node;
 		}
 
@@ -3121,7 +3108,7 @@ check_explicit_specialization (tree declarator,
 
 	  if (fns == NULL_TREE)
 	    {
-	      error ("no member function %qD declared in %qT", name, ctype);
+	      error ("成员函数%qD未在%qT中声明", name, ctype);
 	      return error_mark_node;
 	    }
 	  else
@@ -4383,7 +4370,7 @@ check_for_bare_parameter_packs (tree t, location_t loc /* = UNKNOWN_LOCATION */)
   if (parameter_packs)
     {
       auto_diagnostic_group d;
-      error_at (loc, "parameter packs not expanded with %<...%>:");
+      error_at (loc,"参数包未能在%<...%>中被展开：");
       while (parameter_packs)
         {
           tree pack = TREE_VALUE (parameter_packs);
@@ -4533,8 +4520,7 @@ check_template_shadow (tree decl)
 	   "template parameter", decl);
   else
     error ("declaration of %q+#D shadows template parameter", decl);
-  inform (DECL_SOURCE_LOCATION (olddecl),
-	  "template parameter %qD declared here", olddecl);
+  inform (DECL_SOURCE_LOCATION (olddecl),"模板参数%qD在此声明", olddecl);
   return false;
 }
 
@@ -5390,11 +5376,9 @@ process_partial_specialization (tree decl)
                   || (!packed_args && i < nargs - 1))
                 {
                   if (TREE_CODE (arg) == EXPR_PACK_EXPANSION)
-                    error ("parameter pack argument %qE must be at the "
-			   "end of the template argument list", arg);
+                    error ("参数包实参%qE必须出现在模板实参表末尾", arg);
                   else
-                    error ("parameter pack argument %qT must be at the "
-			   "end of the template argument list", arg);
+                    error ("参数包实参%qT必须出现在模板实参表末尾", arg);
                 }
             }
 
@@ -5710,7 +5694,7 @@ check_default_tmpl_args (tree decl, tree parms, bool is_primary,
               else if (seen_def_arg_p
 		       && !template_parameter_pack_p (TREE_VALUE (parm)))
                 {
-                  error ("no default argument for %qD", TREE_VALUE (parm));
+                  error ("%qD没有默认参数", TREE_VALUE (parm));
                   /* For better subsequent error-recovery, we indicate that
                      there should have been a default argument.  */
                   TREE_PURPOSE (parm) = error_mark_node;
@@ -5769,8 +5753,7 @@ check_default_tmpl_args (tree decl, tree parms, bool is_primary,
 
   /* Figure out what error message to issue.  */
   if (is_friend_decl == 2)
-    msg = G_("default template arguments may not be used in function template "
-	     "friend re-declaration");
+    msg = G_("默认参数不能用在函数模板友元重声明中");
   else if (is_friend_decl)
     msg = G_("default template arguments may not be used in template "
 	     "friend declarations");
@@ -5778,10 +5761,9 @@ check_default_tmpl_args (tree decl, tree parms, bool is_primary,
     msg = G_("default template arguments may not be used in function templates "
 	     "without %<-std=c++11%> or %<-std=gnu++11%>");
   else if (is_partial)
-    msg = G_("default template arguments may not be used in "
-	     "partial specializations");
+    msg = G_("默认参数不能用在部分特例化中");
   else if (current_class_type && CLASSTYPE_IS_TEMPLATE (current_class_type))
-    msg = G_("default argument for template parameter for class enclosing %qD");
+    msg = G_("包含%qD的类的模板参数有默认参数");
   else
     /* Per [temp.param]/9, "A default template-argument shall not be
        specified in the template-parameter-lists of the definition of
@@ -5839,8 +5821,7 @@ check_default_tmpl_args (tree decl, tree parms, bool is_primary,
       /* At this point, if we're still interested in issuing messages,
 	 they must apply to classes surrounding the object declared.  */
       if (msg)
-	msg = G_("default argument for template parameter for class "
-		 "enclosing %qD");
+	msg = G_("包含%qD的类的模板参数有默认参数");
     }
 
   return no_errors;
@@ -5958,7 +5939,7 @@ push_template_decl (tree decl, bool is_friend)
       if (TREE_CODE (decl) == TYPE_DECL
 	  && IDENTIFIER_ANON_P (DECL_NAME (decl)))
 	{
-	  error ("template class without a name");
+	  error ("模板类没有名字");
 	  return error_mark_node;
 	}
       else if (TREE_CODE (decl) == FUNCTION_DECL)
@@ -5973,8 +5954,7 @@ push_template_decl (tree decl, bool is_friend)
 	      /* [temp.mem]
 
 		 A destructor shall not be a member template.  */
-	      error_at (DECL_SOURCE_LOCATION (decl),
-			"destructor %qD declared as member template", decl);
+	      error_at (DECL_SOURCE_LOCATION (decl),"析构函数%qD被声明为一个成员模板", decl);
 	      return error_mark_node;
 	    }
 	  if (IDENTIFIER_NEWDEL_OP_P (DECL_NAME (decl))
@@ -5989,7 +5969,7 @@ push_template_decl (tree decl, bool is_friend)
 		 An allocation function can be a function
 		 template. ... Template allocation functions shall
 		 have two or more parameters.  */
-	      error ("invalid template declaration of %qD", decl);
+	      error ("%qD模板声明无效", decl);
 	      return error_mark_node;
 	    }
 	}
@@ -6006,7 +5986,7 @@ push_template_decl (tree decl, bool is_friend)
 	/* C++20 concept definitions.  */;
       else
 	{
-	  error ("template declaration of %q#D", decl);
+	  error ("%q#D声明为模板", decl);
 	  return error_mark_node;
 	}
     }
@@ -6142,7 +6122,7 @@ push_template_decl (tree decl, bool is_friend)
 
       if (!tinfo)
 	{
-	  error ("template definition of non-template %q#D", decl);
+	  error ("对非模板%q#D的模板定义", decl);
 	  return error_mark_node;
 	}
 
@@ -6181,7 +6161,7 @@ push_template_decl (tree decl, bool is_friend)
       i = TMPL_PARMS_DEPTH (parms);
       if (TMPL_ARGS_DEPTH (args) != i)
 	{
-	  error ("expected %d levels of template parms for %q#D, got %d",
+	  error ("需要 %d 级的%q#D模板参数，却给出了 %d 级",
 		 i, decl, TMPL_ARGS_DEPTH (args));
 	  DECL_INTERFACE_KNOWN (decl) = 1;
 	  return error_mark_node;
@@ -6195,12 +6175,12 @@ push_template_decl (tree decl, bool is_friend)
 	    if (TREE_VEC_LENGTH (t) != TREE_VEC_LENGTH (a))
 	      {
 		if (current == decl)
-		  error ("got %d template parameters for %q#D",
+		  error ("得到 %d 个模板参数，为%q#D",
 			 TREE_VEC_LENGTH (a), decl);
 		else
-		  error ("got %d template parameters for %q#T",
+		  error ("%2$q#T得到了 %1$d 个模板参数",
 			 TREE_VEC_LENGTH (a), current);
-		error ("  but %d required", TREE_VEC_LENGTH (t));
+		error ("但实际需要 %d 个", TREE_VEC_LENGTH (t));
 		/* Avoid crash in import_export_decl.  */
 		DECL_INTERFACE_KNOWN (decl) = 1;
 		return error_mark_node;
@@ -6222,8 +6202,7 @@ push_template_decl (tree decl, bool is_friend)
 	   TI_ARGS (get_template_info (DECL_TEMPLATE_RESULT (tmpl)))))
 	{
 	  auto_diagnostic_group d;
-	  error ("template arguments to %qD do not match original "
-		 "template %qD", decl, DECL_TEMPLATE_RESULT (tmpl));
+	  error ("给%qD的模板实参不匹配原先的模板%qD", decl, DECL_TEMPLATE_RESULT (tmpl));
 	  if (!uses_template_parms (TI_ARGS (tinfo)))
 	    inform (input_location, "use %<template<>%> for"
 		    " an explicit specialization");
@@ -6404,7 +6383,7 @@ redeclare_class_template (tree type, tree parms, tree cons)
 
   if (!TYPE_TEMPLATE_INFO (type))
     {
-      error ("%qT is not a template type", type);
+      error ("%qT不是一个模板类型", type);
       return false;
     }
 
@@ -6417,7 +6396,7 @@ redeclare_class_template (tree type, tree parms, tree cons)
 
   if (!parms)
     {
-      error ("template specifiers not specified in declaration of %qD",
+      error ("%qD的声明中没有 template 限定",
 	     tmpl);
       return false;
     }
@@ -6467,11 +6446,11 @@ redeclare_class_template (tree type, tree parms, tree cons)
 		  != TEMPLATE_PARM_PARAMETER_PACK (DECL_INITIAL (parm)))))
 	{
 	  auto_diagnostic_group d;
-	  error ("template parameter %q+#D", tmpl_parm);
+	  error ("模板形参%q+#D", tmpl_parm);
 	  if (DECL_P (parm))
-	    inform (DECL_SOURCE_LOCATION (parm), "redeclared here as %q#D", parm);
+	    inform (DECL_SOURCE_LOCATION (parm),"在这里又被声明为%q#D", parm);
 	  else
-	    inform (input_location, "redeclared here");
+	    inform (input_location,"在这里又被声明");
 	  return false;
 	}
 
@@ -6971,11 +6950,10 @@ convert_nontype_argument_function (tree type, tree expr,
 	{
 	  auto_diagnostic_group d;
 	  location_t loc = cp_expr_loc_or_input_loc (expr);
-	  error_at (loc, "%qE is not a valid template argument for type %qT",
+	  error_at (loc,"%qE不是类型%qT的有效模板参数",
 		    expr, type);
 	  if (TYPE_PTR_P (type))
-	    inform (loc, "it must be the address of a function "
-		    "with external linkage");
+	    inform (loc,"它必须是一个具有外部链接函数的地址");
 	  else
 	    inform (loc, "it must be the name of a function with "
 		    "external linkage");
@@ -7042,7 +7020,7 @@ check_valid_ptrmem_cst_expr (tree type, tree expr,
     {
       auto_diagnostic_group d;
       location_t loc = cp_expr_loc_or_input_loc (orig_expr);
-      error_at (loc, "%qE is not a valid template argument for type %qT",
+      error_at (loc,"%qE不是类型%qT的有效模板参数",
 		orig_expr, type);
       if (TREE_CODE (expr) != PTRMEM_CST)
 	inform (loc, "it must be a pointer-to-member of the form %<&X::Y%>");
@@ -7116,8 +7094,7 @@ static int
 unify_parameter_deduction_failure (bool explain_p, tree parm)
 {
   if (explain_p)
-    inform (input_location,
-	    "  couldn%'t deduce template parameter %qD", parm);
+    inform (input_location,"  无法推导模板参数 %qD", parm);
   return unify_invalid (explain_p);
 }
 
@@ -7165,7 +7142,7 @@ static int
 unify_expression_unequal (bool explain_p, tree parm, tree arg)
 {
   if (explain_p)
-    inform (input_location, "  %qE is not equivalent to %qE", parm, arg);
+    inform (input_location,"  %qE 与 %qE 不等价", parm, arg);
   return unify_invalid (explain_p);
 }
 
@@ -7173,8 +7150,7 @@ static int
 unify_parameter_pack_inconsistent (bool explain_p, tree old_arg, tree new_arg)
 {
   if (explain_p)
-    inform (input_location,
-	    "  inconsistent parameter pack deduction with %qT and %qT",
+    inform (input_location,"  使用 %qT 和 %qT 进行参数包推导时出现不一致",
 	    old_arg, new_arg);
   return unify_invalid (explain_p);
 }
@@ -7185,13 +7161,10 @@ unify_inconsistency (bool explain_p, tree parm, tree first, tree second)
   if (explain_p)
     {
       if (TYPE_P (parm))
-	inform (input_location,
-		"  deduced conflicting types for parameter %qT (%qT and %qT)",
+	inform (input_location,"  对于参数 %qT 推导出了相互冲突的类型（%qT 和 %qT）",
 		parm, first, second);
       else
-	inform (input_location,
-		"  deduced conflicting values for non-type parameter "
-		"%qE (%qE and %qE)", parm, first, second);
+	inform (input_location,"  对于非类型参数 %qE 推导出了相互冲突的值（%qE 和 %qE）", parm, first, second);
     }
   return unify_invalid (explain_p);
 }
@@ -7254,8 +7227,7 @@ unify_arg_conversion (bool explain_p, tree to_type,
 		      tree from_type, tree arg)
 {
   if (explain_p)
-    inform (cp_expr_loc_or_input_loc (arg),
-	    "  cannot convert %qE (type %qT) to type %qT",
+    inform (cp_expr_loc_or_input_loc (arg),"  无法将 %qE (类型为 %qT) 转换为类型 %qT",
 	    arg, from_type, to_type);
   return unify_invalid (explain_p);
 }
@@ -7268,11 +7240,11 @@ unify_no_common_base (bool explain_p, enum template_base_result r,
     switch (r)
       {
       case tbr_ambiguous_baseclass:
-	inform (input_location, "  %qT is an ambiguous base class of %qT",
+	inform (input_location,"  %qT 是 %qT 的一个模糊的基类",
 		parm, arg);
 	break;
       default:
-	inform (input_location, "  %qT is not derived from %qT", arg, parm);
+	inform (input_location,"  %qT 不是从 %qT 派生的", arg, parm);
 	break;
       }
   return unify_invalid (explain_p);
@@ -7425,9 +7397,7 @@ invalid_tparm_referent_p (tree type, tree expr, tsubst_flags_t complain)
 	  if (VAR_P (expr))
 	    {
 	      if (complain & tf_error)
-		error ("%qD is not a valid template argument "
-		       "because %qD is a variable, not the address of "
-		       "a variable", expr, expr);
+		error ("%qD不是一个有效模板实参，因为%qD是一个变量，而非变量的地址", expr, expr);
 	      return true;
 	    }
 	  else
@@ -7570,8 +7540,7 @@ convert_nontype_argument (tree type, tree expr, tsubst_flags_t complain)
   if (TREE_CODE (expr) == STRING_CST && !CLASS_TYPE_P (type))
     {
       if (complain & tf_error)
-	error ("%qE is not a valid template argument for type %qT "
-	       "because string literals can never be used in this context",
+	error ("%qE不是类型%qT的有效模板实参，因为字面字符串不能用在此上下文中",
 	       expr, type);
       return NULL_TREE;
     }
@@ -7835,16 +7804,14 @@ convert_nontype_argument (tree type, tree expr, tsubst_flags_t complain)
       if (!at_least_as_qualified_p (TREE_TYPE (type), expr_type))
 	{
 	  if (complain & tf_error)
-	    error ("%qE is not a valid template argument for type %qT "
-		   "because of conflicts in cv-qualification", expr, type);
+	    error ("%qE不是类型%qT的有效模板实参，因为 cv 限定冲突", expr, type);
 	  return NULL_TREE;
 	}
 
       if (!lvalue_p (expr))
 	{
 	  if (complain & tf_error)
-	    error ("%qE is not a valid template argument for type %qT "
-		   "because it is not an lvalue", expr, type);
+	    error ("%qE不是类型%qT的有效模板实参，因为它不是一个左值", expr, type);
 	  return NULL_TREE;
 	}
 
@@ -7861,9 +7828,7 @@ convert_nontype_argument (tree type, tree expr, tsubst_flags_t complain)
 	  if (DECL_P (expr))
 	    {
 	      if (complain & tf_error)
-		error ("%q#D is not a valid template argument for type %qT "
-		       "because a reference variable does not have a constant "
-		       "address", expr, type);
+		error ("%q#D不是类型%qT的有效模板参数，因为一个引用变量没有常量地址", expr, type);
 	      return NULL_TREE;
 	    }
 	}
@@ -7921,9 +7886,8 @@ convert_nontype_argument (tree type, tree expr, tsubst_flags_t complain)
 	  if (complain & tf_error)
 	    {
 	      auto_diagnostic_group d;
-	      error ("%qE is not a valid template argument for type %qT "
-		     "because it is a pointer", expr, type);
-	      inform (input_location, "try using %qE instead",
+	      error ("%qE不是类型%qT的有效模板实参，因为它是一个指针", expr, type);
+	      inform (input_location,"尝试使用%qE代替",
 		      TREE_OPERAND (expr, 0));
 	    }
 	  return NULL_TREE;
@@ -7977,8 +7941,7 @@ convert_nontype_argument (tree type, tree expr, tsubst_flags_t complain)
       if (!NULLPTR_TYPE_P (TREE_TYPE (expr)))
 	{
 	  if (complain & tf_error)
-	    error ("%qE is not a valid template argument for type %qT "
-		   "because it is of type %qT", expr, type, TREE_TYPE (expr));
+	    error ("%qE不是类型%qT的有效模板实参，因为它的类型是%qT", expr, type, TREE_TYPE (expr));
 	  return NULL_TREE;
 	}
       return expr;
@@ -8714,8 +8677,7 @@ convert_template_argument (tree parm,
 	  if (cxx_dialect >= cxx11)
 	    /* OK under DR 1004.  */;
 	  else if (complain & tf_warning_or_error)
-	    pedwarn (input_location, OPT_Wpedantic, "injected-class-name %qD"
-		     " used as template template argument", TYPE_NAME (arg));
+	    pedwarn (input_location, OPT_Wpedantic,"注入的类名%qD被用作模板的模板参数", TYPE_NAME (arg));
 	  else if (flag_pedantic_errors)
 	    t = arg;
 
@@ -8747,9 +8709,7 @@ convert_template_argument (tree parm,
 	  return error_mark_node;
 	}
 
-      permerror (input_location,
-		 "to refer to a type member of a template parameter, "
-		 "use %<typename %E%>", orig_arg);
+      permerror (input_location,"需要使用某个模板参数的类型成员时，请使用%<typename %E%>", orig_arg);
 
       orig_arg = make_typename_type (TREE_OPERAND (arg, 0),
 				     TREE_OPERAND (arg, 1),
@@ -8765,15 +8725,13 @@ convert_template_argument (tree parm,
 	  if (complain & tf_error)
 	    {
 	      auto_diagnostic_group d;
-	      error ("type/value mismatch at argument %d in template "
-		     "parameter list for %qD",
+	      error ("实参 %d 的类型/值不匹配，在%qD的模板参数列表中",
 		     i + 1, in_decl);
 	      if (is_type)
 		{
 		  /* The template argument is a type, but we're expecting
 		     an expression.  */
-		  inform (input_location,
-			  "  expected a constant of type %qT, got %qT",
+		  inform (input_location,"需要一个%qT类型的常量，却给出了%qT",
 			  TREE_TYPE (parm),
 			  (DECL_P (arg) ? DECL_NAME (arg) : orig_arg));
 		  /* [temp.arg]/2: "In a template-argument, an ambiguity
@@ -8786,11 +8744,9 @@ convert_template_argument (tree parm,
 			    "function type");
 		}
 	      else if (requires_tmpl_type)
-		inform (input_location,
-			"  expected a class template, got %qE", orig_arg);
+		inform (input_location,"需要一个类模板，却给出了%qE", orig_arg);
 	      else
-		inform (input_location,
-			"  expected a type, got %qE", orig_arg);
+		inform (input_location,"需要一个类型，却给出了%qE", orig_arg);
 	    }
 	}
       return error_mark_node;
@@ -8800,15 +8756,12 @@ convert_template_argument (tree parm,
       if (in_decl && (complain & tf_error))
 	{
 	  auto_diagnostic_group d;
-	  error ("type/value mismatch at argument %d in template "
-		 "parameter list for %qD",
+	  error ("实参 %d 的类型/值不匹配，在%qD的模板参数列表中",
 		 i + 1, in_decl);
 	  if (is_tmpl_type)
-	    inform (input_location,
-		    "  expected a type, got %qT", DECL_NAME (arg));
+	    inform (input_location,"需要一个类型，却给出了%qT", DECL_NAME (arg));
 	  else
-	    inform (input_location,
-		    "  expected a class template, got %qT", orig_arg);
+	    inform (input_location,"需要一个类模板，却给出了%qT", orig_arg);
 	}
       return error_mark_node;
     }
@@ -8851,11 +8804,9 @@ convert_template_argument (tree parm,
 		  if (in_decl && (complain & tf_error))
 		    {
 		      auto_diagnostic_group d;
-		      error ("type/value mismatch at argument %d in "
-			     "template parameter list for %qD",
+		      error ("实参 %d 的类型/值不匹配，在%qD的模板参数列表中",
 			     i + 1, in_decl);
-		      inform (input_location,
-			      "  expected a template of type %qD, got %qT",
+		      inform (input_location,"需要有%qD类型的模板，却得到了%qT",
 			      parm, orig_arg);
 		    }
 
@@ -8873,7 +8824,7 @@ convert_template_argument (tree parm,
                         error ("constraint mismatch at argument %d in "
                                "template parameter list for %qD",
                                i + 1, in_decl);
-                        inform (input_location, "  expected %qD but got %qD",
+                        inform (input_location,"  需要%qD，却给出了%qD",
                                 parm, arg);
                       }
 		    val = error_mark_node;
@@ -9089,7 +9040,7 @@ coerce_template_parameter_pack (tree parms,
       if (arg == error_mark_node)
 	{
 	  if (complain & tf_error)
-	    error ("template argument %d is invalid", arg_idx + 1);
+	    error ("模板第 %d 个参数无效", arg_idx + 1);
 	}
       else
 	arg = convert_template_argument (actual_parm,
@@ -9104,7 +9055,7 @@ coerce_template_parameter_pack (tree parms,
       && TREE_VEC_LENGTH (packed_args) > 0)
     {
       if (complain & tf_error)
-	error ("wrong number of template arguments (%d, should be %d)",
+	error ("模板参数数目不对(不应是 %d 个而应是 %d 个)",
 	       arg_idx - first_pack_arg, TREE_VEC_LENGTH (packed_args));
       return error_mark_node;
     }
@@ -9250,8 +9201,7 @@ coerce_template_parms (tree parms,
 		     "(%d, should be at least %d)", nargs, nparms);
             }
 	  else
-	     error ("wrong number of template arguments "
-		    "(%d, should be %d)", nargs, nparms);
+	     error ("模板参数数目不对(不应是 %d 个而应是 %d 个)", nargs, nparms);
 
 	  if (in_decl)
 	    inform (DECL_SOURCE_LOCATION (in_decl),
@@ -9287,7 +9237,7 @@ coerce_template_parms (tree parms,
 		    error_at (location_of (arg),
 			      "pack expansion argument for non-pack parameter "
 			      "%qD of concept %qD", parm, in_decl);
-		  inform (DECL_SOURCE_LOCATION (parm), "declared here");
+		  inform (DECL_SOURCE_LOCATION (parm),"在此声明");
 		  goto found;
 		}
 	    }
@@ -9425,7 +9375,7 @@ coerce_template_parms (tree parms,
       if (arg == error_mark_node)
 	{
 	  if (complain & tf_error)
-	    error ("template argument %d is invalid", arg_idx + 1);
+	    error ("模板第 %d 个参数无效", arg_idx + 1);
 	}
       else if (!arg)
 	{
@@ -9486,8 +9436,7 @@ coerce_template_parms (tree parms,
       if (in_decl && concept_definition_p (in_decl))
 	{
 	  if (complain & tf_error)
-	    error_at (location_of (TREE_VEC_ELT (args, arg_idx)),
-		      "too many arguments");
+	    error_at (location_of (TREE_VEC_ELT (args, arg_idx)),"实参太多");
 	  return error_mark_node;
 	}
 
@@ -9957,7 +9906,7 @@ complain_about_tu_local_entity (tree e)
   auto_diagnostic_group d;
   error ("instantiation exposes TU-local entity %qD",
 	 TU_LOCAL_ENTITY_NAME (e));
-  inform (TU_LOCAL_ENTITY_LOCATION (e), "declared here");
+  inform (TU_LOCAL_ENTITY_LOCATION (e),"在此声明");
 }
 
 /* Return a TEMPLATE_ID_EXPR corresponding to the indicated FNS and
@@ -10157,7 +10106,7 @@ lookup_template_class (tree d1, tree arglist, tree in_decl, tree context,
   if (! templ)
     {
       if (complain & tf_error)
-	error ("%qT is not a template", d1);
+	error ("%qT不是一个模板", d1);
       return error_mark_node;
     }
 
@@ -10169,9 +10118,9 @@ lookup_template_class (tree d1, tree arglist, tree in_decl, tree context,
     {
       if (complain & tf_error)
 	{
-	  error ("non-template type %qT used as a template", d1);
+	  error ("非模板类型%qT用作模板", d1);
 	  if (in_decl)
-	    error ("for template declaration %q+D", in_decl);
+	    error ("对于模板声明%q+D", in_decl);
 	}
       return error_mark_node;
     }
@@ -14717,7 +14666,7 @@ rebuild_function_or_method_type (tree t, tree args, tree return_type,
 	     -- Attempting to create "pointer to member of T" when T
 	     is not a class type.  */
 	  if (complain & tf_error)
-	    error ("creating pointer to member function of non-class type %qT",
+	    error ("生成非类类型%qT的成员函数指针",
 		   r);
 	  return error_mark_node;
 	}
@@ -15905,7 +15854,7 @@ tsubst_decl (tree t, tree args, tsubst_flags_t complain,
 
 		   is an attempt to declare a variable with function
 		   type.  */
-		error ("variable %qD has function type",
+		error ("变量%qD有函数类型",
 		       /* R is not yet sufficiently initialized, so we
 			  just use its name.  */
 		       DECL_NAME (r));
@@ -16111,9 +16060,9 @@ tsubst_arg_types (tree arg_types,
 	{
 	  if (complain & tf_error)
 	    {
-	      error ("invalid parameter type %qT", type);
+	      error ("无效的参数类型%qT", type);
 	      if (in_decl)
-		error ("in declaration %q+D", in_decl);
+		error ("在声明%q+D中", in_decl);
 	    }
 	  return error_mark_node;
 	}
@@ -16240,9 +16189,9 @@ tsubst_function_type (tree t,
       if (complain & tf_error)
 	{
 	  if (TREE_CODE (return_type) == ARRAY_TYPE)
-	    error ("function returning an array");
+	    error ("函数返回了一个数组");
 	  else
-	    error ("function returning a function");
+	    error ("函数返回了一个函数");
 	}
       return error_mark_node;
     }
@@ -16973,11 +16922,11 @@ tsubst (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 		&& last_loc != input_location)
 	      {
 		if (VOID_TYPE_P (type))
-		  error ("forming reference to void");
+		  error ("形成对 void 的引用");
                else if (code == POINTER_TYPE)
-                 error ("forming pointer to reference type %qT", type);
+                 error ("生成指向引用类型%qT的指针", type);
                else
-		  error ("forming reference to reference type %qT", type);
+		  error ("生成指向引用类型%qT的引用", type);
 		last_loc = input_location;
 	      }
 
@@ -17046,19 +16995,19 @@ tsubst (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 	       -- Attempting to create "pointer to member of T" when T
 		  is not a class type.  */
 	    if (complain & tf_error)
-	      error ("creating pointer to member of non-class type %qT", r);
+	      error ("生成非类类型%qT的成员指针", r);
 	    return error_mark_node;
 	  }
 	if (TYPE_REF_P (type))
 	  {
 	    if (complain & tf_error)
-	      error ("creating pointer to member reference type %qT", type);
+	      error ("生成引用类型%qT的成员指针", type);
 	    return error_mark_node;
 	  }
 	if (VOID_TYPE_P (type))
 	  {
 	    if (complain & tf_error)
-	      error ("creating pointer to member of type void");
+	      error ("创建指向 void 类型的成员指针");
 	    return error_mark_node;
 	  }
 	gcc_assert (TREE_CODE (type) != METHOD_TYPE);
@@ -17127,7 +17076,7 @@ tsubst (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 	    || TYPE_REF_P (type))
 	  {
 	    if (complain & tf_error)
-	      error ("creating array of %qT", type);
+	      error ("生成%qT的数组", type);
 	    return error_mark_node;
 	  }
 
@@ -17196,7 +17145,7 @@ tsubst (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 	if (!MAYBE_CLASS_TYPE_P (ctx))
 	  {
 	    if (complain & tf_error)
-	      error ("%qT is not a class, struct, or union type", ctx);
+	      error ("%qT不是类、结构或联合类型", ctx);
 	    return error_mark_node;
 	  }
 	else if (!uses_template_parms (ctx) && !TYPE_BEING_DEFINED (ctx))
@@ -17236,7 +17185,7 @@ tsubst (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 	    if (TYPENAME_IS_ENUM_P (t) && TREE_CODE (f) != ENUMERAL_TYPE)
 	      {
 		if (complain & tf_error)
-		  error ("%qT resolves to %qT, which is not an enumeration type",
+		  error ("%qT被解析到非枚举类型%qT",
 			 t, f);
 		else
 		  return error_mark_node;
@@ -17373,7 +17322,7 @@ tsubst (tree t, tree args, tsubst_flags_t complain, tree in_decl)
       gcc_unreachable ();
 
     default:
-      sorry ("use of %qs in template", get_tree_code_name (code));
+      sorry ("在模板中使用%qs", get_tree_code_name (code));
       return error_mark_node;
     }
 }
@@ -17539,7 +17488,7 @@ tsubst_baselink (tree baselink, tree object_type,
 	{
 	  if ((complain & tf_error)
 	      && constructor_name_p (name, qualifying_scope))
-	    error ("cannot call constructor %<%T::%D%> directly",
+	    error ("不能直接调用构造函数%<%T::%D%>",
 		   qualifying_scope, name);
 	  return error_mark_node;
 	}
@@ -17694,7 +17643,7 @@ tsubst_qualified_id (tree qualified_id, tree args,
 	  /* A BIT_NOT_EXPR is used to represent a destructor.  */
 	  if (!check_dtor_name (scope, TREE_OPERAND (expr, 0)))
 	    {
-	      error ("qualifying type %qT does not match destructor name ~%qT",
+	      error ("限定类型%qT不匹配析构函数名 ~%qT",
 		     scope, TREE_OPERAND (expr, 0));
 	      expr = error_mark_node;
 	    }
@@ -17710,9 +17659,8 @@ tsubst_qualified_id (tree qualified_id, tree args,
 	  if (complain & tf_error)
 	    {
 	      auto_diagnostic_group d;
-	      error ("dependent-name %qE is parsed as a non-type, but "
-		     "instantiation yields a type", qualified_id);
-	      inform (input_location, "say %<typename %E%> if a type is meant", qualified_id);
+	      error ("依赖名%qE被解析为非类型，但实例化却产生了一个类型", qualified_id);
+	      inform (input_location,"如果您想指定类型，请使用%<typename %E%>", qualified_id);
 	    }
 	  return error_mark_node;
 	}
@@ -18671,14 +18619,14 @@ tsubst_omp_for_iterator (tree t, int i, tree declv, tree &orig_declv,
 	      else if (OMP_CLAUSE_CODE (*pc) == OMP_CLAUSE_FIRSTPRIVATE
 		       && OMP_CLAUSE_DECL (*pc) == decl)
 		{
-		  error ("iteration variable %qD should not be firstprivate",
+		  error ("迭代变量%qD不应当是 firstprivate",
 			 decl);
 		  *pc = OMP_CLAUSE_CHAIN (*pc);
 		}
 	      else if (OMP_CLAUSE_CODE (*pc) == OMP_CLAUSE_REDUCTION
 		       && OMP_CLAUSE_DECL (*pc) == decl)
 		{
-		  error ("iteration variable %qD should not be reduction",
+		  error ("迭代变量%qD不应当是 reduction",
 			 decl);
 		  *pc = OMP_CLAUSE_CHAIN (*pc);
 		}
@@ -20065,11 +20013,11 @@ tsubst_stmt (tree t, tree args, tsubst_flags_t complain, tree in_decl)
       }
 
     case EXPR_PACK_EXPANSION:
-      error ("invalid use of pack expansion expression");
+      error ("对集展开表达式的无效使用");
       RETURN (error_mark_node);
 
     case NONTYPE_ARGUMENT_PACK:
-      error ("use %<...%> to expand argument pack");
+      error ("使用%<...%>来展开实参集");
       RETURN (error_mark_node);
 
     case COMPOUND_EXPR:
@@ -21574,9 +21522,7 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 				      current_class_name, function);
 			  }
 			else
-			  inform (DECL_SOURCE_LOCATION (fn),
-				  "%qD declared here, later in the "
-				  "translation unit", fn);
+			  inform (DECL_SOURCE_LOCATION (fn),"%qD 在此声明，稍后在翻译单元中", fn);
 			if (strict)
 			  RETURN (error_mark_node);
 		      }
@@ -21899,10 +21845,10 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 	    if (complain & tf_error)
 	      {
 		if (TYPE_P (TREE_OPERAND (member, 0)))
-		  error ("%qT is not a class or namespace",
+		  error ("%qT既不是类也不是命名空间",
 			 TREE_OPERAND (member, 0));
 		else
-		  error ("%qD is not a class or namespace",
+		  error ("%qD既不是类也不是命名空间",
 			 TREE_OPERAND (member, 0));
 	      }
 	    RETURN (error_mark_node);
@@ -22220,7 +22166,7 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
 	      if (!r)
 		{
 		  if (complain & tf_error)
-		    error ("using invalid field %qD", t);
+		    error ("使用无效字段%qD", t);
 		  RETURN (error_mark_node);
 		}
 	      RETURN (r);
@@ -22304,11 +22250,11 @@ tsubst_expr (tree t, tree args, tsubst_flags_t complain, tree in_decl)
     RETURN (tsubst_pack_index (t, args, complain, in_decl));
 
     case EXPR_PACK_EXPANSION:
-      error ("invalid use of pack expansion expression");
+      error ("对集展开表达式的无效使用");
       RETURN (error_mark_node);
 
     case NONTYPE_ARGUMENT_PACK:
-      error ("use %<...%> to expand argument pack");
+      error ("使用%<...%>来展开实参集");
       RETURN (error_mark_node);
 
     case VOID_CST:
@@ -22576,7 +22522,7 @@ check_instantiated_arg (tree tmpl, tree t, tsubst_flags_t complain)
 	      if (TYPE_UNNAMED_P (nt))
 		error ("%qT is/uses unnamed type", t);
 	      else
-		error ("template argument for %qD uses local type %qT",
+		error ("%qD的模板实参使用了局部类型%qT",
 		       tmpl, t);
 	    }
 	  return true;
@@ -22586,7 +22532,7 @@ check_instantiated_arg (tree tmpl, tree t, tsubst_flags_t complain)
       else if (variably_modified_type_p (t, NULL_TREE))
 	{
 	  if (complain & tf_error)
-	    error ("%qT is a variably modified type", t);
+	    error ("%qT是一个可变类型", t);
 	  return true;
 	}
     }
@@ -22601,7 +22547,7 @@ check_instantiated_arg (tree tmpl, tree t, tsubst_flags_t complain)
 	   && !TREE_CONSTANT (t))
     {
       if (complain & tf_error)
-	error ("integral expression %qE is not constant", t);
+	error ("整型表达式%qE不是常量", t);
       return true;
     }
   return false;
@@ -22619,7 +22565,7 @@ check_instantiated_args (tree tmpl, tree args, tsubst_flags_t complain)
 	result = true;
     }
   if (result && (complain & tf_error))
-    error ("  trying to instantiate %qD", tmpl);
+    error ("  试图实例化%qD", tmpl);
   return result;
 }
 
@@ -27061,7 +27007,7 @@ most_specialized_partial_spec (tree target, tsubst_flags_t complain,
 	error ("ambiguous template instantiation for %q#T", target);
       else
 	error ("ambiguous template instantiation for %q#D", target);
-      str = ngettext ("candidate is:", "candidates are:", list_length (list));
+      str = ngettext ("candidate is:","备选为:", list_length (list));
       for (tree t = list; t; t = TREE_CHAIN (t))
         {
 	  tree subst = build_tree_list (TREE_VALUE (t), TREE_PURPOSE (t));
@@ -27093,7 +27039,7 @@ do_decl_instantiation (tree decl, tree storage)
     return;
   else if (! DECL_LANG_SPECIFIC (decl))
     {
-      error ("explicit instantiation of non-template %q#D", decl);
+      error ("对非模板%q#D的显式实例化", decl);
       return;
     }
 
@@ -27112,26 +27058,25 @@ do_decl_instantiation (tree decl, tree storage)
 	 FUNCTION_DECLs.  */
       if (!DECL_CLASS_SCOPE_P (decl))
 	{
-	  error ("%qD is not a static data member of a class template", decl);
+	  error ("%qD不是类模板的非静态数据成员", decl);
 	  return;
 	}
       result = lookup_field (DECL_CONTEXT (decl), DECL_NAME (decl), 0, false);
       if (!result || !VAR_P (result))
 	{
-	  error ("no matching template for %qD found", decl);
+	  error ("没有找到与%qD匹配的模板", decl);
 	  return;
 	}
       if (!same_type_p (TREE_TYPE (result), TREE_TYPE (decl)))
 	{
-	  error ("type %qT for explicit instantiation %qD does not match "
-		 "declared type %qT", TREE_TYPE (result), decl,
+	  error ("类型%qT用于显式实例化%qD时不匹配声明的类型%qT", TREE_TYPE (result), decl,
 		 TREE_TYPE (decl));
 	  return;
 	}
     }
   else if (TREE_CODE (decl) != FUNCTION_DECL && !var_templ)
     {
-      error ("explicit instantiation of %q#D", decl);
+      error ("对%q#D的显式实例化", decl);
       return;
     }
   else
@@ -27167,7 +27112,7 @@ do_decl_instantiation (tree decl, tree storage)
 	 the first instantiation was `extern' and the second is not,
 	 and EXTERN_P for the opposite case.  */
       if (DECL_NOT_REALLY_EXTERN (result) && !extern_p)
-	permerror (input_location, "duplicate explicit instantiation of %q#D", result);
+	permerror (input_location,"对%q#D重复的显式实例化", result);
       /* If an "extern" explicit instantiation follows an ordinary
 	 explicit instantiation, the template is instantiated.  */
       if (extern_p)
@@ -27175,12 +27120,12 @@ do_decl_instantiation (tree decl, tree storage)
     }
   else if (!DECL_IMPLICIT_INSTANTIATION (result))
     {
-      error ("no matching template for %qD found", result);
+      error ("没有找到与%qD匹配的模板", result);
       return;
     }
   else if (!DECL_TEMPLATE_INFO (result))
     {
-      permerror (input_location, "explicit instantiation of non-template %q#D", result);
+      permerror (input_location,"对非模板%q#D的显式实例化", result);
       return;
     }
 
@@ -27189,13 +27134,11 @@ do_decl_instantiation (tree decl, tree storage)
   else if (storage == ridpointers[(int) RID_EXTERN])
     {
       if (cxx_dialect == cxx98 && pedantic)
-	pedwarn (input_location, OPT_Wc__11_extensions,
-		 "ISO C++ 1998 forbids the use of %<extern%> on explicit "
-		 "instantiations");
+	pedwarn (input_location, OPT_Wc__11_extensions,"ISO C++ 1998 不允许在显式实例化时使用%<extern%>");
       extern_p = 1;
     }
   else
-    error ("storage class %qD applied to template instantiation", storage);
+    error ("为模板实例化化应用了存储类型%qD", storage);
 
   check_explicit_instantiation_namespace (result);
   mark_decl_instantiated (result, extern_p);
@@ -27232,7 +27175,7 @@ do_type_instantiation (tree t, tree storage, tsubst_flags_t complain)
 	error ("explicit instantiation of non-class template %qD",
 	       TI_TEMPLATE (ti));
       else
-	error ("explicit instantiation of non-template type %qT", t);
+	error ("显式实例化非模板类型%qT", t);
       return;
     }
 
@@ -27241,7 +27184,7 @@ do_type_instantiation (tree t, tree storage, tsubst_flags_t complain)
   if (!COMPLETE_TYPE_P (t))
     {
       if (complain & tf_error)
-	error ("explicit instantiation of %q#T before definition of template",
+	error ("%q#T的显式实例化出现在模板定义之前",
 	       t);
       return;
     }
@@ -27256,14 +27199,10 @@ do_type_instantiation (tree t, tree storage, tsubst_flags_t complain)
       if (storage == ridpointers[(int) RID_EXTERN])
 	{
 	  if (cxx_dialect == cxx98 && pedantic)
-	    pedwarn (input_location, OPT_Wc__11_extensions,
-		     "ISO C++ 1998 forbids the use of %<extern%> on "
-		     "explicit instantiations");
+	    pedwarn (input_location, OPT_Wc__11_extensions,"ISO C++ 1998 不允许在显式实例化时使用%<extern%>");
 	}
       else
-	pedwarn (input_location, OPT_Wpedantic,
-		 "ISO C++ forbids the use of %qE"
-		 " on explicit instantiations", storage);
+	pedwarn (input_location, OPT_Wpedantic,"ISO C++ 不允许在显式实例化时使用%qE", storage);
 
       if (storage == ridpointers[(int) RID_INLINE])
 	nomem_p = true;
@@ -27272,7 +27211,7 @@ do_type_instantiation (tree t, tree storage, tsubst_flags_t complain)
       else if (storage == ridpointers[(int) RID_STATIC])
 	static_p = true;
       else
-	error ("storage class %qD applied to template instantiation",
+	error ("为模板实例化化应用了存储类型%qD",
 	       storage);
     }
 
@@ -27301,8 +27240,7 @@ do_type_instantiation (tree t, tree storage, tsubst_flags_t complain)
 
 	 If EXTERN_P then this is ok.  */
       if (!extern_p && (complain & tf_error))
-	permerror (input_location,
-		   "duplicate explicit instantiation of %q#T", t);
+	permerror (input_location,"对%q#T重复的显式实例化", t);
 
       return;
     }
@@ -28114,8 +28052,7 @@ instantiate_decl (tree d, bool defer_ok, bool expl_inst_class_mem_p)
 	   member function or static data member of a class template
 	   shall be present in every translation unit in which it is
 	   explicitly instantiated.  */
-	permerror (input_location,  "explicit instantiation of %qD "
-		   "but no definition available", d);
+	permerror (input_location,"显式实例化%qD时没有可用的定义", d);
 
       /* If we're in unevaluated context, we just wanted to get the
 	 constant value; this isn't an odr use, so don't queue
@@ -31983,7 +31920,7 @@ do_auto_deduction (tree type, tree init, tree auto_node,
 		error_at (loc, "unable to deduce lambda return type from %qE",
 			  init);
 	      else
-		error_at (loc, "unable to deduce %qT from %qE", type, init);
+		error_at (loc,"无法从%2$qE推导出%1$qT", type, init);
 	      type_unification_real (tparms, targs, parms, &init, 1, 0,
 				     DEDUCE_CALL,
 				     NULL, /*explain_p=*/true);

@@ -48,7 +48,7 @@ along with GCC; see the file COPYING3.  If not see
    is added to the compiler.  */
 #define LINK_SPEC \
   "%{assert*} %{R*} %{rpath*} \
-   %{shared:%ethe -shared option is not currently supported for VAX ELF} \
+   %{shared:%e-shared 选项目前在 VAX ELF 下不受支持} \
    %{!shared: \
      -dc -dp \
      %{!nostdlib: \

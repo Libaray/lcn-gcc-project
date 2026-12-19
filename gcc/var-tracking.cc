@@ -7203,8 +7203,7 @@ vt_find_locations (void)
 			    "variable tracking size limit exceeded with "
 			    "%<-fvar-tracking-assignments%>, retrying without");
 		  else
-		    inform (DECL_SOURCE_LOCATION (cfun->decl),
-			    "variable tracking size limit exceeded");
+		    inform (DECL_SOURCE_LOCATION (cfun->decl),"变量跟踪大小越限");
 		  success = false;
 		  break;
 		}

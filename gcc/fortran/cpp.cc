@@ -371,7 +371,7 @@ gfc_cpp_handle_option (size_t scode, const char *arg, int value ATTRIBUTE_UNUSED
       if (!gfc_cpp_option.output_filename)
 	gfc_cpp_option.output_filename = arg;
       else
-	gfc_fatal_error ("output filename specified twice");
+	gfc_fatal_error ("输出文件名指定了两次");
       break;
 
     case OPT_undef:
@@ -627,7 +627,7 @@ gfc_cpp_init (void)
     }
 
   /* Handle deferred options from command-line.  */
-  cpp_change_file (cpp_in, LC_RENAME, _("<command-line>"));
+  cpp_change_file (cpp_in, LC_RENAME, _("<命令行>"));
 
   for (i = 0; i < gfc_cpp_option.deferred_opt_count; i++)
     {

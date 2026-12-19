@@ -625,7 +625,7 @@ compute_branch_probabilities (unsigned cfg_checksum, unsigned lineno_checksum)
          mcf_smooth_cfg ();
        }
      else
-       error ("corrupted profile info: profile data is not flow-consistent");
+       error ("损坏的样本信息：样本数据不是流一致的");
    }
 
   /* For every edge, calculate its branch probability and add a reg_note
@@ -642,7 +642,7 @@ compute_branch_probabilities (unsigned cfg_checksum, unsigned lineno_checksum)
 
       if (bb_gcov_count (bb) < 0)
 	{
-	  error ("corrupted profile info: number of iterations for basic block %d thought to be %i",
+	  error ("损坏的样本信息：基本块 %d 的迭代次数被认为是 %i",
 		 bb->index, (int)bb_gcov_count (bb));
 	  bb_gcov_count (bb) = 0;
 	}
@@ -665,7 +665,7 @@ compute_branch_probabilities (unsigned cfg_checksum, unsigned lineno_checksum)
 	  if (edge_gcov_count (e) < 0
 	      || edge_gcov_count (e) > bb_gcov_count (bb))
 	    {
-	      error ("corrupted profile info: number of executions for edge %d-%d thought to be %i",
+	      error ("损坏的样本信息：边 %d-%d 的执行次数被认为是 %i",
 		     e->src->index, e->dest->index,
 		     (int)edge_gcov_count (e));
 	      edge_gcov_count (e) = bb_gcov_count (bb) / 2;

@@ -21,4 +21,4 @@
 ; This option is ignored by gcc
 mieee-fp
 Target RejectNegative
-Use IEEE math for fp comparisons.
+浮点数间的比较严格遵循 IEEE 标准。

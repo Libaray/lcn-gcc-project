@@ -885,7 +885,7 @@ cx_check_missing_mem_inits (tree ctype, tree body, bool complain)
 	  auto_diagnostic_group d;
 	  error ("member %qD must be initialized by mem-initializer "
 		 "in %<constexpr%> constructor", field);
-	  inform (DECL_SOURCE_LOCATION (field), "declared here");
+	  inform (DECL_SOURCE_LOCATION (field),"在此声明");
 	  bad = true;
 	}
       if (field == NULL_TREE)
@@ -1067,7 +1067,7 @@ explain_invalid_constexpr_fn (tree fun)
 		&& DECL_DECLARED_INLINE_P (fun))
 	   && !is_instantiation_of_constexpr (fun))
     {
-      inform (DECL_SOURCE_LOCATION (fun), "%qD declared here", fun);
+      inform (DECL_SOURCE_LOCATION (fun),"%qD在此声明", fun);
       if (flag_implicit_constexpr && !maybe_constexpr_fn (fun)
 	  && decl_defined_p (fun))
 	inform (DECL_SOURCE_LOCATION (fun),
@@ -1347,7 +1347,7 @@ destroy_value_checked (const constexpr_ctx* ctx, tree t, bool *non_constant_p)
 	{
 	  auto_diagnostic_group d;
 	  error ("destroying %qE outside its lifetime", t);
-	  inform (DECL_SOURCE_LOCATION (t), "declared here");
+	  inform (DECL_SOURCE_LOCATION (t),"在此声明");
 	}
       *non_constant_p = true;
     }
@@ -1638,7 +1638,7 @@ cxx_eval_builtin_function_call (const constexpr_ctx *ctx, tree t, tree fun,
 	    if (EXPR_LOCATION (t) == BUILTINS_LOCATION)
 	      error ("%<constexpr%> call flows off the end of the function");
 	    else
-	      error ("%q+E is not a constant expression", t);
+	      error ("%q+E不是一个常量表达式", t);
 	  }
 	*non_constant_p = true;
 	return t;
@@ -1737,7 +1737,7 @@ cxx_eval_builtin_function_call (const constexpr_ctx *ctx, tree t, tree fun,
 	{
 	  new_call = build_call_array_loc (EXPR_LOCATION (t), TREE_TYPE (t),
 					   CALL_EXPR_FN (t), nargs, args);
-	  error ("%q+E is not a constant expression", new_call);
+	  error ("%q+E不是一个常量表达式", new_call);
 	}
       *non_constant_p = true;
       return t;
@@ -1746,7 +1746,7 @@ cxx_eval_builtin_function_call (const constexpr_ctx *ctx, tree t, tree fun,
   if (!potential_constant_expression (new_call))
     {
       if (!*non_constant_p && !ctx->quiet)
-	error ("%q+E is not a constant expression", new_call);
+	error ("%q+E不是一个常量表达式", new_call);
       *non_constant_p = true;
       return t;
     }
@@ -2134,7 +2134,7 @@ diagnose_failing_condition (tree bad, location_t cloc, bool show_expr_p,
       inform (cloc, "the comparison reduces to %qE", cond);
     }
   else if (show_expr_p)
-    inform (cloc, "%qE evaluates to false", bad);
+    inform (cloc,"%qE 总是评估为假", bad);
 }
 
 /* Process an assert/assume of ORIG_ARG.  If it's not supposed to be evaluated,
@@ -2612,7 +2612,7 @@ cxx_eval_dynamic_cast_fn (const constexpr_ctx *ctx, tree call,
   if (integer_zerop (vtable))
     {
       if (!ctx->quiet)
-	error_at (loc, "virtual table pointer is used uninitialized");
+	error_at (loc,"虚拟表指针未初始化被使用");
       *non_constant_p = true;
       return integer_zero_node;
     }
@@ -3279,7 +3279,7 @@ cxx_eval_call_expression (const constexpr_ctx *ctx, tree t,
       else if (entry->result (ctx->manifestly_const_eval) == unknown_type_node)
 	{
 	  if (!ctx->quiet)
-	    error ("call has circular dependency");
+	    error ("调用存在循环依赖");
 	  *non_constant_p = true;
 	  entry->result (ctx->manifestly_const_eval) = result = error_mark_node;
 	}
@@ -3711,8 +3711,7 @@ verify_constant (tree t, bool allow_non_constant, bool *non_constant_p,
       if (!allow_non_constant)
 	{
 	  auto_diagnostic_group d;
-	  error_at (cp_expr_loc_or_input_loc (t),
-		    "%q+E is not a constant expression", t);
+	  error_at (cp_expr_loc_or_input_loc (t),"%q+E不是一个常量表达式", t);
 	  cp_walk_tree_without_duplicates (&t, verify_constant_explain_r,
 					   nullptr);
 	}
@@ -3722,7 +3721,7 @@ verify_constant (tree t, bool allow_non_constant, bool *non_constant_p,
     {
       if (!allow_non_constant)
 	{
-	  permerror (input_location, "overflow in constant expression");
+	  permerror (input_location,"常量表达式溢出");
 	  /* If we're being permissive (and are in an enforcing
 	     context), ignore the overflow.  */
 	  if (flag_permissive)
@@ -4518,7 +4517,7 @@ diag_array_subscript (location_t loc, const constexpr_ctx *ctx, tree array, tree
 	  else
 	    error_at (loc, "nonzero array subscript %qE is used with array %qD of "
 		      "type %qT with unknown bounds", sidx, array, arraytype);
-	  inform (DECL_SOURCE_LOCATION (array), "declared here");
+	  inform (DECL_SOURCE_LOCATION (array),"在此声明");
 	}
       else if (TYPE_DOMAIN (arraytype))
 	error_at (loc, "array subscript value %qE is outside the bounds "
@@ -4804,7 +4803,7 @@ cxx_eval_component_reference (const constexpr_ctx *ctx, tree t,
   if (TREE_CODE (whole) != CONSTRUCTOR)
     {
       if (!ctx->quiet)
-	error ("%qE is not a constant expression", orig_whole);
+	error ("%qE不是一个常量表达式", orig_whole);
       *non_constant_p = true;
       return t;
     }
@@ -4932,7 +4931,7 @@ cxx_eval_bit_field_ref (const constexpr_ctx *ctx, tree t,
       && TREE_CODE (whole) != CONSTRUCTOR)
     {
       if (!ctx->quiet)
-	error ("%qE is not a constant expression", orig_whole);
+	error ("%qE不是一个常量表达式", orig_whole);
       *non_constant_p = true;
     }
   if (*non_constant_p)
@@ -4944,7 +4943,7 @@ cxx_eval_bit_field_ref (const constexpr_ctx *ctx, tree t,
 				 TREE_OPERAND (t, 1), TREE_OPERAND (t, 2)))
 	return r;
       if (!ctx->quiet)
-	error ("%qE is not a constant expression", orig_whole);
+	error ("%qE不是一个常量表达式", orig_whole);
       *non_constant_p = true;
       return t;
     }
@@ -5010,11 +5009,9 @@ check_bit_cast_type (const constexpr_ctx *ctx, location_t loc, tree type,
       if (!ctx->quiet)
 	{
 	  if (type == orig_type)
-	    error_at (loc, "%qs is not a constant expression because %qT is "
-			   "a union type", "__builtin_bit_cast", type);
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 是一个联合体类型", "__builtin_bit_cast", type);
 	  else
-	    error_at (loc, "%qs is not a constant expression because %qT "
-			   "contains a union type", "__builtin_bit_cast",
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 包含了一个联合体类型", "__builtin_bit_cast",
 		      orig_type);
 	}
       return true;
@@ -5024,11 +5021,9 @@ check_bit_cast_type (const constexpr_ctx *ctx, location_t loc, tree type,
       if (!ctx->quiet)
 	{
 	  if (type == orig_type)
-	    error_at (loc, "%qs is not a constant expression because %qT is "
-			   "a pointer type", "__builtin_bit_cast", type);
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 是一个指针类型", "__builtin_bit_cast", type);
 	  else
-	    error_at (loc, "%qs is not a constant expression because %qT "
-			   "contains a pointer type", "__builtin_bit_cast",
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 包含了一个指针类型", "__builtin_bit_cast",
 		      orig_type);
 	}
       return true;
@@ -5038,11 +5033,9 @@ check_bit_cast_type (const constexpr_ctx *ctx, location_t loc, tree type,
       if (!ctx->quiet)
 	{
 	  if (type == orig_type)
-	    error_at (loc, "%qs is not a constant expression because %qT is "
-			   "a reference type", "__builtin_bit_cast", type);
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 是一个引用类型", "__builtin_bit_cast", type);
 	  else
-	    error_at (loc, "%qs is not a constant expression because %qT "
-			   "contains a reference type", "__builtin_bit_cast",
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 包含了一个引用类型", "__builtin_bit_cast",
 		      orig_type);
 	}
       return true;
@@ -5052,12 +5045,10 @@ check_bit_cast_type (const constexpr_ctx *ctx, location_t loc, tree type,
       if (!ctx->quiet)
 	{
 	  if (type == orig_type)
-	    error_at (loc, "%qs is not a constant expression because %qT is "
-			   "a pointer to member type", "__builtin_bit_cast",
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 是一个指向成员类型的指针", "__builtin_bit_cast",
 		      type);
 	  else
-	    error_at (loc, "%qs is not a constant expression because %qT "
-			   "contains a pointer to member type",
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 包含了一个指向成员类型的指针",
 		      "__builtin_bit_cast", orig_type);
 	}
       return true;
@@ -5067,11 +5058,9 @@ check_bit_cast_type (const constexpr_ctx *ctx, location_t loc, tree type,
       if (!ctx->quiet)
 	{
 	  if (type == orig_type)
-	    error_at (loc, "%qs is not a constant expression because %qT is "
-			   "volatile", "__builtin_bit_cast", type);
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 具有 volatile 属性", "__builtin_bit_cast", type);
 	  else
-	    error_at (loc, "%qs is not a constant expression because %qT "
-			   "contains a volatile subobject",
+	    error_at (loc,"%qs 不是一个常量表达式，因为 %qT 包含了一个 volatile 子对象",
 		      "__builtin_bit_cast", orig_type);
 	}
       return true;
@@ -6229,7 +6218,7 @@ outside_lifetime_error (location_t loc, tree r)
   else
     {
       error_at (loc, "accessing %qE outside its lifetime", r);
-      inform (DECL_SOURCE_LOCATION (r), "declared here");
+      inform (DECL_SOURCE_LOCATION (r),"在此声明");
     }
 }
 
@@ -6267,16 +6256,13 @@ non_const_var_error (location_t loc, tree r, bool fundef_p)
   if (DECL_INITIAL (r) == error_mark_node)
     return;
   if (DECL_DECLARED_CONSTEXPR_P (r))
-    inform (DECL_SOURCE_LOCATION (r),
-	    "%qD used in its own initializer", r);
+    inform (DECL_SOURCE_LOCATION (r),"%qD用在其自身的初始值设定中", r);
   else if (INTEGRAL_OR_ENUMERATION_TYPE_P (type))
     {
       if (!CP_TYPE_CONST_P (type))
-	inform (DECL_SOURCE_LOCATION (r),
-		"%q#D is not const", r);
+	inform (DECL_SOURCE_LOCATION (r),"%q#D不是 const", r);
       else if (CP_TYPE_VOLATILE_P (type))
-	inform (DECL_SOURCE_LOCATION (r),
-		"%q#D is volatile", r);
+	inform (DECL_SOURCE_LOCATION (r),"%q#D是 volatile", r);
       else if (!DECL_INITIAL (r)
 	       || !TREE_CONSTANT (DECL_INITIAL (r))
 	       || !DECL_INITIALIZED_BY_CONSTANT_EXPRESSION_P (r))
@@ -6296,8 +6282,7 @@ non_const_var_error (location_t loc, tree r, bool fundef_p)
 	inform (DECL_SOURCE_LOCATION (r),
 		"%qD was not declared %<constexpr%>", r);
       else
-	inform (DECL_SOURCE_LOCATION (r),
-		"%qD does not have integral or enumeration type",
+	inform (DECL_SOURCE_LOCATION (r),"%qD 不是整型或枚举类型",
 		r);
     }
 }
@@ -6609,7 +6594,7 @@ cxx_eval_store_expression (const constexpr_ctx *ctx, tree t,
 	      else
 		error ("modification of %qE outside its lifetime "
 		       "is not a constant expression", object);
-	      inform (DECL_SOURCE_LOCATION (object), "declared here");
+	      inform (DECL_SOURCE_LOCATION (object),"在此声明");
 	    }
 	  else
 	    {
@@ -7734,7 +7719,7 @@ cxx_eval_constant_expression (const constexpr_ctx *ctx, tree t,
       if (TREE_OVERFLOW (t))
 	{
 	  if (!ctx->quiet)
-	    permerror (input_location, "overflow in constant expression");
+	    permerror (input_location,"常量表达式溢出");
 	  if (!flag_permissive || ctx->quiet)
 	    *overflow_p = true;
 	}
@@ -7786,7 +7771,7 @@ cxx_eval_constant_expression (const constexpr_ctx *ctx, tree t,
       else
 	{
 	  if (!ctx->quiet)
-	    error ("%qE is not a constant expression", t);
+	    error ("%qE不是一个常量表达式", t);
 	  *non_constant_p = true;
 	}
       break;
@@ -7917,7 +7902,7 @@ cxx_eval_constant_expression (const constexpr_ctx *ctx, tree t,
       else
 	{
 	  if (!ctx->quiet)
-	    error ("%qE is not a constant expression", t);
+	    error ("%qE不是一个常量表达式", t);
 	  *non_constant_p = true;
 	}
       break;
@@ -10068,8 +10053,7 @@ potential_constant_expression_1 (tree t, bool want_rval, bool strict, bool now,
 	    /* An empty class has no data to read.  */
 	    return true;
 	  if (flags & tf_error)
-	    constexpr_error (input_location, fundef_p,
-			     "%qE is not a constant expression", t);
+	    constexpr_error (input_location, fundef_p,"%qE不是一个常量表达式", t);
 	  return false;
 	}
       return true;
@@ -11062,8 +11046,7 @@ potential_constant_expression_1 (tree t, bool want_rval, bool strict, bool now,
     case CO_YIELD_EXPR:
     case CO_RETURN_EXPR:
       if (flags & tf_error)
-	constexpr_error (cp_expr_loc_or_loc (t, input_location), fundef_p,
-			 "%qE is not a constant expression", t);
+	constexpr_error (cp_expr_loc_or_loc (t, input_location), fundef_p,"%qE不是一个常量表达式", t);
       return false;
 
     /* Assume a TU-local entity is not constant, we'll error later when

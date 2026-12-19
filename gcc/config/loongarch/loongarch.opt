@@ -38,7 +38,7 @@ unsigned int recip_mask = 0
 ;; Base ISA
 Enum
 Name(isa_base) Type(int)
-Basic ISAs of LoongArch:
+LoongArch 的基本 ISA：
 
 EnumValue
 Enum(isa_base) String(la64) Value(ISA_BASE_LA64)
@@ -46,7 +46,7 @@ Enum(isa_base) String(la64) Value(ISA_BASE_LA64)
 ;; ISA extensions / adjustments
 Enum
 Name(isa_ext_fpu) Type(int)
-FPU types of LoongArch:
+LoongArch 的 FPU 类型：
 
 EnumValue
 Enum(isa_ext_fpu) String(none) Value(ISA_EXT_NONE)
@@ -59,7 +59,7 @@ Enum(isa_ext_fpu) String(64) Value(ISA_EXT_FPU64)
 
 mfpu=
 Target RejectNegative Joined ToLower Enum(isa_ext_fpu) Var(la_opt_fpu) Init(M_OPT_UNSET) Save
--mfpu=FPU	Generate code for the given FPU.
+-mfpu=FPU	为给定的 FPU 生成代码.
 
 mfpu=0
 Target RejectNegative Alias(mfpu=,none)
@@ -129,7 +129,7 @@ Enum(arch_type) String(la64v1.1) Value(ARCH_LA64V1_1)
 
 march=
 Target RejectNegative Joined Enum(arch_type) Var(la_opt_cpu_arch) Init(M_OPT_UNSET) Save
--march=PROCESSOR	Generate code for the given PROCESSOR ISA.
+-march=PROCESSOR	为给定的 PROCESSOR ISA 生成代码。
 
 Enum
 Name(tune_type) Type(int)
@@ -174,7 +174,7 @@ Enum(abi_base) String(lp64s) Value(ABI_BASE_LP64S)
 
 mabi=
 Target RejectNegative Joined ToLower Enum(abi_base) Var(la_opt_abi_base) Init(M_OPT_UNSET)
--mabi=BASEABI	Generate code that conforms to the given BASEABI.
+-mabi=BASEABI	生成遵循给定 BASEABI 的代码。
 
 
 ;; ABI Extension
@@ -294,7 +294,7 @@ Enum(tls_type) String(desc) Value(TLS_DESCRIPTORS)
 
 mtls-dialect=
 Target RejectNegative Joined Enum(tls_type) Var(la_opt_tls_dialect) Init(M_OPT_UNSET) Save
-Specify TLS dialect.
+指定 TLS 方言。
 
 -param=loongarch-vect-unroll-limit=
 Target Joined UInteger Var(la_vect_unroll_limit) Init(6) IntegerRange(1, 64) Param

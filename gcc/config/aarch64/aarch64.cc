@@ -12683,7 +12683,7 @@ aarch64_print_operand (FILE *f, rtx x, int code)
     case 0:
       if (x == NULL)
 	{
-	  output_operand_lossage ("missing operand");
+	  output_operand_lossage ("缺少操作数");
 	  return;
 	}
 

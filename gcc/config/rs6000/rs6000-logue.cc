@@ -1702,7 +1702,7 @@ rs6000_emit_allocate_stack (HOST_WIDE_INT size, rtx copy_reg, int copy_off)
 
   if (INTVAL (todec) != -size)
     {
-      warning (0, "stack frame too large");
+      warning (0,"栈帧太大");
       emit_insn (gen_trap ());
       return 0;
     }
@@ -1739,7 +1739,7 @@ rs6000_emit_allocate_stack (HOST_WIDE_INT size, rtx copy_reg, int copy_off)
 	  emit_move_insn (r11_reg, tmp_reg);
 	}
       else
-	warning (0, "stack limit expression is not supported");
+	warning (0,"不支持堆栈限制表达式");
     }
 
   if (flag_stack_clash_protection)
@@ -5573,8 +5573,7 @@ rs6000_expand_split_stack_prologue (void)
   if (global_regs[29])
     {
       error ("%qs uses register r29", "%<-fsplit-stack%>");
-      inform (DECL_SOURCE_LOCATION (global_regs_decl[29]),
-	      "conflicts with %qD", global_regs_decl[29]);
+      inform (DECL_SOURCE_LOCATION (global_regs_decl[29]),"与 %qD 冲突", global_regs_decl[29]);
     }
 
   allocate = info->total_size;

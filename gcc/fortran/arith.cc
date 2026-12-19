@@ -44,8 +44,7 @@ gfc_mpfr_to_mpz (mpz_t z, mpfr_t x, locus *where)
 
   if (mpfr_inf_p (x) || mpfr_nan_p (x))
     {
-      gfc_error ("Conversion of an Infinity or Not-a-Number at %L "
-		 "to INTEGER", where);
+      gfc_error ("在%L处把一个无穷大或非数转换为 INTEGER", where);
       mpz_set_ui (z, 0);
       return;
     }
@@ -104,26 +103,25 @@ gfc_arith_error (arith code)
   switch (code)
     {
     case ARITH_OK:
-      p = G_("Arithmetic OK at %L");
+      p = G_("%L处算术正常");
       break;
     case ARITH_OVERFLOW:
-      p = G_("Arithmetic overflow at %L");
+      p = G_("%L处算术上溢");
       break;
     case ARITH_UNDERFLOW:
-      p = G_("Arithmetic underflow at %L");
+      p = G_("%L处算术下溢");
       break;
     case ARITH_NAN:
-      p = G_("Arithmetic NaN at %L");
+      p = G_("%L处算术 NaN");
       break;
     case ARITH_DIV0:
-      p = G_("Division by zero at %L");
+      p = G_("%L处被零除");
       break;
     case ARITH_INCOMMENSURATE:
-      p = G_("Array operands are incommensurate at %L");
+      p = G_("%L处数组操作数无法被使用");
       break;
     case ARITH_ASYMMETRIC:
-      p = G_("Integer outside symmetric range implied by Standard Fortran"
-	     " at %L");
+      p = G_("%L处整数超出标准 Fortran 隐含的对称范围");
       break;
     case ARITH_WRONGCONCAT:
       p = G_("Illegal type in character concatenation at %L");
@@ -1116,8 +1114,7 @@ arith_power (gfc_expr *op1, gfc_expr *op2, gfc_expr **resultp)
 
       if (mpfr_cmp_si (op1->value.real, 0) < 0)
 	{
-	  gfc_error ("Raising a negative REAL at %L to "
-		     "a REAL power is prohibited", &op1->where);
+	  gfc_error ("%L处不能为负的 REAL 取 REAL 次幂", &op1->where);
 	  gfc_free_expr (result);
 	  return ARITH_PROHIBIT;
 	}
@@ -1661,7 +1658,7 @@ reduce_binary_aa (arith (*eval) (gfc_expr *, gfc_expr *, gfc_expr **),
   gfc_expr *r;
   arith rc = ARITH_OK;
 
-  if (!gfc_check_conformance (op1, op2, _("elemental binary operation")))
+  if (!gfc_check_conformance (op1, op2, _("基本二元操作")))
     return ARITH_INCOMMENSURATE;
 
   head = gfc_constructor_copy (op1->value.constructor);
@@ -2227,7 +2224,7 @@ arith_error (arith rc, gfc_typespec *from, gfc_typespec *to, locus *where)
   switch (rc)
     {
     case ARITH_OK:
-      gfc_error ("Arithmetic OK converting %s to %s at %L",
+      gfc_error ("%3$L处从 %1$s 转换到 %2$s 算术正常",
 		 gfc_typename (from), gfc_typename (to), where);
       break;
     case ARITH_OVERFLOW:
@@ -2246,16 +2243,15 @@ arith_error (arith rc, gfc_typespec *from, gfc_typespec *to, locus *where)
 		 gfc_typename (from), gfc_typename (to), where);
       break;
     case ARITH_DIV0:
-      gfc_error ("Division by zero converting %s to %s at %L",
+      gfc_error ("%3$L处从 %1$s 转换到 %2$s 时被零除",
 		 gfc_typename (from), gfc_typename (to), where);
       break;
     case ARITH_INCOMMENSURATE:
-      gfc_error ("Array operands are incommensurate converting %s to %s at %L",
+      gfc_error ("%3$L处从 %1$s 到 %2$s 的转换不适合数组操作数",
 		 gfc_typename (from), gfc_typename (to), where);
       break;
     case ARITH_ASYMMETRIC:
-      gfc_error ("Integer outside symmetric range implied by Standard Fortran"
-	 	 " converting %s to %s at %L",
+      gfc_error ("%3$L处将%1$s转换为%2$s时整数超过了标准 Fortran 所规定的对称范围",
 		 gfc_typename (from), gfc_typename (to), where);
       break;
     default:

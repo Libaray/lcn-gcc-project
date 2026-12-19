@@ -836,7 +836,7 @@ gen_float_relational (enum rtx_code test_code, /* relational test (EQ, etc) */
     case ORDERED:
       reverse_regs = 0; invert = 1; gen_fn = gen_sunordered_sf; break;
     default:
-      fatal_insn ("bad test", gen_rtx_fmt_ee (test_code, VOIDmode, cmp0, cmp1));
+      fatal_insn ("错误的测试", gen_rtx_fmt_ee (test_code, VOIDmode, cmp0, cmp1));
       reverse_regs = 0; invert = 0; gen_fn = 0; /* avoid compiler warnings */
     }
 
@@ -870,7 +870,7 @@ xtensa_expand_conditional_branch (rtx *operands, machine_mode mode)
 
     case E_DFmode:
     default:
-      fatal_insn ("bad test", gen_rtx_fmt_ee (test_code, VOIDmode, cmp0, cmp1));
+      fatal_insn ("错误的测试", gen_rtx_fmt_ee (test_code, VOIDmode, cmp0, cmp1));
 
     case E_SImode:
       cmp = gen_int_relational (test_code, cmp0, cmp1);
@@ -2910,7 +2910,7 @@ xtensa_option_override (void)
     target_flags |= MASK_CONST16;
 
   if (!TARGET_BOOLEANS && TARGET_HARD_FLOAT)
-    error ("boolean registers required for the floating-point option");
+    error ("浮点选项需要布尔寄存器");
 
   /* Set up array giving whether a given register can hold a given mode.  */
   for (mode = VOIDmode;
@@ -2952,7 +2952,7 @@ xtensa_option_override (void)
   else if (XTENSA_ALWAYS_PIC)
     {
       if (TARGET_CONST16)
-	error ("PIC is required but not supported with CONST16 instructions");
+	error ("需要 PIC，但 CONST16 指令不支持");
       flag_pic = 1;
     }
   /* There's no need for -fPIC (as opposed to -fpic) on Xtensa.  */
@@ -3080,7 +3080,7 @@ print_operand (FILE *file, rtx x, int letter)
       if (REG_P (x) || SUBREG_P (x))
 	fprintf (file, "%s", reg_names[xt_true_regnum (x) + 1]);
       else
-	output_operand_lossage ("invalid %%D value");
+	output_operand_lossage ("无效的 %%D 值");
       break;
 
     case 'v':
@@ -3102,7 +3102,7 @@ print_operand (FILE *file, rtx x, int letter)
 	    }
 	}
       else
-	output_operand_lossage ("invalid %%v value");
+	output_operand_lossage ("无效 %%v 值");
       break;
 
     case 'N':
@@ -3114,7 +3114,7 @@ print_operand (FILE *file, rtx x, int letter)
 	  output_address (GET_MODE (x), XEXP (x, 0));
 	}
       else
-	output_operand_lossage ("invalid %%N value");
+	output_operand_lossage ("无效 %%N 值");
       break;
 
     case 'K':
@@ -3122,40 +3122,40 @@ print_operand (FILE *file, rtx x, int letter)
 	{
 	  unsigned val = INTVAL (x);
 	  if (!xtensa_mask_immediate (val))
-	    fatal_insn ("invalid mask", x);
+	    fatal_insn ("无效掩码", x);
 
 	  fprintf (file, "%d", floor_log2 (val + 1));
 	}
       else
-	output_operand_lossage ("invalid %%K value");
+	output_operand_lossage ("无效 %%K 值");
       break;
 
     case 'L':
       if (CONST_INT_P (x))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, (32 - INTVAL (x)) & 0x1f);
       else
-	output_operand_lossage ("invalid %%L value");
+	output_operand_lossage ("无效 %%L 值");
       break;
 
     case 'R':
       if (CONST_INT_P (x))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (x) & 0x1f);
       else
-	output_operand_lossage ("invalid %%R value");
+	output_operand_lossage ("无效 %%R 值");
       break;
 
     case 'x':
       if (CONST_INT_P (x))
 	printx (file, INTVAL (x));
       else
-	output_operand_lossage ("invalid %%x value");
+	output_operand_lossage ("无效 %%x 值");
       break;
 
     case 'd':
       if (CONST_INT_P (x))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (x));
       else
-	output_operand_lossage ("invalid %%d value");
+	output_operand_lossage ("无效的 %%d 值");
       break;
 
     case 't':
@@ -3174,7 +3174,7 @@ print_operand (FILE *file, rtx x, int letter)
 	      fprintf (file, "0x%08lx@%c", l, letter == 't' ? 'h' : 'l');
 	    }
 	  else
-	    output_operand_lossage ("invalid %%t/%%b value");
+	    output_operand_lossage ("无效的 %%t/%%b 值");
 	}
       else if (GET_CODE (x) == CONST)
 	{
@@ -3184,7 +3184,7 @@ print_operand (FILE *file, rtx x, int letter)
 	      || (! SYMBOL_REF_P (XEXP (XEXP (x, 0), 0))
 		  && ! LABEL_REF_P (XEXP (XEXP (x, 0), 0)))
 	      || ! CONST_INT_P (XEXP (XEXP (x, 0), 1)))
-	    output_operand_lossage ("invalid %%t/%%b value");
+	    output_operand_lossage ("无效的 %%t/%%b 值");
 	  print_operand (file, XEXP (XEXP (x, 0), 0), 0);
 	  fputs (letter == 't' ? "@h" : "@l", file);
 	  /* There must be a non-alphanumeric character between 'h' or 'l'
@@ -3237,7 +3237,7 @@ print_operand_address (FILE *file, rtx addr)
   switch (GET_CODE (addr))
     {
     default:
-      fatal_insn ("invalid address", addr);
+      fatal_insn ("无效地址", addr);
       break;
 
     case REG:
@@ -3262,7 +3262,7 @@ print_operand_address (FILE *file, rtx addr)
 	    offset = arg0;
 	  }
 	else
-	  fatal_insn ("no register in address", addr);
+	  fatal_insn ("地址中无寄存器", addr);
 
 	if (CONSTANT_P (offset))
 	  {
@@ -3270,7 +3270,7 @@ print_operand_address (FILE *file, rtx addr)
 	    output_addr_const (file, offset);
 	  }
 	else
-	  fatal_insn ("address offset not a constant", addr);
+	  fatal_insn ("地址偏移量不是一个常量", addr);
       }
       break;
 
@@ -4271,7 +4271,7 @@ xtensa_fold_builtin (tree fndecl, int n_args ATTRIBUTE_UNUSED, tree *args,
       break;
 
     default:
-      internal_error ("bad builtin code");
+      internal_error ("错误的内建代码");
       break;
     }
 
@@ -4297,7 +4297,7 @@ xtensa_expand_builtin (tree exp, rtx target,
       return expand_call (exp, target, ignore);
 
     default:
-      internal_error ("bad builtin code");
+      internal_error ("错误的内建代码");
     }
   return NULL_RTX;
 }

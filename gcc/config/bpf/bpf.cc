@@ -90,7 +90,7 @@ bpf_handle_fndecl_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -1062,7 +1062,7 @@ bpf_expand_builtin (tree exp, rtx target ATTRIBUTE_UNUSED,
       if (!maybe_expand_insn (abs_icode, 2, ops)
 	  && !maybe_expand_insn (ind_icode, 2, ops))
 	{
-	  error ("invalid argument to built-in function");
+	  error ("内建函数实参无效");
 	  return gen_rtx_REG (ops[0].mode, BPF_R0);
 	}
 

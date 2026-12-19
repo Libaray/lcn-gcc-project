@@ -170,8 +170,7 @@ copy_comment (cpp_reader *pfile, const uchar *cur, int in_define)
     unterminated = _cpp_skip_block_comment (pfile);
 
   if (unterminated)
-    cpp_error_with_line (pfile, CPP_DL_ERROR, src_loc, 0,
-			 "unterminated comment");
+    cpp_error_with_line (pfile, CPP_DL_ERROR, src_loc, 0,"未结束的注释");
 
   /* Comments in directives become spaces so that tokens are properly
      separated when the ISO preprocessor re-lexes the line.  The
@@ -818,8 +817,7 @@ _cpp_scan_out_logical_line (cpp_reader *pfile, cpp_macro *macro,
     _cpp_release_buff (pfile, fmacro.buff);
 
   if (lex_state == ls_fun_close)
-    cpp_error_with_line (pfile, CPP_DL_ERROR, fmacro.line, 0,
-			 "unterminated argument list invoking macro %qs",
+    cpp_error_with_line (pfile, CPP_DL_ERROR, fmacro.line, 0,"调用宏 %qs 时参数列表未终止",
 			 NODE_NAME (fmacro.node));
   return result;
 }
@@ -887,8 +885,7 @@ recursive_macro (cpp_reader *pfile, cpp_hashnode *node)
     }
 
   if (recursing)
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "detected recursion whilst expanding macro %qs",
+    cpp_error (pfile, CPP_DL_ERROR,"展开宏 %qs 时检测到递归",
 	       NODE_NAME (node));
 
   return recursing;
@@ -1111,7 +1108,7 @@ scan_parameters (cpp_reader *pfile, unsigned *n_ptr)
   *n_ptr = nparms;
 
   if (!ok)
-    cpp_error (pfile, CPP_DL_ERROR, "syntax error in macro parameter list");
+    cpp_error (pfile, CPP_DL_ERROR,"宏参数列表语法错误");
 
   CUR (pfile->context) = cur + (*cur == ')');
 

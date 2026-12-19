@@ -505,8 +505,7 @@ instrument_builtin_call (gimple_stmt_iterator *gsi)
     else
       {
 	if (fcode == BUILT_IN_ATOMIC_THREAD_FENCE)
-	  warning_at (gimple_location (stmt), OPT_Wtsan,
-		      "%qs is not supported with %qs", "atomic_thread_fence",
+	  warning_at (gimple_location (stmt), OPT_Wtsan,"%qs 不支持与 %qs 一起使用", "atomic_thread_fence",
 		      "-fsanitize=thread");
 
 	tree decl = builtin_decl_implicit (tsan_atomic_table[i].tsan_fcode);

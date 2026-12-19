@@ -292,11 +292,11 @@ Driver Joined Alias(u)
 
 -help
 Common Driver Var(help_flag)
-Display this information.
+显示此信息。
 
 -help=
 Common Driver Joined
---help=<class>	Display descriptions of a specific class of options.  <class> is one or more of optimizers, target, warnings, undocumented, params.
+--help=<class>	显示特定选项类的描述。其中 <class> 可以是以下之一：optimizers, target, warnings, undocumented, params。
 
 -language
 Driver Separate Alias(x)
@@ -326,10 +326,10 @@ Common Alias(w)
 Common Alias(O)
 
 -output
-Common Driver Separate Alias(o) MissingArgError(missing filename after %qs)
+Common Driver Separate Alias(o) MissingArgError(%qs后缺少文件名)
 
 -output=
-Common Driver Joined Alias(o) MissingArgError(missing filename after %qs)
+Common Driver Joined Alias(o) MissingArgError(%qs后缺少文件名)
 
 -pass-exit-codes
 Driver Alias(pass-exit-codes)
@@ -426,7 +426,7 @@ Driver Alias(time)
 ;; This option is used by lto-wrapper to reduce the peak disk-usage when
 ;; linking with many .LTRANS units.
 truncate
-Driver Separate Undocumented MissingArgError(missing filename after %qs)
+Driver Separate Undocumented MissingArgError(%qs后缺少文件名)
 
 -verbose
 Driver Alias(v)
@@ -469,7 +469,7 @@ Driver
 
 O
 Common JoinedOrMissing Optimization
--O<number>	Set optimization level to <number>.
+-O<number>	将优化等级设为 N。
 
 Os
 Common Optimization
@@ -525,7 +525,7 @@ Driver Joined
 
 W
 Common RejectNegative Warning Alias(Wextra)
-This switch is deprecated; use -Wextra instead.
+已弃用此开关；请改用 -Wextra。
 
 Wa,
 Driver JoinedOrMissing RejectNegative
@@ -646,7 +646,7 @@ Warn when -fhardened did not enable an option from its set.
 
 Whsa
 Common Ignore Warning
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 Wimplicit-fallthrough
 Common Alias(Wimplicit-fallthrough=,3,0) Warning
@@ -657,7 +657,7 @@ Warn when a switch case falls through.
 
 Winfinite-recursion
 Var(warn_infinite_recursion) Warning
-Warn for infinitely recursive calls.
+为无限递归调用给出警告。
 
 Winline
 Common Var(warn_inline) Warning Optimization
@@ -688,7 +688,7 @@ Warn if dereferencing a NULL pointer may lead to erroneous or undefined behavior
 
 Wunsafe-loop-optimizations
 Common Ignore Warning
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 Wmissing-noreturn
 Common Warning Alias(Wsuggest-attribute=noreturn)
@@ -846,7 +846,7 @@ Warn about maybe uninitialized automatic variables.
 
 Wunreachable-code
 Common Ignore Warning
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 Wunused
 Common Var(warn_unused) Init(0) Warning
@@ -931,7 +931,7 @@ Driver
 
 aux-info
 Common Separate Var(aux_info_file_name)
--aux-info <file>	Emit declaration information into <file>.
+-aux-info <file>	将声明信息写入文件。
 
 aux-info=
 Common Joined Alias(aux-info)
@@ -944,11 +944,11 @@ Driver
 
 d
 Common Joined
--d<letters>	Enable dumps from specific passes of the compiler.
+-d<letters>	为指定的某趟汇译启用内存转储。
 
 dumpbase
 Driver Common Separate Var(dump_base_name)
--dumpbase <file>	Set the file basename to be used for dumps.
+-dumpbase <file>	设定内存转储使用的文件基本名。
 
 dumpbase-ext
 Driver Common Separate Var(dump_base_ext)
@@ -956,7 +956,7 @@ Driver Common Separate Var(dump_base_ext)
 
 dumpdir
 Driver Common Separate Var(dump_dir_name)
--dumpdir <dir>	Set the directory name to be used for dumps.
+-dumpdir <dir>	设定内存转储使用的目录名。
 
 dumpmachine
 Driver
@@ -1109,19 +1109,19 @@ Enable static analysis pass.
 
 fargument-alias
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fargument-noalias
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fargument-noalias-global
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fargument-noalias-anything
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fsanitize=
 Common Driver Joined
@@ -1207,15 +1207,15 @@ Use profiling information for branch probabilities.
 
 fbranch-target-load-optimize
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fbranch-target-load-optimize2
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fbtr-bb-exclusive
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fcallgraph-info
 Common RejectNegative Var(flag_callgraph_info) Init(NO_CALLGRAPH_INFO);
@@ -1227,11 +1227,11 @@ Output callgraph information on a per-file basis with decorations.
 
 fcall-saved-
 Common Joined RejectNegative Var(common_deferred_options) Defer
--fcall-saved-<register>	Mark <register> as being preserved across functions.
+-fcall-saved-<register>	认为寄存器在函数调用后值不变。
 
 fcall-used-
 Common Joined RejectNegative Var(common_deferred_options) Defer
--fcall-used-<register>	Mark <register> as being corrupted by function calls.
+-fcall-used-<register>	认为寄存器的值将被函数调用所改变。
 
 ; Nonzero for -fcaller-saves: allocate values in regs that need to
 ; be saved across function calls, if that produces overall better code.
@@ -1278,7 +1278,7 @@ Driver
 
 fcompare-debug=
 Common Driver JoinedOrMissing RejectNegative Var(flag_compare_debug_opt)
--fcompare-debug[=<opts>]	Compile with and without e.g. -gtoggle, and compare the final-insns dump.
+-fcompare-debug[=<opts>]	分别在带与不带“选项”，例如 -gtoggle，的情况下编译，然后比较最后的指令输出。
 
 fcompare-debug-second
 Common Driver RejectNegative Var(flag_compare_debug)
@@ -1310,7 +1310,7 @@ When running CSE, follow jumps to their targets.
 
 fcse-skip-blocks
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fcx-limited-range
 Common Var(flag_cx_limited_range) Optimization SetByCombined
@@ -1326,7 +1326,7 @@ Place data items into their own section.
 
 fdbg-cnt-list
 Common Var(flag_dbg_cnt_list)
-List all available debugging counters with their limits and counts.
+列出所有可用的调试计数器及其极限和计数。
 
 fdbg-cnt=
 Common RejectNegative Joined Var(common_deferred_options) Defer
@@ -1342,7 +1342,7 @@ Common Joined RejectNegative Var(common_deferred_options) Defer
 
 fdebug-types-section
 Common Var(flag_debug_types_section) Init(0)
-Output .debug_types section when using DWARF v4 debuginfo.
+使用 DWARF v4 debuginfo 时输出 .debug_types 区段。
 
 ; Nonzero for -fdefer-pop: don't pop args after each function call
 ; instead save them up to pop many calls' args with one insns.
@@ -1647,7 +1647,7 @@ Suppress output of previous and next insn numbers in debugging dumps.
 
 fdwarf2-cfi-asm
 Common Var(flag_dwarf2_cfi_asm) Init(HAVE_GAS_CFI_DIRECTIVE)
-Enable CFI tables via GAS assembler directives.
+用 GAS 汇编指示来启用 CFI 表。
 
 fearly-inlining
 Common Var(flag_early_inlining) Init(1) Optimization
@@ -1655,7 +1655,7 @@ Perform early inlining.
 
 feliminate-dwarf2-dups
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fipa-sra
 Common Var(flag_ipa_sra) Init(0) Optimization
@@ -1671,7 +1671,7 @@ Perform unused type elimination in debug info.
 
 femit-class-debug-always
 Common Var(flag_emit_class_debug_always) Init(0)
-Do not suppress C++ class debug information.
+保留 C++ 类调试信息。
 
 fexceptions
 Common Var(flag_exceptions) Optimization EnabledBy(fnon-call-exceptions)
@@ -1737,7 +1737,7 @@ Don't allocate floats and doubles in extended-precision registers.
 
 fforce-addr
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fforward-propagate
 Common Var(flag_forward_propagate) Optimization
@@ -1836,7 +1836,7 @@ Common Undocumented Var(flag_keep_gc_roots_live) Optimization
 
 flarge-source-files
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 flate-combine-instructions
 Common Var(flag_late_combine_instructions) Optimization Init(0)
@@ -1873,7 +1873,7 @@ Use STB_GNU_UNIQUE if supported by the assembler.
 
 floop-flatten
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 floop-nest-optimize
 Common Var(flag_loop_nest_optimize) Optimization
@@ -1959,7 +1959,7 @@ Common Joined RejectNegative Enum(stack_reuse_level) Var(flag_stack_reuse) Init(
 -fstack-reuse=[all|named_vars|none]	Set stack reuse level for local variables.
 
 Enum
-Name(stack_reuse_level) Type(enum stack_reuse_level) UnknownError(unknown Stack Reuse Level %qs)
+Name(stack_reuse_level) Type(enum stack_reuse_level) UnknownError(未知的栈重用级别%qs)
 
 EnumValue
 Enum(stack_reuse_level) String(all) Value(SR_ALL)
@@ -1976,7 +1976,7 @@ Convert conditional jumps in innermost loops to branchless equivalents.
 
 ftree-loop-if-convert-stores
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ; -finhibit-size-directive inhibits output of .size for ELF.
 ; This is used only for compiling crtstuff.c,
@@ -2106,7 +2106,7 @@ Perform cloning to make Interprocedural constant propagation stronger.
 
 fipa-cp-alignment
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fipa-bit-cp
 Common Var(flag_ipa_bit_cp) Optimization
@@ -2158,11 +2158,11 @@ Reduce stack alignment on call sites if possible.
 
 fipa-matrix-reorg
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fipa-struct-reorg
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fipa-vrp
 Common Var(flag_ipa_vrp) Optimization
@@ -2177,7 +2177,7 @@ Common Var(flag_ipa_strict_aliasing) Init(1) Optimization
 Assume strict aliasing rules apply across (uninlined) function boundaries.
 
 Enum
-Name(ira_algorithm) Type(enum ira_algorithm) UnknownError(unknown IRA algorithm %qs)
+Name(ira_algorithm) Type(enum ira_algorithm) UnknownError(未知的 IRA 算法 %qs)
 
 EnumValue
 Enum(ira_algorithm) String(CB) Value(IRA_ALGORITHM_CB)
@@ -2213,15 +2213,15 @@ in RTL loop optimizations.
 
 fira-share-save-slots
 Common Var(flag_ira_share_save_slots) Init(1) Optimization
-Share slots for saving different hard registers.
+为保存不同的硬寄存器的共享槽。
 
 fira-share-spill-slots
 Common Var(flag_ira_share_spill_slots) Init(1) Optimization
-Share stack slots for spilled pseudo-registers.
+为溢出的伪寄存器共享堆栈槽。
 
 fira-verbose=
 Common RejectNegative Joined UInteger Var(flag_ira_verbose) Init(5)
--fira-verbose=<number>	Control IRA's level of diagnostic messages.
+-fira-verbose=<number>	控制 IRA 诊断信息的级别。
 
 fivopts
 Common Var(flag_ivopts) Init(1) Optimization
@@ -2253,7 +2253,7 @@ Give external symbols a leading underscore.
 
 floop-optimize
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 flra-remat
 Common Var(flag_lra_remat) Optimization
@@ -2261,7 +2261,7 @@ Do CFG-sensitive rematerialization in LRA.
 
 flto
 Common
-Enable link-time optimization.
+启用链接时优化。
 
 flto=
 Common RejectNegative Joined Var(flag_lto)
@@ -2307,7 +2307,7 @@ Use zlib/zstd compression level <number> for IL.
 
 flto-odr-type-merging
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 flto-report
 Common Var(flag_lto_report) Init(0)
@@ -2473,7 +2473,7 @@ If neither case applies, generate table-based CRC.
 
 foptimize-register-move
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 foptimize-sibling-calls
 Common Var(flag_optimize_sibling_calls) Optimization
@@ -2549,7 +2549,7 @@ Common Joined RejectNegative Var(common_deferred_options) Defer
 
 fpredictive-commoning
 Common Var(flag_predictive_commoning) Optimization
-Run predictive commoning optimization.
+启用预测公因子优化。
 
 fprefetch-loop-arrays
 Common Var(flag_prefetch_loop_arrays) Init(-1) Optimization
@@ -2691,7 +2691,7 @@ Common Joined RejectNegative Var(common_deferred_options) Defer
 ; they never reach the object file.
 frecord-gcc-switches
 Common Var(flag_record_gcc_switches)
-Record gcc command line switches in the object file.
+在目标文件中记录 gcc 命令行开关。
 
 freg-struct-return
 Common NegativeAlias Alias(fpcc_struct_return) Optimization
@@ -2699,7 +2699,7 @@ Return small aggregates in registers.
 
 fregmove
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 flifetime-dse
 Common Var(flag_lifetime_dse,2) Init(2) Optimization
@@ -2777,7 +2777,7 @@ Add a common subexpression elimination pass after loop optimizations.
 
 frerun-loop-opt
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 frounding-math
 Common Var(flag_rounding_math) Optimization SetByCombined
@@ -2813,7 +2813,7 @@ If scheduling post reload, do superblock scheduling.
 
 fsched2-use-traces
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fschedule-insns
 Common Var(flag_schedule_insns) Optimization
@@ -2906,11 +2906,11 @@ Access data in the same section from shared anchor points.
 
 fsee
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fzee
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 free
 Common Var(flag_ree) Init(0) Optimization
@@ -3019,7 +3019,7 @@ Output stack usage information on a per-function basis.
 
 fstrength-reduce
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ; Nonzero if we should do (language-dependent) alias analysis.
 ; Typically, this analysis will assume that expressions of certain
@@ -3091,7 +3091,7 @@ Common Joined RejectNegative Enum(tls_model) Var(flag_tls_default) Init(TLS_MODE
 -ftls-model=[global-dynamic|local-dynamic|initial-exec|local-exec]	Set the default thread-local storage code generation model.
 
 Enum
-Name(tls_model) Type(enum tls_model) UnknownError(unknown TLS model %qs)
+Name(tls_model) Type(enum tls_model) UnknownError(未知的 TLS 模型 %qs)
 
 EnumValue
 Enum(tls_model) String(global-dynamic) Value(TLS_MODEL_GLOBAL_DYNAMIC)
@@ -3154,7 +3154,7 @@ Enable SSA-BIT-CCP optimization on trees.
 
 ftree-store-ccp
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-ch
 Common Var(flag_tree_ch) Optimization
@@ -3162,7 +3162,7 @@ Enable loop header copying on trees.
 
 ftree-coalesce-inlined-vars
 Common Ignore RejectNegative
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-coalesce-vars
 Common Var(flag_tree_coalesce_vars) Optimization
@@ -3170,7 +3170,7 @@ Enable SSA coalescing of user variables.
 
 ftree-copyrename
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-copy-prop
 Common Var(flag_tree_copy_prop) Optimization
@@ -3178,7 +3178,7 @@ Enable copy propagation on trees.
 
 ftree-store-copy-prop
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-cselim
 Common Var(flag_tree_cselim) Optimization
@@ -3186,7 +3186,7 @@ Transform condition stores into unconditional ones.
 
 ftree-switch-conversion
 Common Var(flag_tree_switch_conversion) Optimization
-Perform conversions of switch initializations.
+转换开关初始化。
 
 ftree-dce
 Common Var(flag_tree_dce) Optimization
@@ -3259,7 +3259,7 @@ Common Joined RejectNegative UInteger Var(flag_tree_parallelize_loops) Init(1) O
 
 ftree-phiprop
 Common Var(flag_tree_phiprop) Init(1) Optimization
-Enable hoisting loads from conditional pointers.
+为条件指针外提内存读取操作。
 
 ftree-pre
 Common Var(flag_tree_pre) Optimization
@@ -3271,7 +3271,7 @@ In SSA-PRE optimization on trees, enable partial-partial redundancy elimination.
 
 ftree-pta
 Common Var(flag_tree_pta) Optimization
-Perform function-local points-to analysis on trees.
+在树上进行函数内的指向分析。
 
 ftree-reassoc
 Common Var(flag_tree_reassoc) Init(1) Optimization
@@ -3279,7 +3279,7 @@ Enable reassociation on tree level.
 
 ftree-salias
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-sink
 Common Var(flag_tree_sink) Optimization
@@ -3339,7 +3339,7 @@ Undocumented Var(flag_cunroll_grow_size) Optimization
 ; exit condition are not infinite
 funsafe-loop-optimizations
 Common Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 fassociative-math
 Common Var(flag_associative_math) SetByCombined Optimization
@@ -3348,7 +3348,7 @@ result of the operation due to rounding.
 
 freciprocal-math
 Common Var(flag_reciprocal_math) SetByCombined Optimization
-Same as -fassociative-math for expressions which include division.
+与 -fassociative-math 相同，作用于包含除法的表达式。
 
 ; Nonzero means that unsafe floating-point math optimizations are allowed
 ; for the sake of speed.  IEEE compliance is not guaranteed, and operations
@@ -3427,7 +3427,7 @@ Enable vectorization on trees.
 
 ftree-vectorizer-verbose=
 Common Joined RejectNegative Ignore
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-loop-vectorize
 Common Var(flag_tree_loop_vectorize) Optimization EnabledBy(ftree-vectorize)
@@ -3466,11 +3466,11 @@ Enables the dynamic vectorizer cost model.  Preserved for backward compatibility
 
 ftree-vect-loop-version
 Common Ignore
-Does nothing. Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 ftree-scev-cprop
 Common Var(flag_tree_scev_cprop) Init(1) Optimization
-Enable copy propagation of scalar-evolution information.
+为标量演化信息进行复写传递。
 
 ftrivial-auto-var-init=
 Common Joined RejectNegative Enum(auto_init_type) Var(flag_auto_var_init) Init(AUTO_INIT_UNINITIALIZED) Optimization
@@ -3607,19 +3607,19 @@ Generate debug information in CodeView format.
 
 gcoff
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gcoff1
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gcoff2
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gcoff3
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gcolumn-info
 Common Driver Var(debug_column_info,1) Init(1)
@@ -3693,11 +3693,11 @@ Generate debug information in separate .dwo files.
 
 gstabs
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gstabs+
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gstatement-frontiers
 Common Driver Var(debug_nonbind_markers_p) PerFunction
@@ -3728,11 +3728,11 @@ Generate debug information in VMS format.
 
 gxcoff
 Common Driver WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 gxcoff+
 Common Driver JoinedOrMissing  WarnRemoved
-Does nothing.  Preserved for backward compatibility.
+不起作用。为向前兼容保留的选项。
 
 Enum
 Name(compressed_debug_sections) Type(int)
@@ -3764,7 +3764,7 @@ Driver Joined Separate
 
 iplugindir=
 Common Joined Var(plugindir_string) Init(0)
--iplugindir=<dir>	Set <dir> to be the default plugin directory.
+-iplugindir=<dir>	将目录设定为默认的插件子目录。
 
 imultiarch
 Common Joined Separate RejectDriver Var(imultiarch) Init(0)
@@ -3795,8 +3795,8 @@ nostdlib++
 Driver
 
 o
-Common Driver Joined Separate Var(asm_file_name) MissingArgError(missing filename after %qs)
--o <file>	Place output into <file>.
+Common Driver Joined Separate Var(asm_file_name) MissingArgError(%qs后缺少文件名)
+-o <file>	将输出写入文件。
 
 p
 Common Var(profile_flag)
@@ -3882,15 +3882,15 @@ Driver
 
 v
 Common Driver Var(verbose_flag)
-Enable verbose output.
+启用详细输出。
 
 version
 Common Var(version_flag) RejectDriver
-Display the compiler's version.
+显示编译器版本。
 
 w
 Common Var(inhibit_warnings)
-Suppress warnings.
+不显示警告。
 
 wrapper
 Driver Separate Var(wrapper_string)
@@ -3900,7 +3900,7 @@ Driver Joined Separate
 
 shared
 Driver RejectNegative Negative(static-pie)
-Create a shared library.
+生成一个共享库。
 
 shared-libgcc
 Driver

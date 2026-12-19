@@ -68,7 +68,7 @@ along with GCC; see the file COPYING3.  If not see
   "%(link_pmem_wrap) "                          \
   "%(link_rodata_in_ram) "                      \
   "%(link_no_call_main) "                       \
-  "%{shared:%eshared is not supported} "
+  "%{shared:%e不支持 shared} "
 
 #undef  LIB_SPEC
 #define LIB_SPEC " %{!mmcu=avr1:-lc} "

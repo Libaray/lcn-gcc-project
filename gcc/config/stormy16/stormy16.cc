@@ -1199,7 +1199,7 @@ xstormy16_expand_prologue (void)
   layout = xstormy16_compute_stack_layout ();
 
   if (layout.locals_size >= 32768)
-    error ("local variable memory requirements exceed capacity");
+    error ("局部变量内存需求超过容量限制");
 
   if (flag_stack_usage_info)
     current_function_static_stack_size = layout.frame_size;
@@ -1892,7 +1892,7 @@ xstormy16_print_operand (FILE *file, rtx x, int code)
 	if (CONST_INT_P (x))
 	  xx = INTVAL (x);
 	else
-	  output_operand_lossage ("'B' operand is not constant");
+	  output_operand_lossage ("‘B’操作数不是一个常量");
 
 	/* GCC sign-extends masks with the MSB set, so we have to
 	   detect all the cases that differ only in sign extension
@@ -1919,7 +1919,7 @@ xstormy16_print_operand (FILE *file, rtx x, int code)
 	  }
 
 	if (l == -1)
-	  output_operand_lossage ("'B' operand has multiple bits set");
+	  output_operand_lossage ("‘B’操作数设置了多个位");
 
 	fprintf (file, IMMEDIATE_PREFIX HOST_WIDE_INT_PRINT_DEC, l);
 	return;
@@ -1945,7 +1945,7 @@ xstormy16_print_operand (FILE *file, rtx x, int code)
 	if (CONST_INT_P (x))
 	  xx = INTVAL (x);
 	else
-	  output_operand_lossage ("'o' operand is not constant");
+	  output_operand_lossage ("‘o’操作数不是一个常量");
 
 	if (code == 'O')
 	  xx = -xx;
@@ -1963,7 +1963,7 @@ xstormy16_print_operand (FILE *file, rtx x, int code)
 	if (CONST_INT_P (x))
 	  xx = INTVAL (x);
 	else
-	  output_operand_lossage ("'B' operand is not constant");
+	  output_operand_lossage ("‘B’操作数不是一个常量");
 
 	l = 7 - xx;
 
@@ -1985,7 +1985,7 @@ xstormy16_print_operand (FILE *file, rtx x, int code)
       break;
 
     default:
-      output_operand_lossage ("xstormy16_print_operand: unknown code");
+      output_operand_lossage ("xstormy16_print_operand：未知代码");
       return;
     }
 
@@ -2029,7 +2029,7 @@ xstormy16_expand_casesi (rtx index, rtx lower_bound, rtx range,
   /* This code uses 'br', so it can deal only with tables of size up to
      8192 entries.  */
   if (range_i >= 8192)
-    sorry ("switch statement of size %lu entries too large",
+    sorry ("switch 语句太大(%lu 个条目)",
 	   (unsigned long) range_i);
 
   index = expand_binop (SImode, sub_optab, index, lower_bound, NULL_RTX, 0,
@@ -2400,7 +2400,7 @@ xstormy16_handle_interrupt_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_TYPE)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -2422,8 +2422,7 @@ xstormy16_handle_below100_attribute (tree *node,
       && TREE_CODE (*node) != POINTER_TYPE
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes,
-	       "%<__BELOW100__%> attribute only applies to variables");
+      warning (OPT_Wattributes,"属性%<__BELOW100__%>只对变量类型起作用");
       *no_add_attrs = true;
     }
   else if (args == NULL_TREE && VAR_P (*node))

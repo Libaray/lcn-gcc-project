@@ -21,7 +21,7 @@
 
 Enum
 Name(c6x_isa) Type(int)
-Known C6X ISAs (for use with the -march= option):
+已知 C6X ISA (用于 -march= 选项)：
 
 EnumValue
 Enum(c6x_isa) String(c62x) Value(0)

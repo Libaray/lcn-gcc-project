@@ -363,8 +363,7 @@ get_section (const char *name, unsigned int flags, tree decl,
 	      else
 		error ("section type conflict with %qD in section %qs",
 		       sect->named.decl, name);
-	      inform (DECL_SOURCE_LOCATION (sect->named.decl),
-		      "%qD was declared here", sect->named.decl);
+	      inform (DECL_SOURCE_LOCATION (sect->named.decl),"%qD在此声明", sect->named.decl);
 	    }
 	  else if (decl != NULL && DECL_P (decl))
 	    error ("%+qD causes a section type conflict for section %qs",
@@ -1512,7 +1511,7 @@ make_decl_rtl (tree decl)
   if (name[0] != '*' && TREE_CODE (decl) != FUNCTION_DECL
       && DECL_REGISTER (decl))
     {
-      error ("register name not specified for %q+D", decl);
+      error ("%q+D的寄存器名无效", decl);
     }
   else if (TREE_CODE (decl) != FUNCTION_DECL && DECL_REGISTER (decl))
     {
@@ -1521,11 +1520,11 @@ make_decl_rtl (tree decl)
       reg_number = decode_reg_name (asmspec);
       /* First detect errors in declaring global registers.  */
       if (reg_number == -1)
-	error ("register name not specified for %q+D", decl);
+	error ("%q+D的寄存器名无效", decl);
       else if (reg_number < 0)
-	error ("invalid register name for %q+D", decl);
+	error ("%q+D的寄存器名无效", decl);
       else if (mode == BLKmode)
-	error ("data type of %q+D isn%'t suitable for a register",
+	error ("为%q+D指定的寄存器不适合此数据类型",
 	       decl);
       else if (!in_hard_reg_set_p (accessible_reg_set, mode, reg_number))
 	error ("the register specified for %q+D cannot be accessed"
@@ -1534,7 +1533,7 @@ make_decl_rtl (tree decl)
 	error ("the register specified for %q+D is not general enough"
 	       " to be used as a register variable", decl);
       else if (!targetm.hard_regno_mode_ok (reg_number, mode))
-	error ("register specified for %q+D isn%'t suitable for data type",
+	error ("为%q+D指定的寄存器不适合此数据类型",
                decl);
       else if (reg_number != HARD_FRAME_POINTER_REGNUM
 	       && (reg_number == FRAME_POINTER_REGNUM
@@ -1553,12 +1552,10 @@ make_decl_rtl (tree decl)
 	  if (DECL_INITIAL (decl) != 0 && TREE_STATIC (decl))
 	    {
 	      DECL_INITIAL (decl) = 0;
-	      error ("global register variable has initial value");
+	      error ("全局寄存器变量有初始值");
 	    }
 	  if (TREE_THIS_VOLATILE (decl))
-	    warning (OPT_Wvolatile_register_var,
-		     "optimization may eliminate reads and/or "
-		     "writes to register variables");
+	    warning (OPT_Wvolatile_register_var,"优化可能会去除对寄存器变量的读写");
 
 	  /* If the user specified one of the eliminables registers here,
 	     e.g., FRAME_POINTER_REGNUM, we don't want to get this variable
@@ -1603,7 +1600,7 @@ make_decl_rtl (tree decl)
       {
 	reg_number = decode_reg_name (name);
 	if (reg_number >= 0 || reg_number == -3)
-	  error ("register name given for non-register variable %q+D", decl);
+	  error ("为非寄存器变量%q+D给定了寄存器名", decl);
       }
 #endif
   }
@@ -1715,7 +1712,7 @@ assemble_asm (tree asm_str)
       rtx *ops = NULL;
       if (noutputs + ninputs > MAX_RECOG_OPERANDS)
 	{
-	  error ("more than %d operands in %<asm%>", MAX_RECOG_OPERANDS);
+	  error ("%<asm%>中的操作数超过 %d 个", MAX_RECOG_OPERANDS);
 	  goto done;
 	}
       constraints = XALLOCAVEC (const char *, noutputs + ninputs);
@@ -1754,7 +1751,7 @@ assemble_asm (tree asm_str)
 	  output_addressed_constants (output, 0);
 	  if (!is_gimple_addressable (output))
 	    {
-	      error ("output number %d not directly addressable", i);
+	      error ("输出数 %d 不可直接寻址", i);
 	      goto done;
 	    }
 	  ops[i] = expand_expr (build_fold_addr_expr (output), NULL_RTX,
@@ -1830,7 +1827,7 @@ assemble_asm (tree asm_str)
       constrain_operands (1, ALL_ALTERNATIVES);
       if (which_alternative < 0)
 	{
-	  error ("impossible constraint in %<asm%>");
+	  error ("%<asm%>中不可能的约束");
 	  goto done;
 	}
       this_is_asm_operands = make_insn_raw (gen_nop ());
@@ -2374,7 +2371,7 @@ emit_tls_common (tree decl ATTRIBUTE_UNUSED,
   ASM_OUTPUT_TLS_COMMON (asm_out_file, decl, name, size);
   return true;
 #else
-  sorry ("thread-local COMMON data not implemented");
+  sorry ("线程局部的 COMMON 数据没有实现");
   return true;
 #endif
 }
@@ -2407,8 +2404,7 @@ assemble_noswitch_variable (tree decl, const char *name, section *sect,
 
   if (!sect->noswitch.callback (decl, name, size, rounded)
       && (unsigned HOST_WIDE_INT) (align / BITS_PER_UNIT) > rounded)
-    error ("requested alignment for %q+D is greater than "
-	   "implemented alignment of %wu", decl, rounded);
+    error ("%q+D需要的对齐边界大于实现的对齐边界 %wu", decl, rounded);
 }
 
 /* A subroutine of assemble_variable.  Output the label and contents of
@@ -2510,7 +2506,7 @@ assemble_variable (tree decl, int top_level ATTRIBUTE_UNUSED,
 
   if (!dont_output_data && DECL_SIZE (decl) == 0)
     {
-      error ("storage size of %q+D isn%'t known", decl);
+      error ("%q+D的存储大小未知", decl);
       TREE_ASM_WRITTEN (decl) = 1;
       return;
     }
@@ -2536,7 +2532,7 @@ assemble_variable (tree decl, int top_level ATTRIBUTE_UNUSED,
   if (! dont_output_data
       && ! valid_constant_size_p (DECL_SIZE_UNIT (decl)))
     {
-      error ("size of variable %q+D is too large", decl);
+      error ("变量%q+D的大小太大", decl);
       return;
     }
 
@@ -5490,13 +5486,13 @@ output_constant (tree exp, unsigned HOST_WIDE_INT size, unsigned int align,
       if (reverse)
 	cst = flip_storage_order (TYPE_MODE (TREE_TYPE (exp)), cst);
       if (!assemble_integer (cst, MIN (size, thissize), align, 0))
-	error ("initializer for integer/fixed-point value is too complicated");
+	error ("整数/定点值的初始值设定太复杂");
       break;
 
     case REAL_TYPE:
       gcc_assert (size == thissize);
       if (TREE_CODE (exp) != REAL_CST)
-	error ("initializer for floating value is not a floating constant");
+	error ("浮点值的初始值设定不是一个浮点常量");
       else
 	assemble_real (TREE_REAL_CST (exp),
 		       SCALAR_FLOAT_TYPE_MODE (TREE_TYPE (exp)),
@@ -5529,8 +5525,7 @@ output_constant (tree exp, unsigned HOST_WIDE_INT size, unsigned int align,
 	      if (reverse)
 		cst = flip_storage_order (TYPE_MODE (TREE_TYPE (exp)), cst);
 	      if (!assemble_integer (cst, MIN (size, thissize), align, 0))
-		error ("initializer for integer/fixed-point value is too "
-		       "complicated");
+		error ("整数/定点值的初始值设定太复杂");
 	      break;
 	    }
 	  int prec = GET_MODE_PRECISION (limb_mode);
@@ -5909,7 +5904,7 @@ output_constructor_bitfield (oc_local_state *local, unsigned int bit_offset)
   if (TREE_CODE (local->val) != INTEGER_CST
       && TREE_CODE (local->val) != CONSTRUCTOR)
     {
-      error ("invalid initial value for member %qE", DECL_NAME (local->field));
+      error ("成员%qE的初始值无效", DECL_NAME (local->field));
       return;
     }
 
@@ -6165,7 +6160,7 @@ mark_weak (tree decl)
 
   struct symtab_node *n = symtab_node::get (decl);
   if (n && n->refuse_visibility_changes)
-    error ("%qD declared weak after being used", decl);
+    error ("%qD 在使用后被声明为弱符号", decl);
   DECL_WEAK (decl) = 1;
 
   if (DECL_RTL_SET_P (decl)
@@ -6258,11 +6253,11 @@ declare_weak (tree decl)
 	      || flag_syntax_only);
   if (! TREE_PUBLIC (decl))
     {
-      error ("weak declaration of %q+D must be public", decl);
+      error ("%q+D的弱声明必须是公共的", decl);
       return;
     }
   else if (!TARGET_SUPPORTS_WEAK)
-    warning (0, "weak declaration of %q+D not supported", decl);
+    warning (0,"不支持%q+D的弱声明", decl);
 
   mark_weak (decl);
   if (!lookup_attribute ("weak", DECL_ATTRIBUTES (decl)))
@@ -6291,7 +6286,7 @@ weak_finish_1 (tree decl)
     static bool warn_once = 0;
     if (! warn_once)
       {
-	warning (0, "only weak aliases are supported in this configuration");
+	warning (0,"此配置下只支持弱别名");
 	warn_once = 1;
       }
     return;
@@ -6605,8 +6600,7 @@ assemble_alias (tree decl, tree target)
   else if (!TARGET_SUPPORTS_ALIASES)
     {
 # if !defined(ASM_OUTPUT_WEAK_ALIAS) && !defined (ASM_WEAKEN_DECL)
-      error_at (DECL_SOURCE_LOCATION (decl),
-		"alias definitions not supported in this configuration");
+      error_at (DECL_SOURCE_LOCATION (decl),"别名定义在此配置下不受支持");
       TREE_ASM_WRITTEN (decl) = 1;
       return;
 # else
@@ -6618,8 +6612,7 @@ assemble_alias (tree decl, tree target)
 	    error_at (DECL_SOURCE_LOCATION (decl),
 		      "%qs is not supported in this configuration", "ifunc");
 	  else
-	    error_at (DECL_SOURCE_LOCATION (decl),
-		      "only weak aliases are supported in this configuration");
+	    error_at (DECL_SOURCE_LOCATION (decl),"此配置下只支持弱别名");
 	  TREE_ASM_WRITTEN (decl) = 1;
 	  return;
 	}
@@ -6834,8 +6827,7 @@ default_assemble_visibility (tree decl ATTRIBUTE_UNUSED,
   fprintf (asm_out_file, "\n");
 #else
   if (!DECL_ARTIFICIAL (decl))
-    warning (OPT_Wattributes, "visibility attribute not supported "
-	     "in this configuration; ignored");
+    warning (OPT_Wattributes,"可见性属性在此配置下不受支持；已忽略");
 #endif
 }
 
@@ -8207,8 +8199,7 @@ switch_to_section (section *new_section, tree decl)
 		   "%+qD without %<retain%> attribute and %qD with "
 		   "%<retain%> attribute are placed in a section with "
 		   "the same name", no_used_decl, used_decl);
-	  inform (DECL_SOURCE_LOCATION (used_decl),
-		  "%qD was declared here", used_decl);
+	  inform (DECL_SOURCE_LOCATION (used_decl),"%qD在此声明", used_decl);
 	}
     }
   else if (in_section == new_section)

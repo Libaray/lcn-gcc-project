@@ -87,9 +87,9 @@ extern bool msp430x;
   " %{!mlarge:%{mcode-region=*:%{mdata-region=*:%e-mcode-region and "	\
     "-mdata-region require the large memory model (-mlarge)}}}" \
   " %{!mlarge:%{mcode-region=*:"	\
-    "%e-mcode-region requires the large memory model (-mlarge)}}"	\
+    "%e-mcode-region 需要大内存模型(-mlarge)}}"	\
   " %{!mlarge:%{mdata-region=*:"	\
-    "%e-mdata-region requires the large memory model (-mlarge)}}"	\
+    "%e-mdata-region 需要大内存模型(-mlarge)}}"	\
   " %{mno-warn-devices-csv:%:msp430_set_driver_var(msp430_warn_devices_csv 0)}"\
   " %{mdevices-csv-loc=*:%:msp430_set_driver_var(msp430_devices_csv_loc %*)}"\
   " %{I*:%:msp430_check_path_for_devices(%{I*:%*})}"       \

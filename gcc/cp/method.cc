@@ -960,7 +960,7 @@ lookup_comparison_result (tree type, const char *name_str,
 	  if (decl == error_mark_node || TREE_CODE (decl) == TREE_LIST)
 	    qualified_name_lookup_error (type, name, decl, input_location);
 	  else
-	    error ("%qD is not a static data member", decl);
+	    error ("%qD 不是一个静态数据成员", decl);
 	  inform (input_location, "determining value of %qs", "operator<=>");
 	}
       return error_mark_node;
@@ -987,7 +987,7 @@ lookup_comparison_category (comp_cat_tag tag,
 	  if (decl == error_mark_node || TREE_CODE (decl) == TREE_LIST)
 	    qualified_name_lookup_error (std_node, name, decl, input_location);
 	  else
-	    error ("%qD is not a type", decl);
+	    error ("%qD不是一个类型", decl);
 	  inform (input_location, "forming type of %qs", "operator<=>");
 	}
       return error_mark_node;
@@ -1237,7 +1237,7 @@ early_check_defaulted_comparison (tree fn)
 	    {
 	      auto_diagnostic_group d;
 	      error_at (loc, "defaulted %qD is not a friend of %qT", fn, ctx);
-	      inform (location_of (ctx), "declared here");
+	      inform (location_of (ctx),"在此声明");
 	      ok = false;
 	    }
 	}
@@ -2660,7 +2660,7 @@ walk_field_subobs (tree fields, special_function_kind sfk, tree fnname,
 	    {
 	      if (diag)
 		{
-		  error ("uninitialized reference member in %q#T",
+		  error ("%q#T中有未初始化的引用成员",
 			 current_class_type);
 		  inform (DECL_SOURCE_LOCATION (field),
 			  "%q#D should be initialized", field);
@@ -3755,7 +3755,7 @@ defaultable_fn_check (tree fn)
 
   if (kind == sfk_none)
     {
-      error ("%qD cannot be defaulted", fn);
+      error ("%qD不能被默认化", fn);
       return false;
     }
   else
@@ -3764,7 +3764,7 @@ defaultable_fn_check (tree fn)
 	   t && t != void_list_node; t = TREE_CHAIN (t))
 	if (TREE_PURPOSE (t))
 	  {
-	    error ("defaulted function %q+D with default argument", fn);
+	    error ("默认化函数%q+D有默认参数", fn);
 	    break;
 	  }
 

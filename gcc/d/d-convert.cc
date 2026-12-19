@@ -145,8 +145,7 @@ d_truthvalue_conversion (tree expr)
 	 then the return result is always true.  */
       if (decl_with_nonnull_addr_p (TREE_OPERAND (expr, 0)))
 	{
-	  warning (OPT_Waddress,
-		   "the address of %qD will always evaluate as %<true%>",
+	  warning (OPT_Waddress,"%qD的地址总是等价为%<true%>",
 		   TREE_OPERAND (expr, 0));
 	  return d_bool_true_node;
 	}
@@ -259,7 +258,7 @@ convert (tree type, tree expr)
     return error_mark_node;
   if (VOID_TYPE_P (TREE_TYPE (expr)))
     {
-      error ("void value not ignored as it ought to be");
+      error ("void 值未如预期地被忽略");
       return error_mark_node;
     }
 
@@ -319,7 +318,7 @@ convert (tree type, tree expr)
       break;
     }
 
-  error ("conversion to non-scalar type requested");
+  error ("请求转换到非标量类型");
   return error_mark_node;
 }
 

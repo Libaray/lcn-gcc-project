@@ -26,11 +26,11 @@ config/nds32/nds32-opts.h
 
 EB
 Target RejectNegative Alias(mbig-endian)
-Generate code in big-endian mode.
+生成大端序模式的代码。
 
 EL
 Target RejectNegative Alias(mlittle-endian)
-Generate code in little-endian mode.
+生成小端序模式的代码。
 
 mfp-as-gp
 Target RejectNegative Alias(mforce-fp-as-gp)
@@ -48,7 +48,7 @@ Specify which ABI type to generate code for: 2, 2fp+.
 
 Enum
 Name(abi_type) Type(enum abi_type)
-Known ABIs (for use with the -mabi= option):
+已知 ABI (用于 -mabi= 选项)：
 
 EnumValue
 Enum(abi_type) String(2) Value(NDS32_ABI_V2)
@@ -82,15 +82,15 @@ Always align function entry, jump target and return address.
 
 malign-functions
 Target Mask(ALIGN_FUNCTION)
-Align function entry to 4 byte.
+将函数入口对齐到 4 字节。
 
 mbig-endian
 Target Undocumented RejectNegative Negative(mlittle-endian) Mask(BIG_ENDIAN)
-Generate code in big-endian mode.
+生成大端序模式的代码。
 
 mlittle-endian
 Target Undocumented RejectNegative Negative(mbig-endian) InverseMask(BIG_ENDIAN)
-Generate code in little-endian mode.
+生成小端序模式的代码。
 
 mforce-fp-as-gp
 Target Undocumented Mask(FORCE_FP_AS_GP)
@@ -136,7 +136,7 @@ Generate string extension instructions.
 
 mext-dsp
 Target Mask(EXT_DSP)
-Generate DSP extension instructions.
+生成 DSP 扩展指令。
 
 mv3push
 Target Mask(V3PUSH)
@@ -144,7 +144,7 @@ Generate v3 push25/pop25 instructions.
 
 m16-bit
 Target Mask(16_BIT)
-Generate 16-bit instructions.
+生成 16 位指令。
 
 mrelax-hint
 Target Mask(RELAX_HINT)

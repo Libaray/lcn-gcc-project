@@ -22,7 +22,7 @@
 
 Enum
 Name(gpu_type) Type(enum processor_type)
-GCN GPU type to use:
+要使用的 GCN GPU 类型：
 
 EnumValue
 Enum(gpu_type) String(gfx900) Value(PROCESSOR_GFX900)

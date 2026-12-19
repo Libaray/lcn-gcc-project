@@ -210,27 +210,27 @@ enum ix86_veclibabi ix86_veclibabi_type = ix86_veclibabi_type_none
 ;; x86 options
 m128bit-long-double
 Target RejectNegative Mask(128BIT_LONG_DOUBLE) Save
-sizeof(long double) is 16.
+sizeof(long double) 等于 16。
 
 m80387
 Target Mask(80387) Save
-Use hardware fp.
+使用硬件浮点单元。
 
 m96bit-long-double
 Target RejectNegative InverseMask(128BIT_LONG_DOUBLE) Save
-sizeof(long double) is 12.
+sizeof(long double) 等于 12。
 
 mlong-double-80
 Target RejectNegative Negative(mlong-double-64) InverseMask(LONG_DOUBLE_64) Save
-Use 80-bit long double.
+使用 80 位 long double。
 
 mlong-double-64
 Target RejectNegative Negative(mlong-double-128) Mask(LONG_DOUBLE_64) InverseMask(LONG_DOUBLE_128) Save
-Use 64-bit long double.
+使用 64 位 long double。
 
 mlong-double-128
 Target RejectNegative Negative(mlong-double-80) Mask(LONG_DOUBLE_128) InverseMask(LONG_DOUBLE_64) Save
-Use 128-bit long double.
+使用 128 位 long double。
 
 maccumulate-outgoing-args
 Target Mask(ACCUMULATE_OUTGOING_ARGS) Save
@@ -275,11 +275,11 @@ Enum(ix86_align_data) String(cacheline) Value(ix86_align_data_type_cacheline)
 
 march=
 Target RejectNegative Negative(march=) Joined Var(ix86_arch_string)
-Generate code for given CPU.
+为给定的 CPU 生成代码。
 
 masm=
 Target RejectNegative Joined Enum(asm_dialect) Var(ix86_asm_dialect) Init(ASM_ATT)
-Use given assembler dialect.
+使用给定的汇编风格。
 
 Enum
 Name(asm_dialect) Type(enum asm_dialect)
@@ -301,11 +301,11 @@ Target RejectNegative Joined UInteger Var(ix86_section_threshold) Init(DEFAULT_L
 
 mcmodel=
 Target RejectNegative Joined Enum(cmodel) Var(ix86_cmodel) Init(CM_32)
-Use given x86-64 code model.
+使用给定的 x86-64 代码模式。
 
 Enum
 Name(cmodel) Type(enum cmodel)
-Known code models (for use with the -mcmodel= option):
+已知编码模型 (用于 -mcmodel= 选项)：
 
 EnumValue
 Enum(cmodel) String(small) Value(CM_SMALL)
@@ -324,11 +324,11 @@ Enum(cmodel) String(kernel) Value(CM_KERNEL)
 
 maddress-mode=
 Target RejectNegative Joined Enum(pmode) Var(ix86_pmode) Init(PMODE_SI)
-Use given address mode.
+使用给定的地址模式。
 
 Enum
 Name(pmode) Type(enum pmode)
-Known address mode (for use with the -maddress-mode= option):
+已知寻址模式 (用于 -mcmodel= 选项)：
 
 EnumValue
 Enum(pmode) String(short) Value(PMODE_SI)
@@ -337,11 +337,11 @@ EnumValue
 Enum(pmode) String(long) Value(PMODE_DI)
 
 mcpu=
-Target RejectNegative Joined Undocumented Alias(mtune=) Warn(%<-mcpu=%> is deprecated; use %<-mtune=%> or %<-march=%> instead)
+Target RejectNegative Joined Undocumented Alias(mtune=) Warn(已弃用%<-mcpu=%>；请改用%<-mtune=%>或%<-march=%>)
 
 mfancy-math-387
 Target RejectNegative InverseMask(NO_FANCY_MATH_387, USE_FANCY_MATH_387) Save
-Generate sin, cos, sqrt for FPU.
+为 FPU 生成 sin、cos 和 sqrt 指令。
 
 mforce-drap
 Target Var(ix86_force_drap)
@@ -357,7 +357,7 @@ Generate floating point mathematics using given instruction set.
 
 Enum
 Name(fpmath_unit) Type(enum fpmath_unit)
-Valid arguments to -mfpmath=:
+-fpmath= 的有效参数为：
 
 EnumValue
 Enum(fpmath_unit) String(387) Value(FPMATH_387)
@@ -382,11 +382,11 @@ Enum(fpmath_unit) String(both) Value({(enum fpmath_unit) (FPMATH_SSE | FPMATH_38
 
 mhard-float
 Target RejectNegative Mask(80387) Save
-Use hardware fp.
+使用硬件浮点单元。
 
 mieee-fp
 Target Mask(IEEE_FP) Save
-Use IEEE math for fp comparisons.
+浮点数间的比较严格遵循 IEEE 标准。
 
 minline-all-stringops
 Target Mask(INLINE_ALL_STRINGOPS) Save
@@ -397,7 +397,7 @@ Target Mask(INLINE_STRINGOPS_DYNAMICALLY) Save
 Inline memset/memcpy string operations, but perform inline version only for small blocks.
 
 mintel-syntax
-Target Undocumented Alias(masm=, intel, att) Warn(%<-mintel-syntax%> and %<-mno-intel-syntax%> are deprecated; use %<-masm=intel%> and %<-masm=att%> instead)
+Target Undocumented Alias(masm=, intel, att) Warn(已弃用%<-mintel-syntax%>和 %<-mno-intel-syntax%>；请改用%<-masm=intel%>和%<-masm=att%>)
 
 mms-bitfields
 Target Mask(MS_BITFIELD_LAYOUT) Save
@@ -425,15 +425,15 @@ Relax cmpxchg loop for atomic_fetch_{or,xor,and,nand} by adding load and cmp bef
 
 mpc32
 Target RejectNegative
-Set 80387 floating-point precision to 32-bit.
+设定 80387 浮点精度为32位。
 
 mpc64
 Target RejectNegative
-Set 80387 floating-point precision to 64-bit.
+设定 80387 浮点精度为64位。
 
 mpc80
 Target RejectNegative
-Set 80387 floating-point precision to 80-bit.
+设定 80387 浮点精度为80位。
 
 mdaz-ftz
 Target
@@ -493,7 +493,7 @@ Chose strategy to generate stringop using.
 
 Enum
 Name(stringop_alg) Type(enum stringop_alg)
-Valid arguments to -mstringop-strategy=:
+-mstringop-strategy= 的有效参数为：
 
 EnumValue
 Enum(stringop_alg) String(rep_byte) Value(rep_prefix_1_byte)
@@ -525,7 +525,7 @@ Use given thread-local storage dialect.
 
 Enum
 Name(tls_dialect) Type(enum tls_dialect)
-Known TLS dialects (for use with the -mtls-dialect= option):
+已知 TLS 方言 (用于 -mtls-dialect= 选项)：
 
 EnumValue
 Enum(tls_dialect) String(gnu) Value(TLS_DIALECT_GNU)
@@ -562,7 +562,7 @@ Generate code that conforms to the given ABI.
 
 Enum
 Name(calling_abi) Type(enum calling_abi)
-Known ABIs (for use with the -mabi= option):
+已知 ABI (用于 -mabi= 选项)：
 
 EnumValue
 Enum(calling_abi) String(sysv) Value(SYSV_ABI)
@@ -597,7 +597,7 @@ Return 8-byte vectors in memory.
 
 mrecip
 Target Mask(RECIP) Save
-Generate reciprocals instead of divss and sqrtss.
+生成倒数指令而不是 divss 和 sqrtss。
 
 mrecip=
 Target RejectNegative Joined Var(ix86_recip_name)
@@ -605,7 +605,7 @@ Control generation of reciprocal estimates.
 
 mcld
 Target Mask(CLD) Save
-Generate cld instruction in the function prologue.
+在函数序言中生成 cld 指令。
 
 mvzeroupper
 Target Mask(VZEROUPPER) Save
@@ -628,7 +628,7 @@ or znver1 and Haifa scheduling is selected.
 
 mprefer-avx128
 Target Alias(mprefer-vector-width=, 128, 256)
-Use 128-bit AVX instructions instead of 256-bit AVX instructions in the auto-vectorizer.
+自动向量化时使用 128 位 AVX 指令而不是 256 位 AVX 指令。
 
 mprefer-vector-width=
 Target RejectNegative Joined Var(prefer_vector_width_type) Enum(prefer_vector_width) Init(PVW_NONE) Save
@@ -670,199 +670,199 @@ Optimize noreturn functions by not saving callee-saved registers used in the fun
 
 m32
 Target RejectNegative Negative(m64) InverseMask(ISA_64BIT) Var(ix86_isa_flags) Save
-Generate 32bit i386 code.
+生成 32 位 i386 代码。
 
 m64
 Target RejectNegative Negative(mx32) Mask(ABI_64) Var(ix86_isa_flags) Save
-Generate 64bit x86-64 code.
+生成 64 位 x86-64 代码。
 
 mx32
 Target RejectNegative Negative(m16) Mask(ABI_X32) Var(ix86_isa_flags) Save
-Generate 32bit x86-64 code.
+生成 32 位 x86-64 代码。
 
 m16
 Target RejectNegative Negative(m32) Mask(CODE16) InverseMask(ISA_64BIT) Var(ix86_isa_flags) Save
-Generate 16bit i386 code.
+生成 16 位 i386 代码。
 
 mmmx
 Target Mask(ISA_MMX) Var(ix86_isa_flags) Save
-Support MMX built-in functions.
+支持 MMX 内建函数。
 
 m3dnow
 Target Mask(ISA_3DNOW) Var(ix86_isa_flags) Save
-Support 3DNow! built-in functions.
+支持 3DNow! 内建函数。
 
 m3dnowa
 Target Mask(ISA_3DNOW_A) Var(ix86_isa_flags) Save
-Support Athlon 3Dnow! built-in functions.
+支持 Athlon 3DNow! 内建函数。
 
 msse
 Target Mask(ISA_SSE) Var(ix86_isa_flags) Save
-Support MMX and SSE built-in functions and code generation.
+支持 MMX 和 SSE 内建函数及代码生成。
 
 msse2
 Target Mask(ISA_SSE2) Var(ix86_isa_flags) Save
-Support MMX, SSE and SSE2 built-in functions and code generation.
+支持 MMX、SSE 和 SSE2 内建函数及代码生成。
 
 msse3
 Target Mask(ISA_SSE3) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2 and SSE3 built-in functions and code generation.
+支持 MMX、SSE、SSE2 和 SSE3 内建函数及代码生成。
 
 mssse3
 Target Mask(ISA_SSSE3) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3 and SSSE3 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3 和 SSSE3 内建函数及代码生成。
 
 msse4.1
 Target Mask(ISA_SSE4_1) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3 and SSE4.1 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3 和 SSE4.1 内建函数及代码生成。
 
 msse4.2
 Target Mask(ISA_SSE4_2) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 and SSE4.2 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1 和 SSE4.2 内建函数及代码生成。
 
 msse4
 Target RejectNegative Mask(ISA_SSE4_2) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1 and SSE4.2 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1 和 SSE4.2 内建函数及代码生成。
 
 mno-sse4
 Target RejectNegative InverseMask(ISA_SSE4_1) Var(ix86_isa_flags) Save
-Do not support SSE4.1 and SSE4.2 built-in functions and code generation.
+不支持 SSE4.1 和 SSE4.2 内建函数及代码生成。
 
 msse5
-Target Undocumented Alias(mavx) Warn(%<-msse5%> was removed)
+Target Undocumented Alias(mavx) Warn(%<-msse5%>已被移除)
 ;; Deprecated
 
 mavx
 Target Mask(ISA_AVX) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2 and AVX built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2 和 AVX 内建函数及代码生成。
 
 mavx2
 Target Mask(ISA_AVX2) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and AVX2 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX 和 AVX2 内建函数及代码生成。
 
 mavx512f
 Target Mask(ISA_AVX512F) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVX512F 内建函数及代码生成。
 
 mavx512cd
 Target Mask(ISA_AVX512CD) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512CD built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512CD 内建函数及代码生成。
 
 mavx512dq
 Target Mask(ISA_AVX512DQ) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512DQ built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512DQ 内建函数及代码生成。
 
 mavx512bw
 Target Mask(ISA_AVX512BW) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512BW built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512BW 内建函数及代码生成。
 
 mavx512vl
 Target Mask(ISA_AVX512VL) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512VL built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512VL 内建函数及代码生成。
 
 mavx512ifma
 Target Mask(ISA_AVX512IFMA) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512IFMA built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512IFMA 内建函数及代码生成。
 
 mavx512vbmi
 Target Mask(ISA_AVX512VBMI) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and AVX512F and AVX512VBMI built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512VBMI 内建函数及代码生成。
 
 mavx512vpopcntdq
 Target Mask(ISA_AVX512VPOPCNTDQ) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512VPOPCNTDQ built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512VPOPCNTDQ 内建函数及代码生成。
 
 mavx512vbmi2
 Target Mask(ISA_AVX512VBMI2) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512VBMI2 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512VBMI2 内建函数及代码生成。
 
 mavx512vnni
 Target Mask(ISA_AVX512VNNI) Var(ix86_isa_flags) Save
-Support AVX512VNNI built-in functions and code generation.
+支持 AVX512VNNI 内建函数及代码生成。
 
 mavx512bitalg
 Target Mask(ISA_AVX512BITALG) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512BITALG built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512BITALG 内建函数及代码生成。
 
 mavx512vp2intersect
 Target Mask(ISA2_AVX512VP2INTERSECT) Var(ix86_isa_flags2) Save
-Support AVX512VP2INTERSECT built-in functions and code generation.
+支持 AVX512VP2INTERSECT 内建函数及代码生成。
 
 mfma
 Target Mask(ISA_FMA) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and FMA built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX 和 FMA 内建函数及代码生成。
 
 msse4a
 Target Mask(ISA_SSE4A) Var(ix86_isa_flags) Save
-Support MMX, SSE, SSE2, SSE3 and SSE4A built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3 和 SSE4A 内建函数及代码生成。
 
 mfma4
 Target Mask(ISA_FMA4) Var(ix86_isa_flags) Save
-Support FMA4 built-in functions and code generation.
+支持 FMA4 内建函数及代码生成。
 
 mxop
 Target Mask(ISA_XOP) Var(ix86_isa_flags) Save
-Support XOP built-in functions and code generation.
+支持 XOP 内建函数及代码生成。
 
 mlwp
 Target Mask(ISA_LWP) Var(ix86_isa_flags) Save
-Support LWP built-in functions and code generation.
+支持 LWP 内建函数及代码生成。
 
 mabm
 Target Mask(ISA_ABM) Var(ix86_isa_flags) Save
-Support code generation of Advanced Bit Manipulation (ABM) instructions.
+支持生成高级位操作(ABM)指令。
 
 mpopcnt
 Target Mask(ISA_POPCNT) Var(ix86_isa_flags) Save
-Support code generation of popcnt instruction.
+支持生成 popcnt 指令。
 
 mpconfig
 Target Mask(ISA2_PCONFIG) Var(ix86_isa_flags2) Save
-Support PCONFIG built-in functions and code generation.
+支持 PCONFIG 内建函数及代码生成。
 
 mwbnoinvd
 Target Mask(ISA2_WBNOINVD) Var(ix86_isa_flags2) Save
-Support WBNOINVD built-in functions and code generation.
+支持 WBNOINVD 内建函数及代码生成。
 
 mptwrite
 Target Mask(ISA2_PTWRITE) Var(ix86_isa_flags2) Save
-Support PTWRITE built-in functions and code generation.
+支持 PTWRITE 内建函数及代码生成。
 
 muintr
 Target Mask(ISA2_UINTR) Var(ix86_isa_flags2) Save
-Support UINTR built-in functions and code generation.
+支持 UINTR 内建函数及代码生成。
 
 msgx
 Target Mask(ISA2_SGX) Var(ix86_isa_flags2) Save
-Support SGX built-in functions and code generation.
+支持 SGX 内建函数及代码生成。
 
 mrdpid
 Target Mask(ISA2_RDPID) Var(ix86_isa_flags2) Save
-Support RDPID built-in functions and code generation.
+支持 RDPID 内建函数及代码生成。
 
 mgfni
 Target Mask(ISA_GFNI) Var(ix86_isa_flags) Save
-Support GFNI built-in functions and code generation.
+支持 GFNI 内建函数及代码生成。
 
 mvaes
 Target Mask(ISA2_VAES) Var(ix86_isa_flags2) Save
-Support VAES built-in functions and code generation.
+支持 VAES 内建函数及代码生成。
 
 mvpclmulqdq
 Target Mask(ISA_VPCLMULQDQ) Var(ix86_isa_flags) Save
-Support VPCLMULQDQ built-in functions and code generation.
+支持 VPCLMULQDQ 内建函数及代码生成。
 
 mbmi
 Target Mask(ISA_BMI) Var(ix86_isa_flags) Save
-Support BMI built-in functions and code generation.
+支持 BMI 内建函数及代码生成。
 
 mbmi2
 Target Mask(ISA_BMI2) Var(ix86_isa_flags) Save
-Support BMI2 built-in functions and code generation.
+支持 BMI2 内建函数及代码生成。
 
 mlzcnt
 Target Mask(ISA_LZCNT) Var(ix86_isa_flags) Save
-Support LZCNT built-in function and code generation.
+支持 LCZNT 内建函数及代码生成。
 
 mhle
 Target Mask(ISA2_HLE) Var(ix86_isa_flags2) Save
@@ -870,94 +870,94 @@ Support Hardware Lock Elision prefixes.
 
 mrdseed
 Target Mask(ISA_RDSEED) Var(ix86_isa_flags) Save
-Support RDSEED instruction.
+支持 RDSEED 指令。
 
 mprfchw
 Target Mask(ISA_PRFCHW) Var(ix86_isa_flags) Save
-Support PREFETCHW instruction.
+支持 PREFETCHW 指令。
 
 madx
 Target Mask(ISA_ADX) Var(ix86_isa_flags) Save
-Support flag-preserving add-carry instructions.
+支持保存标志的加进位（add-carry）指令。
 
 mclflushopt
 Target Mask(ISA_CLFLUSHOPT) Var(ix86_isa_flags) Save
-Support CLFLUSHOPT instructions.
+支持 CLFLUSHOPT 指令。
 
 mclwb
 Target Mask(ISA_CLWB) Var(ix86_isa_flags) Save
-Support CLWB instruction.
+支持 CLWB 指令。
 
 mpcommit
 Target WarnRemoved
 
 mfxsr
 Target Mask(ISA_FXSR) Var(ix86_isa_flags) Save
-Support FXSAVE and FXRSTOR instructions.
+支持 FXSAVE 和 FXRSTOR 指令。
 
 mxsave
 Target Mask(ISA_XSAVE) Var(ix86_isa_flags) Save
-Support XSAVE and XRSTOR instructions.
+支持 XSAVE 和 XRSTOR 指令。
 
 mxsaveopt
 Target Mask(ISA_XSAVEOPT) Var(ix86_isa_flags) Save
-Support XSAVEOPT instruction.
+支持 XSAVEOPT 指令。
 
 mxsavec
 Target Mask(ISA_XSAVEC) Var(ix86_isa_flags) Save
-Support XSAVEC instructions.
+支持 XSAVEC 指令。
 
 mxsaves
 Target Mask(ISA_XSAVES) Var(ix86_isa_flags) Save
-Support XSAVES and XRSTORS instructions.
+支持 XSAVES 和 XRSTORS 指令。
 
 mtbm
 Target Mask(ISA_TBM) Var(ix86_isa_flags) Save
-Support TBM built-in functions and code generation.
+支持 TBM 内建函数及代码生成。
 
 mcx16
 Target Mask(ISA2_CX16) Var(ix86_isa_flags2) Save
-Support code generation of cmpxchg16b instruction.
+支持生成 cmpxchg16b 指令。
 
 msahf
 Target Mask(ISA_SAHF) Var(ix86_isa_flags) Save
-Support code generation of sahf instruction in 64bit x86-64 code.
+支持在 x86-64 模式下生成 sahf 指令。
 
 mmovbe
 Target Mask(ISA2_MOVBE) Var(ix86_isa_flags2) Save
-Support code generation of movbe instruction.
+支持生成 movbe 指令。
 
 mcrc32
 Target Mask(ISA_CRC32) Var(ix86_isa_flags) Save
-Support code generation of crc32 instruction.
+支持生成 crc32 指令。
 
 maes
 Target Mask(ISA_AES) Var(ix86_isa_flags) Save
-Support AES built-in functions and code generation.
+支持 AES 内建函数及代码生成。
 
 msha
 Target Mask(ISA_SHA) Var(ix86_isa_flags) Save
-Support SHA1 and SHA256 built-in functions and code generation.
+支持 SHA1 和 SHA256 内建函数及代码生成。
 
 mpclmul
 Target Mask(ISA_PCLMUL) Var(ix86_isa_flags) Save
-Support PCLMUL built-in functions and code generation.
+支持 PCLMUL 内建函数及代码生成。
 
 msse2avx
 Target Var(ix86_sse2avx)
-Encode SSE instructions with VEX prefix.
+编码带 VEX 前缀的 SSE 指令。
 
 mfsgsbase
 Target Mask(ISA_FSGSBASE) Var(ix86_isa_flags) Save
-Support FSGSBASE built-in functions and code generation.
+支持 FSGSBASE 内建函数及代码生成。
 
 mrdrnd
 Target Mask(ISA_RDRND) Var(ix86_isa_flags) Save
-Support RDRND built-in functions and code generation.
+支持 RDRND 内建函数及代码生成。
 
 mf16c
 Target Mask(ISA_F16C) Var(ix86_isa_flags) Save
-Support F16C built-in functions and code generation.
+支持 F16C 内建函数及代码生成。
 
 mfentry
 Target Save Var(flag_fentry)
@@ -986,35 +986,35 @@ Skip setting up RAX register when passing variable arguments.
 
 m8bit-idiv
 Target Mask(USE_8BIT_IDIV) Save
-Expand 32bit/64bit integer divide into 8bit unsigned integer divide with run-time check.
+将 32/64 位整数除法扩展为带运行时检查的 8 位无符号整数除法。
 
 mavx256-split-unaligned-load
 Target Mask(AVX256_SPLIT_UNALIGNED_LOAD) Save
-Split 32-byte AVX unaligned load.
+分割 32 字节的 AVX 未对齐加载。
 
 mavx256-split-unaligned-store
 Target Mask(AVX256_SPLIT_UNALIGNED_STORE) Save
-Split 32-byte AVX unaligned store.
+分割 32 字节的 AVX 未对齐储存。
 
 mrtm
 Target Mask(ISA_RTM) Var(ix86_isa_flags) Save
-Support RTM built-in functions and code generation.
+支持 RTM 内建函数及代码生成。
 
 mmpx
 Target WarnRemoved
-Removed in GCC 9.  This switch has no effect.
+已在 GCC 9 被移除。此开关不起作用。
 
 mmwaitx
 Target Mask(ISA2_MWAITX) Var(ix86_isa_flags2) Save
-Support MWAITX and MONITORX built-in functions and code generation.
+支持 MWAITX 和 MONITORX 内建函数及代码生成。
 
 mclzero
 Target Mask(ISA2_CLZERO) Var(ix86_isa_flags2) Save
-Support CLZERO built-in functions and code generation.
+支持 CLZERO 内建函数及代码。
 
 mpku
 Target Mask(ISA_PKU) Var(ix86_isa_flags) Save
-Support PKU built-in functions and code generation.
+支持 PKU 内建函数及代码生成。
 
 mstack-protector-guard=
 Target RejectNegative Joined Enum(stack_protector_guard) Var(ix86_stack_protector_guard) Init(SSP_TLS)
@@ -1108,19 +1108,19 @@ Force indirect call and jump via register.
 
 mmovdiri
 Target Mask(ISA_MOVDIRI) Var(ix86_isa_flags) Save
-Support MOVDIRI built-in functions and code generation.
+支持 MOVDIRI 内建函数及代码生成。
 
 mmovdir64b
 Target Mask(ISA2_MOVDIR64B) Var(ix86_isa_flags2) Save
-Support MOVDIR64B built-in functions and code generation.
+支持 MOVDIR64B 内建函数及代码生成。
 
 mwaitpkg
 Target Mask(ISA2_WAITPKG) Var(ix86_isa_flags2) Save
-Support WAITPKG built-in functions and code generation.
+支持 WAITPKG 内建函数及代码生成。
 
 mcldemote
 Target Mask(ISA2_CLDEMOTE) Var(ix86_isa_flags2) Save
-Support CLDEMOTE built-in functions and code generation.
+支持 CLDEMOTE 内建函数及代码生成。
 
 minstrument-return=
 Target RejectNegative Joined Enum(instrument_return) Var(ix86_instrument_return) Init(instrument_return_none)
@@ -1165,49 +1165,47 @@ Enum(harden_sls) String(all) Value(harden_sls_all)
 
 mavx512bf16
 Target Mask(ISA2_AVX512BF16) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and
-AVX512BF16 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512BF16 内建函数及代码生成。
 
 menqcmd
 Target Mask(ISA2_ENQCMD) Var(ix86_isa_flags2) Save
-Support ENQCMD built-in functions and code generation.
+支持 ENQCMD 内建函数及代码生成。
 
 mserialize
 Target Mask(ISA2_SERIALIZE) Var(ix86_isa_flags2) Save
-Support SERIALIZE built-in functions and code generation.
+支持 SERIALIZE 内建函数及代码生成。
 
 mtsxldtrk
 Target Mask(ISA2_TSXLDTRK) Var(ix86_isa_flags2) Save
-Support TSXLDTRK built-in functions and code generation.
+支持 TSXLDTRK 内建函数及代码生成。
 
 mamx-tile
 Target Mask(ISA2_AMX_TILE) Var(ix86_isa_flags2) Save
-Support AMX-TILE built-in functions and code generation.
+支持 AMX-TILE 内建函数及代码生成。
 
 mamx-int8
 Target Mask(ISA2_AMX_INT8) Var(ix86_isa_flags2) Save
-Support AMX-INT8 built-in functions and code generation.
+支持 AMX-INT8 内建函数及代码生成。
 
 mamx-bf16
 Target Mask(ISA2_AMX_BF16) Var(ix86_isa_flags2) Save
-Support AMX-BF16 built-in functions and code generation.
+支持 AMX-BF16 内建函数及代码生成。
 
 mhreset
 Target Mask(ISA2_HRESET) Var(ix86_isa_flags2) Save
-Support HRESET built-in functions and code generation.
+支持 HRESET 内建函数及代码生成。
 
 mkl
 Target Mask(ISA2_KL) Var(ix86_isa_flags2) Save
-Support KL built-in functions and code generation.
+支持 KL 内建函数及代码生成。
 
 mwidekl
 Target Mask(ISA2_WIDEKL) Var(ix86_isa_flags2) Save
-Support WIDEKL built-in functions and code generation.
+支持 WIDEKL 内建函数及代码生成。
 
 mavxvnni
 Target Mask(ISA2_AVXVNNI) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and
-AVXVNNI built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVXVNNI 内建函数及代码生成。
 
 mneeded
 Target Var(ix86_needed) Save
@@ -1215,11 +1213,11 @@ Emit GNU_PROPERTY_X86_ISA_1_NEEDED GNU property.
 
 mmwait
 Target Mask(ISA2_MWAIT) Var(ix86_isa_flags2) Save
-Support MWAIT and MONITOR built-in functions and code generation.
+支持 MWAIT 和 MONITOR 内建函数及代码生成。
 
 mavx512fp16
 Target Mask(ISA2_AVX512FP16) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, AVX512F and AVX512-FP16 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2、AVX512F 和 AVX512-FP16 内建函数及代码生成。
 
 mdirect-extern-access
 Target Var(ix86_direct_extern_access) Init(1)
@@ -1231,35 +1229,31 @@ Instructions number above which STFL stall penalty can be compensated.
 
 mavxifma
 Target Mask(ISA2_AVXIFMA) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and
-AVXIFMA built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVXIFMA 内建函数及代码生成。
 
 mavxvnniint8
 Target Mask(ISA2_AVXVNNIINT8) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and
-AVXVNNIINT8 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVXVNNIINT8 内建函数及代码生成。
 
 mavxneconvert
 Target Mask(ISA2_AVXNECONVERT) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and
-AVXNECONVERT build-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVXNECONVERT 内建函数及代码生成。
 
 mcmpccxadd
 Target Mask(ISA2_CMPCCXADD) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2, and
-CMPCCXADD build-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 CMPCCXADD 内建函数及代码生成。
 
 mamx-fp16
 Target Mask(ISA2_AMX_FP16) Var(ix86_isa_flags2) Save
-Support AMX-FP16 built-in functions and code generation.
+支持 AMX-FP16 内建函数及代码生成。
 
 mprefetchi
 Target Mask(ISA2_PREFETCHI) Var(ix86_isa_flags2) Save
-Support PREFETCHI built-in functions and code generation.
+支持 PREFETCHI 内建函数及代码生成。
 
 mraoint
 Target Mask(ISA2_RAOINT) Var(ix86_isa_flags2) Save
-Support RAOINT built-in functions and code generation.
+支持 RAOINT 内建函数及代码生成。
 
 munroll-only-small-loops
 Target Var(ix86_unroll_only_small_loops) Init(0) Optimization
@@ -1283,27 +1277,23 @@ Enum(lam_type) String(u57) Value(lam_u57)
 
 mamx-complex
 Target Mask(ISA2_AMX_COMPLEX) Var(ix86_isa_flags2) Save
-Support AMX-COMPLEX built-in functions and code generation.
+支持 AMX-COMPLEX 内建函数及代码生成。
 
 mavxvnniint16
 Target Mask(ISA2_AVXVNNIINT16) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2 and
-AVXVNNIINT16 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVXVNNIINT16 内建函数及代码生成。
 
 msm3
 Target Mask(ISA2_SM3) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and
-SM3 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX 和 SM3 内建函数及代码生成。
 
 msha512
 Target Mask(ISA2_SHA512) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and
-SHA512 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX 和 SHA512 内建函数及代码生成。
 
 msm4
 Target Mask(ISA2_SM4) Var(ix86_isa_flags2) Save
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX and
-SM4 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX 和 SM4 内建函数及代码生成。
 
 mgather
 Target Alias(mtune-ctrl=, use_gather, ^use_gather)
@@ -1357,11 +1347,11 @@ Enable GPR32 in inline asm when APX_F enabled.
 
 mevex512
 Target Mask(ISA2_EVEX512) Var(ix86_isa_flags2) Save Warn(%<-mevex512%> will be deprecated in GCC 16 due to all machines 512 bit vector size supported)
-Support 512 bit vector built-in functions and code generation.
+支持512位矢量内建函数及代码生成。
 
 musermsr
 Target Mask(ISA2_USER_MSR) Var(ix86_isa_flags2) Save
-Support USER_MSR built-in functions and code generation.
+支持 USER_MSR 内建函数及代码生成。
 
 mavx10.1-256
 Target Mask(ISA2_AVX10_1_256) Var(ix86_isa_flags2) Save Warn(%<-mavx10.1%> is aliased to 512 bit since GCC14.3 and GCC15.1 while %<-mavx10.1-256%> and %<-mavx10.1-512%> will be deprecated in GCC 16 due to all machines 512 bit vector size supported)
@@ -1370,13 +1360,11 @@ and AVX10.1-256 built-in functions and code generation.
 
 mavx10.1
 Target Mask(ISA2_AVX10_1) Var(ix86_isa_flags2) Save Warn(%<-mavx10.1%> is aliased to 512 bit since GCC14.3 and GCC15.1 while %<-mavx10.1-256%> and %<-mavx10.1-512%> will be deprecated in GCC 16 due to all machines 512 bit vector size supported)
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2,
-and AVX10.1-512 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVX10.1-512 内建函数及代码生成。
 
 mavx10.1-512
 Target Alias(mavx10.1)
-Support MMX, SSE, SSE2, SSE3, SSSE3, SSE4.1, SSE4.2, AVX, AVX2,
-and AVX10.1-512 built-in functions and code generation.
+支持 MMX、SSE、SSE2、SSE3、SSSE3、SSE4.1、SSE4.2、AVX、AVX2 和 AVX10.1-512 内建函数及代码生成。
 
 mavx10.2
 Target Mask(ISA2_AVX10_2) Var(ix86_isa_flags2) Save

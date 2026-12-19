@@ -56,55 +56,50 @@ readonly_error (location_t loc, tree arg, enum lvalue_use use)
       else
 	error_at (
 	  loc,
-	  READONLY_MSG (G_ ("assignment of read-only member %qD"),
-			G_ ("increment of read-only member %qD"),
-			G_ ("decrement of read-only member %qD"),
-			G_ ("read-only member %qD used as %<asm%> output")),
+	  READONLY_MSG (G_ ("向只读成员%qD赋值"),
+			G_ ("令只读成员%qD自增"),
+			G_ ("令只读成员%qD自减"),
+			G_ ("只读成员%qD用作%<asm%>的输出")),
 	  TREE_OPERAND (arg, 1));
     }
   else if (VAR_P (arg))
     error_at (loc,
-	      READONLY_MSG (G_ ("assignment of read-only variable %qD"),
-			    G_ ("increment of read-only variable %qD"),
-			    G_ ("decrement of read-only variable %qD"),
-			    G_ (
-			      "read-only variable %qD used as %<asm%> output")),
+	      READONLY_MSG (G_ ("向只读变量%qD赋值"),
+			    G_ ("令只读变量%qD自增"),
+			    G_ ("令只读成员%qD自增"),
+			    G_ ("只读变量%qD被用作%<asm%>的输出")),
 	      arg);
   else if (TREE_CODE (arg) == PARM_DECL)
     error_at (loc,
-	      READONLY_MSG (G_ ("assignment of read-only parameter %qD"),
-			    G_ ("increment of read-only parameter %qD"),
-			    G_ ("decrement of read-only parameter %qD"),
+	      READONLY_MSG (G_ ("向只读形参%qD赋值"),
+			    G_ ("令只读形参%qD自增"),
+			    G_ ("令只读形参%qD自减"),
 			    G_ (
 			      "read-only parameter %qD use as %<asm%> output")),
 	      arg);
   else if (TREE_CODE (arg) == RESULT_DECL)
     {
       error_at (loc,
-		READONLY_MSG (G_ ("assignment of "
-				  "read-only named return value %qD"),
-			      G_ ("increment of "
-				  "read-only named return value %qD"),
-			      G_ ("decrement of "
-				  "read-only named return value %qD"),
+		READONLY_MSG (G_ ("向有名只读返回值%qD赋值"),
+			      G_ ("令只读有名返回值%qD自增"),
+			      G_ ("令有名只读返回值%qD自减"),
 			      G_ ("read-only named return value %qD "
 				  "used as %<asm%>output")),
 		arg);
     }
   else if (TREE_CODE (arg) == FUNCTION_DECL)
     error_at (loc,
-	      READONLY_MSG (G_ ("assignment of function %qD"),
-			    G_ ("increment of function %qD"),
-			    G_ ("decrement of function %qD"),
-			    G_ ("function %qD used as %<asm%> output")),
+	      READONLY_MSG (G_ ("向函数%qD赋值"),
+			    G_ ("令函数%qD自增"),
+			    G_ ("令函数%qD自减"),
+			    G_ ("函数%qD用作%<asm%>的输出")),
 	      arg);
   else
     error_at (loc,
-	      READONLY_MSG (G_ ("assignment of read-only location %qE"),
-			    G_ ("increment of read-only location %qE"),
-			    G_ ("decrement of read-only location %qE"),
-			    G_ (
-			      "read-only location %qE used as %<asm%> output")),
+	      READONLY_MSG (G_ ("向只读位置%qE赋值"),
+			    G_ ("令只读位置%qE自增"),
+			    G_ ("令只读位置%qE自减"),
+			    G_ ("只读位置%qE用作%<asm%>的输出")),
 	      arg);
 }
 

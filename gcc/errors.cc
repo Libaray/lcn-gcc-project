@@ -130,5 +130,5 @@ trim_filename (const char *name)
 void
 fancy_abort (const char *file, int line, const char *func)
 {
-  internal_error ("abort in %s, at %s:%d", func, trim_filename (file), line);
+  internal_error ("在 %s 中放弃，于 %s:%d", func, trim_filename (file), line);
 }

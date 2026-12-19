@@ -4568,7 +4568,7 @@ function_expander::generate_insn (insn_code icode)
   gcc_assert (opno == insn_data[icode].n_generator_args);
   if (!maybe_expand_insn (icode, opno, m_ops))
     {
-      error ("invalid argument to built-in function");
+      error ("内建函数实参无效");
       return NULL_RTX;
     }
   return function_returns_void_p () ? const0_rtx : m_ops[0].value;
@@ -5113,7 +5113,7 @@ resolve_overloaded_builtin (location_t loc, unsigned int code, tree fndecl,
 
      Here we report error when overloaded function with empty args.  */
   if (rfun->overloaded_p && arglist->length () == 0)
-    error_at (loc, "no matching function call to %qE with empty arguments",
+    error_at (loc,"没有与 %qE 匹配的函数调用，参数为空",
 	      fndecl);
 
   hashval_t hash = rfun->overloaded_hash (*arglist);

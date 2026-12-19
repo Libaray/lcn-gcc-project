@@ -48,7 +48,7 @@ error_not_base_type (tree basetype, tree type)
 {
   if (TREE_CODE (basetype) == FUNCTION_DECL)
     basetype = DECL_CONTEXT (basetype);
-  error ("type %qT is not a base type for type %qT", basetype, type);
+  error ("类型%qT不是类型%qT的基类", basetype, type);
   return error_mark_node;
 }
 
@@ -104,20 +104,20 @@ cxx_readonly_error (location_t loc, tree arg, enum lvalue_use errstring)
       && DECL_IN_AGGR_P (arg)
       && !TREE_STATIC (arg))
     ERROR_FOR_ASSIGNMENT (loc,
-			  G_("assignment of constant field %qD"),
+			  G_("向只读字段%qD赋值"),
 			  G_("constant field %qD used as %<asm%> output"),
-			  G_("increment of constant field %qD"),
-			  G_("decrement of constant field %qD"),
+			  G_("令只读字段%qD自增"),
+			  G_("令只读字段%qD自减"),
 			  arg);
   else if (INDIRECT_REF_P (arg)
 	   && TYPE_REF_P (TREE_TYPE (TREE_OPERAND (arg, 0)))
 	   && (VAR_P (TREE_OPERAND (arg, 0))
 	       || TREE_CODE (TREE_OPERAND (arg, 0)) == PARM_DECL))
     ERROR_FOR_ASSIGNMENT (loc,
-			  G_("assignment of read-only reference %qD"),
+			  G_("向只读形参%qD赋值"),
 			  G_("read-only reference %qD used as %<asm%> output"),
-			  G_("increment of read-only reference %qD"),
-			  G_("decrement of read-only reference %qD"),
+			  G_("令只读引用%qD自增"),
+			  G_("令只读引用%qD自减"),
 			  TREE_OPERAND (arg, 0));
   else
     readonly_error (loc, arg, errstring);
@@ -172,35 +172,34 @@ abstract_virtuals_error (tree decl, tree type, abstract_class_use use,
   if (decl)
     {
       if (VAR_P (decl))
-	error ("cannot declare variable %q+D to be of abstract "
-	       "type %qT", decl, type);
+	error ("不能将变量%q+D声明为具有抽象类型%qT", decl, type);
       else if (TREE_CODE (decl) == PARM_DECL)
 	{
 	  if (DECL_NAME (decl))
-	    error ("cannot declare parameter %q+D to be of abstract type %qT",
+	    error ("不能将形参%q+D声明为具有抽象类型%qT",
 		   decl, type);
 	  else
 	    error ("cannot declare parameter to be of abstract type %qT",
 		   type);
 	}
       else if (TREE_CODE (decl) == FIELD_DECL)
-	error ("cannot declare field %q+D to be of abstract type %qT",
+	error ("不能将字段%q+D声明为具有抽象类型%qT",
 	       decl, type);
       else if (TREE_CODE (decl) == FUNCTION_DECL
 	       && TREE_CODE (TREE_TYPE (decl)) == METHOD_TYPE)
-	error ("invalid abstract return type for member function %q+#D", decl);
+	error ("成员函数%q+#D的抽象返回类型无效", decl);
       else if (TREE_CODE (decl) == FUNCTION_DECL)
-	error ("invalid abstract return type for function %q+#D", decl);
+	error ("函数%q+#D的抽象返回类型无效", decl);
       else if (identifier_p (decl))
 	/* Here we do not have location information.  */
-	error ("invalid abstract type %qT for %qE", type, decl);
+	error ("抽象类型%qT无效，对于%qE无效", type, decl);
       else
-	error ("invalid abstract type for %q+D", decl);
+	error ("%q+D的抽象类型无效", decl);
     }
   else switch (use)
     {
     case ACU_ARRAY:
-      error ("creating array of %qT, which is an abstract class type", type);
+      error ("生成抽象类型%qT的数组", type);
       break;
     case ACU_CAST:
       error ("invalid cast to abstract class type %qT", type);
@@ -223,7 +222,7 @@ abstract_virtuals_error (tree decl, tree type, abstract_class_use use,
 	     "class type %qT", type);
       break;
     default:
-      error ("cannot allocate an object of abstract type %qT", type);
+      error ("无法为有抽象类型%qT的对象分配内存", type);
     }
 
   /* Only go through this once.  */
@@ -233,7 +232,7 @@ abstract_virtuals_error (tree decl, tree type, abstract_class_use use,
       tree fn;
 
       inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),
-	      "  because the following virtual functions are pure within %qT:",
+	      "因为下列虚函数在%qT中为纯虚函数：",
 	      type);
 
       FOR_EACH_VEC_ELT (*pure, ix, fn)
@@ -326,7 +325,7 @@ cxx_incomplete_type_diagnostic (location_t loc, const_tree value,
     case ENUMERAL_TYPE:
       if (!is_decl)
 	complained = emit_diagnostic (diag_kind, loc, 0,
-				      "invalid use of incomplete type %q#T",
+				      "对不完全的类型%q#T的非法使用",
 				      type);
       if (complained)
 	cxx_incomplete_type_inform (type);
@@ -334,7 +333,7 @@ cxx_incomplete_type_diagnostic (location_t loc, const_tree value,
 
     case VOID_TYPE:
       complained = emit_diagnostic (diag_kind, loc, 0,
-		       "invalid use of %qT", type);
+		       "对%qT的使用非法", type);
       break;
 
     case ARRAY_TYPE:
@@ -344,7 +343,7 @@ cxx_incomplete_type_diagnostic (location_t loc, const_tree value,
 	  goto retry;
 	}
       complained = emit_diagnostic (diag_kind, loc, 0,
-		       "invalid use of array with unspecified bounds");
+		       "对未指定边界的数组的使用无效");
       break;
 
     case OFFSET_TYPE:
@@ -380,16 +379,16 @@ cxx_incomplete_type_diagnostic (location_t loc, const_tree value,
 			     "invalid use of placeholder %qT", type);
 	  else
 	    complained = emit_diagnostic (diag_kind, loc, 0,
-			     "invalid use of %qT", type);
+			     "对%qT的使用非法", type);
 	}
       else
 	complained = emit_diagnostic (diag_kind, loc, 0,
-			 "invalid use of template type parameter %qT", type);
+			 "对模板类型参数%qT的使用无效", type);
       break;
 
     case BOUND_TEMPLATE_TEMPLATE_PARM:
       complained = emit_diagnostic (diag_kind, loc, 0,
-		       "invalid use of template template parameter %qT",
+		       "对模板的模板参数%qT的使用无效",
 		       TYPE_NAME (type));
       break;
 
@@ -401,7 +400,7 @@ cxx_incomplete_type_diagnostic (location_t loc, const_tree value,
     case TYPENAME_TYPE:
     case DECLTYPE_TYPE:
       complained = emit_diagnostic (diag_kind, loc, 0,
-		       "invalid use of dependent type %qT", type);
+		       "对依赖类型%qT的使用无效", type);
       break;
 
     case LANG_TYPE:
@@ -416,14 +415,13 @@ cxx_incomplete_type_diagnostic (location_t loc, const_tree value,
 	goto bad_member;
       else if (value && TREE_CODE (value) == ADDR_EXPR)
 	complained = emit_diagnostic (diag_kind, loc, 0,
-			 "address of overloaded function with no contextual "
-			 "type information");
+			 "访问没有上下文类型信息的重载函数的地址");
       else if (value && TREE_CODE (value) == OVERLOAD)
 	complained = emit_diagnostic (diag_kind, loc, 0,
-			 "overloaded function with no contextual type information");
+			 "被重载的函数缺少上下文信息");
       else
 	complained = emit_diagnostic (diag_kind, loc, 0,
-			 "insufficient contextual information to determine type");
+			 "上下文信息不足以确定类型");
       break;
 
     default:
@@ -840,8 +838,7 @@ store_init_value (tree decl, tree init, vec<tree, va_gc>** cleanups, int flags)
     {
       if (TREE_CODE (init) == TREE_LIST)
 	{
-	  error ("constructor syntax used, but no constructor declared "
-		 "for type %qT", type);
+	  error ("使用了构造函数的语法，但没有为类型%qT声明构造函数", type);
 	  init = build_constructor_from_list (init_list_type_node, nreverse (init));
 	}
     }
@@ -1238,12 +1235,11 @@ digest_init_r (tree type, tree init, int nested, int flags,
 	{
 	  if (flags & LOOKUP_ALLOW_FLEXARRAY_INIT)
 	    pedwarn (loc, OPT_Wpedantic,
-		     "initialization of a flexible array member");
+		     "对可变数组成员的初始化");
 	  else
 	    {
 	      if (complain & tf_error)
-		error_at (loc, "non-static initialization of"
-			       " a flexible array member");
+		error_at (loc, "对可变数组成员非静态地初始化");
 	      return error_mark_node;
 	    }
 	}
@@ -1265,8 +1261,7 @@ digest_init_r (tree type, tree init, int nested, int flags,
 	  if (nested == 2 && !TYPE_DOMAIN (type))
 	    {
 	      if (complain & tf_error)
-		error_at (loc, "initialization of flexible array member "
-			       "in a nested context");
+		error_at (loc, "在嵌套的上下文中初始化可变数组成员");
 	      return error_mark_node;
 	    }
 
@@ -1410,8 +1405,7 @@ digest_init_r (tree type, tree init, int nested, int flags,
       if (COMPOUND_LITERAL_P (stripped_init) && code == ARRAY_TYPE)
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "cannot initialize aggregate of type %qT with "
-		      "a compound literal", type);
+	    error_at (loc, "无法用复合字面常量初始化类型为%qT的聚集", type);
 
 	  return error_mark_node;
 	}
@@ -1428,8 +1422,7 @@ digest_init_r (tree type, tree init, int nested, int flags,
 	    return init;
 
 	  if (complain & tf_error)
-	    error_at (loc, "array must be initialized with a brace-enclosed"
-		      " initializer");
+	    error_at (loc, "数组必须为一个由花括号包围的初始值设定所初始化");
 	  return error_mark_node;
 	}
 
@@ -1618,8 +1611,7 @@ process_init_constructor_array (tree type, tree init, int nested, int flags,
 	{
 	  if (complain & tf_error)
 	    error_at (cp_expr_loc_or_input_loc (init),
-		      "initialization of flexible array member "
-		      "in a nested context");
+		      "在嵌套的上下文中初始化可变数组成员");
 	  return PICFLAG_ERRONEOUS;
 	}
     }
@@ -1631,7 +1623,7 @@ process_init_constructor_array (tree type, tree init, int nested, int flags,
   if (!unbounded && vec_safe_length (v) > len)
     {
       if (complain & tf_error)
-	error ("too many initializers for %qT", type);
+	error ("%qT的初始值设定项太多", type);
       else
 	return PICFLAG_ERRONEOUS;
     }
@@ -1856,14 +1848,14 @@ process_init_constructor_record (tree type, tree init, int nested, int flags,
 	      && !cp_unevaluated_operand
 	      && !EMPTY_CONSTRUCTOR_P (init))
 	    warning (OPT_Wmissing_field_initializers,
-		     "missing initializer for member %qD", field);
+		     "成员%qD缺少初始值设定", field);
 	}
       else
 	{
 	  if (TYPE_REF_P (fldtype))
 	    {
 	      if (complain & tf_error)
-		error ("member %qD is uninitialized reference", field);
+		error ("成员%qD是未初始化的引用", field);
 	      else
 		return PICFLAG_ERRONEOUS;
 	    }
@@ -1887,7 +1879,7 @@ process_init_constructor_record (tree type, tree init, int nested, int flags,
 	      && !EMPTY_CONSTRUCTOR_P (init)
 	      && !is_really_empty_class (fldtype, /*ignore_vptr*/false))
 	    warning (OPT_Wmissing_field_initializers,
-		     "missing initializer for member %qD", field);
+		     "成员%qD缺少初始值设定", field);
 
 	  if (!zero_init_p (fldtype) || skipped < 0)
 	    {
@@ -1966,7 +1958,7 @@ process_init_constructor_record (tree type, tree init, int nested, int flags,
 	    error ("designator order for field %qD does not match declaration "
 		   "order in %qT", field, type);
 	  else
-	    error ("too many initializers for %qT", type);
+	    error ("%qT的初始值设定项太多", type);
 	}
       else
 	return PICFLAG_ERRONEOUS;
@@ -2014,7 +2006,7 @@ process_init_constructor_union (tree type, tree init, int nested, int flags,
     {
       if (!(complain & tf_error))
 	return PICFLAG_ERRONEOUS;
-      error ("too many initializers for %qT", type);
+      error ("%qT的初始值设定项太多", type);
       CONSTRUCTOR_ELTS (init)->block_remove (1, len-1);
     }
 
@@ -2036,7 +2028,7 @@ process_init_constructor_union (tree type, tree init, int nested, int flags,
 	  if (!field)
 	    {
 	      if (complain & tf_error)
-		error ("no field %qD found in union being initialized",
+		error ("在初始化的联合中找不到字段%qD",
 		       field);
 	      ce->value = error_mark_node;
 	    }
@@ -2047,7 +2039,7 @@ process_init_constructor_union (tree type, tree init, int nested, int flags,
 	  gcc_assert (TREE_CODE (ce->index) == INTEGER_CST
 		      || TREE_CODE (ce->index) == RANGE_EXPR);
 	  if (complain & tf_error)
-	    error ("index value instead of field name in union initializer");
+	    error ("在联合初始值设定中出现了索引值而不是字段名");
 	  ce->value = error_mark_node;
 	}
     }
@@ -2061,7 +2053,7 @@ process_init_constructor_union (tree type, tree init, int nested, int flags,
       if (field == NULL_TREE)
 	{
 	  if (complain & tf_error)
-	    error ("too many initializers for %qT", type);
+	    error ("%qT的初始值设定项太多", type);
 	  ce->value = error_mark_node;
 	}
       ce->index = field;
@@ -2262,7 +2254,7 @@ build_x_arrow (location_t loc, tree expr, tsubst_flags_t complain)
 	  if (vec_member (TREE_TYPE (expr), types_memoized))
 	    {
 	      if (complain & tf_error)
-		error ("circular pointer delegation detected");
+		error ("检测到循环指针代理");
 	      return error_mark_node;
 	    }
 
@@ -2276,7 +2268,7 @@ build_x_arrow (location_t loc, tree expr, tsubst_flags_t complain)
       if (last_rval == NULL_TREE)
 	{
 	  if (complain & tf_error)
-	    error ("base operand of %<->%> has non-pointer type %qT", type);
+	    error ("%<->%>的基操作数具有非指针类型%qT", type);
 	  return error_mark_node;
 	}
 
@@ -2306,9 +2298,9 @@ build_x_arrow (location_t loc, tree expr, tsubst_flags_t complain)
   if (complain & tf_error)
     {
       if (types_memoized)
-	error ("result of %<operator->()%> yields non-pointer result");
+	error ("%<operator->()%>的结果给出了非指针的结果");
       else
-	error ("base operand of %<->%> is not a pointer");
+	error ("%<->%>的左操作数不是一个指针");
     }
   return error_mark_node;
 }
@@ -2335,8 +2327,7 @@ build_m_component_ref (tree datum, tree component, tsubst_flags_t complain)
   if (!TYPE_PTRMEM_P (ptrmem_type))
     {
       if (complain & tf_error)
-	error ("%qE cannot be used as a member pointer, since it is of "
-	       "type %qT", component, ptrmem_type);
+	error ("%qE不能用作成员指针，因为它的类型为%qT", component, ptrmem_type);
       return error_mark_node;
     }
 
@@ -2344,8 +2335,7 @@ build_m_component_ref (tree datum, tree component, tsubst_flags_t complain)
   if (! MAYBE_CLASS_TYPE_P (objtype))
     {
       if (complain & tf_error)
-	error ("cannot apply member pointer %qE to %qE, which is of "
-	       "non-class type %qT", component, datum, objtype);
+	error ("无法将成员指针%qE应用到%qE上，因为后者的类型%qT不是一个类", component, datum, objtype);
       return error_mark_node;
     }
 
@@ -2366,8 +2356,7 @@ build_m_component_ref (tree datum, tree component, tsubst_flags_t complain)
 	{
 	mismatch:
 	  if (complain & tf_error)
-	    error ("pointer to member type %qT incompatible with object "
-		   "type %qT", type, objtype);
+	    error ("成员指针类型%qT与对象类型%qT不兼容", type, objtype);
 	  return error_mark_node;
 	}
       else if (binfo == error_mark_node)
@@ -2519,7 +2508,7 @@ build_functional_cast_1 (location_t loc, tree exp, tree parms,
       else
 	{
 	  if (complain & tf_error)
-	    error_at (loc, "invalid use of %qT", anode);
+	    error_at (loc, "对%qT的使用非法", anode);
 	  return error_mark_node;
 	}
       type = do_auto_deduction (type, init, anode, complain,
@@ -2779,10 +2768,10 @@ require_complete_eh_spec_types (tree fntype, tree decl)
 	{
 	  if (decl)
 	    error
-	      ("call to function %qD which throws incomplete type %q#T",
+	      ("调用的函数%qD会抛出不完全的类型%q#T",
 	       decl, type);
 	  else
-	    error ("call to function which throws incomplete type %q#T",
+	    error ("调用的函数会抛出不完全的类型%q#T",
 		   decl);
 	}
     }

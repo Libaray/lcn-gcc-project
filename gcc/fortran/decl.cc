@@ -510,7 +510,7 @@ match_data_constant (gfc_expr **result)
 	    return m;
           else
 	    {
-	      gfc_error ("Invalid initializer %s in Data statement at %C", name);
+	      gfc_error ("%2$C处 DATA 语句初始值设定 %1$s 无效", name);
 	      return MATCH_ERROR;
 	    }
 	}
@@ -633,7 +633,7 @@ match_old_style_init (const char *name)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("Initialization at %C is not allowed in a PURE procedure");
+      gfc_error ("初始化不允许出现在%C处的 PURE 过程中");
       free (newdata);
       return MATCH_ERROR;
     }
@@ -785,7 +785,7 @@ gfc_match_data (void)
 
   if (gfc_pure (NULL))
     {
-      gfc_error ("DATA statement at %C is not allowed in a PURE procedure");
+      gfc_error ("DATA 语句不允许出现在%C处的 PURE 过程中");
       return MATCH_ERROR;
     }
   gfc_unset_implicit_pure (gfc_current_ns->proc_name);
@@ -1083,7 +1083,7 @@ match_intent_spec (void)
   if (gfc_match (" ( out )") == MATCH_YES)
     return INTENT_OUT;
 
-  gfc_error ("Bad INTENT specification at %C");
+  gfc_error ("%C处错误的 INTENT 规格");
   return INTENT_UNKNOWN;
 }
 
@@ -1255,7 +1255,7 @@ match_char_length (gfc_expr **expr, bool *deferred, bool obsolescent_check)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in character length specification at %C");
+  gfc_error ("%C处字符长度规格语法错误");
   return MATCH_ERROR;
 }
 
@@ -2099,7 +2099,7 @@ add_init_expr_to_sym (const char *name, gfc_expr **initp, locus *var_locus,
       /* An initializer is required for PARAMETER declarations.  */
       if (attr.flavor == FL_PARAMETER)
 	{
-	  gfc_error ("PARAMETER at %L is missing an initializer", var_locus);
+	  gfc_error ("%L处 PARAMETER 缺少初始值设定", var_locus);
 	  return false;
 	}
     }
@@ -2377,14 +2377,13 @@ build_struct (const char *name, gfc_charlen *cl, gfc_expr **init,
       && current_attr.pointer == 0)
     {
       if (current_attr.allocatable
-	  && !gfc_notify_std(GFC_STD_F2008, "Component at %C "
-			     "must have the POINTER attribute"))
+	  && !gfc_notify_std(GFC_STD_F2008,"%C处的组件必须有 POINTER 属性"))
 	{
 	  return false;
 	}
       else if (current_attr.allocatable == 0)
 	{
-	  gfc_error ("Component at %C must have the POINTER attribute");
+	  gfc_error ("%C处的组件必须有 POINTER 属性");
 	  return false;
 	}
     }
@@ -2402,8 +2401,7 @@ build_struct (const char *name, gfc_charlen *cl, gfc_expr **init,
     {
       if ((*as)->type != AS_DEFERRED && (*as)->type != AS_EXPLICIT)
 	{
-	  gfc_error ("Array component of structure at %C must have explicit "
-		     "or deferred shape");
+	  gfc_error ("%C处结构的数组组件必须有显式或延迟的外形");
 	  return false;
 	}
     }
@@ -2481,15 +2479,13 @@ build_struct (const char *name, gfc_charlen *cl, gfc_expr **init,
     {
       if (c->as->type != AS_DEFERRED)
 	{
-	  gfc_error ("Pointer array component of structure at %C must have a "
-		     "deferred shape");
+	  gfc_error ("%C处结构的指针数组组件必须有延迟的外形");
 	  return false;
 	}
     }
   else if (c->attr.allocatable)
     {
-      const char *err = G_("Allocatable component of structure at %C must have "
-			   "a deferred shape");
+      const char *err = G_("%C处可分配的组件必须有延迟的外形");
       if (c->as->type != AS_DEFERRED)
 	{
 	  if (c->ts.type == BT_CLASS || c->ts.type == BT_DERIVED)
@@ -2512,8 +2508,7 @@ build_struct (const char *name, gfc_charlen *cl, gfc_expr **init,
     {
       if (c->as->type != AS_EXPLICIT)
 	{
-	  gfc_error ("Array component of structure at %C must have an "
-		     "explicit shape");
+	  gfc_error ("%C处结构的数组组件必须有显式的外形");
 	  return false;
 	}
     }
@@ -2586,7 +2581,7 @@ gfc_match_null (gfc_expr **result)
   /* The NULL symbol now has to be/become an intrinsic function.  */
   if (gfc_get_symbol ("null", NULL, &sym))
     {
-      gfc_error ("NULL() initialization at %C is ambiguous");
+      gfc_error ("%C处的 NULL() 初始化有歧义");
       return MATCH_ERROR;
     }
 
@@ -2620,8 +2615,7 @@ match_pointer_init (gfc_expr **init, int procptr)
 
   if (gfc_pure (NULL) && !gfc_comp_struct (gfc_state_stack->state))
     {
-      gfc_error ("Initialization of pointer at %C is not allowed in "
-		 "a PURE procedure");
+      gfc_error ("%C处对指针的初始化不允许出现在 PURE 过程中");
       return MATCH_ERROR;
     }
   gfc_unset_implicit_pure (gfc_current_ns->proc_name);
@@ -2738,7 +2732,7 @@ variable_decl (int elem)
 
 	  if (attr_seen)
 	    {
-	      gfc_error ("%qs entity cannot have attributes at %C", "%FILL");
+	      gfc_error ("%qs 实体在 %C 处不能有属性", "%FILL");
 	      m = MATCH_ERROR;
 	      goto cleanup;
 	    }
@@ -3115,7 +3109,7 @@ variable_decl (int elem)
 	{
 	  if (!current_attr.pointer)
 	    {
-	      gfc_error ("Initialization at %C isn't for a pointer variable");
+	      gfc_error ("%C处的初始化不是为指针变量准备的");
 	      m = MATCH_ERROR;
 	      goto cleanup;
 	    }
@@ -3147,15 +3141,14 @@ variable_decl (int elem)
 	  m = gfc_match_init_expr (&initializer);
 	  if (m == MATCH_NO)
 	    {
-	      gfc_error ("Expected an initialization expression at %C");
+	      gfc_error ("%C处需要一个初始化表达式");
 	      m = MATCH_ERROR;
 	    }
 
 	  if (current_attr.flavor != FL_PARAMETER && gfc_pure (NULL)
 	      && !gfc_comp_struct (gfc_state_stack->state))
 	    {
-	      gfc_error ("Initialization of variable at %C is not allowed in "
-			 "a PURE procedure");
+	      gfc_error ("%C处对变量的初始化不允许出现在 PURE 过程中");
 	      m = MATCH_ERROR;
 	    }
 
@@ -3171,8 +3164,7 @@ variable_decl (int elem)
   if (initializer != NULL && current_attr.allocatable
 	&& gfc_comp_struct (gfc_current_state ()))
     {
-      gfc_error ("Initialization of allocatable component at %C is not "
-		 "allowed");
+      gfc_error ("不允许在%C处初始化可分配的组件");
       m = MATCH_ERROR;
       goto cleanup;
     }
@@ -3300,7 +3292,7 @@ gfc_match_old_kind_spec (gfc_typespec *ts)
     {
       if (ts->kind % 2)
 	{
-	  gfc_error ("Old-style type declaration %s*%d not supported at %C",
+	  gfc_error ("%3$C处旧式的类型声明 %1$s*%2$d 不受支持",
 		     gfc_basic_typename (ts->type), original_kind);
 	  return MATCH_ERROR;
 	}
@@ -3335,13 +3327,12 @@ gfc_match_old_kind_spec (gfc_typespec *ts)
 
   if (gfc_validate_kind (ts->type, ts->kind, true) < 0)
     {
-      gfc_error ("Old-style type declaration %s*%d not supported at %C",
+      gfc_error ("%3$C处旧式的类型声明 %1$s*%2$d 不受支持",
 		 gfc_basic_typename (ts->type), original_kind);
       return MATCH_ERROR;
     }
 
-  if (!gfc_notify_std (GFC_STD_GNU,
-		       "Nonstandard type declaration %s*%d at %C",
+  if (!gfc_notify_std (GFC_STD_GNU,"%3$C处的 %1$s*%2$d 类型声明不符合标准",
 		       gfc_basic_typename(ts->type), original_kind))
     return MATCH_ERROR;
 
@@ -3400,7 +3391,7 @@ kind_expr:
 	     expressions.....  */
 	  if (gfc_match_char (')') != MATCH_YES)
 	    {
-	      gfc_error ("Missing right parenthesis at %C");
+	      gfc_error ("%C处缺少右括号");
 	      m = MATCH_ERROR;
 	      goto no_match;
 	    }
@@ -3413,7 +3404,7 @@ kind_expr:
 	{
 	  /* ....or else, the match is real.  */
 	  if (n == MATCH_NO)
-	    gfc_error ("Expected initialization expression at %C");
+	    gfc_error ("%C处需要初始化表达式");
 	  if (n != MATCH_YES)
 	    return MATCH_ERROR;
 	}
@@ -3421,7 +3412,7 @@ kind_expr:
 
   if (e->rank != 0)
     {
-      gfc_error ("Expected scalar initialization expression at %C");
+      gfc_error ("%C处需要标量初始化表达式");
       m = MATCH_ERROR;
       goto no_match;
     }
@@ -3451,7 +3442,7 @@ kind_expr:
      we ignore the m=MATCH_ERROR from above.  */
   if (gfc_validate_kind (ts->type, ts->kind, true) < 0)
     {
-      gfc_error ("Kind %d not supported for type %s at %C", ts->kind,
+      gfc_error ("种别 %1$d 不为类型%3$C处 %2$s 所支持", ts->kind,
 		 gfc_basic_typename (ts->type));
       gfc_current_locus = where;
       return MATCH_ERROR;
@@ -3464,8 +3455,7 @@ kind_expr:
   if (ts->f90_type != BT_UNKNOWN && ts->f90_type != ts->type
       && !((ts->f90_type == BT_REAL && ts->type == BT_COMPLEX)
 	   || (ts->f90_type == BT_COMPLEX && ts->type == BT_REAL)))
-    gfc_warning_now (0, "C kind type parameter is for type %s but type at %L "
-		     "is %s", gfc_basic_typename (ts->f90_type), &where,
+    gfc_warning_now (0,"C 种别类型参数对应类型 %s 但%L处的类型却是 %s", gfc_basic_typename (ts->f90_type), &where,
 		     gfc_basic_typename (ts->type));
 
 close_brackets:
@@ -3475,9 +3465,9 @@ close_brackets:
       && (ts->type != BT_CHARACTER || c != ','))
     {
       if (ts->type == BT_CHARACTER)
-	gfc_error ("Missing right parenthesis or comma at %C");
+	gfc_error ("%C处缺少右括号或逗号");
       else
-	gfc_error ("Missing right parenthesis at %C");
+	gfc_error ("%C处缺少右括号");
       m = MATCH_ERROR;
       goto no_match;
     }
@@ -3548,13 +3538,13 @@ match_char_kind (int * kind, int * is_iso_c)
     }
 
   if (n == MATCH_NO)
-    gfc_error ("Expected initialization expression at %C");
+    gfc_error ("%C处需要初始化表达式");
   if (n != MATCH_YES)
     return MATCH_ERROR;
 
   if (e->rank != 0)
     {
-      gfc_error ("Expected scalar initialization expression at %C");
+      gfc_error ("%C处需要标量初始化表达式");
       m = MATCH_ERROR;
       goto no_match;
     }
@@ -3580,7 +3570,7 @@ match_char_kind (int * kind, int * is_iso_c)
      we ignore the m=MATCH_ERROR from above.  */
   if (gfc_validate_kind (BT_CHARACTER, *kind, true) < 0)
     {
-      gfc_error ("Kind %d is not supported for CHARACTER at %C", *kind);
+      gfc_error ("种别 %d 在%C处不为 CHARACTER 所支持", *kind);
       m = MATCH_ERROR;
     }
   else
@@ -3712,7 +3702,7 @@ rparen:
     goto done;
 
 syntax:
-  gfc_error ("Syntax error in CHARACTER declaration at %C");
+  gfc_error ("%C处 CHARACTER 声明语法错误");
   m = MATCH_ERROR;
   gfc_free_expr (len);
   return m;
@@ -4201,7 +4191,7 @@ gfc_get_pdt_instance (gfc_actual_arglist *param_list, gfc_symbol **sym,
 	  gfc_free_expr (e);
 	  if (gfc_validate_kind (c2->ts.type, c2->ts.kind, true) < 0)
 	    {
-	      gfc_error ("Kind %d not supported for type %s at %C",
+	      gfc_error ("种别 %1$d 不为类型%3$C处 %2$s 所支持",
 			 c2->ts.kind, gfc_basic_typename (c2->ts.type));
 	      goto error_return;
 	    }
@@ -4348,8 +4338,7 @@ match_byte_typespec (gfc_typespec *ts)
 
       if (gfc_validate_kind (BT_INTEGER, 1, true) < 0)
 	{
-	  gfc_error ("BYTE type used at %C "
-		     "is not available on the target machine");
+	  gfc_error ("%C处使用到的 BYTE 类型在目标机上不可用");
 	  return MATCH_ERROR;
 	}
 
@@ -4890,7 +4879,7 @@ gfc_match_implicit_none (void)
   if (gfc_current_ns->seen_implicit_none
       || gfc_current_ns->has_implicit_none_export)
     {
-      gfc_error ("Duplicate IMPLICIT NONE statement at %C");
+      gfc_error ("%C处 IMPLICIT NONE 语句重复");
       return MATCH_ERROR;
     }
 
@@ -4958,7 +4947,7 @@ match_implicit_range (void)
   c = gfc_next_ascii_char ();
   if (c != '(')
     {
-      gfc_error ("Missing character range in IMPLICIT at %C");
+      gfc_error ("%C处 IMPLICIT 缺少字符范围");
       goto bad;
     }
 
@@ -5004,8 +4993,7 @@ match_implicit_range (void)
 
       if (c1 > c2)
 	{
-	  gfc_error ("Letters must be in alphabetic order in "
-		     "IMPLICIT statement at %C");
+	  gfc_error ("%C处 IMPLICIT 语句中的字母必须按序排列");
 	  goto bad;
 	}
 
@@ -5067,7 +5055,7 @@ gfc_match_implicit (void)
   /* We don't allow empty implicit statements.  */
   if (gfc_match_eos () == MATCH_YES)
     {
-      gfc_error ("Empty IMPLICIT statement at %C");
+      gfc_error ("%C处 IMPLICIT 语句为空");
       return MATCH_ERROR;
     }
 
@@ -5173,8 +5161,7 @@ gfc_match_import (void)
   if (gfc_current_ns->proc_name == NULL
       || gfc_current_ns->proc_name->attr.if_source != IFSRC_IFBODY)
     {
-      gfc_error ("IMPORT statement at %C only permitted in "
-		 "an INTERFACE body");
+      gfc_error ("%C处 IMPORT 语句只允许出现在接口体中");
       return MATCH_ERROR;
     }
 
@@ -5199,7 +5186,7 @@ gfc_match_import (void)
     {
       if (gfc_match_eos () == MATCH_YES)
 	{
-	   gfc_error ("Expecting list of named entities at %C");
+	   gfc_error ("%C处需要有名实体列表");
 	   return MATCH_ERROR;
 	}
     }
@@ -5276,7 +5263,7 @@ gfc_match_import (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in IMPORT statement at %C");
+  gfc_error ("%C处的 IMPORT 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -5618,7 +5605,7 @@ match_attr_spec (void)
 	      if (d == DECL_CODIMENSION)
 		gfc_error ("Missing codimension specification at %C");
 	      else
-		gfc_error ("Missing dimension specification at %C");
+		gfc_error ("%C处没有维数规格");
 	      m = MATCH_ERROR;
 	    }
 
@@ -5713,7 +5700,7 @@ match_attr_spec (void)
 	    attr = NULL;	/* This shouldn't happen.  */
 	  }
 
-	gfc_error ("Duplicate %s attribute at %L", attr, &seen_at[d]);
+	gfc_error ("重复的 %s 属性，位于 %L", attr, &seen_at[d]);
 	m = MATCH_ERROR;
 	goto cleanup;
       }
@@ -5798,8 +5785,7 @@ match_attr_spec (void)
 	    }
 	  else
 	    {
-	      gfc_error (is_derived ? G_("Attribute at %L is not allowed in a "
-					 "TYPE definition")
+	      gfc_error (is_derived ? G_("%L处的属性不允许出现在 TYPE 定义中")
 				    : G_("Attribute at %L is not allowed in a "
 					 "STRUCTURE definition"), &seen_at[d]);
 	      m = MATCH_ERROR;
@@ -5828,8 +5814,7 @@ match_attr_spec (void)
 	    }
 	  else
 	    {
-	      gfc_error ("%s attribute at %L is not allowed outside of the "
-			 "specification part of a module", attr, &seen_at[d]);
+	      gfc_error ("%2$L处的 %1$s 属性不允许出现在模块规格说明以外", attr, &seen_at[d]);
 	      m = MATCH_ERROR;
 	      goto cleanup;
 	    }
@@ -5917,8 +5902,7 @@ match_attr_spec (void)
 	      || (gfc_current_ns->proc_name
 		  && gfc_current_ns->proc_name->attr.flavor != FL_MODULE))
 	    {
-	       gfc_error ("PROTECTED at %C only allowed in specification "
-			  "part of a module");
+	       gfc_error ("%C处的 PROTECTED 仅允许出现在模块规格说明部分内");
 	       t = false;
 	       break;
 	    }
@@ -6012,8 +5996,7 @@ set_binding_label (const char **dest_label, const char *sym_name,
 {
   if (num_idents > 1 && has_name_equals)
     {
-      gfc_error ("Multiple identifiers provided with "
-		 "single NAME= specifier at %C");
+      gfc_error ("%C处为单个 NAME= 指定了多个标识符");
       return false;
     }
 
@@ -6286,8 +6269,7 @@ get_bind_c_idents (void)
     }
   else
     {
-      gfc_error ("Need either entity or common block name for "
-		 "attribute specification statement at %C");
+      gfc_error ("%C处的属性规格说明语句需要实体或公共块名");
       return false;
     }
 
@@ -6331,8 +6313,7 @@ get_bind_c_idents (void)
 	    }
 	  else
 	    {
-	      gfc_error ("Missing entity or common block name for "
-			 "attribute specification statement at %C");
+	      gfc_error ("%C处的属性规格说明语句缺少实体或公共块名");
 	      return false;
 	    }
 	}
@@ -6477,8 +6458,7 @@ gfc_match_data_decl (void)
 	      || current_ts.u.derived == gfc_new_block))
 	goto ok;
 
-      gfc_error ("Derived type at %C has not been previously defined "
-		 "and so cannot appear in a derived type definition");
+      gfc_error ("%C处的派生类型以前尚未被定义，因此不能出现在派生类型定义中");
       m = MATCH_ERROR;
       goto cleanup;
     }
@@ -6528,7 +6508,7 @@ ok:
 	  goto cleanup;
 	}
 
-      gfc_error ("Syntax error in data declaration at %C");
+      gfc_error ("%C处数据声明语法错误");
     }
 
   m = MATCH_ERROR;
@@ -6950,7 +6930,7 @@ gfc_match_formal_arglist (gfc_symbol *progname, int st_flag,
 	    gfc_error_now ("Expected parameter list in type declaration "
 			   "at %C");
 	  else
-	    gfc_error ("Unexpected junk in formal argument list at %C");
+	    gfc_error ("%C处形参列表中有非预期的垃圾字符");
 	  goto cleanup;
 	}
     }
@@ -7017,9 +6997,7 @@ ok:
 			       "conflicts with alternate return at %C",
 			       p->sym->name);
 	      else if (p->sym == NULL)
-		gfc_error_now ("MODULE PROCEDURE formal argument is "
-			       "alternate return and conflicts with "
-			       "%qs in the separate declaration at %C",
+		gfc_error_now ("MODULE PROCEDURE 的形式参数是替代返回值，并且与在 %2$C 处单独声明中的 %1$qs 发生冲突",
 			       q->sym->name);
 	      else
 		gfc_error_now ("Mismatch in MODULE PROCEDURE formal "
@@ -7068,7 +7046,7 @@ match_result (gfc_symbol *function, gfc_symbol **result)
 
   if (strcmp (function->name, name) == 0)
     {
-      gfc_error ("RESULT variable at %C must be different than function name");
+      gfc_error ("%C处 RESULT 变量不能与函数重名");
       return MATCH_ERROR;
     }
 
@@ -7145,7 +7123,7 @@ gfc_match_suffix (gfc_symbol *sym, gfc_symbol **result)
 	}
       break;
     default:
-      gfc_error ("Unexpected junk after function declaration at %C");
+      gfc_error ("%C处的函数声明后有非预期的垃圾字符");
       found_match = MATCH_ERROR;
       break;
     }
@@ -7359,21 +7337,18 @@ match_procedure_decl (void)
 	  /* Check for C1218.  */
 	  if (!proc_if || !proc_if->attr.is_bind_c)
 	    {
-	      gfc_error ("BIND(C) attribute at %C requires "
-			"an interface with BIND(C)");
+	      gfc_error ("%C处的 BIND(C) 属性要求一个具有 BIND(C)的接口");
 	      return MATCH_ERROR;
 	    }
 	  /* Check for C1217.  */
 	  if (has_name_equals && sym->attr.pointer)
 	    {
-	      gfc_error ("BIND(C) procedure with NAME may not have "
-			"POINTER attribute at %C");
+	      gfc_error ("%C处带有 NAME 的 BIND(C)过程不能有 POINTER 属性");
 	      return MATCH_ERROR;
 	    }
 	  if (has_name_equals && sym->attr.dummy)
 	    {
-	      gfc_error ("Dummy procedure at %C may not have "
-			"BIND(C) attribute with NAME");
+	      gfc_error ("%C处的哑过程不能有带有 NAME 的 BIND(C) 属性");
 	      return MATCH_ERROR;
 	    }
 	  /* Set binding label for BIND(C).  */
@@ -7420,7 +7395,7 @@ match_procedure_decl (void)
 	{
 	  if (!current_attr.pointer)
 	    {
-	      gfc_error ("Initialization at %C isn't for a pointer variable");
+	      gfc_error ("%C处的初始化不是为指针变量准备的");
 	      m = MATCH_ERROR;
 	      goto cleanup;
 	    }
@@ -7443,7 +7418,7 @@ match_procedure_decl (void)
     }
 
 syntax:
-  gfc_error ("Syntax error in PROCEDURE statement at %C");
+  gfc_error ("%C处 PROCEDURE 语句语法错误");
   return MATCH_ERROR;
 
 cleanup:
@@ -7499,7 +7474,7 @@ match_ppc_decl (void)
   /* Check for C450.  */
   if (!tb->nopass && proc_if == NULL)
     {
-      gfc_error("NOPASS or explicit interface required at %C");
+      gfc_error("%C处需要 NOPASS 或显式接口");
       return MATCH_ERROR;
     }
 
@@ -7575,7 +7550,7 @@ match_ppc_decl (void)
     }
 
 syntax:
-  gfc_error ("Syntax error in procedure pointer component at %C");
+  gfc_error ("%C处过程指针组件语法错误");
   return MATCH_ERROR;
 }
 
@@ -7593,7 +7568,7 @@ match_procedure_in_interface (void)
   if (current_interface.type == INTERFACE_NAMELESS
       || current_interface.type == INTERFACE_ABSTRACT)
     {
-      gfc_error ("PROCEDURE at %C must be in a generic interface");
+      gfc_error ("%C处的 PROCEDURE 必须在一个泛型接口内");
       return MATCH_ERROR;
     }
 
@@ -7631,7 +7606,7 @@ match_procedure_in_interface (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in PROCEDURE statement at %C");
+  gfc_error ("%C处 PROCEDURE 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -7744,8 +7719,7 @@ gfc_match_function_decl (void)
   m = gfc_match_formal_arglist (sym, 0, 0);
   if (m == MATCH_NO)
     {
-      gfc_error ("Expected formal argument list in function "
-		 "definition at %C");
+      gfc_error ("函数定义在%C处需要形参列表");
       m = MATCH_ERROR;
       goto cleanup;
     }
@@ -7774,8 +7748,7 @@ gfc_match_function_decl (void)
 	  locus loc;
 	  loc = sym->old_symbol != NULL
 	    ? sym->old_symbol->declared_at : gfc_current_locus;
-	  gfc_error_now ("BIND(C) attribute at %L can only be used for "
-			 "variables or common blocks", &loc);
+	  gfc_error_now ("%L处的 BIND(C) 属性只能用于变量或公共块", &loc);
 	}
     }
 
@@ -7956,54 +7929,45 @@ gfc_match_entry (void)
       switch (state)
 	{
 	  case COMP_PROGRAM:
-	    gfc_error ("ENTRY statement at %C cannot appear within a PROGRAM");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 PROGRAM 中");
 	    break;
 	  case COMP_MODULE:
-	    gfc_error ("ENTRY statement at %C cannot appear within a MODULE");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 MODULE 中");
 	    break;
 	  case COMP_SUBMODULE:
 	    gfc_error ("ENTRY statement at %C cannot appear within a SUBMODULE");
 	    break;
 	  case COMP_BLOCK_DATA:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a BLOCK DATA");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 BLOCK DATA 中");
 	    break;
 	  case COMP_INTERFACE:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "an INTERFACE");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 INTERFACE 中");
 	    break;
           case COMP_STRUCTURE:
             gfc_error ("ENTRY statement at %C cannot appear within "
                        "a STRUCTURE block");
             break;
 	  case COMP_DERIVED:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a DERIVED TYPE block");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 DERIVED TYPE 块中");
 	    break;
 	  case COMP_IF:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "an IF-THEN block");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 IF-THEN 块中");
 	    break;
 	  case COMP_DO:
 	  case COMP_DO_CONCURRENT:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a DO block");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 DO 块中");
 	    break;
 	  case COMP_SELECT:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a SELECT block");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 SELECT 块中");
 	    break;
 	  case COMP_FORALL:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a FORALL block");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 FORALL 块中");
 	    break;
 	  case COMP_WHERE:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a WHERE block");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在 WHERE 块中");
 	    break;
 	  case COMP_CONTAINS:
-	    gfc_error ("ENTRY statement at %C cannot appear within "
-		       "a contained subprogram");
+	    gfc_error ("%C处的 ENTRY 语句不能出现在嵌套的子程序中");
 	    break;
 	  default:
 	    gfc_error ("Unexpected ENTRY statement at %C");
@@ -8014,7 +7978,7 @@ gfc_match_entry (void)
   if ((state == COMP_SUBROUTINE || state == COMP_FUNCTION)
       && gfc_state_stack->previous->state == COMP_INTERFACE)
     {
-      gfc_error ("ENTRY statement at %C cannot appear within an INTERFACE");
+      gfc_error ("%C处的 ENTRY 语句不能出现在 INTERFACE 中");
       return MATCH_ERROR;
     }
 
@@ -8027,8 +7991,7 @@ gfc_match_entry (void)
       && gfc_current_ns->parent->proc_name
       && !module_procedure)
     {
-      gfc_error("ENTRY statement at %C cannot appear in a "
-		"contained procedure");
+      gfc_error("%C处 ENTRY 语句不能出现在被包含的过程中");
       return MATCH_ERROR;
     }
 
@@ -8053,8 +8016,7 @@ gfc_match_entry (void)
 
       loc = entry->old_symbol != NULL
 	? entry->old_symbol->declared_at : gfc_current_locus;
-      gfc_error_now ("BIND(C) attribute at %L can only be used for "
-		     "variables or common blocks", &loc);
+      gfc_error_now ("%L处的 BIND(C) 属性只能用于变量或公共块", &loc);
      }
 
   /* Check what next non-whitespace character is so we can tell if there
@@ -8078,7 +8040,7 @@ gfc_match_entry (void)
 	{
 	  if (peek_char != '(')
 	    {
-	      gfc_error ("Missing required parentheses before BIND(C) at %C");
+	      gfc_error ("%C 处 BIND(C) 前缺少要求的括号");
 	      return MATCH_ERROR;
 	    }
 
@@ -8264,8 +8226,7 @@ gfc_match_subroutine (void)
 	  locus loc;
 	  loc = sym->old_symbol != NULL
 	    ? sym->old_symbol->declared_at : gfc_current_locus;
-	  gfc_error_now ("BIND(C) attribute at %L can only be used for "
-			 "variables or common blocks", &loc);
+	  gfc_error_now ("%L处的 BIND(C) 属性只能用于变量或公共块", &loc);
 	}
     }
 
@@ -8304,7 +8265,7 @@ gfc_match_subroutine (void)
 
       if (peek_char != '(')
         {
-          gfc_error ("Missing required parentheses before BIND(C) at %C");
+          gfc_error ("%C 处 BIND(C) 前缺少要求的括号");
           return MATCH_ERROR;
         }
 
@@ -8441,8 +8402,7 @@ gfc_match_bind_c (gfc_symbol *sym, bool allow_binding_name)
     {
       if (gfc_match (" name = ") != MATCH_YES)
         {
-          gfc_error ("Syntax error in NAME= specifier for binding label "
-                     "at %C");
+          gfc_error ("%C绑定标号的 NAME= 限定符语法错误");
           /* should give an error message here */
           return MATCH_ERROR;
         }
@@ -8484,20 +8444,19 @@ gfc_match_bind_c (gfc_symbol *sym, bool allow_binding_name)
   /* Get the required right paren.  */
   if (gfc_match_char (')') != MATCH_YES)
     {
-      gfc_error ("Missing closing paren for binding label at %C");
+      gfc_error ("%C处绑定标号缺少右括号");
       return MATCH_ERROR;
     }
 
   if (has_name_equals && !allow_binding_name)
     {
-      gfc_error ("No binding name is allowed in BIND(C) at %C");
+      gfc_error ("%C处的 BIND(C) 中不允许有绑定名");
       return MATCH_ERROR;
     }
 
   if (has_name_equals && sym != NULL && sym->attr.dummy)
     {
-      gfc_error ("For dummy procedure %s, no binding name is "
-		 "allowed in BIND(C) at %C", sym->name);
+      gfc_error ("对于哑过程 %s，%C 处的 BIND(C) 中不允许有绑定名", sym->name);
       return MATCH_ERROR;
     }
 
@@ -8525,7 +8484,7 @@ gfc_match_bind_c (gfc_symbol *sym, bool allow_binding_name)
   if (has_name_equals && gfc_current_state () == COMP_INTERFACE
       && current_interface.type == INTERFACE_ABSTRACT)
     {
-      gfc_error ("NAME not allowed on BIND(C) for ABSTRACT INTERFACE at %C");
+      gfc_error ("%C 处的 ABSTRACT INTERFACE 的 BIND(C)上不允许有 NAME");
       return MATCH_ERROR;
     }
 
@@ -8801,7 +8760,7 @@ gfc_match_end (gfc_statement *st)
       break;
 
     default:
-      gfc_error ("Unexpected END statement at %C");
+      gfc_error ("%C处非预期的 END 语句");
       goto cleanup;
     }
 
@@ -8819,7 +8778,7 @@ gfc_match_end (gfc_statement *st)
       else if (!eos_ok)
 	{
 	  /* We would have required END [something].  */
-	  gfc_error ("%s statement expected at %L",
+	  gfc_error ("需要 %s 语句在%L处",
 		     gfc_ascii_statement (*st), &old_loc);
 	  goto cleanup;
 	}
@@ -8867,7 +8826,7 @@ gfc_match_end (gfc_statement *st)
     m = gfc_match_name (name);
 
   if (m == MATCH_NO)
-    gfc_error ("Expected terminating name at %C");
+    gfc_error ("%C处需要结束名");
   if (m != MATCH_YES)
     goto cleanup;
 
@@ -8988,8 +8947,7 @@ attr_decl1 (void)
 
       if (current_attr.dimension && m == MATCH_NO)
 	{
-	  gfc_error ("Missing array specification at %L in DIMENSION "
-		     "statement", &var_locus);
+	  gfc_error ("%L处的 DIMENSION 语句缺少数组规格", &var_locus);
 	  m = MATCH_ERROR;
 	  goto cleanup;
 	}
@@ -9013,7 +8971,7 @@ attr_decl1 (void)
       if ((current_attr.allocatable || current_attr.pointer)
 	  && (m == MATCH_YES) && (as->type != AS_DEFERRED))
 	{
-	  gfc_error ("Array specification must be deferred at %L", &var_locus);
+	  gfc_error ("%L处数组规格必须延迟", &var_locus);
 	  m = MATCH_ERROR;
 	  goto cleanup;
 	}
@@ -9118,7 +9076,7 @@ attr_decl (void)
 
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Unexpected character in variable list at %C");
+	  gfc_error ("%C处变量列表中有非预期的垃圾字符");
 	  m = MATCH_ERROR;
 	  break;
 	}
@@ -9155,7 +9113,7 @@ cray_pointer_decl (void)
     {
       if (gfc_match_char ('(') != MATCH_YES)
 	{
-	  gfc_error ("Expected %<(%> at %C");
+	  gfc_error ("在%C处需要%<(%>");
 	  return MATCH_ERROR;
 	}
 
@@ -9169,7 +9127,7 @@ cray_pointer_decl (void)
       m = gfc_match_symbol (&cptr, 0);
       if (m != MATCH_YES)
 	{
-	  gfc_error ("Expected variable name at %C");
+	  gfc_error ("在%C处需要变量名");
 	  return m;
 	}
 
@@ -9185,17 +9143,16 @@ cray_pointer_decl (void)
 	}
       else if (cptr->ts.type != BT_INTEGER)
 	{
-	  gfc_error ("Cray pointer at %C must be an integer");
+	  gfc_error ("%C处 Cray 指针必须是一个整数");
 	  return MATCH_ERROR;
 	}
       else if (cptr->ts.kind < gfc_index_integer_kind)
-	gfc_warning (0, "Cray pointer at %C has %d bytes of precision;"
-		     " memory addresses require %d bytes",
+	gfc_warning (0,"%C处的 Cray 指针精度为 %d；内存地址需要 %d 字节",
 		     cptr->ts.kind, gfc_index_integer_kind);
 
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expected \",\" at %C");
+	  gfc_error ("在%C处需要“,”");
 	  return MATCH_ERROR;
 	}
 
@@ -9209,7 +9166,7 @@ cray_pointer_decl (void)
       m = gfc_match_symbol (&cpte, 0);
       if (m != MATCH_YES)
 	{
-	  gfc_error ("Expected variable name at %C");
+	  gfc_error ("在%C处需要变量名");
 	  return m;
 	}
 
@@ -9238,7 +9195,7 @@ cray_pointer_decl (void)
 	}
       else if (as != NULL)
 	{
-	  gfc_error ("Duplicate array spec for Cray pointee at %C");
+	  gfc_error ("%C处 Cray 指针重复指定了数组");
 	  gfc_free_array_spec (as);
 	  return MATCH_ERROR;
 	}
@@ -9258,7 +9215,7 @@ cray_pointer_decl (void)
 
       if (gfc_match_char (')') != MATCH_YES)
 	{
-	  gfc_error ("Expected \")\" at %C");
+	  gfc_error ("在%C处需要“)”");
 	  return MATCH_ERROR;
 	}
       m = gfc_match_char (',');
@@ -9270,7 +9227,7 @@ cray_pointer_decl (void)
   if (m == MATCH_ERROR /* Failed when trying to find ',' above.  */
       || gfc_match_eos () != MATCH_YES)
     {
-      gfc_error ("Expected %<,%> or end of statement at %C");
+      gfc_error ("在%C处需要%<,%>或");
       return MATCH_ERROR;
     }
   return MATCH_YES;
@@ -9296,7 +9253,7 @@ gfc_match_intent (void)
   /* This is not allowed within a BLOCK construct!  */
   if (gfc_current_state () == COMP_BLOCK)
     {
-      gfc_error ("INTENT is not allowed inside of BLOCK at %C");
+      gfc_error ("INTENT 不能用在%C处 BLOCK 内");
       return MATCH_ERROR;
     }
 
@@ -9328,7 +9285,7 @@ gfc_match_optional (void)
   /* This is not allowed within a BLOCK construct!  */
   if (gfc_current_state () == COMP_BLOCK)
     {
-      gfc_error ("OPTIONAL is not allowed inside of BLOCK at %C");
+      gfc_error ("OPTIONAL 不能用在%C处 BLOCK 内");
       return MATCH_ERROR;
     }
 
@@ -9484,8 +9441,7 @@ access_attr_decl (gfc_statement st)
 	    }
 	  else
 	    {
-	      gfc_error ("Access specification of the %s operator at %C has "
-			 "already been specified", gfc_op2string (op));
+	      gfc_error ("%2$C处的 %1$s 运算符的访问规格说明已经被指定", gfc_op2string (op));
 	      goto done;
 	    }
 
@@ -9500,8 +9456,7 @@ access_attr_decl (gfc_statement st)
 	    }
 	  else
 	    {
-	      gfc_error ("Access specification of the .%s. operator at %C "
-			 "has already been specified", uop->name);
+	      gfc_error ("%2$C处的 .%1$s. 运算符的访问规格说明已经被指定", uop->name);
 	      goto done;
 	    }
 
@@ -9540,8 +9495,7 @@ gfc_match_protected (void)
   if (!gfc_current_ns->proc_name
       || gfc_current_ns->proc_name->attr.flavor != FL_MODULE)
     {
-       gfc_error ("PROTECTED at %C only allowed in specification "
-		  "part of a module");
+       gfc_error ("%C处的 PROTECTED 仅允许出现在模块规格说明部分内");
        return MATCH_ERROR;
 
     }
@@ -9582,7 +9536,7 @@ gfc_match_protected (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in PROTECTED statement at %C");
+  gfc_error ("%C处 PROTECTED 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -9609,8 +9563,7 @@ gfc_match_private (gfc_statement *st)
 	  && !(gfc_current_state () == COMP_DERIVED_CONTAINS
 		&& prev->previous && prev->previous->state == COMP_MODULE))
 	{
-	  gfc_error ("PRIVATE statement at %C is only allowed in the "
-		     "specification part of a module");
+	  gfc_error ("%C处的 PRIVATE 语句仅允许出现在模块规格说明部分内");
 	  return MATCH_ERROR;
 	}
 
@@ -9634,8 +9587,7 @@ gfc_match_private (gfc_statement *st)
       && !(gfc_current_state () == COMP_DERIVED_CONTAINS
 	   && prev->previous && prev->previous->state == COMP_MODULE))
     {
-      gfc_error ("PRIVATE statement at %C is only allowed in the "
-		 "specification part of a module");
+      gfc_error ("%C处的 PRIVATE 语句仅允许出现在模块规格说明部分内");
       return MATCH_ERROR;
     }
 
@@ -9655,8 +9607,7 @@ gfc_match_public (gfc_statement *st)
     {
       if (gfc_current_state () != COMP_MODULE)
 	{
-	  gfc_error ("PUBLIC statement at %C is only allowed in the "
-		     "specification part of a module");
+	  gfc_error ("%C处的 PUBLIC 语句只不允许出现在模块规格说明部分内");
 	  return MATCH_ERROR;
 	}
 
@@ -9675,8 +9626,7 @@ gfc_match_public (gfc_statement *st)
 
   if (gfc_current_state () != COMP_MODULE)
     {
-      gfc_error ("PUBLIC statement at %C is only allowed in the "
-		 "specification part of a module");
+      gfc_error ("%C处的 PUBLIC 语句只不允许出现在模块规格说明部分内");
       return MATCH_ERROR;
     }
 
@@ -9700,20 +9650,20 @@ do_parm (void)
 
   m = gfc_match_symbol (&sym, 0);
   if (m == MATCH_NO)
-    gfc_error ("Expected variable name at %C in PARAMETER statement");
+    gfc_error ("%C处的 PARAMETER 语句需要变量名");
 
   if (m != MATCH_YES)
     return m;
 
   if (gfc_match_char ('=') == MATCH_NO)
     {
-      gfc_error ("Expected = sign in PARAMETER statement at %C");
+      gfc_error ("%C 在 PARAMETER 语句中需要 = 符号");
       return MATCH_ERROR;
     }
 
   m = gfc_match_init_expr (&init);
   if (m == MATCH_NO)
-    gfc_error ("Expected expression at %C in PARAMETER statement");
+    gfc_error ("%C 在 PARAMETER 语句中需要表达式");
   if (m != MATCH_YES)
     return m;
 
@@ -9733,7 +9683,7 @@ do_parm (void)
 
   if (sym->value)
     {
-      gfc_error ("Initializing already initialized variable at %C");
+      gfc_error ("%C处初始化已经初始化的变量");
       m = MATCH_ERROR;
       goto cleanup;
     }
@@ -9775,7 +9725,7 @@ gfc_match_parameter (void)
 
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Unexpected characters in PARAMETER statement at %C");
+	  gfc_error ("%C处 PARAMETER 语句中有非预期的字符");
 	  m = MATCH_ERROR;
 	  break;
 	}
@@ -9911,8 +9861,7 @@ gfc_match_save (void)
     {
       if (gfc_current_ns->seen_save)
 	{
-	  if (!gfc_notify_std (GFC_STD_LEGACY, "Blanket SAVE statement at %C "
-			       "follows previous SAVE statement"))
+	  if (!gfc_notify_std (GFC_STD_LEGACY,"%C处覆盖 SAVE 语句跟随以前的 SAVE 语句"))
 	    return MATCH_ERROR;
 	}
 
@@ -9922,8 +9871,7 @@ gfc_match_save (void)
 
   if (gfc_current_ns->save_all)
     {
-      if (!gfc_notify_std (GFC_STD_LEGACY, "SAVE statement at %C follows "
-			   "blanket SAVE statement"))
+      if (!gfc_notify_std (GFC_STD_LEGACY,"%C处 SAVE 语句跟随空白 SAVE 语句"))
 	return MATCH_ERROR;
     }
 
@@ -9979,7 +9927,7 @@ gfc_match_save (void)
 syntax:
   if (gfc_current_ns->seen_save)
     {
-      gfc_error ("Syntax error in SAVE statement at %C");
+      gfc_error ("%C SAVE 语句语法错误");
       return MATCH_ERROR;
     }
   else
@@ -9996,7 +9944,7 @@ gfc_match_value (void)
   /* This is not allowed within a BLOCK construct!  */
   if (gfc_current_state () == COMP_BLOCK)
     {
-      gfc_error ("VALUE is not allowed inside of BLOCK at %C");
+      gfc_error ("VALUE 不能用在%C处 BLOCK 内");
       return MATCH_ERROR;
     }
 
@@ -10038,7 +9986,7 @@ gfc_match_value (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in VALUE statement at %C");
+  gfc_error ("%C处 VALUE 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -10102,7 +10050,7 @@ gfc_match_volatile (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in VOLATILE statement at %C");
+  gfc_error ("%C处的 VOLATILE 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -10158,7 +10106,7 @@ gfc_match_asynchronous (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in ASYNCHRONOUS statement at %C");
+  gfc_error ("%C处 ASYNCHRONOUS 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -10294,8 +10242,7 @@ gfc_match_modproc (void)
       || current_interface.type == INTERFACE_NAMELESS
       || current_interface.type == INTERFACE_ABSTRACT)
     {
-      gfc_error ("MODULE PROCEDURE at %C must be in a generic module "
-		 "interface");
+      gfc_error ("%C处的 MODULE PROCEDURE 必须在一个泛型接口内");
       return MATCH_ERROR;
     }
 
@@ -10352,8 +10299,7 @@ gfc_match_modproc (void)
 
       if (sym->attr.intrinsic)
 	{
-	  gfc_error ("Intrinsic procedure at %L cannot be a MODULE "
-		     "PROCEDURE", &old_locus);
+	  gfc_error ("%L处内建过程不能是 MODULE PROCEDURE", &old_locus);
 	  return MATCH_ERROR;
 	}
 
@@ -10401,7 +10347,7 @@ check_extended_derived_type (char *name)
 
   if (gfc_find_symbol (name, gfc_current_ns, 1, &extended))
     {
-      gfc_error ("Ambiguous symbol in TYPE definition at %C");
+      gfc_error ("%C处 TYPE 定义中的歧义符号");
       return NULL;
     }
 
@@ -10453,8 +10399,7 @@ gfc_get_type_attr_spec (symbol_attribute *attr, char *name)
     {
       if (gfc_current_state () != COMP_MODULE)
 	{
-	  gfc_error ("Derived type at %C can only be PRIVATE in the "
-		     "specification part of a module");
+	  gfc_error ("%C处的派生类型在模块规格说明部分内只能是 PRIVATE");
 	  return MATCH_ERROR;
 	}
 
@@ -10465,8 +10410,7 @@ gfc_get_type_attr_spec (symbol_attribute *attr, char *name)
     {
       if (gfc_current_state () != COMP_MODULE)
 	{
-	  gfc_error ("Derived type at %C can only be PUBLIC in the "
-		     "specification part of a module");
+	  gfc_error ("%C处的派生类型在模块规格说明部分内只能是 PUBLIC");
 	  return MATCH_ERROR;
 	}
 
@@ -10855,7 +10799,7 @@ gfc_match_derived_decl (void)
     }
   else if (seen_attr)
     {
-      gfc_error ("Expected :: in TYPE definition at %C");
+      gfc_error ("%C 在 TYPE 定义中需要 ::");
       return MATCH_ERROR;
     }
 
@@ -11081,7 +11025,7 @@ gfc_mod_pointee_as (gfc_array_spec *as)
     as->cp_was_assumed = true;
   else if (as->type == AS_ASSUMED_SHAPE)
     {
-      gfc_error ("Cray Pointee at %C cannot be assumed shape array");
+      gfc_error ("%C处 Cray 指针不能指向假定外形数组");
       return MATCH_ERROR;
     }
   return MATCH_YES;
@@ -11133,7 +11077,7 @@ enum_initializer (gfc_expr *last_initializer, locus where)
       if (gfc_check_integer_range (result->value.integer,
 	     gfc_c_int_kind) != ARITH_OK)
 	{
-	  gfc_error ("Enumerator exceeds the C integer type at %C");
+	  gfc_error ("%C处：枚举量超过 C 整数类型");
 	  return NULL;
 	}
     }
@@ -11197,7 +11141,7 @@ enumerator_decl (void)
 	  m = gfc_match_init_expr (&initializer);
 	  if (m == MATCH_NO)
 	    {
-	      gfc_error ("Expected an initialization expression at %C");
+	      gfc_error ("%C处需要一个初始化表达式");
 	      m = MATCH_ERROR;
 	    }
 
@@ -11214,7 +11158,7 @@ enumerator_decl (void)
 
   if (initializer == NULL || initializer->ts.type != BT_INTEGER)
     {
-      gfc_error ("ENUMERATOR %L not initialized with integer expression",
+      gfc_error ("ENUMERATOR %L没有用整数表达式初始化",
 		 &var_locus);
       m = MATCH_ERROR;
       goto cleanup;
@@ -11263,7 +11207,7 @@ gfc_match_enumerator_def (void)
 
   if (gfc_current_state () != COMP_ENUM)
     {
-      gfc_error ("ENUM definition statement expected before %C");
+      gfc_error ("%C 前需要 ENUM 定义语句");
       gfc_free_enum_history ();
       return MATCH_ERROR;
     }
@@ -11299,7 +11243,7 @@ gfc_match_enumerator_def (void)
   if (gfc_current_state () == COMP_ENUM)
     {
       gfc_free_enum_history ();
-      gfc_error ("Syntax error in ENUMERATOR definition at %C");
+      gfc_error ("%C处 ENUMERATOR 定义中语法错误");
       m = MATCH_ERROR;
     }
 
@@ -11346,7 +11290,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 	{
 	  if (ba->access != ACCESS_UNKNOWN)
 	    {
-	      gfc_error ("Duplicate access-specifier at %C");
+	      gfc_error ("%C处重复访问限定符");
 	      goto error;
 	    }
 
@@ -11361,7 +11305,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 	{
 	  if (ba->access != ACCESS_UNKNOWN)
 	    {
-	      gfc_error ("Duplicate access-specifier at %C");
+	      gfc_error ("%C处重复访问限定符");
 	      goto error;
 	    }
 
@@ -11381,8 +11325,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 	    {
 	      if (found_passing)
 		{
-		  gfc_error ("Binding attributes already specify passing,"
-			     " illegal NOPASS at %C");
+		  gfc_error ("捆绑属性已经指定传递，%C处 NOPASS 非法");
 		  goto error;
 		}
 
@@ -11401,8 +11344,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 
 	      if (found_passing)
 		{
-		  gfc_error ("Binding attributes already specify passing,"
-			     " illegal PASS at %C");
+		  gfc_error ("捆绑属性已经指定传递， %C处 PASS 非法");
 		  goto error;
 		}
 
@@ -11428,7 +11370,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 		{
 		  if (seen_ptr)
 		    {
-		      gfc_error ("Duplicate POINTER attribute at %C");
+		      gfc_error ("%C处 POINTER 属性重复");
 		      goto error;
 		    }
 
@@ -11446,7 +11388,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 		{
 		  if (ba->non_overridable)
 		    {
-		      gfc_error ("Duplicate NON_OVERRIDABLE at %C");
+		      gfc_error ("%C处 NON_OVERRIDABLE 重复");
 		      goto error;
 		    }
 
@@ -11462,7 +11404,7 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 		{
 		  if (ba->deferred)
 		    {
-		      gfc_error ("Duplicate DEFERRED at %C");
+		      gfc_error ("%C处重复的 DEFERRED 语句");
 		      goto error;
 		    }
 
@@ -11475,9 +11417,9 @@ match_binding_attributes (gfc_typebound_proc* ba, bool generic, bool ppc)
 
       /* Nothing matching found.  */
       if (generic)
-	gfc_error ("Expected access-specifier at %C");
+	gfc_error ("%C需要访问限定符");
       else
-	gfc_error ("Expected binding attribute at %C");
+	gfc_error ("%C处需要绑定属性");
       goto error;
     }
   while (gfc_match_char (',') == MATCH_YES);
@@ -11498,8 +11440,7 @@ done:
 
   if (ppc && !seen_ptr)
     {
-      gfc_error ("POINTER attribute is required for procedure pointer component"
-                 " at %C");
+      gfc_error ("%C处的过程指针组件需要 POINTER 属性");
       goto error;
     }
 
@@ -11566,12 +11507,12 @@ match_procedure_in_type (void)
   /* Check that attribute DEFERRED is given if an interface is specified.  */
   if (tb.deferred && !ifc)
     {
-      gfc_error ("Interface must be specified for DEFERRED binding at %C");
+      gfc_error ("%C处必须为 DEFERRED 绑定指定接口");
       return MATCH_ERROR;
     }
   if (ifc && !tb.deferred)
     {
-      gfc_error ("PROCEDURE(interface) at %C should be declared DEFERRED");
+      gfc_error ("%C处的 PROCEDURE(接口) 需要声明为 DEFERRED");
       return MATCH_ERROR;
     }
 
@@ -11594,7 +11535,7 @@ match_procedure_in_type (void)
 	return m;
       if (m == MATCH_NO)
 	{
-	  gfc_error ("Expected binding name at %C");
+	  gfc_error ("%C处需要绑定名");
 	  return MATCH_ERROR;
 	}
 
@@ -11682,7 +11623,7 @@ match_procedure_in_type (void)
     }
 
 syntax:
-  gfc_error ("Syntax error in PROCEDURE statement at %C");
+  gfc_error ("%C处 PROCEDURE 语句语法错误");
   return MATCH_ERROR;
 }
 
@@ -11705,7 +11646,7 @@ gfc_match_generic (void)
   /* Check current state.  */
   if (gfc_current_state () == COMP_DERIVED)
     {
-      gfc_error ("GENERIC at %C must be inside a derived-type CONTAINS");
+      gfc_error ("%C处的 GENERIC 必须是在派生类型 CONTAINS 内");
       return MATCH_ERROR;
     }
   if (gfc_current_state () != COMP_DERIVED_CONTAINS)
@@ -11725,7 +11666,7 @@ gfc_match_generic (void)
   /* Now the colons, those are required.  */
   if (gfc_match (" ::") != MATCH_YES)
     {
-      gfc_error ("Expected %<::%> at %C");
+      gfc_error ("在%C处需要%<::%>");
       goto error;
     }
 
@@ -11737,7 +11678,7 @@ gfc_match_generic (void)
     return MATCH_ERROR;
   if (m == MATCH_NO)
     {
-      gfc_error ("Expected generic name or operator descriptor at %C");
+      gfc_error ("%C处需要泛型名或运算符描述子");
       goto error;
     }
 
@@ -11861,7 +11802,7 @@ gfc_match_generic (void)
 	goto error;
       if (m == MATCH_NO)
 	{
-	  gfc_error ("Expected specific binding name at %C");
+	  gfc_error ("%C处需要特定的绑定名");
 	  goto error;
 	}
 
@@ -11889,7 +11830,7 @@ gfc_match_generic (void)
   /* Here should be the end.  */
   if (gfc_match_eos () != MATCH_YES)
     {
-      gfc_error ("Junk after GENERIC binding at %C");
+      gfc_error ("%C 处的泛型绑定后有垃圾字符");
       goto error;
     }
 
@@ -11924,8 +11865,7 @@ gfc_match_final_decl (void)
       if (gfc_current_form == FORM_FIXED)
 	return MATCH_NO;
 
-      gfc_error ("FINAL declaration at %C must be inside a derived type "
-		 "CONTAINS section");
+      gfc_error ("%C处的 FINAL 声明必须在一个派生类型的 CONTAINS 节内");
       return MATCH_ERROR;
     }
 
@@ -11936,8 +11876,7 @@ gfc_match_final_decl (void)
       && gfc_state_stack->previous->previous->state != COMP_MODULE
       && gfc_state_stack->previous->previous->state != COMP_SUBMODULE)
     {
-      gfc_error ("Derived type declaration with FINAL at %C must be in the"
-		 " specification part of a MODULE");
+      gfc_error ("%C处带有 FINAL 的派生类型声明必须在 MODULE 的规格说明部分内");
       return MATCH_ERROR;
     }
 
@@ -11958,14 +11897,14 @@ gfc_match_final_decl (void)
 
       if (first && gfc_match_eos () == MATCH_YES)
 	{
-	  gfc_error ("Empty FINAL at %C");
+	  gfc_error ("%C处的 FINAL 为空");
 	  return MATCH_ERROR;
 	}
 
       m = gfc_match_name (name);
       if (m == MATCH_NO)
 	{
-	  gfc_error ("Expected module procedure name at %C");
+	  gfc_error ("%C处期待模块过程名");
 	  return MATCH_ERROR;
 	}
       else if (m != MATCH_YES)
@@ -11975,7 +11914,7 @@ gfc_match_final_decl (void)
 	last = true;
       if (!last && gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expected %<,%> at %C");
+	  gfc_error ("在%C处需要%<,%>");
 	  return MATCH_ERROR;
 	}
 
@@ -12068,7 +12007,7 @@ gfc_match_gcc_attributes (void)
 
       if (id == EXT_ATTR_LAST)
 	{
-	  gfc_error ("Unknown attribute in !GCC$ ATTRIBUTES statement at %C");
+	  gfc_error ("%C处 !GCC$ ATTRIBUTES 语句中有未知的属性");
 	  return MATCH_ERROR;
 	}
 
@@ -12114,7 +12053,7 @@ gfc_match_gcc_attributes (void)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in !GCC$ ATTRIBUTES statement at %C");
+  gfc_error ("%C处 !GCC$ ATTRIBUTES 语句中的语法错误");
   return MATCH_ERROR;
 }
 

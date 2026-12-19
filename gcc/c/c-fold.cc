@@ -402,8 +402,8 @@ c_fully_fold_internal (tree expr, bool in_init, bool *maybe_const_operands,
 	  if (tree_int_cst_sgn (op1) < 0)
 	    warning_at (loc, OPT_Wshift_count_negative,
 			(code == LSHIFT_EXPR
-			 ? G_("left shift count is negative")
-			 : G_("right shift count is negative")));
+			 ? G_("左移次数为负")
+			 : G_("右移次数为负")));
 	  else if ((TREE_CODE (TREE_TYPE (orig_op0)) == INTEGER_TYPE
 		    || TREE_CODE (TREE_TYPE (orig_op0)) == BITINT_TYPE
 		    || TREE_CODE (TREE_TYPE (orig_op0)) == FIXED_POINT_TYPE)
@@ -413,8 +413,8 @@ c_fully_fold_internal (tree expr, bool in_init, bool *maybe_const_operands,
 		   && !warning_suppressed_p (expr, OPT_Wshift_count_overflow))
 	    warning_at (loc, OPT_Wshift_count_overflow,
 			(code == LSHIFT_EXPR
-			 ? G_("left shift count >= width of type")
-			 : G_("right shift count >= width of type")));
+			 ? G_("左移次数大于或等于类型宽度")
+			 : G_("右移次数大于或等于类型宽度")));
 	  else if (TREE_CODE (TREE_TYPE (orig_op0)) == VECTOR_TYPE
 		   && compare_tree_int (op1,
 					TYPE_PRECISION (TREE_TYPE (TREE_TYPE (orig_op0))))

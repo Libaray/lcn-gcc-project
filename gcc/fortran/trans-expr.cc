@@ -4285,7 +4285,7 @@ gfc_conv_expr_op (gfc_se * se, gfc_expr * expr)
       gcc_unreachable ();
 
     default:
-      fatal_error (input_location, "Unknown intrinsic op");
+      fatal_error (input_location,"未知的内建操作");
       return;
     }
 
@@ -5883,7 +5883,7 @@ conv_arglist_function (gfc_se *se, gfc_expr *expr, const char *name)
   else if (strcmp (name, "%REF") == 0)
     gfc_conv_expr_reference (se, expr);
   else
-    gfc_error ("Unknown argument list function at %L", &expr->where);
+    gfc_error ("%L处参数列表函数未知", &expr->where);
 }
 
 

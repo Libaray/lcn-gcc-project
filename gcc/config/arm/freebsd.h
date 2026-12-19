@@ -45,9 +45,7 @@
 #endif
 
 #undef	LINK_SPEC
-#define LINK_SPEC "							\
-  %{p:%nconsider using `-pg' instead of `-p' with gprof (1)}		\
-  " FBSD_LINK_PG_NOTE "							\
+#define LINK_SPEC"							  %{p:%n与 gprof (1) 一起使用时请考虑使用‘-pg’以代替‘-p’}		  "FBSD_LINK_PG_NOTE "							\
   %{v:-V}								\
   %{assert*} %{R*} %{rpath*} %{defsym*}					\
   %{shared:-Bshareable %{h*} %{soname*}}				\
@@ -119,7 +117,7 @@
 #define SUBTARGET_OVERRIDE_INTERNAL_OPTIONS				\
 do {									\
     if (opts_set->x_unaligned_access == 1)				\
-        warning (0, "target OS does not support unaligned accesses");	\
+        warning (0,"目标操作系统不支持未对齐的访问");	\
     if (opts->x_unaligned_access)					\
 	opts->x_unaligned_access = 0;					\
 } while (0)

@@ -2276,7 +2276,7 @@ c6x_print_operand (FILE *file, rtx x, int code)
 	  break;
 
 	case CONST_DOUBLE:
-	  output_operand_lossage ("invalid const_double operand");
+	  output_operand_lossage ("无效的双精度常量操作数");
 	  break;
 
 	default:

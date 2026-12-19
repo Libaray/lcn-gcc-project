@@ -22,7 +22,7 @@
 
 Enum
 Name(processor_type) Type(enum processor_type)
-Known ARM CPUs (for use with the -mcpu= and -mtune= options):
+已知 ARM 处理器 (用于 -mcpu= 和 -mtune= 选项)：
 
 EnumValue
 Enum(processor_type) String(arm8) Value( TARGET_CPU_arm8)
@@ -302,7 +302,7 @@ Enum(processor_type) String(cortex-r52plus) Value( TARGET_CPU_cortexr52plus)
 
 Enum
 Name(arm_arch) Type(int)
-Known ARM architectures (for use with the -march= option):
+已知 ARM 架构 (用于 -march= 选项)：
 
 EnumValue
 Enum(arm_arch) String(armv4) Value(0)
@@ -408,7 +408,7 @@ Enum(arm_arch) String(iwmmxt2) Value(33)
 
 Enum
 Name(arm_fpu) Type(enum fpu_type)
-Known ARM FPUs (for use with the -mfpu= option):
+已知 ARM 浮点处理器 (用于 -mfpu= 选项)：
 
 EnumValue
 Enum(arm_fpu) String(vfp) Value(TARGET_FPU_vfp)

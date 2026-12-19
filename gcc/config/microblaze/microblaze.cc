@@ -2337,7 +2337,7 @@ print_operand (FILE * file, rtx op, int letter)
 
   if (!op)
     {
-      output_operand_lossage ("null pointer");
+      output_operand_lossage ("空指针");
       return;
     }
 
@@ -2421,7 +2421,7 @@ print_operand (FILE * file, rtx op, int letter)
 
 	  if (!microblaze_classify_address
 	      (&info, XEXP (op, 0), GET_MODE (op), 1))
-	    fatal_insn ("insn contains an invalid address !", op);
+	    fatal_insn ("指令包含无效地址！", op);
 
 	  switch (info.type)
 	    {
@@ -2437,7 +2437,7 @@ print_operand (FILE * file, rtx op, int letter)
 	      break;
 	    case ADDRESS_INVALID:
 	    case ADDRESS_PLT:
-	      fatal_insn ("invalid address", op);
+	      fatal_insn ("无效地址", op);
 	    }
 	}
     }
@@ -2540,7 +2540,7 @@ print_operand (FILE * file, rtx op, int letter)
       fputs ("0", file);
 
   else if (letter == 'd' || letter == 'x' || letter == 'X' || letter == 's')
-    output_operand_lossage ("letter %c was found & insn was not CONST_INT", letter);
+    output_operand_lossage ("找到字母 %c 且指令不是 CONST_INT", letter);
 
   else if (letter == 'B')
     fputs (code == EQ ? "z" : "n", file);
@@ -2597,7 +2597,7 @@ print_operand_address (FILE * file, rtx addr)
   struct microblaze_address_info info;
   enum microblaze_address_type type;
   if (!microblaze_classify_address (&info, addr, GET_MODE (addr), 2))
-    fatal_insn ("insn contains an invalid address !", addr);
+    fatal_insn ("指令包含无效地址！", addr);
 
   type = info.type;
   switch (info.type)
@@ -2667,7 +2667,7 @@ print_operand_address (FILE * file, rtx addr)
 	}
       break;
     case ADDRESS_INVALID:
-      fatal_insn ("invalid address", addr);
+      fatal_insn ("无效地址", addr);
       break;
     }
 }

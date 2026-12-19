@@ -1,6 +1,6 @@
 msim
 Target
-Use simulator runtime.
+使用仿真器运行时。
 
 mtiny-printf
 Target Mask(TINY_PRINTF)
@@ -12,7 +12,7 @@ Force assembly output to always use hex constants.
 
 mmcu=
 Target ToLower Joined RejectNegative Var(target_mcu)
-Specify the MCU to build for.
+指定要构建的目标 MCU。
 
 mwarn-mcu
 Target Var(msp430_warn_mcu) Init(1)

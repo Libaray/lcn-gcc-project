@@ -2489,7 +2489,7 @@ frv_print_operand_address (FILE * stream, machine_mode /* mode */, rtx x)
       break;
     }
 
-  fatal_insn ("bad insn to frv_print_operand_address:", x);
+  fatal_insn ("给 frv_print_operand_address 错误的指令：", x);
 }
 
 
@@ -2500,7 +2500,7 @@ frv_print_operand_memory_reference_reg (FILE * stream, rtx x)
   if (GPR_P (regno))
     fputs (reg_names[regno], stream);
   else
-    fatal_insn ("bad register to frv_print_operand_memory_reference_reg:", x);
+    fatal_insn ("给 frv_print_operand_memory_reference_reg 错误的寄存器：", x);
 }
 
 /* Print a memory reference suitable for the ld/st instructions.  */
@@ -2539,7 +2539,7 @@ frv_print_operand_memory_reference (FILE * stream, rtx x, int addr_offset)
       break;
 
     default:
-      fatal_insn ("bad insn to frv_print_operand_memory_reference:", x);
+      fatal_insn ("给 frv_print_operand_memory_reference 错误的指令：", x);
       break;
 
     }
@@ -2549,7 +2549,7 @@ frv_print_operand_memory_reference (FILE * stream, rtx x, int addr_offset)
       if (!x1)
 	x1 = const0_rtx;
       else if (GET_CODE (x1) != CONST_INT)
-	fatal_insn ("bad insn to frv_print_operand_memory_reference:", x);
+	fatal_insn ("给 frv_print_operand_memory_reference 错误的指令：", x);
     }
 
   fputs ("@(", stream);
@@ -2558,7 +2558,7 @@ frv_print_operand_memory_reference (FILE * stream, rtx x, int addr_offset)
   else if (GET_CODE (x0) == REG || GET_CODE (x0) == SUBREG)
     frv_print_operand_memory_reference_reg (stream, x0);
   else
-    fatal_insn ("bad insn to frv_print_operand_memory_reference:", x);
+    fatal_insn ("给 frv_print_operand_memory_reference 错误的指令：", x);
 
   fputs (",", stream);
   if (!x1)
@@ -2579,12 +2579,12 @@ frv_print_operand_memory_reference (FILE * stream, rtx x, int addr_offset)
 
 	case CONST:
 	  if (!frv_const_unspec_p (x1, &unspec))
-	    fatal_insn ("bad insn to frv_print_operand_memory_reference:", x1);
+	    fatal_insn ("给 frv_print_operand_memory_reference 错误的指令：", x1);
 	  frv_output_const_unspec (stream, &unspec);
 	  break;
 
 	default:
-	  fatal_insn ("bad insn to frv_print_operand_memory_reference:", x);
+	  fatal_insn ("给 frv_print_operand_memory_reference 错误的指令：", x);
 	}
     }
 
@@ -2669,7 +2669,7 @@ comparison_string (enum rtx_code code, rtx op0)
   bool is_nz_p = GET_MODE (op0) == CC_NZmode;
   switch (code)
     {
-    default:  output_operand_lossage ("bad condition code"); return "";
+    default:  output_operand_lossage ("错误的条件码"); return "";
     case EQ:  return "eq";
     case NE:  return "ne";
     case LT:  return is_nz_p ? "n" : "lt";
@@ -2743,7 +2743,7 @@ frv_print_operand (FILE * file, rtx x, int code)
 	value = CONST_DOUBLE_LOW (x);
 
       else
-        fatal_insn ("bad insn in frv_print_operand, bad const_double", x);
+        fatal_insn ("frv_print_operand 中有错误指令，错误的 const_double", x);
     }
 
   else
@@ -2804,7 +2804,7 @@ frv_print_operand (FILE * file, rtx x, int code)
 	fputs ("0", file);
 
       else
-	fatal_insn ("bad insn to frv_print_operand, 'e' modifier:", x);
+	fatal_insn ("给 frv_print_operand 错误的指令，‘e’修饰符：", x);
       break;
 
     case 'F':
@@ -2812,7 +2812,7 @@ frv_print_operand (FILE * file, rtx x, int code)
       switch (GET_CODE (x))
 	{
 	default:
-	  fatal_insn ("bad insn to frv_print_operand, 'F' modifier:", x);
+	  fatal_insn ("给 frv_print_operand 错误的指令，‘F’修饰符：", x);
 
 	case EQ:  fputs ("ne",  file); break;
 	case NE:  fputs ("eq",  file); break;
@@ -2828,7 +2828,7 @@ frv_print_operand (FILE * file, rtx x, int code)
       switch (GET_CODE (x))
 	{
 	default:
-	  fatal_insn ("bad insn to frv_print_operand, 'f' modifier:", x);
+	  fatal_insn ("给 frv_print_operand 错误的指令，‘f’修饰符：", x);
 
 	case EQ:  fputs ("eq",  file); break;
 	case NE:  fputs ("ne",  file); break;
@@ -2842,7 +2842,7 @@ frv_print_operand (FILE * file, rtx x, int code)
     case 'g':
       /* Print appropriate GOT function.  */
       if (GET_CODE (x) != CONST_INT)
-	fatal_insn ("bad insn to frv_print_operand, 'g' modifier:", x);
+	fatal_insn ("给 frv_print_operand 错误的指令，‘g’修饰符：", x);
       fputs (unspec_got_name (INTVAL (x)), file);
       break;
 
@@ -2890,7 +2890,7 @@ frv_print_operand (FILE * file, rtx x, int code)
       if (GET_CODE (x) == REG)
 	fputs (reg_names[ REGNO (x)+1 ], file);
       else
-	fatal_insn ("bad insn to frv_print_operand, 'L' modifier:", x);
+	fatal_insn ("给 frv_print_operand 错误的指令，‘L’修饰符：", x);
       break;
 
     /* case 'l': print a LABEL_REF.  */
@@ -2903,7 +2903,7 @@ frv_print_operand (FILE * file, rtx x, int code)
       switch (GET_CODE (x))
 	{
 	default:
-	  fatal_insn ("bad insn to frv_print_operand, 'M/N' modifier:", x);
+	  fatal_insn ("给 frv_print_operand 错误的指令，‘M/N’修饰符：", x);
 
 	case MEM:
 	  frv_print_operand_memory_reference (file, XEXP (x, 0), offset);
@@ -2924,7 +2924,7 @@ frv_print_operand (FILE * file, rtx x, int code)
       switch (GET_CODE (x))
 	{
 	default:
-	  fatal_insn ("bad insn to frv_print_operand, 'O' modifier:", x);
+	  fatal_insn ("给 frv_print_operand 错误的指令，‘O’修饰符：", x);
 
 	case PLUS:     fputs ("add", file); break;
 	case MINUS:    fputs ("sub", file); break;
@@ -2942,7 +2942,7 @@ frv_print_operand (FILE * file, rtx x, int code)
     case 'P':
       /* Print PIC label using operand as the number.  */
       if (GET_CODE (x) != CONST_INT)
-	fatal_insn ("bad insn to frv_print_operand, P modifier:", x);
+	fatal_insn ("给 frv_print_operand 错误的指令，P 修饰符：", x);
 
       fprintf (file, ".LCF%ld", (long)INTVAL (x));
       break;
@@ -2962,7 +2962,7 @@ frv_print_operand (FILE * file, rtx x, int code)
         fputs (reg_names [REGNO (x)], file);
 
       else
-        fatal_insn ("bad insn in frv_print_operand, z case", x);
+        fatal_insn ("frv_print_operand 中有错误指令，z case", x);
       break;
 
     case 'x':
@@ -2993,12 +2993,12 @@ frv_print_operand (FILE * file, rtx x, int code)
         frv_print_operand_address (file, VOIDmode, x);
 
       else
-        fatal_insn ("bad insn in frv_print_operand, 0 case", x);
+        fatal_insn ("frv_print_operand 中有错误指令，0 case", x);
 
       break;
 
     default:
-      fatal_insn ("frv_print_operand: unknown code", x);
+      fatal_insn ("frv_print_operand：未知代码", x);
       break;
     }
 
@@ -4372,7 +4372,7 @@ output_move_single (rtx operands[], rtx insn)
 	}
     }
 
-  fatal_insn ("bad output_move_single operand", insn);
+  fatal_insn ("错误的 output_move_single 操作数", insn);
   return "";
 }
 
@@ -4499,7 +4499,7 @@ output_move_double (rtx operands[], rtx insn)
 	}
     }
 
-  fatal_insn ("bad output_move_double operand", insn);
+  fatal_insn ("错误的 output_move_double 操作数", insn);
   return "";
 }
 
@@ -4641,7 +4641,7 @@ output_condmove_single (rtx operands[], rtx insn)
 	}
     }
 
-  fatal_insn ("bad output_condmove_single operand", insn);
+  fatal_insn ("错误的 output_condmove_single 操作数", insn);
   return "";
 }
 
@@ -8476,12 +8476,12 @@ frv_int_to_acc (enum insn_code icode, int opnum, rtx opval)
 
   if (GET_CODE (opval) != CONST_INT)
     {
-      error ("accumulator is not a constant integer");
+      error ("累加数不是一个整常量");
       return NULL_RTX;
     }
   if ((INTVAL (opval) & ~ACC_MASK) != 0)
     {
-      error ("accumulator number is out of bounds");
+      error ("累加器个数越界");
       return NULL_RTX;
     }
 
@@ -8492,7 +8492,7 @@ frv_int_to_acc (enum insn_code icode, int opnum, rtx opval)
 
   if (! (*insn_data[icode].operand[opnum].predicate) (reg, VOIDmode))
     {
-      error ("inappropriate accumulator for %qs", insn_data[icode].name);
+      error ("%qs的累加器不合适", insn_data[icode].name);
       return NULL_RTX;
     }
   return reg;
@@ -8568,7 +8568,7 @@ frv_read_iacc_argument (machine_mode mode, tree call,
       || INTVAL (op) > IACC_LAST - IACC_FIRST
       || ((INTVAL (op) * 4) & (GET_MODE_SIZE (mode) - 1)) != 0)
     {
-      error ("invalid IACC argument");
+      error ("无效的 IACC 实参");
       op = const0_rtx;
     }
 
@@ -8591,12 +8591,12 @@ frv_check_constant_argument (enum insn_code icode, int opnum, rtx opval)
 {
   if (GET_CODE (opval) != CONST_INT)
     {
-      error ("%qs expects a constant argument", insn_data[icode].name);
+      error ("%qs需要一个常量实参", insn_data[icode].name);
       return FALSE;
     }
   if (! (*insn_data[icode].operand[opnum].predicate) (opval, VOIDmode))
     {
-      error ("constant argument out of range for %qs", insn_data[icode].name);
+      error ("常量实参超过%qs的范围", insn_data[icode].name);
       return FALSE;
     }
   return TRUE;
@@ -9089,7 +9089,7 @@ frv_expand_builtin (tree exp,
     case FRV_BUILTIN_MBTOHE:
       if (! TARGET_MEDIA_REV1)
 	{
-	  error ("this media function is only available on the fr500");
+	  error ("此多媒体函数只在 fr500 上可用");
 	  return NULL_RTX;
 	}
       break;
@@ -9117,8 +9117,7 @@ frv_expand_builtin (tree exp,
     case FRV_BUILTIN_MHDSETH:
       if (! TARGET_MEDIA_REV2)
 	{
-	  error ("this media function is only available on the fr400"
-		 " and fr550");
+	  error ("此多媒体函数只在 fr400 和 fr550 上可用");
 	  return NULL_RTX;
 	}
       break;

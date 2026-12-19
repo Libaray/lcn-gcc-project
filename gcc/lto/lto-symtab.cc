@@ -167,8 +167,7 @@ lto_varpool_replace_node (varpool_node *vnode,
 	{
 	  error_at (DECL_SOURCE_LOCATION (vnode->decl),
 		    "%qD is defined with tls model %s", vnode->decl, tls_model_names [vnode->tls_model]);
-	  inform (DECL_SOURCE_LOCATION (prevailing_node->decl),
-		  "previously defined here as %s",
+	  inform (DECL_SOURCE_LOCATION (prevailing_node->decl),"以前在此定义过 as %s",
 		  tls_model_names [prevailing_node->tls_model]);
 	}
     }
@@ -488,10 +487,8 @@ lto_symtab_resolve_symbols (symtab_node *first)
 	{
 	  if (prevailing)
 	    {
-	      error_at (DECL_SOURCE_LOCATION (e->decl),
-			"%qD has already been defined", e->decl);
-	      inform (DECL_SOURCE_LOCATION (prevailing->decl),
-		      "previously defined here");
+	      error_at (DECL_SOURCE_LOCATION (e->decl),"%qD已定义过", e->decl);
+	      inform (DECL_SOURCE_LOCATION (prevailing->decl),"以前在此定义过");
 	    }
 	  prevailing = e;
 	}
@@ -722,9 +719,7 @@ lto_symtab_merge_decls_2 (symtab_node *first, bool diagnosed_p)
 	    }
 	  if (!diag && (level & 1))
 	    diag = warning_at (DECL_SOURCE_LOCATION (decl),
-			       OPT_Wlto_type_mismatch,
-			       "type of %qD does not match original "
-			       "declaration", decl);
+			       OPT_Wlto_type_mismatch,"类型%qD不匹配原先的声明", decl);
 	  if (diag)
 	    {
 	      warn_types_mismatch (TREE_TYPE (prevailing->decl),
@@ -742,9 +737,7 @@ lto_symtab_merge_decls_2 (symtab_node *first, bool diagnosed_p)
 	       && DECL_ALIGN (prevailing->decl) < DECL_ALIGN (decl))
 	{
 	  diagnosed_p |= warning_at (DECL_SOURCE_LOCATION (decl),
-				     OPT_Wlto_type_mismatch,
-				     "alignment of %qD is bigger than "
-				     "original declaration", decl);
+				     OPT_Wlto_type_mismatch,"%qD的对齐", decl);
 	}
       else
 	diagnosed_p |= warning_at (DECL_SOURCE_LOCATION (decl),
@@ -753,8 +746,7 @@ lto_symtab_merge_decls_2 (symtab_node *first, bool diagnosed_p)
 				   "original declaration", decl);
     }
   if (diagnosed_p)
-    inform (DECL_SOURCE_LOCATION (prevailing->decl),
-	    "%qD was previously declared here", prevailing->decl);
+    inform (DECL_SOURCE_LOCATION (prevailing->decl),"%qD以前在此声明过", prevailing->decl);
   if (tbaa_p)
     inform (DECL_SOURCE_LOCATION (prevailing->decl),
 	    "code may be misoptimized unless "
@@ -842,15 +834,13 @@ lto_symtab_merge_decls_1 (symtab_node *first)
 	{
 	case VAR_DECL:
 	  gcc_assert (TREE_CODE (e->decl) == FUNCTION_DECL);
-	  error_at (DECL_SOURCE_LOCATION (e->decl),
-		    "variable %qD redeclared as function",
+	  error_at (DECL_SOURCE_LOCATION (e->decl),"变量%qD重声明为函数",
 		    prevailing->decl);
 	  break;
 
 	case FUNCTION_DECL:
 	  gcc_assert (VAR_P (e->decl));
-	  error_at (DECL_SOURCE_LOCATION (e->decl),
-		    "function %qD redeclared as variable",
+	  error_at (DECL_SOURCE_LOCATION (e->decl),"函数%qD重声明为变量",
 		    prevailing->decl);
 	  break;
 
@@ -861,8 +851,7 @@ lto_symtab_merge_decls_1 (symtab_node *first)
       diagnosed_p = true;
     }
   if (diagnosed_p)
-      inform (DECL_SOURCE_LOCATION (prevailing->decl),
-	      "previously declared here");
+      inform (DECL_SOURCE_LOCATION (prevailing->decl),"以前在此声明过");
 
   /* Merge the chain to the single prevailing decl and diagnose
      mismatches.  */

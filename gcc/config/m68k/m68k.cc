@@ -675,14 +675,14 @@ m68k_option_override (void)
   int label_alignment = align_labels.levels[0].get_value ();
   if (label_alignment > 2)
     {
-      warning (0, "%<-falign-labels=%d%> is not supported", label_alignment);
+      warning (0,"不支持 %<-falign-labels=%d%>", label_alignment);
       str_align_labels = "1";
     }
 
   int loop_alignment = align_loops.levels[0].get_value ();
   if (loop_alignment > 2)
     {
-      warning (0, "%<-falign-loops=%d%> is not supported", loop_alignment);
+      warning (0,"不支持 %<-falign-loops=%d%>", loop_alignment);
       str_align_loops = "1";
     }
 #endif
@@ -801,14 +801,14 @@ m68k_handle_fndecl_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
 
   if (m68k_get_function_kind (*node) != m68k_fk_normal_function)
     {
-      error ("multiple interrupt attributes not allowed");
+      error ("不允许多个中断属性");
       *no_add_attrs = true;
     }
 
@@ -1149,7 +1149,7 @@ m68k_expand_prologue (void)
 			         const1_rtx));
 
       else if (GET_CODE (stack_limit_rtx) != SYMBOL_REF)
-	warning (0, "stack limit expression is not supported");
+	warning (0,"不支持堆栈限制表达式");
     }
 
   if (current_frame.reg_no < MIN_MOVEM_REGS)

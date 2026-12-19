@@ -61,7 +61,7 @@ along with GCC; see the file COPYING3.  If not see
   %{mwindows:--subsystem windows} \
   %{mconsole:--subsystem console} \
   " CXX_WRAP_SPEC " \
-  %{shared: %{mdll: %eshared and mdll are not compatible}} \
+  %{shared: %{mdll: %eshared 和 mdll 互不兼容}} \
   %{shared: --shared} %{mdll:--dll} \
   %{static:-Bstatic} %{!static:-Bdynamic} \
   %{shared|mdll: " SUB_LINK_ENTRY " --enable-auto-image-base} \

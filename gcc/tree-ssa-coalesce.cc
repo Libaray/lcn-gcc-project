@@ -1011,7 +1011,7 @@ fail_abnormal_edge_coalesce (int x, int y)
   fprintf (stderr, " and  ");
   print_generic_stmt (stderr, ssa_name (y), TDF_SLIM);
 
-  internal_error ("SSA corruption");
+  internal_error ("SSA 损坏");
 }
 
 /* If VAR is an SSA_NAME associated with a PARM_DECL or a RESULT_DECL,

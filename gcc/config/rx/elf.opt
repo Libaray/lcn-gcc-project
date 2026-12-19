@@ -23,7 +23,7 @@
 
 msim
 Target
-Use the simulator runtime.
+使用仿真器运行时。
 
 ;---------------------------------------------------
 
@@ -35,10 +35,10 @@ Generate assembler output that is compatible with the Renesas AS100 assembler.  
 
 mint-register=
 Target RejectNegative Joined UInteger Var(rx_interrupt_registers) Init(0)
-Specifies the number of registers to reserve for interrupt handlers.
+指定保留给中断处理函数使用的寄存器的数量。
 
 ;---------------------------------------------------
 
 msave-acc-in-interrupts
 Target Mask(SAVE_ACC_REGISTER)
-Specifies whether interrupt functions should save and restore the accumulator register.
+指定中断函数是否要保存和恢复累积寄存器。

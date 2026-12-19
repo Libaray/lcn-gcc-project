@@ -212,7 +212,7 @@ parse_output_constraint (const char **constraint_p, int operand_num,
      message.  */
   if (!p)
     {
-      error ("output operand constraint lacks %<=%>");
+      error ("输出操作数约束缺少%<=%>");
       return false;
     }
 
@@ -227,8 +227,7 @@ parse_output_constraint (const char **constraint_p, int operand_num,
       size_t c_len = strlen (constraint);
 
       if (p != constraint)
-	warning (0, "output constraint %qc for operand %d "
-		 "is not at the beginning",
+	warning (0,"输出约束%qc(对操作数 %d)没有出现在开头",
 		 *p, operand_num);
 
       /* Make a copy of the constraint.  */
@@ -251,14 +250,13 @@ parse_output_constraint (const char **constraint_p, int operand_num,
 	{
 	case '+':
 	case '=':
-	  error ("operand constraint contains incorrectly positioned "
-		 "%<+%> or %<=%>");
+	  error ("操作数约束包括位置不当的%<+%>或%<=%>");
 	  return false;
 
 	case '%':
 	  if (operand_num + 1 == ninputs + noutputs)
 	    {
-	      error ("%<%%%> constraint used with last operand");
+	      error ("%<%%%>约束用于最后一个操作数");
 	      return false;
 	    }
 	  break;
@@ -274,7 +272,7 @@ parse_output_constraint (const char **constraint_p, int operand_num,
 	case '0':  case '1':  case '2':  case '3':  case '4':
 	case '5':  case '6':  case '7':  case '8':  case '9':
 	case '[':
-	  error ("matching constraint not valid in output operand");
+	  error ("匹配的约束在输出操作数中无效");
 	  return false;
 
 	case ':':
@@ -344,7 +342,7 @@ repeat:
       case '+':  case '=':  case '&':
 	if (constraint == orig_constraint)
 	  {
-	    error ("input operand constraint contains %qc", constraint[j]);
+	    error ("输入操作数约束包含%qc", constraint[j]);
 	    return false;
 	  }
 	break;
@@ -353,7 +351,7 @@ repeat:
 	if (constraint == orig_constraint
 	    && input_num + 1 == ninputs - ninout)
 	  {
-	    error ("%<%%%> constraint used with last operand");
+	    error ("%<%%%>约束用于最后一个操作数");
 	    return false;
 	  }
 	break;
@@ -398,7 +396,7 @@ repeat:
 	  match = strtoul (constraint + j, &end, 10);
 	  if (match >= (unsigned long) noutputs)
 	    {
-	      error ("matching constraint references invalid operand number");
+	      error ("匹配的约束引用了无效的操作数号");
 	      return false;
 	    }
 
@@ -427,7 +425,7 @@ repeat:
       default:
 	if (! ISALPHA (constraint[j]))
 	  {
-	    error ("invalid punctuation %qc in constraint", constraint[j]);
+	    error ("约束中出现无效的标点%qc", constraint[j]);
 	    return false;
 	  }
 	enum constraint_num cn = lookup_constraint (constraint + j);
@@ -444,7 +442,7 @@ repeat:
       }
 
   if (saw_match && !*allows_reg)
-    warning (0, "matching constraint does not allow a register");
+    warning (0,"匹配的约束不允许使用寄存器");
 
   return true;
 }
@@ -638,7 +636,7 @@ resolve_operand_name_1 (char *p, tree outputs, tree inputs, tree labels)
   q = strchr (++p, ']');
   if (!q)
     {
-      error ("missing close brace for named operand");
+      error ("有名操作数后缺少右花括号");
       return strchr (p, '\0');
     }
   *q = '\0';
@@ -667,7 +665,7 @@ resolve_operand_name_1 (char *p, tree outputs, tree inputs, tree labels)
 	goto found;
     }
 
-  error ("undefined named operand %qs", identifier_to_locale (p));
+  error ("未定义的有名操作数%qs", identifier_to_locale (p));
   op = 0;
 
  found:

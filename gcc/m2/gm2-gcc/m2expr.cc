@@ -962,7 +962,7 @@ m2expr_ConstantExpressionWarning (tree value)
        || TREE_CODE (value) == FIXED_CST || TREE_CODE (value) == VECTOR_CST
        || TREE_CODE (value) == COMPLEX_CST)
       && TREE_OVERFLOW (value))
-    pedwarn (input_location, OPT_Woverflow, "overflow in constant expression");
+    pedwarn (input_location, OPT_Woverflow,"常量表达式溢出");
 }
 
 /* TreeOverflow return true if the contant expression, t, has caused

@@ -23,19 +23,19 @@ config/gcn/gcn-opts.h
 
 march=
 Target RejectNegative Negative(march=) Joined ToLower Enum(gpu_type) Var(gcn_arch) Init(PROCESSOR_GFX900)
-Specify the name of the target GPU.
+指定目标 CPU 的名称。
 
 mtune=
 Target RejectNegative Negative(mtune=) Joined ToLower Enum(gpu_type) Var(gcn_tune) Init(PROCESSOR_GFX900)
-Specify the name of the target GPU.
+指定目标 CPU 的名称。
 
 m32
 Target RejectNegative InverseMask(ABI64)
-Generate code for a 32-bit ABI.
+为 32 位 ABI 生成代码。
 
 m64
 Target RejectNegative Mask(ABI64)
-Generate code for a 64-bit ABI.
+为 64 位 ABI 生成代码。
 
 mgomp
 Target RejectNegative

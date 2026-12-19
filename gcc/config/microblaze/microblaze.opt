@@ -49,7 +49,7 @@ Use table lookup optimization for small signed integer divisions.
 
 mcpu=
 Target RejectNegative Joined Var(microblaze_select_cpu)
--mcpu=PROCESSOR		Use features of and schedule code for given CPU.
+-mcpu=处理器		使用指定 CPU 的特性并为其调度代码。
 
 mmemcpy
 Target Mask(MEMCPY)
@@ -84,7 +84,7 @@ Target Mask(PATTERN_COMPARE)
 Use pattern compare instructions.
 
 mxl-stack-check
-Target Mask(STACK_CHECK) Warn(%qs is deprecated; use -fstack-check)
+Target Mask(STACK_CHECK) Warn(%qs 已弃用；请换用 -fstack-check)
 Check for stack overflow at runtime.
 
 mxl-gp-opt
@@ -92,7 +92,7 @@ Target Mask(XLGPOPT)
 Use GP relative sdata/sbss sections.
 
 mno-clearbss
-Target RejectNegative Var(flag_zero_initialized_in_bss, 0) Warn(%qs is deprecated; use -fno-zero-initialized-in-bss)
+Target RejectNegative Var(flag_zero_initialized_in_bss, 0) Warn(%qs 已弃用；请换用 -fno-zero-initialized-in-bss)
 Clear the BSS to zero and place zero initialized in BSS.
 
 mxl-multiply-high

@@ -379,7 +379,7 @@ check_label_used (tree label)
 	{
 	  location_t location;
 
-	  error ("label %q+D used but not defined", label);
+	  error ("标号%q+D使用前未定义", label);
 	  location = input_location;
 	    /* FIXME want (LOCATION_FILE (input_location), (line)0) */
 	  /* Avoid crashing later.  */
@@ -737,7 +737,7 @@ poplevel (int keep, int reverse, int functionbody)
 			      "unused structured binding declaration");
 		else
 		  warning_at (DECL_SOURCE_LOCATION (decl),
-			      OPT_Wunused_variable, "unused variable %qD", decl);
+			      OPT_Wunused_variable,"未使用的变量%qD", decl);
 		suppress_warning (decl, OPT_Wunused_variable);
 	      }
 	    else if (DECL_CONTEXT (decl) == current_function_decl
@@ -751,8 +751,7 @@ poplevel (int keep, int reverse, int functionbody)
 			      "binding declaration set but not used");
 		else
 		  warning_at (DECL_SOURCE_LOCATION (decl),
-			      OPT_Wunused_but_set_variable,
-			      "variable %qD set but not used", decl);
+			      OPT_Wunused_but_set_variable,"变量%qD被设定但未被使用", decl);
 		unused_but_set_errorcount = errorcount;
 	      }
 	  }
@@ -1352,8 +1351,7 @@ warn_extern_redeclared_static (tree newdecl, tree olddecl)
     return;
 
   auto_diagnostic_group d;
-  if (permerror (DECL_SOURCE_LOCATION (newdecl),
-		 "%qD was declared %<extern%> and later %<static%>", newdecl))
+  if (permerror (DECL_SOURCE_LOCATION (newdecl),"%qD先被声明为%<extern%>后又被声明为%<static%>", newdecl))
     inform (DECL_SOURCE_LOCATION (olddecl),
 	    "previous declaration of %qD", olddecl);
 }
@@ -1637,8 +1635,7 @@ merge_default_template_args (tree new_parms, tree old_parms, bool class_p)
 	{
 	  auto_diagnostic_group d;
 	  error ("redefinition of default argument for %q+#D", new_parm);
-	  inform (DECL_SOURCE_LOCATION (old_parm),
-		  "original definition appeared here");
+	  inform (DECL_SOURCE_LOCATION (old_parm),"原始定义在此");
 	  return false;
 	}
       else if (new_default != NULL_TREE)
@@ -1717,16 +1714,15 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 	      warning_at (newdecl_loc,
 			  OPT_Wshadow,
 			  fndecl_built_in_p (olddecl)
-			  ? G_("shadowing built-in function %q#D")
-			  : G_("shadowing library function %q#D"), olddecl);
+			  ? G_("隐藏了内建函数%q#D")
+			  : G_("隐藏了库函数%q#D"), olddecl);
 	      /* Discard the old built-in function.  */
 	      return NULL_TREE;
 	    }
 	  /* If the built-in is not ansi, then programs can override
 	     it even globally without an error.  */
 	  else if (! fndecl_built_in_p (olddecl))
-	    warning_at (newdecl_loc, 0,
-			"library function %q#D redeclared as non-function %q#D",
+	    warning_at (newdecl_loc, 0,"库函数%q#D重声明为非函数%q#D",
 			olddecl, newdecl);
 	  else
 	    error_at (newdecl_loc,
@@ -1843,8 +1839,8 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 	      else
 		warning (OPT_Wshadow,
 			 fndecl_built_in_p (olddecl)
-			 ? G_("shadowing built-in function %q#D")
-			 : G_("shadowing library function %q#D"), olddecl);
+			 ? G_("隐藏了内建函数%q#D")
+			 : G_("隐藏了库函数%q#D"), olddecl);
 	    }
 	  else
 	    /* Discard the old built-in function.  */
@@ -2106,7 +2102,7 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 	    inform (olddecl_loc,
 		    (DECL_INITIAL (olddecl) && namespace_bindings_p ())
 		    ? G_("%q#D previously defined here")
-		    : G_("%q#D previously declared here"), olddecl);
+		    : G_("%q#D已在此定义过"), olddecl);
 	  if (cxx_dialect >= cxx26
 	      && DECL_NAME (newdecl)
 	      && id_equal (DECL_NAME (newdecl), "_")
@@ -2248,9 +2244,7 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 					  TREE_PURPOSE (t2)) == 1)
 		      {
 			auto_diagnostic_group d;
-			if (permerror (newdecl_loc,
-				       "default argument given for parameter "
-				       "%d of %q#D", i, newdecl))
+			if (permerror (newdecl_loc,"为%2$q#D的第 %1$d 个形参指定了默认实参", i, newdecl))
 			  inform (olddecl_loc,
 				  "previous specification in %q#D here",
 				  olddecl);
@@ -2258,9 +2252,7 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 		    else
 		      {
 			auto_diagnostic_group d;
-			error_at (newdecl_loc,
-				  "default argument given for parameter %d "
-				  "of %q#D", i, newdecl);
+			error_at (newdecl_loc,"为%2$q#D的第 %1$d 个形参指定了默认实参", i, newdecl);
 			inform (olddecl_loc,
 				"previous specification in %q#D here",
 				olddecl);
@@ -2411,8 +2403,7 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 	{
 	  auto_diagnostic_group d;
 	  if (warning_at (newdecl_loc,
-			  OPT_Wredundant_decls,
-			  "redundant redeclaration of %qD in same scope",
+			  OPT_Wredundant_decls,"同一作用域中%qD冗余的重声明",
 			  newdecl))
 	    inform (olddecl_loc,
 		    "previous declaration of %qD", olddecl);
@@ -2945,7 +2936,7 @@ duplicate_decls (tree newdecl, tree olddecl, bool hiding, bool was_hidden)
 	       that specialization that would cause an implicit
 	       instantiation to take place, in every translation unit in
 	       which such a use occurs.  */
-	    error ("explicit specialization of %qD after first use",
+	    error ("在初次使用后显式特例化%qD",
 		      olddecl);
 
 	  SET_DECL_TEMPLATE_SPECIALIZATION (olddecl);
@@ -3405,7 +3396,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
       if (same_type_p (TREE_TYPE (newdecl), TREE_TYPE (olddecl)))
 	return NULL;
       else
-	return G_("redefinition of %q#D");
+	return G_("%q#D 重定义");
     }
   else if (TREE_CODE (newdecl) == FUNCTION_DECL)
     {
@@ -3421,7 +3412,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
       if (DECL_NAMESPACE_SCOPE_P (olddecl)
 	  && DECL_CONTEXT (olddecl) != DECL_CONTEXT (newdecl)
 	  && ! decls_match (olddecl, newdecl))
-	return G_("%qD conflicts with used function");
+	return G_("%qD与已用的函数冲突");
 
       /* We'll complain about linkage mismatches in
 	 warn_extern_redeclared_static.  */
@@ -3431,10 +3422,10 @@ redeclaration_error_message (tree newdecl, tree olddecl)
 	  && decl_defined_p (newdecl))
 	{
 	  if (DECL_NAME (olddecl) == NULL_TREE)
-	    return G_("%q#D not declared in class");
+	    return G_("%q#D未在类中声明");
 	  else if (!GNU_INLINE_P (olddecl)
 		   || GNU_INLINE_P (newdecl))
-	    return G_("redefinition of %q#D");
+	    return G_("%q#D 重定义");
 	}
 
       if (DECL_DECLARED_INLINE_P (olddecl) && DECL_DECLARED_INLINE_P (newdecl))
@@ -3445,11 +3436,9 @@ redeclaration_error_message (tree newdecl, tree olddecl)
 	  if (olda != newa)
 	    {
 	      if (newa)
-		return G_("%q+D redeclared inline with "
-			  "%<gnu_inline%> attribute");
+		return G_("%q+D重声明内联并有%<gnu_inline%>属性");
 	      else
-		return G_("%q+D redeclared inline without "
-			  "%<gnu_inline%> attribute");
+		return G_("%q+D重声明为内联而没有%<gnu_inline%>属性");
 	    }
 	}
 
@@ -3472,7 +3461,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
       tree nt, ot;
 
       if (TREE_CODE (DECL_TEMPLATE_RESULT (newdecl)) == CONCEPT_DECL)
-        return G_("redefinition of %q#D");
+        return G_("%q#D 重定义");
 
       if (TREE_CODE (DECL_TEMPLATE_RESULT (newdecl)) != FUNCTION_DECL)
 	return redeclaration_error_message (DECL_TEMPLATE_RESULT (newdecl),
@@ -3489,7 +3478,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
 	ot = DECL_TEMPLATE_RESULT (template_for_substitution (ot));
       if (DECL_INITIAL (nt) && DECL_INITIAL (ot)
 	  && (!GNU_INLINE_P (ot) || GNU_INLINE_P (nt)))
-	return G_("redefinition of %q#D");
+	return G_("%q#D 重定义");
 
       if (DECL_DECLARED_INLINE_P (ot) && DECL_DECLARED_INLINE_P (nt))
 	{
@@ -3499,11 +3488,9 @@ redeclaration_error_message (tree newdecl, tree olddecl)
 	  if (olda != newa)
 	    {
 	      if (newa)
-		return G_("%q+D redeclared inline with "
-			  "%<gnu_inline%> attribute");
+		return G_("%q+D重声明内联并有%<gnu_inline%>属性");
 	      else
-		return G_("%q+D redeclared inline without "
-			  "%<gnu_inline%> attribute");
+		return G_("%q+D重声明为内联而没有%<gnu_inline%>属性");
 	    }
 	}
 
@@ -3519,8 +3506,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
                                        /*is_primary=*/true,
 				       /*is_partial=*/false,
                                        /*is_friend_decl=*/2))
-        return G_("redeclaration of friend %q#D "
-		  "may not have default template arguments");
+        return G_("友元%q#D的重声明不能有默认模板参数");
 
       return NULL;
     }
@@ -3534,11 +3520,9 @@ redeclaration_error_message (tree newdecl, tree olddecl)
       /* Only variables can be thread-local, and all declarations must
 	 agree on this property.  */
       if (CP_DECL_THREAD_LOCAL_P (newdecl))
-	return G_("thread-local declaration of %q#D follows "
-	          "non-thread-local declaration");
+	return G_("%q#D的线程局部声明出现在其非线程局部声明之后");
       else
-	return G_("non-thread-local declaration of %q#D follows "
-	          "thread-local declaration");
+	return G_("%q#D的非线程局部声明出现在其线程局部声明之后");
     }
   else if (toplevel_bindings_p () || DECL_NAMESPACE_SCOPE_P (newdecl))
     {
@@ -3552,7 +3536,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
 	   is invalid.  */
       if ((VAR_P (newdecl) && DECL_ANON_UNION_VAR_P (newdecl))
 	  || (VAR_P (olddecl) && DECL_ANON_UNION_VAR_P (olddecl)))
-	return G_("redeclaration of %q#D");
+	return G_("%q#D重声明");
       /* If at least one declaration is a reference, there is no
 	 conflict.  For example:
 
@@ -3588,7 +3572,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
 	}
 
       /* Reject two definitions.  */
-      return G_("redefinition of %q#D");
+      return G_("%q#D 重定义");
     }
   else
     {
@@ -3596,7 +3580,7 @@ redeclaration_error_message (tree newdecl, tree olddecl)
       /* Reject two definitions, and reject a definition
 	 together with an external reference.  */
       if (!(DECL_EXTERNAL (newdecl) && DECL_EXTERNAL (olddecl)))
-	return G_("redeclaration of %q#D");
+	return G_("%q#D重声明");
       return NULL;
     }
 }
@@ -3628,7 +3612,7 @@ lookup_label_1 (tree id, bool making_local_p)
   /* You can't use labels at global scope.  */
   if (current_function_decl == NULL_TREE)
     {
-      error ("label %qE referenced outside of any function", id);
+      error ("标号%qE在所有函数外被引用", id);
       return NULL;
     }
 
@@ -3739,14 +3723,14 @@ identify_goto (tree decl, location_t loc, const location_t *locus,
     diag_kind = DK_WARNING;
   bool complained
     = emit_diagnostic (diag_kind, loc, 0,
-		       decl ? G_("jump to label %qD")
-		       : G_("jump to case label"), decl);
+		       decl ? G_("跳转至标号%qD")
+		       : G_("跳转至 case 标号"), decl);
   if (complained && locus)
     {
       if (computed)
 	inform (*locus, "  as a possible target of computed goto");
       else
-	inform (*locus, "  from here");
+	inform (*locus,"  从这里");
     }
   return complained;
 }
@@ -3775,7 +3759,7 @@ check_previous_goto_1 (tree decl, cp_binding_level* level, tree names,
       complained = identify_goto (decl, input_location, locus, DK_ERROR,
 				  computed);
       if (complained)
-	inform (input_location, "  exits OpenMP structured block");
+	inform (input_location,"  退出了 OpenMP 结构块");
       saw_omp = true;
       identified = 2;
     }
@@ -3799,8 +3783,7 @@ check_previous_goto_1 (tree decl, cp_binding_level* level, tree names,
 	      identified = 2;
 	    }
 	  if (complained)
-	    inform (DECL_SOURCE_LOCATION (new_decls),
-		    "  crosses initialization of %q#D", new_decls);
+	    inform (DECL_SOURCE_LOCATION (new_decls),"  跳过了%q+#D的初始化", new_decls);
 	}
 
       if (b == level)
@@ -3812,44 +3795,44 @@ check_previous_goto_1 (tree decl, cp_binding_level* level, tree names,
 	{
 	case sk_try:
 	  if (!saw_eh)
-	    inf = G_("  enters %<try%> block");
+	    inf = G_("  进入了 try 块");
 	  saw_eh = true;
 	  break;
 
 	case sk_catch:
 	  if (!saw_eh)
-	    inf = G_("  enters %<catch%> block");
+	    inf = G_("  进入了 catch 块");
 	  saw_eh = true;
 	  break;
 
 	case sk_omp:
 	  if (!saw_omp)
-	    inf = G_("  enters OpenMP structured block");
+	    inf = G_("  进入了 OpenMP 结构块");
 	  saw_omp = true;
 	  break;
 
 	case sk_transaction:
 	  if (!saw_tm)
-	    inf = G_("  enters synchronized or atomic statement");
+	    inf = G_("  进入了同步化或原子化语句");
 	  saw_tm = true;
 	  break;
 
 	case sk_stmt_expr:
 	  if (!saw_se)
-	    inf = G_("  enters statement expression");
+	    inf = G_("进入了语句表达式");
 	  saw_se = true;
 	  break;
 
 	case sk_block:
 	  if (!saw_cxif && level_for_constexpr_if (b->level_chain))
 	    {
-	      inf = G_("  enters %<constexpr if%> statement");
+	      inf = G_("  需要语句");
 	      loc = EXPR_LOCATION (b->level_chain->this_entity);
 	      saw_cxif = true;
 	    }
 	  else if (!saw_ceif && level_for_consteval_if (b->level_chain))
 	    {
-	      inf = G_("  enters %<consteval if%> statement");
+	      inf = G_("  需要语句");
 	      loc = EXPR_LOCATION (b->level_chain->this_entity);
 	      saw_ceif = true;
 	    }
@@ -3880,9 +3863,9 @@ check_previous_goto_1 (tree decl, cp_binding_level* level, tree names,
 	for (tree d : computed)
 	  {
 	    if (DECL_P (d))
-	      inform (DECL_SOURCE_LOCATION (d), "  does not destroy %qD", d);
+	      inform (DECL_SOURCE_LOCATION (d),"  未销毁 %qD", d);
 	    else if (d == get_identifier ("catch"))
-	      inform (*locus, "  does not clean up handled exception");
+	      inform (*locus,"  未清理已处理的异常");
 	  }
     }
 
@@ -3969,34 +3952,33 @@ check_goto_1 (named_label_entry *ent, bool computed)
 	      identified = 2;
 	    }
 	  if (complained)
-	    inform (DECL_SOURCE_LOCATION (bad), "  enters %<catch%> block");
+	    inform (DECL_SOURCE_LOCATION (bad),"  进入了 catch 块");
 	  saw_catch = true;
 	}
       else if (complained)
-	inform (DECL_SOURCE_LOCATION (bad),
-		"  skips initialization of %q#D", bad);
+	inform (DECL_SOURCE_LOCATION (bad),"  跳过了%q+#D的初始化", bad);
     }
 
   if (complained)
     {
       if (ent->in_try_scope)
-	inform (input_location, "  enters %<try%> block");
+	inform (input_location,"  进入了 try 块");
       else if (ent->in_catch_scope && !saw_catch)
-	inform (input_location, "  enters %<catch%> block");
+	inform (input_location,"  进入了 catch 块");
       else if (ent->in_transaction_scope)
-	inform (input_location, "  enters synchronized or atomic statement");
+	inform (input_location,"  进入了同步化或原子化语句");
       else if (ent->in_constexpr_if)
-	inform (input_location, "  enters %<constexpr if%> statement");
+	inform (input_location,"  需要语句");
       else if (ent->in_consteval_if)
-	inform (input_location, "  enters %<consteval if%> statement");
+	inform (input_location,"  需要语句");
       else if (ent->in_stmt_expr)
-	inform (input_location, "  enters statement expression");
+	inform (input_location,"进入了语句表达式");
     }
 
   if (ent->in_omp_scope)
     {
       if (complained)
-	inform (input_location, "  enters OpenMP structured block");
+	inform (input_location,"  进入了 OpenMP 结构块");
     }
   else if (flag_openmp)
     for (cp_binding_level *b = current_binding_level; b ; b = b->level_chain)
@@ -4014,7 +3996,7 @@ check_goto_1 (named_label_entry *ent, bool computed)
 		identified = 2;
 	      }
 	    if (complained)
-	      inform (input_location, "  exits OpenMP structured block");
+	      inform (input_location,"  退出了 OpenMP 结构块");
 	    break;
 	  }
       }
@@ -4037,8 +4019,7 @@ check_goto_1 (named_label_entry *ent, bool computed)
 		  identified = 2;
 		}
 	      if (complained)
-		inform (input_location,
-			"  does not clean up handled exception");
+		inform (input_location,"  未清理已处理的异常");
 	    }
 	  tree end = b == level ? names : NULL_TREE;
 	  for (tree d = b->names; d != end; d = DECL_CHAIN (d))
@@ -4053,8 +4034,7 @@ check_goto_1 (named_label_entry *ent, bool computed)
 		      identified = 2;
 		    }
 		  if (complained)
-		    inform (DECL_SOURCE_LOCATION (d),
-			    "  does not destroy %qD", d);
+		    inform (DECL_SOURCE_LOCATION (d),"  未销毁 %qD", d);
 		}
 	    }
 	  if (b == level)
@@ -4103,7 +4083,7 @@ check_omp_return (void)
   for (cp_binding_level *b = current_binding_level; b ; b = b->level_chain)
     if (b->kind == sk_omp)
       {
-	error ("invalid exit from OpenMP structured block");
+	error ("OpenMP 结构块出口无效");
 	return false;
       }
     else if (b->kind == sk_function_parms)
@@ -4131,7 +4111,7 @@ define_label (location_t location, tree name)
 
   if (DECL_INITIAL (decl) != NULL_TREE)
     {
-      error ("duplicate label %qD", decl);
+      error ("重复的标号%qD", decl);
       return error_mark_node;
     }
   else
@@ -4507,7 +4487,7 @@ make_typename_type (tree context, tree name, enum tag_types tag_type,
       if (TREE_CODE (name) != IDENTIFIER_NODE)
 	{
 	  if (complain & tf_error)
-	    error ("%qD is not a type", name);
+	    error ("%qD不是一个类型", name);
 	  return error_mark_node;
 	}
     }
@@ -4531,7 +4511,7 @@ make_typename_type (tree context, tree name, enum tag_types tag_type,
   else if (!MAYBE_CLASS_TYPE_P (context))
     {
       if (complain & tf_error)
-	error ("%q#T is not a class", context);
+	error ("%q#T不是一个类", context);
       return error_mark_node;
     }
 
@@ -4572,7 +4552,7 @@ make_typename_type (tree context, tree name, enum tag_types tag_type,
 	  if (!COMPLETE_TYPE_P (context))
 	    cxx_incomplete_type_error (NULL_TREE, context);
 	  else
-	    error (want_template ? G_("no class template named %q#T in %q#T")
+	    error (want_template ? G_("没有名为%q#T的类模板，在%q#T中")
 		   : G_("no type named %q#T in %q#T"), name, context);
 	}
       return error_mark_node;
@@ -4587,7 +4567,7 @@ make_typename_type (tree context, tree name, enum tag_types tag_type,
       if (complain & tf_error)
 	{
 	  auto_diagnostic_group d;
-	  error ("lookup of %qT in %qT is ambiguous", name, context);
+	  error ("在%2$qT中查询%1$qT有歧义", name, context);
 	  print_candidates (t);
 	}
       return error_mark_node;
@@ -4596,7 +4576,7 @@ make_typename_type (tree context, tree name, enum tag_types tag_type,
   if (want_template && !DECL_TYPE_TEMPLATE_P (t))
     {
       if (complain & tf_error)
-	error ("%<typename %T::%D%> names %q#T, which is not a class template",
+	error ("%<typename %T::%D%>指定了%q#T，但后者不是一个类模板",
 	       context, name, t);
       return error_mark_node;
     }
@@ -4673,7 +4653,7 @@ make_unbound_class_template (tree context, tree name, tree parm_list,
       if (!tmpl || !DECL_TYPE_TEMPLATE_P (tmpl))
 	{
 	  if (complain & tf_error)
-	    error ("no class template named %q#T in %q#T", name, context);
+	    error ("没有名为%q#T的类模板，在%q#T中", name, context);
 	  return error_mark_node;
 	}
 
@@ -4684,8 +4664,7 @@ make_unbound_class_template (tree context, tree name, tree parm_list,
 	    {
 	      auto_diagnostic_group d;
 	      error ("template parameters do not match template %qD", tmpl);
-	      inform (DECL_SOURCE_LOCATION (tmpl),
-		      "%qD declared here", tmpl);
+	      inform (DECL_SOURCE_LOCATION (tmpl),"%qD在此声明", tmpl);
 	    }
 	  return error_mark_node;
 	}
@@ -5616,14 +5595,11 @@ fixup_anonymous_aggr (tree t)
 	    if (CLASS_TYPE_P (type))
 	      {
 		if (TYPE_NEEDS_CONSTRUCTING (type))
-		  error ("member %q+#D with constructor not allowed "
-			 "in anonymous aggregate", field);
+		  error ("有构造函数的成员%q+#D不允许在匿名聚合中出现", field);
 		if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (type))
-		  error ("member %q+#D with destructor not allowed "
-			 "in anonymous aggregate", field);
+		  error ("有构构函数的成员%q+#D不允许在匿名聚合中出现", field);
 		if (TYPE_HAS_COMPLEX_COPY_ASSIGN (type))
-		  error ("member %q+#D with copy assignment operator "
-			 "not allowed in anonymous aggregate", field);
+		  error ("有拷贝赋值运算符的成员%q+#D不能用在联合中", field);
 	      }
 	  }
     }
@@ -5685,13 +5661,12 @@ check_tag_decl (cp_decl_specifier_seq *declspecs,
   bool error_p = false;
 
   if (declspecs->multiple_types_p)
-    error_at (smallest_type_location (declspecs),
-	      "multiple types in one declaration");
+    error_at (smallest_type_location (declspecs),"一个声明指定了多个类型");
   else if (declspecs->redefined_builtin_type)
     {
       location_t loc = declspecs->locations[ds_redefined_builtin_type_spec];
       if (!in_system_header_at (loc))
-	permerror (loc, "redeclaration of C++ built-in type %qT",
+	permerror (loc,"对 C++ 内建类型%qT的重声明",
 		   declspecs->redefined_builtin_type);
       return NULL_TREE;
     }
@@ -5717,7 +5692,7 @@ check_tag_decl (cp_decl_specifier_seq *declspecs,
     declared_type = NULL_TREE;
 
   if (!declared_type && !saw_friend && !error_p)
-    permerror (input_location, "declaration does not declare anything");
+    permerror (input_location,"没有声明任何东西");
   /* Check for an anonymous union.  */
   else if (declared_type && RECORD_OR_UNION_CODE_P (TREE_CODE (declared_type))
 	   && TYPE_UNNAMED_P (declared_type))
@@ -5740,8 +5715,7 @@ check_tag_decl (cp_decl_specifier_seq *declspecs,
 	 --end example]  */
       if (saw_typedef)
 	{
-	  error_at (declspecs->locations[ds_typedef],
-		    "missing type-name in typedef-declaration");
+	  error_at (declspecs->locations[ds_typedef],"typedef 声明中缺少类型名");
 	  return NULL_TREE;
 	}
       /* Anonymous unions are objects, so they can have specifiers.  */;
@@ -5749,7 +5723,7 @@ check_tag_decl (cp_decl_specifier_seq *declspecs,
 
       if (TREE_CODE (declared_type) != UNION_TYPE)
 	pedwarn (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (declared_type)),
-		 OPT_Wpedantic, "ISO C++ prohibits anonymous structs");
+		 OPT_Wpedantic,"ISO C++ 不允许匿名结构");
     }
 
   else
@@ -5763,15 +5737,11 @@ check_tag_decl (cp_decl_specifier_seq *declspecs,
       else if (saw_friend
 	       && (!current_class_type
 		   || current_scope () != current_class_type))
-	error_at (declspecs->locations[ds_friend],
-		  "%<friend%> can only be specified inside a class");
+	error_at (declspecs->locations[ds_friend],"%<friend%>只能在类中指定");
       else if (decl_spec_seq_has_spec_p (declspecs, ds_explicit))
-	error_at (declspecs->locations[ds_explicit],
-		  "%<explicit%> can only be specified for constructors");
+	error_at (declspecs->locations[ds_explicit],"只能为构造函数指定%<explicit%>");
       else if (declspecs->storage_class)
-	error_at (declspecs->locations[ds_storage_class],
-		  "a storage class can only be specified for objects "
-		  "and functions");
+	error_at (declspecs->locations[ds_storage_class],"只能为对象和函数指定存储类");
       else if (decl_spec_seq_has_spec_p (declspecs, ds_const))
 	error_at (declspecs->locations[ds_const],
 		  "%<const%> can only be specified for objects and "
@@ -5789,8 +5759,7 @@ check_tag_decl (cp_decl_specifier_seq *declspecs,
 		  "%<__thread%> can only be specified for objects "
 		  "and functions");
       else if (saw_typedef)
-	warning_at (declspecs->locations[ds_typedef], 0,
-		    "%<typedef%> was ignored in this declaration");
+	warning_at (declspecs->locations[ds_typedef], 0,"此声明中的%<typedef%>被忽略");
       else if (decl_spec_seq_has_spec_p (declspecs, ds_constexpr))
         error_at (declspecs->locations[ds_constexpr],
 		  "%qs cannot be used for type declarations", "constexpr");
@@ -5915,12 +5884,10 @@ groktypename (cp_decl_specifier_seq *type_specifiers,
   if (attrs && type != error_mark_node)
     {
       if (CLASS_TYPE_P (type))
-	warning (OPT_Wattributes, "ignoring attributes applied to class type %qT "
-		 "outside of definition", type);
+	warning (OPT_Wattributes,"忽略在定义之外为类类型%qT应用的属性", type);
       else if (MAYBE_CLASS_TYPE_P (type))
 	/* A template type parameter or other dependent type.  */
-	warning (OPT_Wattributes, "ignoring attributes applied to dependent "
-		 "type %qT without an associated declaration", type);
+	warning (OPT_Wattributes,"忽略在关联定义之外为依赖类类型%qT应用的属性", type);
       else
 	cplus_decl_attributes (&type, attrs, 0);
     }
@@ -5998,7 +5965,7 @@ start_decl (const cp_declarator *declarator,
     {
       if (! toplevel_bindings_p ()
 	  && DECL_EXTERNAL (decl))
-	warning (0, "declaration of %q#D has %<extern%> and is initialized",
+	warning (0,"%q#D声明有%<extern%>并被初始化",
 		 decl);
       DECL_EXTERNAL (decl) = 0;
       if (toplevel_bindings_p ())
@@ -6035,8 +6002,7 @@ start_decl (const cp_declarator *declarator,
      a definition.  */
   if (initialized && DECL_DLLIMPORT_P (decl))
     {
-      error_at (DECL_SOURCE_LOCATION (decl),
-		"definition of %q#D is marked %<dllimport%>", decl);
+      error_at (DECL_SOURCE_LOCATION (decl),"%q#D的定义被标记为 %<dllimport%>", decl);
       DECL_DLLIMPORT_P (decl) = 0;
     }
 
@@ -6085,8 +6051,7 @@ start_decl (const cp_declarator *declarator,
 	      if (DECL_CONTEXT (field) != context)
 		{
 		  if (!same_type_p (DECL_CONTEXT (field), context))
-		    permerror (input_location, "ISO C++ does not permit %<%T::%D%> "
-			       "to be defined as %<%T::%D%>",
+		    permerror (input_location,"ISO C++ 不允许将%<%T::%D%>定义为%<%T::%D%>",
 			       DECL_CONTEXT (field), DECL_NAME (decl),
 			       context, DECL_NAME (decl));
 		  DECL_CONTEXT (decl) = DECL_CONTEXT (field);
@@ -6097,7 +6062,7 @@ start_decl (const cp_declarator *declarator,
 		 initialization.  Thus, duplicate_decls won't warn
 		 about this situation, and so we check here.  */
 	      if (initialized && DECL_INITIALIZED_IN_CLASS_P (field))
-		error ("duplicate initialization of %qD", decl);
+		error ("ISO C++ 不允许成员%qD的初始化", decl);
 	      field = duplicate_decls (decl, field);
 	      if (field == error_mark_node)
 		return error_mark_node;
@@ -6146,12 +6111,10 @@ start_decl (const cp_declarator *declarator,
 	  && !alias)
 	{
 	  if (DECL_VIRTUAL_P (decl) || !flag_contracts)
-	    permerror (declarator->id_loc,
-		       "declaration of %q#D outside of class is not definition",
+	    permerror (declarator->id_loc,"出现在类外的%q#D的声明不是定义",
 		       decl);
 	  else if (flag_contract_strict_declarations)
-	    warning_at (declarator->id_loc, OPT_fcontract_strict_declarations_,
-			"declaration of %q#D outside of class is not definition",
+	    warning_at (declarator->id_loc, OPT_fcontract_strict_declarations_,"出现在类外的%q#D的声明不是定义",
 			decl);
 	}
     }
@@ -6168,9 +6131,7 @@ start_decl (const cp_declarator *declarator,
       /* A function-scope decl of some namespace-scope decl.  */
       DECL_LOCAL_DECL_P (decl) = true;
       if (named_module_attach_p ())
-	error_at (declarator->id_loc,
-		  "block-scope extern declaration %q#D must not be"
-		  " attached to a named module", decl);
+	error_at (declarator->id_loc,"块作用域的 extern 声明 %q#D 不能附加到命名的模块上", decl);
     }
 
   /* Enter this declaration into the symbol table.  Don't push the plain
@@ -6277,7 +6238,7 @@ start_decl_1 (tree decl, bool initialized)
       else if (TREE_CODE (type) != ARRAY_TYPE)
 	{
 	  auto_diagnostic_group d;
-	  error ("variable %q#D has initializer but incomplete type", decl);
+	  error ("变量%q#D有初始值设定，但是类型不完全", decl);
 	  maybe_suggest_missing_header (input_location,
 					TYPE_IDENTIFIER (type),
 					CP_TYPE_CONTEXT (type));
@@ -6286,7 +6247,7 @@ start_decl_1 (tree decl, bool initialized)
       else if (!COMPLETE_TYPE_P (complete_type (TREE_TYPE (type))))
 	{
 	  if (DECL_LANG_SPECIFIC (decl) && DECL_TEMPLATE_INFO (decl))
-	    error ("elements of array %q#D have incomplete type", decl);
+	    error ("数组%q#D的元素类型不完全", decl);
 	  /* else we already gave an error in start_decl.  */
 	}
     }
@@ -6297,7 +6258,7 @@ start_decl_1 (tree decl, bool initialized)
       else
 	{
 	  auto_diagnostic_group d;
-	  error ("aggregate %q#D has incomplete type and cannot be defined",
+	  error ("聚合%q#D类型不完全，无法被定义",
 		 decl);
 	  maybe_suggest_missing_header (input_location,
 					TYPE_IDENTIFIER (type),
@@ -6366,8 +6327,7 @@ grok_reference_init (tree decl, tree type, tree init, int flags)
       if ((DECL_LANG_SPECIFIC (decl) == 0
 	   || DECL_IN_AGGR_P (decl) == 0)
 	  && ! DECL_THIS_EXTERN (decl))
-	error_at (DECL_SOURCE_LOCATION (decl),
-		  "%qD declared as reference but not initialized", decl);
+	error_at (DECL_SOURCE_LOCATION (decl),"%qD声明为引用却未被初始化", decl);
       return NULL_TREE;
     }
 
@@ -6450,14 +6410,12 @@ check_array_designated_initializer (constructor_elt *ce,
 	 initializers.  */
       if (ce->index == error_mark_node)
 	{
-	  error ("name used in a GNU-style designated "
-		 "initializer for an array");
+	  error ("名字被用在 GNU 风格的数组指定元素初始值设定中");
 	  return false;
 	}
       else if (identifier_p (ce->index))
 	{
-	  error ("name %qD used in a GNU-style designated "
-		 "initializer for an array", ce->index);
+	  error ("名字%qD用在 GNU 风格的数组指定元素初始值设定中", ce->index);
 	  return false;
 	}
 
@@ -6475,7 +6433,7 @@ check_array_designated_initializer (constructor_elt *ce,
 	      return true;
 	    }
 	  else
-	    sorry ("non-trivial designated initializers not supported");
+	    sorry ("不平凡的代理初始值设定不受支持");
 	}
       else
 	error_at (cp_expr_loc_or_input_loc (ce->index),
@@ -6543,15 +6501,13 @@ maybe_deduce_size_from_array_init (tree decl, tree init)
 	  if (failure == 1)
 	    {
 	      error_at (cp_expr_loc_or_loc (initializer,
-					 DECL_SOURCE_LOCATION (decl)),
-			"initializer fails to determine size of %qD", decl);
+					 DECL_SOURCE_LOCATION (decl)),"初始值设定无法决定%qD的大小", decl);
 	    }
 	  else if (failure == 2)
 	    {
 	      if (do_default)
 		{
-		  error_at (DECL_SOURCE_LOCATION (decl),
-			    "array size missing in %qD", decl);
+		  error_at (DECL_SOURCE_LOCATION (decl),"%qD缺少数组大小", decl);
 		}
 	      /* If a `static' var's size isn't known, make it extern as
 		 well as static, so it does not get allocated.  If it's not
@@ -6562,8 +6518,7 @@ maybe_deduce_size_from_array_init (tree decl, tree init)
 	    }
 	  else if (failure == 3)
 	    {
-	      error_at (DECL_SOURCE_LOCATION (decl),
-			"zero-size array %qD", decl);
+	      error_at (DECL_SOURCE_LOCATION (decl),"大小为 0 的数组%qD", decl);
 	    }
 	}
 
@@ -6602,8 +6557,7 @@ layout_var_decl (tree decl)
       /* An automatic variable with an incomplete type: that is an error.
 	 Don't talk about array types here, since we took care of that
 	 message in grokdeclarator.  */
-      error_at (DECL_SOURCE_LOCATION (decl),
-		"storage size of %qD isn%'t known", decl);
+      error_at (DECL_SOURCE_LOCATION (decl),"%qD的存储大小未知", decl);
       TREE_TYPE (decl) = error_mark_node;
     }
 #if 0
@@ -6627,8 +6581,7 @@ layout_var_decl (tree decl)
 	constant_expression_warning (DECL_SIZE (decl));
       else
 	{
-	  error_at (DECL_SOURCE_LOCATION (decl),
-		    "storage size of %qD isn%'t constant", decl);
+	  error_at (DECL_SOURCE_LOCATION (decl),"%qD的存储大小不是常量", decl);
 	  TREE_TYPE (decl) = error_mark_node;
 	  type = error_mark_node;
 	}
@@ -6807,8 +6760,7 @@ check_for_uninitialized_const_var (tree decl, bool constexpr_context_p,
 	{
 	  tree defaulted_ctor;
 
-	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),
-		  "%q#T has no user-provided default constructor", type);
+	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (type)),"%q#T没有用户提供的默认构造函数", type);
 	  defaulted_ctor = in_class_defaulted_default_constructor (type);
 	  if (defaulted_ctor)
 	    inform (DECL_SOURCE_LOCATION (defaulted_ctor),
@@ -7115,7 +7067,7 @@ reshape_init_vector (tree type, reshape_iter *d, tsubst_flags_t complain)
       if (!same_type_p (TREE_TYPE (value), type))
 	{
 	  if (complain & tf_error)
-	    error ("invalid type %qT as initializer for a vector of type %qT",
+	    error ("无效类型%qT被用作类型为%qT的向量的初始值设定",
 		   TREE_TYPE (d->cur->value), type);
 	  value = error_mark_node;
 	}
@@ -7187,7 +7139,7 @@ reshape_init_class (tree type, reshape_iter *d, bool first_initializer_p,
       if (!first_initializer_p)
 	{
 	  if (complain & tf_error)
-	    error ("initializer for %qT must be brace-enclosed", type);
+	    error ("%qT的初始值设定必须在花括号内", type);
 	  return error_mark_node;
 	}
       return new_init;
@@ -7249,12 +7201,12 @@ reshape_init_class (tree type, reshape_iter *d, bool first_initializer_p,
 		  if (field && TREE_CODE (field) == TREE_LIST)
 		    {
 		      auto_diagnostic_group g;
-		      error ("request for member %qD is ambiguous",
+		      error ("对成员%qD的请求有歧义",
 			     d->cur->index);
 		      print_candidates (field);
 		    }
 		  else
-		    error ("%qT has no non-static data member named %qD", type,
+		    error ("%qT没有名为%qD的非静态数据成员", type,
 			   d->cur->index);
 		}
 	      return error_mark_node;
@@ -7279,7 +7231,7 @@ reshape_init_class (tree type, reshape_iter *d, bool first_initializer_p,
 
 	      /* Not found, e.g. FIELD is a member of a base class.  */
 	      if (complain & tf_error)
-		error ("%qD is not a direct member of %qT", field, type);
+		error ("%qD 不是 %qT 的直接成员", field, type);
 	      return error_mark_node;
 
 	    found:
@@ -7428,7 +7380,7 @@ reshape_init_r (tree type, reshape_iter *d, tree first_initializer_p,
 	  if (CONSTRUCTOR_NELTS (stripped_init) > 2)
 	    {
 	      if (complain & tf_error)
-		error ("too many initializers for %qT", type);
+		error ("%qT的初始值设定项太多", type);
 	      else
 		return error_mark_node;
 	    }
@@ -7471,7 +7423,7 @@ reshape_init_r (tree type, reshape_iter *d, tree first_initializer_p,
 	      if (cxx_dialect < cxx11)
 		{
 		  if (complain & tf_error)
-		    error ("braces around scalar initializer for type %qT",
+		    error ("类型%qT的标量初始化带花括号",
 			   type);
 		  init = error_mark_node;
 		}
@@ -7614,8 +7566,7 @@ reshape_init_r (tree type, reshape_iter *d, tree first_initializer_p,
 	}
 
       if (complain & tf_warning)
-	warning (OPT_Wmissing_braces,
-		 "missing braces around initializer for %qT",
+	warning (OPT_Wmissing_braces,"%qT的初始值设定周围缺少花括号",
 		 type);
       braces_elided_p = true;
     }
@@ -7719,7 +7670,7 @@ reshape_init (tree type, tree init, tsubst_flags_t complain)
   if (d.cur != d.end)
     {
       if (complain & tf_error)
-	error ("too many initializers for %qT", type);
+	error ("%qT的初始值设定项太多", type);
       return error_mark_node;
     }
 
@@ -7760,10 +7711,9 @@ check_array_initializer (tree decl, tree type, tree init)
   if (!COMPLETE_TYPE_P (complete_type (element_type)))
     {
       if (decl)
-	error_at (DECL_SOURCE_LOCATION (decl),
-		  "elements of array %q#D have incomplete type", decl);
+	error_at (DECL_SOURCE_LOCATION (decl),"数组%q#D的元素类型不完全", decl);
       else
-	error ("elements of array %q#T have incomplete type", type);
+	error ("数组%q#T的元素类型不完全", type);
       return true;
     }
 
@@ -7776,7 +7726,7 @@ check_array_initializer (tree decl, tree type, tree init)
       && ((COMPLETE_TYPE_P (type) && !TREE_CONSTANT (TYPE_SIZE (type)))
 	  || !TREE_CONSTANT (TYPE_SIZE (element_type))))
     {
-      error ("variable-sized compound literal");
+      error ("变长复合字面量");
       return true;
     }
   return false;
@@ -7852,9 +7802,7 @@ check_initializer (tree decl, tree init, int flags, vec<tree, va_gc> **cleanups)
 	    }
 	  else if (init_len != 1 && TREE_CODE (type) != COMPLEX_TYPE)
 	    {
-	      error_at (cp_expr_loc_or_loc (init, DECL_SOURCE_LOCATION (decl)),
-			"scalar object %qD requires one element in "
-			"initializer", decl);
+	      error_at (cp_expr_loc_or_loc (init, DECL_SOURCE_LOCATION (decl)),"标量对象%qD在初始值设定中需要一个元素", decl);
 	      TREE_TYPE (decl) = error_mark_node;
 	      return NULL_TREE;
 	    }
@@ -7897,14 +7845,12 @@ check_initializer (tree decl, tree init, int flags, vec<tree, va_gc> **cleanups)
 	    {
 	      /* Don't reshape if the class has constructors.  */
 	      if (cxx_dialect == cxx98)
-		error_at (cp_expr_loc_or_loc (init, DECL_SOURCE_LOCATION (decl)),
-			  "in C++98 %qD must be initialized by "
-			  "constructor, not by %<{...}%>",
+		error_at (cp_expr_loc_or_loc (init, DECL_SOURCE_LOCATION (decl)),"在 C++98 中%qD必须由构造函数而不是%<{...}%>初始化",
 			  decl);
 	    }
 	  else if (VECTOR_TYPE_P (type) && TYPE_VECTOR_OPAQUE (type))
 	    {
-	      error ("opaque vector types cannot be initialized");
+	      error ("不透明的向量类型不能被初始化");
 	      init = error_mark_node;
 	    }
 	  else
@@ -8041,8 +7987,7 @@ check_initializer (tree decl, tree init, int flags, vec<tree, va_gc> **cleanups)
 	      && PAREN_STRING_LITERAL_P (DECL_INITIAL (decl)))
 	    warning_at (cp_expr_loc_or_loc (DECL_INITIAL (decl),
 					 DECL_SOURCE_LOCATION (decl)),
-			0, "array %qD initialized by parenthesized "
-			"string literal %qE",
+			0,"数组%qD被有括号的字面字符串%qE所初始化",
 			decl, DECL_INITIAL (decl));
 	  init = NULL_TREE;
 	}
@@ -8081,7 +8026,7 @@ check_initializer (tree decl, tree init, int flags, vec<tree, va_gc> **cleanups)
 
       auto_diagnostic_group d;
       if (cxx_dialect < cxx11)
-	error ("initializer invalid for static member with constructor");
+	error ("构造函数中对静态成员的初始化无效");
       else if (cxx_dialect < cxx17)
 	error ("non-constant in-class initialization invalid for static "
 	       "member %qD", decl);
@@ -8090,8 +8035,7 @@ check_initializer (tree decl, tree init, int flags, vec<tree, va_gc> **cleanups)
 	       "static member %qD", decl);
       if (!explained)
 	{
-	  inform (input_location,
-		  "(an out of class initialization is required)");
+	  inform (input_location,"(需要一个类外的初始化)");
 	  explained = 1;
 	}
       return NULL_TREE;
@@ -8775,7 +8719,7 @@ cp_finish_decl (tree decl, tree init, bool init_const_expr_p,
   else if (! decl)
     {
       if (init)
-	error ("assignment (not initialization) in declaration");
+	error ("赋值(不是初始化)出现在声明中");
       return;
     }
 
@@ -8844,8 +8788,7 @@ cp_finish_decl (tree decl, tree init, bool init_const_expr_p,
 		 part.  But we can still get here if we're instantiating a
 		 variable template before we've fully parsed (and attached) its
 		 initializer, e.g. template<class> auto x = x<int>;  */
-	      error_at (DECL_SOURCE_LOCATION (decl),
-			"declaration of %q#D has no initializer", decl);
+	      error_at (DECL_SOURCE_LOCATION (decl),"%q#D声明有缺少初始值设定", decl);
 	      TREE_TYPE (decl) = error_mark_node;
 	      return;
 	    }
@@ -9098,7 +9041,7 @@ cp_finish_decl (tree decl, tree init, bool init_const_expr_p,
 	  && MAYBE_CLASS_TYPE_P (type) && DECL_NAME (decl))
 	{
 	  if (TREE_TYPE (DECL_NAME (decl)) && TREE_TYPE (decl) != type)
-	    warning (0, "shadowing previous type declaration of %q#D", decl);
+	    warning (0,"隐藏了早先的类型声明%q#D", decl);
 	  set_identifier_type_value (DECL_NAME (decl), decl);
 	}
 
@@ -9348,8 +9291,7 @@ cp_finish_decl (tree decl, tree init, bool init_const_expr_p,
 		}
 	      else
 		error_at (cp_expr_loc_or_loc (init,
-					      DECL_SOURCE_LOCATION (decl)),
-			  "function %q#D is initialized like a variable",
+					      DECL_SOURCE_LOCATION (decl)),"函数%q#D像变量一样被初始化",
 			  decl);
 	    }
 	  /* else no initialization required.  */
@@ -9603,7 +9545,7 @@ find_decomp_class_base (location_t loc, tree type, tree ret)
 	else
 	  error_at (loc, "cannot decompose class type %qT because it has an "
 			 "anonymous union member", type);
-	inform (DECL_SOURCE_LOCATION (field), "declared here");
+	inform (DECL_SOURCE_LOCATION (field),"在此声明");
 	return error_mark_node;
       }
     else if (!accessible_p (type, field, true))
@@ -10848,9 +10790,9 @@ member_function_or_else (tree ctype, tree cur_type, enum overload_flags flags)
   if (ctype && ctype != cur_type)
     {
       if (flags == DTOR_FLAG)
-	error ("destructor for alien class %qT cannot be a member", ctype);
+	error ("其他类%qT的析构函数不能用作成员", ctype);
       else
-	error ("constructor for alien class %qT cannot be a member", ctype);
+	error ("其他类%qT的构造函数不能用作成员", ctype);
       return 0;
     }
   return 1;
@@ -10875,41 +10817,34 @@ bad_specifiers (tree object,
     {
       case BSP_VAR:
 	if (virtualp)
-	  error_at (locations[ds_virtual],
-		    "%qD declared as a %<virtual%> variable", object);
+	  error_at (locations[ds_virtual],"%qD声明为%<virtual%>变量", object);
 	if (quals)
 	  error ("%<const%> and %<volatile%> function specifiers on "
 	         "%qD invalid in variable declaration", object);
 	break;
       case BSP_PARM:
 	if (virtualp)
-	  error_at (locations[ds_virtual],
-		    "%qD declared as a %<virtual%> parameter", object);
+	  error_at (locations[ds_virtual],"%qD声明为%<virtual%>参数", object);
 	if (inlinep)
-	  error_at (locations[ds_inline],
-		    "%qD declared as an %<inline%> parameter", object);
+	  error_at (locations[ds_inline],"%qD声明为%<inline%>参数", object);
 	if (quals)
 	  error ("%<const%> and %<volatile%> function specifiers on "
 	  	 "%qD invalid in parameter declaration", object);
 	break;
       case BSP_TYPE:
 	if (virtualp)
-	  error_at (locations[ds_virtual],
-		    "%qD declared as a %<virtual%> type", object);
+	  error_at (locations[ds_virtual],"%qD声明为%<virtual%>类型", object);
 	if (inlinep)
-	  error_at (locations[ds_inline],
-		    "%qD declared as an %<inline%> type", object);
+	  error_at (locations[ds_inline],"%qD声明为%<inline%>类型", object);
 	if (quals)
 	  error ("%<const%> and %<volatile%> function specifiers on "
 	  	 "%qD invalid in type declaration", object);
 	break;
       case BSP_FIELD:
 	if (virtualp)
-	  error_at (locations[ds_virtual],
-		    "%qD declared as a %<virtual%> field", object);
+	  error_at (locations[ds_virtual],"%qD声明为%<virtual%>字段", object);
 	if (inlinep)
-	  error_at (locations[ds_inline],
-		    "%qD declared as an %<inline%> field", object);
+	  error_at (locations[ds_inline],"%qD声明为%<inline%>字段", object);
 	if (quals)
 	  error ("%<const%> and %<volatile%> function specifiers on "
 	  	 "%qD invalid in field declaration", object);
@@ -10918,14 +10853,14 @@ bad_specifiers (tree object,
         gcc_unreachable();
     }
   if (friendp)
-    error ("%q+D declared as a friend", object);
+    error ("%q+D声明为友元", object);
   if (raises
       && !flag_noexcept_type
       && (TREE_CODE (object) == TYPE_DECL
 	  || (!TYPE_PTRFN_P (TREE_TYPE (object))
 	      && !TYPE_REFFN_P (TREE_TYPE (object))
 	      && !TYPE_PTRMEMFUNC_P (TREE_TYPE (object)))))
-    error ("%q+D declared with an exception specification", object);
+    error ("%q+D声明时带有异常规范", object);
 }
 
 /* DECL is a member function or static data member and is presently
@@ -10957,7 +10892,7 @@ check_class_member_definition_namespace (tree decl)
      The definition for a static data member shall appear in a
      namespace scope enclosing the member's class definition.  */
   if (!is_ancestor (current_namespace, DECL_CONTEXT (decl)))
-    permerror (input_location, "definition of %qD is not in namespace enclosing %qT",
+    permerror (input_location,"%qD的定义不在包含%qT的命名空间中",
 	       decl, DECL_CONTEXT (decl));
 }
 
@@ -10997,7 +10932,7 @@ static void
 check_static_quals (tree decl, cp_cv_quals quals)
 {
   if (quals != TYPE_UNQUALIFIED)
-    error ("static member function %q#D declared with type qualifiers",
+    error ("静态成员函数%q#D的声明带有类型限定符",
 	   decl);
 }
 
@@ -11171,8 +11106,7 @@ grokfndecl (tree ctype,
   if (friendp && TREE_CODE (orig_declarator) == TEMPLATE_ID_EXPR)
     {
       if (funcdef_flag)
-	error_at (location,
-		  "defining explicit specialization %qD in friend declaration",
+	error_at (location,"在友元声明中定义显式特例化%qD",
 		  orig_declarator);
       else
 	{
@@ -11182,9 +11116,7 @@ grokfndecl (tree ctype,
 	  if (PROCESSING_REAL_TEMPLATE_DECL_P ())
 	    {
 	      /* Something like `template <class T> friend void f<T>()'.  */
-	      error_at (location,
-			"invalid use of template-id %qD in declaration "
-			"of primary template",
+	      error_at (location,"在基本模板的声明中对模板标识符%qD的使用无效",
 			orig_declarator);
 	      return NULL_TREE;
 	    }
@@ -11200,18 +11132,14 @@ grokfndecl (tree ctype,
 	    if (TREE_PURPOSE (t)
 		&& TREE_CODE (TREE_PURPOSE (t)) == DEFERRED_PARSE)
 	    {
-	      error_at (defparse_location (TREE_PURPOSE (t)),
-			"default arguments are not allowed in declaration "
-			"of friend template specialization %qD",
+	      error_at (defparse_location (TREE_PURPOSE (t)),"友元模板特例化%qD中不允许出现默认参数",
 			decl);
 	      return NULL_TREE;
 	    }
 
 	  if (inlinep & 1)
 	    {
-	      error_at (declspecs->locations[ds_inline],
-			"%<inline%> is not allowed in declaration of friend "
-			"template specialization %qD",
+	      error_at (declspecs->locations[ds_inline],"%<inline%>不允许用于友元模板特例化%qD的声明",
 			decl);
 	      return NULL_TREE;
 	    }
@@ -11283,10 +11211,9 @@ grokfndecl (tree ctype,
   if (ctype == NULL_TREE && DECL_MAIN_P (decl))
     {
       if (PROCESSING_REAL_TEMPLATE_DECL_P())
-	error_at (location, "cannot declare %<::main%> to be a template");
+	error_at (location,"不能将%<::main%>声明为一个模板");
       if (inlinep & 1)
-	error_at (declspecs->locations[ds_inline],
-		  "cannot declare %<::main%> to be inline");
+	error_at (declspecs->locations[ds_inline],"不能将%<::main%>声明为 inline");
       if (inlinep & 2)
 	error_at (declspecs->locations[ds_constexpr],
 		  "cannot declare %<::main%> to be %qs", "constexpr");
@@ -11294,7 +11221,7 @@ grokfndecl (tree ctype,
 	error_at (declspecs->locations[ds_consteval],
 		  "cannot declare %<::main%> to be %qs", "consteval");
       if (!publicp)
-	error_at (location, "cannot declare %<::main%> to be static");
+	error_at (location,"不能将%<::main%>声明为 static");
       if (current_lang_depth () != 0)
 	pedwarn (location, OPT_Wpedantic, "cannot declare %<::main%> with a"
 		 " linkage specification");
@@ -11358,9 +11285,9 @@ grokfndecl (tree ctype,
       auto_diagnostic_group d;
       if (quals)
 	error (!ctype
-	       ? G_("non-member function %qD cannot have cv-qualifier")
+	       ? G_("非成员函数%qD不能拥有 cv 限定符")
 	       : !xobj_func_p
-		 ? G_("static member function %qD cannot have cv-qualifier")
+		 ? G_("成员函数%qD不能拥有 cv 限定符")
 		 : G_("explicit object member function "
 		      "%qD cannot have cv-qualifier"),
 	       decl);
@@ -11390,7 +11317,7 @@ grokfndecl (tree ctype,
 	  auto_diagnostic_group d;
 	  error_at (location, "deduction guide %qD must be declared in the "
 			      "same scope as %qT", decl, type);
-	  inform (location_of (type), "  declared here");
+	  inform (location_of (type),"在此声明");
 	  return NULL_TREE;
 	}
       if (DECL_CLASS_SCOPE_P (decl)
@@ -11399,7 +11326,7 @@ grokfndecl (tree ctype,
 	  auto_diagnostic_group d;
 	  error_at (location, "deduction guide %qD must have the same access "
 			      "as %qT", decl, type);
-	  inform (location_of (type), "  declared here");
+	  inform (location_of (type),"在此声明");
 	}
       if (funcdef_flag)
 	error_at (location,
@@ -11427,7 +11354,7 @@ grokfndecl (tree ctype,
 	  if (!check_literal_operator_args (decl, &long_long_unsigned_p,
 					    &long_double_p))
 	    {
-	      error_at (location, "%qD has invalid argument list", decl);
+	      error_at (location,"%qD 带有无效参数列表", decl);
 	      return NULL_TREE;
 	    }
 
@@ -11537,8 +11464,7 @@ grokfndecl (tree ctype,
 	{
 	  tree oldtypeargs = TYPE_ARG_TYPES (TREE_TYPE (decl));
 	  tree newtype;
-	  error_at (declspecs->locations[ds_type_spec],
-		    "%<::main%> must return %<int%>");
+	  error_at (declspecs->locations[ds_type_spec],"%<::main%>必须返回%<int%>");
 	  newtype = build_function_type (integer_type_node, oldtypeargs);
 	  TREE_TYPE (decl) = newtype;
 	}
@@ -11578,7 +11504,7 @@ grokfndecl (tree ctype,
 	    }
 	  if (DECL_ARTIFICIAL (old_decl))
 	    {
-	      error ("definition of implicitly-declared %qD", old_decl);
+	      error ("隐式声明的%qD的定义", old_decl);
 	      return NULL_TREE;
 	    }
 	  else if (DECL_DEFAULTED_FN (old_decl))
@@ -11603,7 +11529,7 @@ grokfndecl (tree ctype,
 	    pop_scope (pushed_scope);
 	  if (!ok)
 	    {
-	      error ("no %q#D member function declared in class %qT",
+	      error ("成员函数%q#D未在类%qT中声明",
 		     decl, ctype);
 	      return NULL_TREE;
 	    }
@@ -11957,19 +11883,13 @@ check_static_variable_definition (tree decl, tree type)
      member is a member constant.  The file-scope definition is always
      required.  */
   else if (!ARITHMETIC_TYPE_P (type) && TREE_CODE (type) != ENUMERAL_TYPE)
-    error_at (DECL_SOURCE_LOCATION (decl),
-	      "invalid in-class initialization of static data member "
-	      "of non-integral type %qT",
+    error_at (DECL_SOURCE_LOCATION (decl),"类中对具有非整数类型%qT的静态数据成员的初始化无效",
 	      type);
   else if (!CP_TYPE_CONST_P (type))
-    error_at (DECL_SOURCE_LOCATION (decl),
-	      "ISO C++ forbids in-class initialization of non-const "
-	      "static member %qD",
+    error_at (DECL_SOURCE_LOCATION (decl),"ISO C++ 不允许在类内初始化非常量静态成员%qD",
 	      decl);
   else if (!INTEGRAL_OR_ENUMERATION_TYPE_P (type))
-    pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,
-	     "ISO C++ forbids initialization of member constant "
-	     "%qD of non-integral type %qT", decl, type);
+    pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,"ISO C++ 不允许初始化成员常量%qD，因为它有非整数的类型%qT", decl, type);
 }
 
 /* *expr_p is part of the TYPE_SIZE of a variably-sized array.  If any
@@ -12080,10 +12000,10 @@ compute_array_index_type_loc (location_t name_loc, tree name, tree size,
 	  if (!(complain & tf_error))
 	    return error_mark_node;
 	  if (name)
-	    error_at (loc, "size of array %qD has non-integral type %qT",
+	    error_at (loc,"数组%qD的大小具有非整数类型%qT",
 		      name, type);
 	  else
-	    error_at (loc, "size of array has non-integral type %qT", type);
+	    error_at (loc,"数组%qT的大小的类型不是整数", type);
 	  size = integer_one_node;
 	}
     }
@@ -12114,11 +12034,9 @@ compute_array_index_type_loc (location_t name_loc, tree name, tree size,
       if (TREE_CODE (folded) == INTEGER_CST)
 	{
 	  if (name)
-	    pedwarn (loc, OPT_Wpedantic, "size of array %qD is not an "
-		     "integral constant-expression", name);
+	    pedwarn (loc, OPT_Wpedantic,"数组%qD的大小不是一个整数常表达式", name);
 	  else
-	    pedwarn (loc, OPT_Wpedantic,
-		     "size of array is not an integral constant-expression");
+	    pedwarn (loc, OPT_Wpedantic,"数组大小不是一个整数常表达式");
 	}
       if (TREE_CONSTANT (size) && !TREE_CONSTANT (folded))
 	/* We might have lost the TREE_CONSTANT flag e.g. when we are
@@ -12168,11 +12086,9 @@ compute_array_index_type_loc (location_t name_loc, tree name, tree size,
 	       another substitution can be found.  */
 	    return error_mark_node;
 	  else if (name)
-	    pedwarn (loc, OPT_Wpedantic,
-		     "ISO C++ forbids zero-size array %qD", name);
+	    pedwarn (loc, OPT_Wpedantic,"ISO C 不允许大小为 0 的数组%qD", name);
 	  else
-	    pedwarn (loc, OPT_Wpedantic,
-		     "ISO C++ forbids zero-size array");
+	    pedwarn (loc, OPT_Wpedantic,"ISO C++ 不允许大小为 0 的数组");
 	}
     }
   else if (TREE_CONSTANT (size)
@@ -12185,30 +12101,25 @@ compute_array_index_type_loc (location_t name_loc, tree name, tree size,
 	return error_mark_node;
       /* `(int) &fn' is not a valid array bound.  */
       if (name)
-	error_at (loc,
-		  "size of array %qD is not an integral constant-expression",
+	error_at (loc,"数组%qD的大小不是一个整数常表达式",
 		  name);
       else
-	error_at (loc, "size of array is not an integral constant-expression");
+	error_at (loc,"数组大小不是一个整数常表达式");
       size = integer_one_node;
     }
   else if (pedantic && warn_vla != 0)
     {
       if (name)
-	pedwarn (name_loc, OPT_Wvla,
-		 "ISO C++ forbids variable length array %qD", name);
+	pedwarn (name_loc, OPT_Wvla,"ISO C++ 不允许变长数组%qD", name);
       else
-	pedwarn (input_location, OPT_Wvla,
-		 "ISO C++ forbids variable length array");
+	pedwarn (input_location, OPT_Wvla,"ISO C++ 不允许变长数组");
     }
   else if (warn_vla > 0)
     {
       if (name)
-	warning_at (name_loc, OPT_Wvla,
-		    "variable length array %qD is used", name);
+	warning_at (name_loc, OPT_Wvla,"使用了变长数组%qD", name);
       else
-	warning (OPT_Wvla,
-                 "variable length array is used");
+	warning (OPT_Wvla,"使用了变长数组");
     }
 
   if (processing_template_decl && !TREE_CONSTANT (size))
@@ -12260,7 +12171,7 @@ compute_array_index_type_loc (location_t name_loc, tree name, tree size,
 	{
 	  if (!(complain & tf_error))
 	    return error_mark_node;
-	  error ("overflow in array dimension");
+	  error ("数组维数溢出");
 	  TREE_OVERFLOW (itype) = 0;
 	}
     }
@@ -12320,8 +12231,7 @@ create_array_type_for_decl (tree name, tree type, tree size, location_t loc)
   if (template_placeholder_p (type))
     {
       if (name)
-	error_at (loc, "%qD declared as array of template placeholder "
-		  "type %qT", name, type);
+	error_at (loc,"%qD 被声明为模板占位符类型 %qT 的数组", name, type);
       else
 	error ("creating array of template placeholder type %qT", type);
       return error_mark_node;
@@ -12333,31 +12243,31 @@ create_array_type_for_decl (tree name, tree type, tree size, location_t loc)
     {
     case VOID_TYPE:
       if (name)
-	error_at (loc, "declaration of %qD as array of void", name);
+	error_at (loc,"%qD声明为 void 的数组", name);
       else
-        error ("creating array of void");
+        error ("创建 void 数组");
       return error_mark_node;
 
     case FUNCTION_TYPE:
       if (name)
-	error_at (loc, "declaration of %qD as array of functions", name);
+	error_at (loc,"%qD声明为函数的数组", name);
       else
-        error ("creating array of functions");
+        error ("创建函数的数组");
       return error_mark_node;
 
     case REFERENCE_TYPE:
       if (name)
-	error_at (loc, "declaration of %qD as array of references", name);
+	error_at (loc,"%qD声明为引用的数组", name);
       else
-        error ("creating array of references");
+        error ("创建引用的数组");
       return error_mark_node;
 
     case METHOD_TYPE:
       if (name)
-	error_at (loc, "declaration of %qD as array of function members",
+	error_at (loc,"%qD声明为函数成员的数组",
 		  name);
       else
-        error ("creating array of function members");
+        error ("创建函数成员的组织");
       return error_mark_node;
 
     default:
@@ -12375,12 +12285,10 @@ create_array_type_for_decl (tree name, tree type, tree size, location_t loc)
   if (TREE_CODE (type) == ARRAY_TYPE && !TYPE_DOMAIN (type))
     {
       if (name)
-	error_at (loc, "declaration of %qD as multidimensional array must "
-		  "have bounds for all dimensions except the first",
+	error_at (loc,"多维数组%qD的声明必须至少指定除第一维以外所有维的大小",
 		  name);
       else
-	error ("multidimensional array must have bounds for all "
-	       "dimensions except the first");
+	error ("声明多维数组必须至少指定除第一维以外所有维的大小");
 
       return error_mark_node;
     }
@@ -12490,8 +12398,7 @@ check_special_function_return_type (special_function_kind sfk,
     {
     case sfk_constructor:
       if (maybe_strip_indirect_ref (declarator) || type)
-	error_at (rettype_loc,
-		  "return type specification for constructor invalid");
+	error_at (rettype_loc,"为构造函数指定返回值无效");
       else if (type_quals != TYPE_UNQUALIFIED)
 	error_at (smallest_type_quals_location (type_quals, locations),
 		  "qualifiers are not allowed on constructor declaration");
@@ -12504,8 +12411,7 @@ check_special_function_return_type (special_function_kind sfk,
 
     case sfk_destructor:
       if (maybe_strip_indirect_ref (declarator) || type)
-	error_at (rettype_loc,
-		  "return type specification for destructor invalid");
+	error_at (rettype_loc,"指定析构函数的返回类型无效");
       else if (type_quals != TYPE_UNQUALIFIED)
 	error_at (smallest_type_quals_location (type_quals, locations),
 		  "qualifiers are not allowed on destructor declaration");
@@ -12520,12 +12426,9 @@ check_special_function_return_type (special_function_kind sfk,
 
     case sfk_conversion:
       if (maybe_strip_indirect_ref (declarator) || type)
-	error_at (rettype_loc,
-		  "return type specified for %<operator %T%>", optype);
+	error_at (rettype_loc,"为%<operator %T%>指定了返回值", optype);
       else if (type_quals != TYPE_UNQUALIFIED)
-	error_at (smallest_type_quals_location (type_quals, locations),
-		  "qualifiers are not allowed on declaration of "
-		  "%<operator %T%>", optype);
+	error_at (smallest_type_quals_location (type_quals, locations),"%<operator %T%>的声明中不能使用限定符", optype);
 
       type = optype;
       break;
@@ -12570,15 +12473,15 @@ check_var_type (tree identifier, tree type, location_t loc)
   if (VOID_TYPE_P (type))
     {
       if (!identifier)
-	error_at (loc, "unnamed variable or field declared void");
+	error_at (loc,"无名变量或字段声明为 void");
       else if (identifier_p (identifier))
 	{
 	  gcc_assert (!IDENTIFIER_ANY_OP_P (identifier));
-	  error_at (loc, "variable or field %qE declared void",
+	  error_at (loc,"变量或字段%qE声明为 void",
 		    identifier);
 	}
       else
-	error_at (loc, "variable or field declared void");
+	error_at (loc,"变量或字段声明为 void");
       type = error_mark_node;
     }
 
@@ -12893,13 +12796,13 @@ grokdeclarator (const cp_declarator *declarator,
 		       None of the cases are permitted in block
 		       scope.  */
 		    if (qualifying_scope == global_namespace)
-		      error ("invalid use of qualified-name %<::%D%>",
+		      error ("对限定名%<::%D%>的使用无效",
 			     decl);
 		    else if (TYPE_P (qualifying_scope))
-		      error ("invalid use of qualified-name %<%T::%D%>",
+		      error ("对限定名%<%T::%D%>的使用无效",
 			     qualifying_scope, decl);
 		    else
-		      error ("invalid use of qualified-name %<%D::%D%>",
+		      error ("对限定名%<%D::%D%>的使用无效",
 			     qualifying_scope, decl);
 		    return error_mark_node;
 		  }
@@ -12917,8 +12820,7 @@ grokdeclarator (const cp_declarator *declarator,
 			     && !uniquely_derived_from_p (ctype,
 							  current_class_type))
 		      {
-			error_at (id_declarator->id_loc,
-				  "invalid use of qualified-name %<%T::%D%>",
+			error_at (id_declarator->id_loc,"对限定名%<%T::%D%>的使用无效",
 				  qualifying_scope, decl);
 			return error_mark_node;
 		      }
@@ -12968,7 +12870,7 @@ grokdeclarator (const cp_declarator *declarator,
 
 		if (IDENTIFIER_KEYWORD_P (dname))
 		  {
-		    error ("declarator-id missing; using reserved word %qD",
+		    error ("缺少声明标识符：使用了保留字%qD",
 			   dname);
 		    name = identifier_to_locale (IDENTIFIER_POINTER (dname));
 		  }
@@ -13019,7 +12921,7 @@ grokdeclarator (const cp_declarator *declarator,
      D1 ( parameter-declaration-clause) ...  */
   if (funcdef_flag && innermost_code != cdk_function)
     {
-      error_at (id_loc, "function definition does not declare parameters");
+      error_at (id_loc,"函数定义未声明形参");
       return error_mark_node;
     }
 
@@ -13027,7 +12929,7 @@ grokdeclarator (const cp_declarator *declarator,
       && innermost_code != cdk_function
       && ! (ctype && !declspecs->any_specifiers_p))
     {
-      error_at (id_loc, "declaration of %qD as non-function", dname);
+      error_at (id_loc,"%qD没有声明为一个函数", dname);
       return error_mark_node;
     }
 
@@ -13036,7 +12938,7 @@ grokdeclarator (const cp_declarator *declarator,
       if (UDLIT_OPER_P (dname)
 	  && innermost_code != cdk_function)
 	{
-	  error_at (id_loc, "declaration of %qD as non-function", dname);
+	  error_at (id_loc,"%qD没有声明为一个函数", dname);
 	  return error_mark_node;
 	}
 
@@ -13132,8 +13034,7 @@ grokdeclarator (const cp_declarator *declarator,
      issue an error message.  */
   if (declspecs->multiple_types_p)
     {
-      error_at (typespec_loc,
-		"two or more data types in declaration of %qs", name);
+      error_at (typespec_loc,"%qs的声明指定了两个以上的数据类型", name);
       return error_mark_node;
     }
 
@@ -13186,9 +13087,7 @@ grokdeclarator (const cp_declarator *declarator,
 	       && decl_spec_seq_has_spec_p (declspecs, ds_complex))
 	{
 	  type = double_type_node;
-	  pedwarn (declspecs->locations[ds_complex], OPT_Wpedantic,
-		   "ISO C++ does not support plain %<complex%> meaning "
-		   "%<double complex%>");
+	  pedwarn (declspecs->locations[ds_complex], OPT_Wpedantic,"ISO C++ 不支持单独以 %<complex%> 表示 %<double complex%>");
 	}
     }
   /* Gather flags.  */
@@ -13237,14 +13136,12 @@ grokdeclarator (const cp_declarator *declarator,
       else if (in_system_header_at (id_loc) || flag_ms_extensions)
 	/* Allow it, sigh.  */;
       else if (! is_main)
-	permerror (id_loc, "ISO C++ forbids declaration of %qs with no type",
+	permerror (id_loc,"ISO C++ 不允许声明无类型的%qs",
 		   name);
       else if (pedantic)
-	pedwarn (id_loc, OPT_Wpedantic,
-		 "ISO C++ forbids declaration of %qs with no type", name);
+	pedwarn (id_loc, OPT_Wpedantic,"ISO C++ 不允许声明无类型的%qs", name);
       else
-	warning_at (id_loc, OPT_Wreturn_type,
-		    "ISO C++ forbids declaration of %qs with no type", name);
+	warning_at (id_loc, OPT_Wreturn_type,"ISO C++ 不允许声明无类型的%qs", name);
 
       if (type_was_error_mark_node && template_parm_flag)
 	/* FIXME we should be able to propagate the error_mark_node as is
@@ -13268,8 +13165,7 @@ grokdeclarator (const cp_declarator *declarator,
       /* Don't pedwarn if the alternate "__intN__" form has been used instead
 	 of "__intN".  */
       else if (!int_n_alt && pedantic)
-	pedwarn (declspecs->locations[ds_type_spec], OPT_Wpedantic,
-		 "ISO C++ does not support %<__int%d%> for %qs",
+	pedwarn (declspecs->locations[ds_type_spec], OPT_Wpedantic,"ISO C++ 对 %2$qs 不支持 %<__int%1$d%>",
 		 int_n_data[declspecs->int_n_idx].bitsize, name);
     }
 
@@ -13418,8 +13314,7 @@ grokdeclarator (const cp_declarator *declarator,
   if (decl_spec_seq_has_spec_p (declspecs, ds_complex))
     {
       if (TREE_CODE (type) != INTEGER_TYPE && TREE_CODE (type) != REAL_TYPE)
-	error_at (declspecs->locations[ds_complex],
-		  "complex invalid for %qs", name);
+	error_at (declspecs->locations[ds_complex],"对%qs而言无效的复数", name);
       /* If a modifier is specified, the resulting complex is the complex
 	 form of TYPE.  E.g, "complex short" is "complex short int".  */
       else if (type == integer_type_node)
@@ -13466,7 +13361,7 @@ grokdeclarator (const cp_declarator *declarator,
 	error_at (&richloc, "missing template argument list after %qE; "
 		  "for deduction, template placeholder must be followed "
 		  "by a simple declarator-id", tmpl);
-	inform (DECL_SOURCE_LOCATION (tmpl), "%qD declared here", tmpl);
+	inform (DECL_SOURCE_LOCATION (tmpl),"%qD在此声明", tmpl);
 	type = error_mark_node;
       }
 
@@ -13510,15 +13405,13 @@ grokdeclarator (const cp_declarator *declarator,
     {
       if (typedef_p)
 	{
-	  error_at (declspecs->locations[ds_typedef],
-		    "typedef declaration invalid in parameter declaration");
+	  error_at (declspecs->locations[ds_typedef],"形参声明中出现的 typedef 声明无效");
 	  return error_mark_node;
 	}
       else if (template_parm_flag && storage_class != sc_none)
 	{
 	  error_at (min_location (declspecs->locations[ds_thread],
-				  declspecs->locations[ds_storage_class]),
-		    "storage class specified for template parameter %qs",
+				  declspecs->locations[ds_storage_class]),"为模板参数%qs指定了存储类",
 		    name);
 	  return error_mark_node;
 	}
@@ -13527,8 +13420,7 @@ grokdeclarator (const cp_declarator *declarator,
 	       || thread_p)
 	{
 	  error_at (min_location (declspecs->locations[ds_thread],
-				  declspecs->locations[ds_storage_class]),
-		    "storage class specified for parameter %qs", name);
+				  declspecs->locations[ds_storage_class]),"为形参%qs指定了存储类", name);
 	  return error_mark_node;
 	}
 
@@ -13566,8 +13458,7 @@ grokdeclarator (const cp_declarator *declarator,
   if (virtualp
       && (current_class_name == NULL_TREE || decl_context != FIELD))
     {
-      error_at (declspecs->locations[ds_virtual],
-		"%<virtual%> outside class declaration");
+      error_at (declspecs->locations[ds_virtual],"%<virtual%>用在类声明以外");
       virtualp = 0;
     }
 
@@ -13677,7 +13568,7 @@ grokdeclarator (const cp_declarator *declarator,
       location_t loc
 	= min_location (declspecs->locations[ds_thread],
 			declspecs->locations[ds_storage_class]);
-      error_at (loc, "multiple storage classes in declaration of %qs", name);
+      error_at (loc,"%qs的声明指定了多个存储类", name);
       thread_p = false;
     }
   if (decl_context != NORMAL
@@ -13703,11 +13594,11 @@ grokdeclarator (const cp_declarator *declarator,
 	    = min_location (declspecs->locations[ds_thread],
 			    declspecs->locations[ds_storage_class]);
 	  if (decl_context == FIELD)
-	    error_at (loc, "storage class specified for %qs", name);
+	    error_at (loc,"为%qs指定了存储类", name);
 	  else if (decl_context == PARM || decl_context == CATCHPARM)
-	    error_at (loc, "storage class specified for parameter %qs", name);
+	    error_at (loc,"为形参%qs指定了存储类", name);
 	  else
-	    error_at (loc, "storage class specified for typename");
+	    error_at (loc,"为类型名指定了存储类");
 	  if (storage_class == sc_register
 	      || storage_class == sc_auto
 	      || storage_class == sc_extern
@@ -13717,12 +13608,11 @@ grokdeclarator (const cp_declarator *declarator,
     }
   else if (storage_class == sc_extern && funcdef_flag
 	   && ! toplevel_bindings_p ())
-    error ("nested function %qs declared %<extern%>", name);
+    error ("嵌套函数%qs被声明为%<extern%>", name);
   else if (toplevel_bindings_p ())
     {
       if (storage_class == sc_auto)
-	error_at (declspecs->locations[ds_storage_class],
-		  "top-level declaration of %qs specifies %<auto%>", name);
+	error_at (declspecs->locations[ds_storage_class],"在文件层将%qs声明为%<auto%>", name);
     }
   else if (thread_p
 	   && storage_class != sc_extern
@@ -13730,8 +13620,7 @@ grokdeclarator (const cp_declarator *declarator,
     {
       if (declspecs->gnu_thread_keyword_p)
 	pedwarn (declspecs->locations[ds_thread],
-		 0, "function-scope %qs implicitly auto and "
-		 "declared %<__thread%>", name);
+		 0,"函数作用域的%qs隐式为 auto，却被声明为%<__thread%>", name);
 
       /* When thread_local is applied to a variable of block scope the
 	 storage-class-specifier static is implied if it does not appear
@@ -13743,9 +13632,7 @@ grokdeclarator (const cp_declarator *declarator,
   if (storage_class && friendp)
     {
       error_at (min_location (declspecs->locations[ds_thread],
-			      declspecs->locations[ds_storage_class]),
-		"storage class specifiers invalid in friend function "
-		"declarations");
+			      declspecs->locations[ds_storage_class]),"为友元函数声明指定了无效的存储类");
       storage_class = sc_none;
       staticp = 0;
     }
@@ -14010,9 +13897,7 @@ grokdeclarator (const cp_declarator *declarator,
 		    else if (cxx_dialect < cxx14)
 		      {
 			auto_diagnostic_group d;
-			error_at (typespec_loc, "%qs function uses "
-				  "%<auto%> type specifier without "
-				  "trailing return type", name);
+			error_at (typespec_loc,"%qs 函数使用了 %<auto%> 类型说明符，但没有后续的返回类型", name);
 			inform (typespec_loc,
 				"deduced return type only available "
 				"with %<-std=c++14%> or %<-std=gnu++14%>");
@@ -14068,8 +13953,7 @@ grokdeclarator (const cp_declarator *declarator,
 			error_at (typespec_loc, "deduced class "
 				  "type %qD in function return type",
 				  DECL_NAME (tmpl));
-			inform (DECL_SOURCE_LOCATION (tmpl),
-				"%qD declared here", tmpl);
+			inform (DECL_SOURCE_LOCATION (tmpl),"%qD在此声明", tmpl);
 			return error_mark_node;
 		      }
 		    else if (!late_return_type)
@@ -14078,8 +13962,7 @@ grokdeclarator (const cp_declarator *declarator,
 			error_at (declarator->id_loc, "deduction guide "
 				  "for %qT must have trailing return "
 				  "type", TREE_TYPE (tmpl));
-			inform (DECL_SOURCE_LOCATION (tmpl),
-				"%qD declared here", tmpl);
+			inform (DECL_SOURCE_LOCATION (tmpl),"%qD在此声明", tmpl);
 			return error_mark_node;
 		      }
 		    else if (CLASS_TYPE_P (late_return_type)
@@ -14132,8 +14015,7 @@ grokdeclarator (const cp_declarator *declarator,
 		    static_assert(!is_same_v<void(*)(), const void(*)()>);
 		    because there the qualifier matters.  */
 		if (funcdecl_p && (SCALAR_TYPE_P (type) || VOID_TYPE_P (type)))
-		  warning_at (typespec_loc, OPT_Wignored_qualifiers, "type "
-			      "qualifiers ignored on function return type");
+		  warning_at (typespec_loc, OPT_Wignored_qualifiers,"忽略函数返回类型的类型限定");
 		/* [dcl.fct] "A volatile-qualified return type is
 		   deprecated."  */
 		if (type_quals & TYPE_QUAL_VOLATILE)
@@ -14150,14 +14032,12 @@ grokdeclarator (const cp_declarator *declarator,
 
 	    if (TREE_CODE (type) == FUNCTION_TYPE)
 	      {
-		error_at (typespec_loc, "%qs declared as function returning "
-			  "a function", name);
+		error_at (typespec_loc,"%qs声明为返回一个函数的函数", name);
 		return error_mark_node;
 	      }
 	    if (TREE_CODE (type) == ARRAY_TYPE)
 	      {
-		error_at (typespec_loc, "%qs declared as function returning "
-			  "an array", name);
+		error_at (typespec_loc,"%qs声明为返回一个数组的函数", name);
 		return error_mark_node;
 	      }
 	    if (constinit_p && funcdecl_p)
@@ -14196,14 +14076,13 @@ grokdeclarator (const cp_declarator *declarator,
 		if (staticp == 2)
 		  error_at (declspecs->locations[ds_storage_class],
 			    (flags == DTOR_FLAG)
-			    ? G_("destructor cannot be static member "
-				 "function")
+			    ? G_("析构函数不能是静态成员函数")
 			    : G_("constructor cannot be static member "
 				 "function"));
 		if (memfn_quals)
 		  {
 		    error ((flags == DTOR_FLAG)
-			   ? G_("destructors may not be cv-qualified")
+			   ? G_("析构函数不能被 cv 限定")
 			   : G_("constructors may not be cv-qualified"));
 		    memfn_quals = TYPE_UNQUALIFIED;
 		  }
@@ -14248,12 +14127,11 @@ grokdeclarator (const cp_declarator *declarator,
 		    /* Cannot be both friend and virtual.  */
 		    gcc_rich_location richloc (declspecs->locations[ds_virtual]);
 		    richloc.add_range (declspecs->locations[ds_friend]);
-		    error_at (&richloc, "virtual functions cannot be friends");
+		    error_at (&richloc,"虚函数不能是友元");
 		    friendp = 0;
 		  }
 		if (decl_context == NORMAL)
-		  error_at (declarator->id_loc,
-			    "friend declaration not in class definition");
+		  error_at (declarator->id_loc,"友元声明不在类定义内");
 		if (current_function_decl && funcdef_flag)
 		  {
 		    error_at (declarator->id_loc,
@@ -14323,9 +14201,7 @@ grokdeclarator (const cp_declarator *declarator,
 		    if (unqualified_id
 			&& identifier_p (unqualified_id)
 			&& IDENTIFIER_NEWDEL_OP_P (unqualified_id))
-		      error_at (DECL_SOURCE_LOCATION (xobj_parm),
-				"%qD cannot be an explicit object member "
-				"function", unqualified_id);
+		      error_at (DECL_SOURCE_LOCATION (xobj_parm),"%qD 不能是一个显式的对象成员函数", unqualified_id);
 		  }
 	      }
 	    tree pushed_scope = NULL_TREE;
@@ -14346,8 +14222,7 @@ grokdeclarator (const cp_declarator *declarator,
 		&& inner_declarator->u.id.sfk == sfk_destructor
 		&& arg_types != void_list_node)
 	      {
-		error_at (declarator->id_loc,
-			  "destructors may not have parameters");
+		error_at (declarator->id_loc,"析构函数不能有参数");
 		arg_types = void_list_node;
 		parms = NULL_TREE;
 		is_xobj_member_function = false;
@@ -14405,7 +14280,7 @@ grokdeclarator (const cp_declarator *declarator,
 	    {
 	      if (declarator->kind != cdk_reference)
 		{
-		  error ("cannot declare pointer to %q#T", type);
+		  error ("无法声明指向%q#T的指针", type);
 		  type = TREE_TYPE (type);
 		}
 
@@ -14418,16 +14293,16 @@ grokdeclarator (const cp_declarator *declarator,
 		 proposals. */
 	      else if (cxx_dialect == cxx98)
 		{
-		  error ("cannot declare reference to %q#T", type);
+		  error ("无法声明对%q#T的引用", type);
 		  type = TREE_TYPE (type);
 		}
 	    }
 	  else if (VOID_TYPE_P (type))
 	    {
 	      if (declarator->kind == cdk_reference)
-		error ("cannot declare reference to %q#T", type);
+		error ("无法声明对%q#T的引用", type);
 	      else if (declarator->kind == cdk_ptrmem)
-		error ("cannot declare pointer to %q#T member", type);
+		error ("无法声明指向%q#T成员的指针", type);
 	    }
 
 	  /* We now know that the TYPE_QUALS don't apply to the decl,
@@ -14456,8 +14331,8 @@ grokdeclarator (const cp_declarator *declarator,
 	      && (type_memfn_quals (type) != TYPE_UNQUALIFIED
 		  || type_memfn_rqual (type) != REF_QUAL_NONE))
             error (declarator->kind == cdk_reference
-                   ? G_("cannot declare reference to qualified function type %qT")
-                   : G_("cannot declare pointer to qualified function type %qT"),
+                   ? G_("不能声明指向限定函数类型%qT的引用")
+                   : G_("不能声明指向限定函数类型%qT的指针"),
 		   type);
 
 	  /* When the pointed-to type involves components of variable size,
@@ -14530,8 +14405,7 @@ grokdeclarator (const cp_declarator *declarator,
 		   void foo(int_ref &);    // valid ref-to-ref decl
 	      */
 	      if (inner_declarator && inner_declarator->kind == cdk_reference)
-		error ("cannot declare reference to %q#T, which is not "
-		       "a typedef or a template type argument", type);
+		error ("无法声明对%q#T的引用，因为它不是 typedef 或者模板类型实参", type);
 	    }
 	  else if (TREE_CODE (type) == METHOD_TYPE)
 	    type = build_ptrmemfunc_type (build_pointer_type (type));
@@ -14609,7 +14483,7 @@ grokdeclarator (const cp_declarator *declarator,
       && !FUNC_OR_METHOD_TYPE_P (type)
       && !variable_template_p (TREE_OPERAND (unqualified_id, 0)))
     {
-      error ("template-id %qD used as a declarator",
+      error ("模板标识符%qD用作声明",
 	     unqualified_id);
       unqualified_id = dname;
     }
@@ -14635,12 +14509,11 @@ grokdeclarator (const cp_declarator *declarator,
 	  if (friendp)
 	    {
 	      permerror (declspecs->locations[ds_friend],
-			 "member functions are implicitly "
-			 "friends of their class");
+			 "成员函数隐式地成为所属类的友元");
 	      friendp = 0;
 	    }
 	  else
-	    permerror (id_loc, "extra qualification %<%T::%> on member %qs",
+	    permerror (id_loc, "有多余的限定%<%T::%>在成员%qs上",
 		       ctype, name);
 	}
       else if (/* If the qualifying type is already complete, then we
@@ -14680,7 +14553,7 @@ grokdeclarator (const cp_declarator *declarator,
 	}
       else if (typedef_p && current_class_type)
 	{
-	  error_at (id_loc, "cannot declare member %<%T::%s%> within %qT",
+	  error_at (id_loc, "无法声明成员%<%T::%s%>，在%qT中",
 		    ctype, name, current_class_type);
 	  return error_mark_node;
 	}
@@ -14720,7 +14593,7 @@ grokdeclarator (const cp_declarator *declarator,
         /* Turn the type into a pack expansion.*/
         type = make_pack_expansion (type);
       else
-        error ("non-parameter %qs cannot be a parameter pack", name);
+        error ("非形参%qs不能是一个参数包", name);
     }
 
   if ((decl_context == FIELD || decl_context == PARM)
@@ -14729,10 +14602,10 @@ grokdeclarator (const cp_declarator *declarator,
     {
       if (decl_context == FIELD)
 	error_at (id_loc,
-		  "data member may not have variably modified type %qT", type);
+		  "数据成员不能具有可变类型%qT", type);
       else
 	error_at (id_loc,
-		  "parameter may not have variably modified type %qT", type);
+		  "参数不能具有可变类型%qT", type);
       type = error_mark_node;
     }
 
@@ -14759,20 +14632,20 @@ grokdeclarator (const cp_declarator *declarator,
       location_t sloc = declspecs->locations[ds_storage_class];
       if (decl_context != FIELD || friendp)
 	{
-	  error_at (sloc, "non-member %qs cannot be declared %<mutable%>",
+	  error_at (sloc, "非成员%qs不能被声明为%<mutable%>",
 		    name);
 	  storage_class = sc_none;
 	}
       else if (decl_context == TYPENAME || typedef_p)
 	{
 	  error_at (sloc,
-		    "non-object member %qs cannot be declared %<mutable%>",
+		    "非对象成员%qs不能被声明为%<mutable%>",
 		    name);
 	  storage_class = sc_none;
 	}
       else if (FUNC_OR_METHOD_TYPE_P (type))
 	{
-	  error_at (sloc, "function %qs cannot be declared %<mutable%>",
+	  error_at (sloc, "函数%qs不能被声明为%<mutable%>",
 		    name);
 	  storage_class = sc_none;
 	}
@@ -14847,7 +14720,7 @@ grokdeclarator (const cp_declarator *declarator,
 
       if (id_declarator && declarator->u.id.qualifying_scope)
 	{
-	  error_at (id_loc, "typedef name may not be a nested-name-specifier");
+	  error_at (id_loc, "typedef 名不能是嵌套名指定");
 	  type = error_mark_node;
 	}
 
@@ -14873,8 +14746,7 @@ grokdeclarator (const cp_declarator *declarator,
 	}
       else if (current_class_type
 	       && constructor_name_p (unqualified_id, current_class_type))
-	permerror (id_loc, "ISO C++ forbids nested type %qD with same name "
-		   "as enclosing class",
+	permerror (id_loc, "ISO C++ 不允许嵌类的类型%qD与其所属的类重名",
 		   unqualified_id);
 
       /* If the user declares "typedef struct {...} foo" then the
@@ -14962,7 +14834,7 @@ grokdeclarator (const cp_declarator *declarator,
 	{
 	  if (inlinep)
 	    {
-	      error ("%<inline%> specified for friend class declaration");
+	      error ("友元函数声明中出现了%<inline%>");
 	      inlinep = 0;
 	    }
 
@@ -14970,14 +14842,12 @@ grokdeclarator (const cp_declarator *declarator,
 	    {
 	      /* Don't allow friend declaration without a class-key.  */
 	      if (TREE_CODE (type) == TEMPLATE_TYPE_PARM)
-		permerror (input_location, "template parameters cannot be friends");
+		permerror (input_location, "模板参数不能是友元");
 	      else if (TREE_CODE (type) == TYPENAME_TYPE)
-		permerror (input_location, "friend declaration requires class-key, "
-			   "i.e. %<friend class %T::%D%>",
+		permerror (input_location, "友元声明需要 class，即%<friend class %T::%D%>",
 			   TYPE_CONTEXT (type), TYPENAME_TYPE_FULLNAME (type));
 	      else
-		permerror (input_location, "friend declaration requires class-key, "
-			   "i.e. %<friend %#T%>",
+		permerror (input_location, "友元声明需要 class，即%<friend %#T%>",
 			   type);
 	    }
 
@@ -14989,7 +14859,7 @@ grokdeclarator (const cp_declarator *declarator,
 		make_friend_class (current_class_type, TYPE_MAIN_VARIANT (type),
 				   /*complain=*/true);
 	      else
-		error ("trying to make class %qT a friend of global scope",
+		error ("试图让%qT成为全局域的友元",
 		       type);
 
 	      type = void_type_node;
@@ -15009,7 +14879,7 @@ grokdeclarator (const cp_declarator *declarator,
 		   && TREE_CODE (type) == FUNCTION_TYPE)
 	    type = apply_memfn_quals (type, memfn_quals, rqual);
 	  else
-	    error ("invalid qualifiers on non-member function type");
+	    error ("非成员函数类型上的限定符无效");
 	}
 
       if (reqs)
@@ -15023,7 +14893,7 @@ grokdeclarator (const cp_declarator *declarator,
 	   && ! bitfield
 	   && innermost_code != cdk_decomp)
     {
-      error ("abstract declarator %qT used as declaration", type);
+      error ("抽象声明%qT被用作声明", type);
       return error_mark_node;
     }
 
@@ -15057,7 +14927,7 @@ grokdeclarator (const cp_declarator *declarator,
   if (decl_context == PARM || decl_context == CATCHPARM)
     {
       if (ctype || in_namespace)
-	error ("cannot use %<::%> in parameter declaration");
+	error ("不能在参数声明中使用%<::%>");
 
       tree auto_node = type_uses_auto (type);
       if (auto_node && !(cxx_dialect >= cxx17 && template_parm_flag))
@@ -15093,7 +14963,7 @@ grokdeclarator (const cp_declarator *declarator,
 		err_p = false;
 	    }
 	  else
-	    error_at (typespec_loc, "parameter declared %<auto%>");
+	    error_at (typespec_loc, "形参声明为%<auto%>");
 	  if (err_p)
 	    type = error_mark_node;
 	}
@@ -15147,8 +15017,7 @@ grokdeclarator (const cp_declarator *declarator,
 	    {
 	      location_t tloc = declspecs->locations[ds_type_spec];
 	      if (CLASS_PLACEHOLDER_TEMPLATE (auto_node))
-		error_at (tloc, "invalid use of template-name %qE without an "
-			  "argument list",
+		error_at (tloc, "使用模板名%qE时不带实参表无效",
 			  CLASS_PLACEHOLDER_TEMPLATE (auto_node));
 	      else
 		error_at (tloc, "non-static data member declared with "
@@ -15190,7 +15059,7 @@ grokdeclarator (const cp_declarator *declarator,
 	else if (in_namespace && !friendp)
 	  {
 	    /* Something like struct S { int N::j; };  */
-	    error_at (id_loc, "invalid use of %<::%>");
+	    error_at (id_loc, "错误地使用了%<::%>");
 	    return error_mark_node;
 	  }
 	else if (FUNC_OR_METHOD_TYPE_P (type) && unqualified_id)
@@ -15231,8 +15100,7 @@ grokdeclarator (const cp_declarator *declarator,
 		    && IDENTIFIER_NEWDEL_OP_P (unqualified_id))
 		  {
 		    error_at (declspecs->locations[ds_virtual],
-			      "%qD cannot be declared %<virtual%>, since it "
-			      "is always static", unqualified_id);
+			      "%qD 不能被声明为 %<virtual%>，因为它总是静态的", unqualified_id);
 		    virtualp = 0;
 		  }
 	      }
@@ -15245,14 +15113,13 @@ grokdeclarator (const cp_declarator *declarator,
 		if (!ctype)
 		  {
 		    gcc_assert (friendp);
-		    error_at (id_loc, "expected qualified name in friend "
-			      "declaration for destructor %qD", uqname);
+		    error_at (id_loc, "在析构函数%qD中的友元声明需要限定名", uqname);
 		    return error_mark_node;
 		  }
 
 		if (!check_dtor_name (ctype, TREE_OPERAND (uqname, 0)))
 		  {
-		    error_at (id_loc, "declaration of %qD as member of %qT",
+		    error_at (id_loc, "%qD声明为%qT的一个成员",
 			      uqname, ctype);
 		    return error_mark_node;
 		  }
@@ -15278,8 +15145,7 @@ grokdeclarator (const cp_declarator *declarator,
 	      }
 	    else if (sfk == sfk_constructor && friendp && !ctype)
 	      {
-		error ("expected qualified name in friend declaration "
-		       "for constructor %qD",
+		error ("在构造函数%qD中的友元声明需要限定名",
 		       id_declarator->u.id.unqualified_name);
 		return error_mark_node;
 	      }
@@ -15301,7 +15167,7 @@ grokdeclarator (const cp_declarator *declarator,
 		     && IDENTIFIER_NEWDEL_OP_P (unqualified_id))
 	      {
 		error_at (declspecs->locations[ds_consteval],
-			  "%qD cannot be %qs", unqualified_id, "consteval");
+			  "%qD 不能是 %qs", unqualified_id, "consteval");
 		consteval_p = false;
 	      }
 
@@ -15384,7 +15250,7 @@ grokdeclarator (const cp_declarator *declarator,
 		    cxx_incomplete_type_inform (strip_array_types (type));
 		  }
 		else
-		  error ("name %qT has incomplete type", type);
+		  error ("名字%qT类型不完全", type);
 
 		type = error_mark_node;
 		decl = NULL_TREE;
@@ -15404,8 +15270,7 @@ grokdeclarator (const cp_declarator *declarator,
 	      {
 		if (unqualified_id)
 		  error_at (id_loc,
-			    "%qE is neither function nor member function; "
-			    "cannot be declared friend", unqualified_id);
+			    "%qE既不是函数也不是成员函数；不能声明为友元", unqualified_id);
 		else
 		  error ("unnamed field is neither function nor member "
 			 "function; cannot be declared friend");
@@ -15598,16 +15463,16 @@ grokdeclarator (const cp_declarator *declarator,
 
 	if (storage_class == sc_auto)
 	  error_at (declspecs->locations[ds_storage_class],
-		    "storage class %<auto%> invalid for function %qs", name);
+		    "函数%qs的存储类%<auto%>无效", name);
 	else if (storage_class == sc_register)
 	  error_at (declspecs->locations[ds_storage_class],
-		    "storage class %<register%> invalid for function %qs",
+		    "函数%qs的存储类%<register%>无效",
 		    name);
 	else if (thread_p)
 	  {
 	    if (declspecs->gnu_thread_keyword_p)
 	      error_at (declspecs->locations[ds_thread],
-			"storage class %<__thread%> invalid for function %qs",
+			"函数%qs的存储类%<__thread%>无效",
 			name);
 	    else
 	      error_at (declspecs->locations[ds_thread],
@@ -15635,23 +15500,22 @@ grokdeclarator (const cp_declarator *declarator,
 		       "declared out of global scope", name);
 	    else
 	      pedwarn (declspecs->locations[ds_inline], OPT_Wpedantic,
-		       "%<inline%> specifier invalid for function %qs "
-		       "declared out of global scope", name);
+		       "在全局作用域外为函数%qs指定%<inline%>无效", name);
 	  }
 
 	if (ctype == NULL_TREE)
 	  {
 	    if (virtualp)
 	      {
-		error ("virtual non-class function %qs", name);
+		error ("虚函数%qs不是类成员", name);
 		virtualp = 0;
 	      }
 	    else if (sfk == sfk_constructor
 		     || sfk == sfk_destructor)
 	      {
 		error (funcdef_flag
-		       ? G_("%qs defined in a non-class scope")
-		       : G_("%qs declared in a non-class scope"), name);
+		       ? G_("%qs定义在在非类作用域中")
+		       : G_("%qs 在非类作用域中声明"), name);
 		sfk = sfk_none;
 	      }
 	  }
@@ -15660,7 +15524,7 @@ grokdeclarator (const cp_declarator *declarator,
 	    && IDENTIFIER_NEWDEL_OP_P (unqualified_id))
 	  {
 	    error_at (declspecs->locations[ds_consteval],
-		      "%qD cannot be %qs", unqualified_id, "consteval");
+		      "%qD 不能是 %qs", unqualified_id, "consteval");
 	    consteval_p = false;
 	  }
 
@@ -15694,8 +15558,7 @@ grokdeclarator (const cp_declarator *declarator,
 	       declaring main to be static.  */
 	    if (TREE_CODE (type) == METHOD_TYPE)
 	      {
-		permerror (input_location, "cannot declare member function %qD to have "
-			   "static linkage", decl);
+		permerror (input_location, "不能将成员函数%qD声明为有静态链接", decl);
 		invalid_static = 1;
 	      }
 	    else if (current_function_decl)
@@ -15703,7 +15566,7 @@ grokdeclarator (const cp_declarator *declarator,
 		/* 7.1.1: There can be no static function declarations within a
 		   block.  */
 		error_at (declspecs->locations[ds_storage_class],
-			  "cannot declare static function inside another function");
+			  "不能在另一个函数中声明一个静态函数");
 		invalid_static = 1;
 	      }
 
@@ -15744,21 +15607,19 @@ grokdeclarator (const cp_declarator *declarator,
 	    if (staticp == 1)
 	      {
 		permerror (declspecs->locations[ds_storage_class],
-			   "%<static%> may not be used when defining "
-			   "(as opposed to declaring) a static data member");
+			   "与声明不同，定义静态数据成员时不能使用%<static%>");
 		staticp = 0;
 		storage_class = sc_none;
 	      }
 	    if (storage_class == sc_register && TREE_STATIC (decl))
 	      {
-		error ("static member %qD declared %<register%>", decl);
+		error ("静态成员%qD声明为%<register%>", decl);
 		storage_class = sc_none;
 	      }
 	    if (storage_class == sc_extern && pedantic)
 	      {
 		pedwarn (input_location, OPT_Wpedantic,
-			 "cannot explicitly declare member %q#D to have "
-			 "extern linkage", decl);
+			 "不能显式地将成员%q#D声明为有外部链接", decl);
 		storage_class = sc_none;
 	      }
 	  }
@@ -15804,12 +15665,12 @@ grokdeclarator (const cp_declarator *declarator,
 	       be initialized and declared extern.  */
 	    if (!(type_quals & TYPE_QUAL_CONST))
 	      warning_at (DECL_SOURCE_LOCATION (decl), 0,
-			  "%qs initialized and declared %<extern%>", name);
+			  "%qs已初始化，却又被声明为%<extern%>", name);
 	  }
 	else
 	  {
 	    error_at (DECL_SOURCE_LOCATION (decl),
-		      "%qs has both %<extern%> and initializer", name);
+		      "%qs既有%<extern%>又有初始值设定", name);
 	    return error_mark_node;
 	  }
       }
@@ -16014,7 +15875,7 @@ check_default_argument (tree decl, tree arg, tsubst_flags_t complain)
 	    permerror (input_location, "default argument %qE uses %qD",
 		       arg, var);
 	  else
-	    error ("default argument %qE uses local variable %qD", arg, var);
+	    error ("默认实参%qE使用了局部变量%qD", arg, var);
 	}
       return error_mark_node;
     }
@@ -16182,7 +16043,7 @@ grokparms (tree parmlist, tree *parms)
 	  type = cp_build_qualified_type (type, 0);
 	  if (TREE_CODE (type) == METHOD_TYPE)
 	    {
-	      error ("parameter %qD invalidly declared method type", decl);
+	      error ("形参%qD被无效地被声明为具有方法类型", decl);
 	      type = build_pointer_type (type);
 	      TREE_TYPE (decl) = type;
 	    }
@@ -16207,10 +16068,8 @@ grokparms (tree parmlist, tree *parms)
 	      if (TREE_CODE (t) == ARRAY_TYPE)
 		pedwarn (DECL_SOURCE_LOCATION (decl), OPT_Wpedantic,
 			 ptr
-			 ? G_("parameter %qD includes pointer to array of "
-			      "unknown bound %qT")
-			 : G_("parameter %qD includes reference to array of "
-			      "unknown bound %qT"),
+			 ? G_("形参%qD包含了指向具有未知边界数组%qT的指针")
+			 : G_("形参%qD包含了指向具有未知边界数组%qT的引用"),
 			 decl, t);
 	    }
 
@@ -16492,7 +16351,7 @@ grok_ctor_properties (const_tree ctype, const_tree decl)
 	 existence.  Theoretically, they should never even be
 	 instantiated, but that's hard to forestall.  */
       error_at (DECL_SOURCE_LOCATION (decl),
-		"invalid constructor; you probably meant %<%T (const %T&)%>",
+		"无效的构造函数：您要的可能是%<%T (const %T&)%>",
 		ctype, ctype);
       return false;
     }
@@ -16571,14 +16430,14 @@ grok_op_properties (tree decl, bool complain)
 	{
 	  if (CP_DECL_CONTEXT (decl) != global_namespace)
 	    {
-	      error_at (loc, "%qD may not be declared within a namespace",
+	      error_at (loc, "%qD不能在命名空间声明",
 			decl);
 	      return false;
 	    }
 
 	  if (!TREE_PUBLIC (decl))
 	    {
-	      error_at (loc, "%qD may not be declared as static", decl);
+	      error_at (loc, "%qD不能被声明为静态的", decl);
 	      return false;
 	    }
 	}
@@ -16662,8 +16521,7 @@ grok_op_properties (tree decl, bool complain)
 	}
       else if (DECL_STATIC_FUNCTION_P (decl))
 	{
-	  error_at (loc, "%qD must be either a non-static member "
-		    "function or a non-member function", decl);
+	  error_at (loc, "%qD必须是一个非静态成员函数或非成员函数", decl);
 	  return false;
 	}
       else
@@ -16672,8 +16530,7 @@ grok_op_properties (tree decl, bool complain)
 	    if (!arg || arg == void_list_node)
 	      {
 		if (complain)
-		  error_at (loc, "%qD must have an argument of class or "
-			    "enumerated type", decl);
+		  error_at (loc, "%qD的实参必须有类或枚举类型", decl);
 		return false;
 	      }
 
@@ -16713,7 +16570,7 @@ grok_op_properties (tree decl, bool complain)
     {
       if (!arg)
 	{
-	  error_at (loc, "%qD must not have variable number of arguments",
+	  error_at (loc, "%qD不能带可变数量的实参",
 		    decl);
 	  return false;
 	}
@@ -16791,7 +16648,7 @@ grok_op_properties (tree decl, bool complain)
     if (TREE_PURPOSE (arg))
       {
 	TREE_PURPOSE (arg) = NULL_TREE;
-	error_at (loc, "%qD cannot have default arguments", decl);
+	error_at (loc, "%qD不能有默认参数", decl);
 	return false;
       }
 
@@ -16851,7 +16708,7 @@ grok_op_properties (tree decl, bool complain)
       || operator_code == TRUTH_ORIF_EXPR
       || operator_code == COMPOUND_EXPR)
     warning_at (loc, OPT_Weffc__,
-		"user-defined %qD always evaluates both arguments", decl);
+		"用户定义的%qD总是计算所有两个参数", decl);
 
   /* More Effective C++ rule 6.  */
   if (operator_code == POSTINCREMENT_EXPR
@@ -16870,14 +16727,14 @@ grok_op_properties (tree decl, bool complain)
 	{
 	  if (!TYPE_REF_P (ret)
 	      || !same_type_p (TYPE_MAIN_VARIANT (TREE_TYPE (ret)), arg))
-	    warning_at (loc, OPT_Weffc__, "prefix %qD should return %qT", decl,
+	    warning_at (loc, OPT_Weffc__, "前缀%qD应当返回%qT", decl,
 			build_reference_type (arg));
 	}
       else
 	{
 	  if (!same_type_p (TYPE_MAIN_VARIANT (ret), arg))
 	    warning_at (loc, OPT_Weffc__,
-			"postfix %qD should return %qT", decl, arg);
+			"后缀%qD应当返回%qT", decl, arg);
 	}
     }
 
@@ -16889,7 +16746,7 @@ grok_op_properties (tree decl, bool complain)
 	  || operator_code == MULT_EXPR
 	  || operator_code == TRUNC_MOD_EXPR)
       && TYPE_REF_P (TREE_TYPE (TREE_TYPE (decl))))
-    warning_at (loc, OPT_Weffc__, "%qD should return by value", decl);
+    warning_at (loc, OPT_Weffc__, "%qD应当返回值而非引用", decl);
 
   return true;
 }
@@ -16944,7 +16801,7 @@ check_elaborated_type_specifier (enum tag_types tag_code,
      is false for this case as well.  */
   if (TREE_CODE (type) == TEMPLATE_TYPE_PARM)
     {
-      error ("using template type parameter %qT after %qs",
+      error ("使用模板类型形参%qT，在%qs后",
 	     type, tag_name (tag_code));
       return error_mark_node;
     }
@@ -16971,7 +16828,7 @@ check_elaborated_type_specifier (enum tag_types tag_code,
 	error ("using alias template specialization %qT after %qs",
 	       type, tag_name (tag_code));
       else
-	error ("using typedef-name %qD after %qs", decl, tag_name (tag_code));
+	error ("使用 typedef 名%qD，在%qs后", decl, tag_name (tag_code));
       inform (DECL_SOURCE_LOCATION (decl),
 	      "%qD has a previous declaration here", decl);
       return error_mark_node;
@@ -16982,7 +16839,7 @@ check_elaborated_type_specifier (enum tag_types tag_code,
 	   && tag_code != typename_type)
     {
       auto_diagnostic_group d;
-      error ("%qT referred to as %qs", type, tag_name (tag_code));
+      error ("%qT作为%qs被引用", type, tag_name (tag_code));
       inform (location_of (type), "%qT has a previous declaration here", type);
       return error_mark_node;
     }
@@ -16990,7 +16847,7 @@ check_elaborated_type_specifier (enum tag_types tag_code,
 	   && tag_code == enum_type)
     {
       auto_diagnostic_group d;
-      error ("%qT referred to as enum", type);
+      error ("%qT作为枚举被引用", type);
       inform (location_of (type), "%qT has a previous declaration here", type);
       return error_mark_node;
     }
@@ -17005,7 +16862,7 @@ check_elaborated_type_specifier (enum tag_types tag_code,
 	   void f(class C);		// No template header here
 
 	 then the required template argument is missing.  */
-      error ("template argument required for %<%s %T%>",
+      error ("%<%s %T%>需要模板参数",
 	     tag_name (tag_code),
 	     DECL_NAME (CLASSTYPE_TI_TEMPLATE (type)));
       return error_mark_node;
@@ -17048,7 +16905,7 @@ lookup_and_check_tag (enum tag_types tag_code, tree name,
   if (TREE_CODE (decl) == TREE_LIST)
     {
       auto_diagnostic_group d;
-      error ("reference to %qD is ambiguous", name);
+      error ("对%qD的引用有歧义", name);
       print_candidates (decl);
       return error_mark_node;
     }
@@ -17080,8 +16937,7 @@ lookup_and_check_tag (enum tag_types tag_code, tree name,
      };  */
   if (how == TAG_how::CURRENT_ONLY && DECL_SELF_REFERENCE_P (decl))
     {
-      error ("%qD has the same name as the class in which it is "
-	     "declared", decl);
+      error ("%qD与其声明所在的类重名", decl);
       return error_mark_node;
     }
 
@@ -17109,7 +16965,7 @@ lookup_and_check_tag (enum tag_types tag_code, tree name,
 	  || (!PRIMARY_TEMPLATE_P (CLASSTYPE_TI_TEMPLATE (t)))))
     {
       auto_diagnostic_group d;
-      error ("%qT is not a template", t);
+      error ("%qT不是一个模板", t);
       inform (location_of (t), "previous declaration here");
       if (TYPE_CLASS_SCOPE_P (t)
 	  && CLASSTYPE_TEMPLATE_INFO (TYPE_CONTEXT (t)))
@@ -17219,7 +17075,7 @@ xref_tag (enum tag_types tag_code, tree name,
 	 the forward-reference will be altered into a real type.  */
       if (code == ENUMERAL_TYPE)
 	{
-	  error ("use of enum %q#D without previous declaration", name);
+	  error ("使用枚举%q#D前没有给出声明", name);
 	  return error_mark_node;
 	}
 
@@ -17246,7 +17102,7 @@ xref_tag (enum tag_types tag_code, tree name,
 	       && CLASSTYPE_IS_TEMPLATE (t))
 	{
 	  auto_diagnostic_group d;
-	  error ("redeclaration of %qT as a non-template", t);
+	  error ("%qT重声明为非模板", t);
 	  inform (location_of (t), "previous declaration %qD", t);
 	  return error_mark_node;
 	}
@@ -17383,7 +17239,7 @@ xref_basetypes (tree ref, tree base_list)
 
       if (TREE_CODE (ref) == UNION_TYPE)
 	{
-	  error ("derived union %qT invalid", ref);
+	  error ("派生联合%qT无效", ref);
 	  return;
 	}
     }
@@ -17426,7 +17282,7 @@ xref_basetypes (tree ref, tree base_list)
 	basetype = TREE_TYPE (basetype);
       if (!MAYBE_CLASS_TYPE_P (basetype) || TREE_CODE (basetype) == UNION_TYPE)
 	{
-	  error ("base type %qT fails to be a struct or class type",
+	  error ("基类型%qT不是结构或类",
 		 basetype);
 	  goto dropped_base;
 	}
@@ -17456,9 +17312,9 @@ xref_basetypes (tree ref, tree base_list)
       if (TYPE_MARKED_P (basetype))
 	{
 	  if (basetype == ref)
-	    error ("recursive type %qT undefined", basetype);
+	    error ("递归的类型%qT未定义", basetype);
 	  else
-	    error ("duplicate base type %qT invalid", basetype);
+	    error ("重复的基类型%qT无效", basetype);
 	  goto dropped_base;
 	}
 
@@ -17619,7 +17475,7 @@ start_enum (tree name, tree enumtype, tree underlying_type,
 	  error_at (input_location, "scoped/unscoped mismatch "
 		    "in enum %q#T", enumtype);
 	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (enumtype)),
-		  "previous definition here");
+		  "先前的定义在这里");
 	  enumtype = error_mark_node;
 	}
       else if (ENUM_FIXED_UNDERLYING_TYPE_P (enumtype) != !! underlying_type)
@@ -17628,7 +17484,7 @@ start_enum (tree name, tree enumtype, tree underlying_type,
 	  error_at (input_location, "underlying type mismatch "
 		    "in enum %q#T", enumtype);
 	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (enumtype)),
-		  "previous definition here");
+		  "先前的定义在这里");
 	  enumtype = error_mark_node;
 	}
       else if (underlying_type && ENUM_UNDERLYING_TYPE (enumtype)
@@ -17639,7 +17495,7 @@ start_enum (tree name, tree enumtype, tree underlying_type,
 	  error_at (input_location, "different underlying type "
 		    "in enum %q#T", enumtype);
 	  inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (enumtype)),
-		  "previous definition here");
+		  "先前的定义在这里");
 	  underlying_type = NULL_TREE;
 	}
     }
@@ -17860,8 +17716,7 @@ finish_enum_value_list (tree enumtype)
 
              IF no integral type can represent all the enumerator values, the
              enumeration is ill-formed.  */
-          error ("no integral type can represent all of the enumerator values "
-                 "for %qT", enumtype);
+          error ("没有一个整数类型可以表示%qT的所有枚举值", enumtype);
           precision = TYPE_PRECISION (long_long_integer_type_node);
           underlying_type = integer_types[itk_unsigned_long_long];
         }
@@ -18057,8 +17912,7 @@ build_enumerator (tree name, tree value, tree enumtype, tree attributes,
 
 		  if (TREE_CODE (value) != INTEGER_CST)
 		    {
-		      error ("enumerator value for %qD is not an integer "
-			     "constant", name);
+		      error ("%qD的枚举值不是一个整数常量", name);
 		      value = NULL_TREE;
 		    }
 		}
@@ -18118,7 +17972,7 @@ incremented enumerator value is too large for %<long%>"));
 
 		  if (overflowed)
 		    {
-		      error ("overflow in enumeration values at %qD", name);
+		      error ("%qD处枚举值溢出", name);
 		      value = error_mark_node;
 		    }
 		}
@@ -18238,9 +18092,9 @@ cxx_simulate_enum_decl (location_t loc, const char *name,
   if (!OPAQUE_ENUM_P (enumtype))
     {
       auto_diagnostic_group d;
-      error_at (loc, "multiple definition of %q#T", enumtype);
+      error_at (loc, "%q#T多次定义", enumtype);
       inform (DECL_SOURCE_LOCATION (TYPE_MAIN_DECL (enumtype)),
-	      "previous definition here");
+	      "先前的定义在这里");
       return enumtype;
     }
   SET_OPAQUE_ENUM_P (enumtype, false);
@@ -18271,7 +18125,7 @@ cxx_simulate_record_decl (location_t loc, const char *name,
   if (type != error_mark_node
       && (TREE_CODE (type) != RECORD_TYPE || COMPLETE_TYPE_P (type)))
     {
-      error ("redefinition of %q#T", type);
+      error ("%q#T重定义", type);
       type = error_mark_node;
     }
   if (type == error_mark_node)
@@ -18312,7 +18166,7 @@ check_function_type (tree decl, tree current_function_parms)
     {
       tree args = TYPE_ARG_TYPES (fntype);
 
-      error ("return type %q#T is incomplete", return_type);
+      error ("返回值类型%q#T不完全", return_type);
 
       /* Make it return void instead.  */
       if (TREE_CODE (fntype) == METHOD_TYPE)
@@ -18479,7 +18333,7 @@ start_preparsed_function (tree decl1, tree attrs, int flags)
       && DECL_OVERLOADED_OPERATOR_IS (decl1, NOP_EXPR)
       && VOID_TYPE_P (TREE_TYPE (fntype)))
     warning (OPT_Weffc__,
-	     "%<operator=%> should return a reference to %<*this%>");
+	     "%<operator=%>应当返回一个对%<*this%>的引用");
 
   /* Make the init_value nonzero so pushdecl knows this is not tentative.
      error_mark_node is replaced below (in poplevel) with the BLOCK.  */
@@ -18578,7 +18432,7 @@ start_preparsed_function (tree decl1, tree attrs, int flags)
 		  if (context == NULL)
 		    warning_at (DECL_SOURCE_LOCATION (decl1),
 				OPT_Wmissing_declarations,
-				"no previous declaration for %qD", decl1);
+				"%qD先前没有声明", decl1);
 		}
 
 	      decl1 = olddecl;
@@ -19359,8 +19213,7 @@ finish_function (bool inline_p)
 	error_at (&richloc, "no return statement in %<constexpr%> function "
 			    "returning non-void");
       else if (warning_at (&richloc, OPT_Wreturn_type,
-			   "no return statement in function returning "
-			   "non-void"))
+			   "在有返回值的函数中未发现 return 语句"))
 	suppress_warning (fndecl, OPT_Wreturn_type);
     }
 
@@ -19430,7 +19283,7 @@ finish_function (bool inline_p)
 	        || !TYPE_HAS_NONTRIVIAL_DESTRUCTOR (TREE_TYPE (decl))))
 	  warning_at (DECL_SOURCE_LOCATION (decl),
 		      OPT_Wunused_but_set_parameter,
-		      "parameter %qD set but not used", decl);
+		      "形参%qD被设定但未被使用", decl);
       unused_but_set_errorcount = errorcount;
     }
 
@@ -19547,7 +19400,7 @@ grokmethod (cp_decl_specifier_seq *declspecs,
   if (DECL_IN_AGGR_P (fndecl))
     {
       if (DECL_CLASS_SCOPE_P (fndecl))
-	error ("%qD is already defined in class %qT", fndecl,
+	error ("%qD已在类%qT中定义过", fndecl,
 	       DECL_CONTEXT (fndecl));
       return error_mark_node;
     }

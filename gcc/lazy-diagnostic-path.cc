@@ -175,8 +175,7 @@ test_emission (pretty_printer *event_pp)
     diagnostic_option_id option_id (42); // has to be non-zero
     bool emitted
       = dc.emit_diagnostic_with_group (DK_WARNING, rich_loc, nullptr,
-				       option_id,
-				       "this warning should be skipped");
+				       option_id,"该警告信息应当被跳过");
     ASSERT_FALSE (emitted);
     ASSERT_FALSE (rich_loc.m_path.generated_p ());
   }
@@ -190,8 +189,7 @@ test_emission (pretty_printer *event_pp)
     ASSERT_FALSE (rich_loc.m_path.generated_p ());
 
     bool emitted
-      = dc.emit_diagnostic_with_group (DK_ERROR, rich_loc, nullptr, 0,
-				       "this is a test");
+      = dc.emit_diagnostic_with_group (DK_ERROR, rich_loc, nullptr, 0,"这是一个测试");
     ASSERT_TRUE (emitted);
     ASSERT_TRUE (rich_loc.m_path.generated_p ());
 

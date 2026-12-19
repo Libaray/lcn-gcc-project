@@ -110,12 +110,12 @@ s390_handle_option (struct gcc_options *opts ATTRIBUTE_UNUSED,
     {
     case OPT_mstack_guard_:
       if (value != 0 && exact_log2 (value) == -1)
-	error_at (loc, "stack guard value must be an exact power of 2");
+	error_at (loc,"栈防护值必须是 2 的整数次方");
       return true;
 
     case OPT_mstack_size_:
       if (value != 0 && exact_log2 (value) == -1)
-	error_at (loc, "stack size must be an exact power of 2");
+	error_at (loc,"栈大小必须刚好是 2 的某次方");
       return true;
 
     default:
@@ -138,7 +138,7 @@ s390_supports_split_stack (bool report,
 #endif
 
   if (report)
-    error ("%<-fsplit-stack%> currently only supported on GNU/Linux");
+    error ("%<-fsplit-stack%>只在 GNU/Linux 下被支持");
   return false;
 }
 

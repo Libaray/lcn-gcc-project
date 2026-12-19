@@ -103,7 +103,7 @@ match_subscript (gfc_array_ref *ar, int init, bool match_star)
     }
 
   if (m == MATCH_NO)
-    gfc_error ("Expected array subscript at %C");
+    gfc_error ("%C处需要数组下标");
   if (m != MATCH_YES)
     return MATCH_ERROR;
 
@@ -163,7 +163,7 @@ end_element:
 	}
 
       if (m == MATCH_NO)
-	gfc_error ("Expected array subscript stride at %C");
+	gfc_error ("%C处需要数组下标间隔");
       if (m != MATCH_YES)
 	return MATCH_ERROR;
     }
@@ -298,7 +298,7 @@ gfc_match_array_ref (gfc_array_ref *ar, gfc_array_spec *as, int init,
 
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Invalid form of array reference at %C");
+	  gfc_error ("%C处数组引用形式无效");
 	  return MATCH_ERROR;
 	}
     }
@@ -308,7 +308,7 @@ gfc_match_array_ref (gfc_array_ref *ar, gfc_array_spec *as, int init,
 			  "Array reference at %C has more than 7 dimensions"))
     return MATCH_ERROR;
 
-  gfc_error ("Array reference at %C cannot have more than %d dimensions",
+  gfc_error ("%C处的任何引用都不能多于 %d 维",
 	     GFC_MAX_DIMENSIONS);
   return MATCH_ERROR;
 
@@ -386,7 +386,7 @@ coarray:
 	}
     }
 
-  gfc_error ("Array reference at %C cannot have more than %d dimensions",
+  gfc_error ("%C处的任何引用都不能多于 %d 维",
 	     GFC_MAX_DIMENSIONS);
   return MATCH_ERROR;
 
@@ -602,7 +602,7 @@ match_array_element_spec (gfc_array_spec *as)
 
   m = gfc_match_expr (upper);
   if (m == MATCH_NO)
-    gfc_error ("Expected expression in array specification at %C");
+    gfc_error ("%C处数组规格中需要表达式");
   if (m != MATCH_YES)
     return AS_UNKNOWN;
   if (!gfc_expr_check_typed (*upper, gfc_current_ns, false))
@@ -734,8 +734,7 @@ gfc_match_array_spec (gfc_array_spec **asp, bool match_dim, bool match_codim)
 	    if (current_type == AS_EXPLICIT)
 	      break;
 
-	    gfc_error ("Bad array specification for an explicitly shaped "
-		       "array at %C");
+	    gfc_error ("%C处显式外形数组的数组规格说明错误");
 
 	    goto cleanup;
 
@@ -744,8 +743,7 @@ gfc_match_array_spec (gfc_array_spec **asp, bool match_dim, bool match_codim)
 		|| (current_type == AS_DEFERRED))
 	      break;
 
-	    gfc_error ("Bad array specification for assumed shape "
-		       "array at %C");
+	    gfc_error ("%C处假定外形数组的数组规格说明错误");
 	    goto cleanup;
 
 	  case AS_DEFERRED:
@@ -758,7 +756,7 @@ gfc_match_array_spec (gfc_array_spec **asp, bool match_dim, bool match_codim)
 		break;
 	      }
 
-	    gfc_error ("Bad specification for deferred shape array at %C");
+	    gfc_error ("%C处延迟外形数组的规格说明错误");
 	    goto cleanup;
 
 	  case AS_ASSUMED_SIZE:
@@ -768,7 +766,7 @@ gfc_match_array_spec (gfc_array_spec **asp, bool match_dim, bool match_codim)
 		break;
 	      }
 
-	    gfc_error ("Bad specification for assumed size array at %C");
+	    gfc_error ("%C处假定大小数组的规格说明错误");
 	    goto cleanup;
 
 	  case AS_ASSUMED_RANK:
@@ -780,13 +778,13 @@ gfc_match_array_spec (gfc_array_spec **asp, bool match_dim, bool match_codim)
 
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expected another dimension in array declaration at %C");
+	  gfc_error ("%C处数组声明需要另外一维");
 	  goto cleanup;
 	}
 
       if (as->rank + as->corank >= GFC_MAX_DIMENSIONS)
 	{
-	  gfc_error ("Array specification at %C has more than %d dimensions",
+	  gfc_error ("%C处数组规格中有多于 %d 的维数",
 		     GFC_MAX_DIMENSIONS);
 	  goto cleanup;
 	}
@@ -815,8 +813,7 @@ coarray:
 
   if (as->rank >= GFC_MAX_DIMENSIONS)
     {
-      gfc_error ("Array specification at %C has more than %d "
-		 "dimensions", GFC_MAX_DIMENSIONS);
+      gfc_error ("%C处数组规格中有多于 %d 的维数", GFC_MAX_DIMENSIONS);
       goto cleanup;
     }
 
@@ -847,8 +844,7 @@ coarray:
 	      if (current_type == AS_EXPLICIT)
 		break;
 
-	      gfc_error ("Bad array specification for an explicitly "
-			 "shaped array at %C");
+	      gfc_error ("%C处显式外形数组的数组规格说明错误");
 
 	      goto cleanup;
 
@@ -857,8 +853,7 @@ coarray:
 		  || (current_type == AS_DEFERRED))
 		break;
 
-	      gfc_error ("Bad array specification for assumed shape "
-			 "array at %C");
+	      gfc_error ("%C处假定外形数组的数组规格说明错误");
 	      goto cleanup;
 
 	    case AS_DEFERRED:
@@ -871,11 +866,11 @@ coarray:
 		  break;
 		}
 
-	      gfc_error ("Bad specification for deferred shape array at %C");
+	      gfc_error ("%C处延迟外形数组的规格说明错误");
 	      goto cleanup;
 
 	    case AS_ASSUMED_SIZE:
-	      gfc_error ("Bad specification for assumed size array at %C");
+	      gfc_error ("%C处假定大小数组的规格说明错误");
 	      goto cleanup;
 
 	    case AS_ASSUMED_RANK:
@@ -887,14 +882,13 @@ coarray:
 
       if (gfc_match_char (',') != MATCH_YES)
 	{
-	  gfc_error ("Expected another dimension in array declaration at %C");
+	  gfc_error ("%C处数组声明需要另外一维");
 	  goto cleanup;
 	}
 
       if (as->rank + as->corank >= GFC_MAX_DIMENSIONS)
 	{
-	  gfc_error ("Array specification at %C has more than %d "
-		     "dimensions", GFC_MAX_DIMENSIONS);
+	  gfc_error ("%C处数组规格中有多于 %d 的维数", GFC_MAX_DIMENSIONS);
 	  goto cleanup;
 	}
     }
@@ -1249,7 +1243,7 @@ match_array_list (gfc_constructor_base *result)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in array constructor at %C");
+  gfc_error ("%C处数组构造语法错误");
   m = MATCH_ERROR;
 
 cleanup:
@@ -1402,7 +1396,7 @@ gfc_match_array_constructor (gfc_expr **result)
 	goto done;
       else
 	{
-	  gfc_error ("Empty array constructor at %C is not allowed");
+	  gfc_error ("%C处的空数组构造不被允许");
 	  goto cleanup;
 	}
     }
@@ -1477,7 +1471,7 @@ done:
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in array constructor at %C");
+  gfc_error ("%C处数组构造语法错误");
 
 cleanup:
   gfc_constructor_free (head);
@@ -1524,7 +1518,7 @@ check_element_type (gfc_expr *expr, bool convert)
   if (convert)
     return gfc_convert_type_warn (expr, &constructor_ts, 1, 1, true) ? 0 : 1;
 
-  gfc_error ("Element in %s array constructor at %L is %s",
+  gfc_error ("%s 数组构造中的元素在%L处是 %s",
 	     gfc_typename (&constructor_ts), &expr->where,
 	     gfc_typename (expr));
 
@@ -1855,7 +1849,7 @@ expand_iterator (gfc_constructor *c)
 
   if (mpz_sgn (step->value.integer) == 0)
     {
-      gfc_error ("Iterator step at %L cannot be zero", &step->where);
+      gfc_error ("%L处游标步进不能为零", &step->where);
       goto cleanup;
     }
 

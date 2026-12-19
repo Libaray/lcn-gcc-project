@@ -1387,7 +1387,7 @@ print_operand (FILE *file, rtx x, char code)
 	  fprintf (file, "le");
 	  break;
 	default:
-	  output_operand_lossage ("invalid %%j value");
+	  output_operand_lossage ("无效的 %%j 值");
 	}
       break;
 
@@ -1425,7 +1425,7 @@ print_operand (FILE *file, rtx x, char code)
 	  fprintf (file, "g");
 	  break;
 	default:
-	  output_operand_lossage ("invalid %%J value");
+	  output_operand_lossage ("无效 %%J 值");
 	}
       break;
 
@@ -1438,28 +1438,28 @@ print_operand (FILE *file, rtx x, char code)
 	      if (REGNO (x) < 32)
 		fprintf (file, "%s", short_reg_names[REGNO (x)]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'd')
 	    {
 	      if (REGNO (x) < 32)
 		fprintf (file, "%s", high_reg_names[REGNO (x)]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'w')
 	    {
 	      if (REGNO (x) == REG_A0 || REGNO (x) == REG_A1)
 		fprintf (file, "%s.w", reg_names[REGNO (x)]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'x')
 	    {
 	      if (REGNO (x) == REG_A0 || REGNO (x) == REG_A1)
 		fprintf (file, "%s.x", reg_names[REGNO (x)]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'v')
 	    {
@@ -1468,28 +1468,28 @@ print_operand (FILE *file, rtx x, char code)
 	      else if (REGNO (x) == REG_A1)
 		fprintf (file, "AV1");
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'D')
 	    {
 	      if (D_REGNO_P (REGNO (x)))
 		fprintf (file, "%s", dregs_pair_names[REGNO (x)]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'H')
 	    {
 	      if ((mode == DImode || mode == DFmode) && REG_P (x))
 		fprintf (file, "%s", reg_names[REGNO (x) + 1]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else if (code == 'T')
 	    {
 	      if (D_REGNO_P (REGNO (x)))
 		fprintf (file, "%s", byte_reg_names[REGNO (x)]);
 	      else
-		output_operand_lossage ("invalid operand for code '%c'", code);
+		output_operand_lossage ("代码‘%c’的操作数无效", code);
 	    }
 	  else
 	    fprintf (file, "%s", reg_names[REGNO (x)]);
@@ -1580,7 +1580,7 @@ print_operand (FILE *file, rtx x, char code)
 	  break;
 
 	case CONST_DOUBLE:
-	  output_operand_lossage ("invalid const_double operand");
+	  output_operand_lossage ("无效的双精度常量操作数");
 	  break;
 
 	case UNSPEC:
@@ -4692,12 +4692,12 @@ handle_int_attribute (tree *node, tree name,
 
   if (TREE_CODE (x) != FUNCTION_TYPE)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
   else if (funkind (x) != SUBROUTINE)
-    error ("multiple function type attributes specified");
+    error ("指定了多个函数类型属性");
 
   return NULL_TREE;
 }
@@ -4753,7 +4753,7 @@ bfin_handle_longcall_attribute (tree *node, tree name,
       && TREE_CODE (*node) != FIELD_DECL
       && TREE_CODE (*node) != TYPE_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -4783,7 +4783,7 @@ bfin_handle_l1_text_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 
   if (TREE_CODE (decl) != FUNCTION_DECL)
     {
-      error ("%qE attribute only applies to functions",
+      error ("%qE属性只能用于函数",
 	     name);
       *no_add_attrs = true;
     }
@@ -4794,7 +4794,7 @@ bfin_handle_l1_text_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 	   && strcmp (DECL_SECTION_NAME (decl),
 		      ".l1.text") != 0)
     {
-      error ("section of %q+D conflicts with previous declaration",
+      error ("%q+D的节与早先的声明冲突",
 	     decl);
       *no_add_attrs = true;
     }
@@ -4815,14 +4815,14 @@ bfin_handle_l1_data_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 
   if (TREE_CODE (decl) != VAR_DECL)
     {
-      error ("%qE attribute only applies to variables",
+      error ("属性%qE只能用于变量",
 	     name);
       *no_add_attrs = true;
     }
   else if (current_function_decl != NULL_TREE
 	   && !TREE_STATIC (decl))
     {
-      error ("%qE attribute cannot be specified for local variables",
+      error ("不能为局部变量指定%qE属性",
 	     name);
       *no_add_attrs = true;
     }
@@ -4845,7 +4845,7 @@ bfin_handle_l1_data_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 	  && strcmp (DECL_SECTION_NAME (decl),
 		     section_name) != 0)
 	{
-	  error ("section of %q+D conflicts with previous declaration",
+	  error ("%q+D的节与早先的声明冲突",
 		 decl);
 	  *no_add_attrs = true;
 	}
@@ -4871,7 +4871,7 @@ bfin_handle_l2_attribute (tree *node, tree ARG_UNUSED (name),
 	  && strcmp (DECL_SECTION_NAME (decl),
 		     ".l2.text") != 0)
 	{
-	  error ("section of %q+D conflicts with previous declaration",
+	  error ("%q+D的节与早先的声明冲突",
 		 decl);
 	  *no_add_attrs = true;
 	}
@@ -4884,7 +4884,7 @@ bfin_handle_l2_attribute (tree *node, tree ARG_UNUSED (name),
 	  && strcmp (DECL_SECTION_NAME (decl),
 		     ".l2.data") != 0)
 	{
-	  error ("section of %q+D conflicts with previous declaration",
+	  error ("%q+D的节与早先的声明冲突",
 		 decl);
 	  *no_add_attrs = true;
 	}

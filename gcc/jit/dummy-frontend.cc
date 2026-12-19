@@ -282,7 +282,7 @@ handle_leaf_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   if (!TREE_PUBLIC (*node))
@@ -316,7 +316,7 @@ handle_const_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 	  TYPE_QUALS (type)));
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -598,26 +598,26 @@ handle_visibility_attribute (tree *node, tree name, tree args,
 	/* OK.  */;
       else if (!RECORD_OR_UNION_TYPE_P (*node))
 	{
-	  warning (OPT_Wattributes, "%qE attribute ignored on non-class types",
+	  warning (OPT_Wattributes,"%qE属性在不是类的类型上被忽略",
 		   name);
 	  return NULL_TREE;
 	}
       else if (TYPE_FIELDS (*node))
 	{
-	  error ("%qE attribute ignored because %qT is already defined",
+	  error ("%qE属性被忽略，因为%qT已被定义",
 		 name, *node);
 	  return NULL_TREE;
 	}
     }
   else if (decl_function_context (decl) != 0 || !TREE_PUBLIC (decl))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       return NULL_TREE;
     }
 
   if (TREE_CODE (id) != STRING_CST)
     {
-      error ("visibility argument not a string");
+      error ("visibility 的实参不是一个字符串");
       return NULL_TREE;
     }
 
@@ -629,7 +629,7 @@ handle_visibility_attribute (tree *node, tree name, tree args,
 	return NULL_TREE;
       if (TREE_CODE (decl) == IDENTIFIER_NODE)
 	{
-	   warning (OPT_Wattributes, "%qE attribute ignored on types",
+	   warning (OPT_Wattributes,"%qE属性在类型上被忽略",
 		    name);
 	   return NULL_TREE;
 	}
@@ -657,14 +657,14 @@ handle_visibility_attribute (tree *node, tree name, tree args,
 			 ? TYPE_ATTRIBUTES (*node)
 			 : DECL_ATTRIBUTES (decl));
       if (lookup_attribute ("visibility", attributes))
-	error ("%qD redeclared with different visibility", decl);
+	error ("%qD重声明时有不同的可见性", decl);
       else if (TARGET_DLLIMPORT_DECL_ATTRIBUTES
 	       && lookup_attribute ("dllimport", attributes))
-	error ("%qD was declared %qs which implies default visibility",
+	error ("%qD声明为有默认可见性的%qs",
 	       decl, "dllimport");
       else if (TARGET_DLLIMPORT_DECL_ATTRIBUTES
 	       && lookup_attribute ("dllexport", attributes))
-	error ("%qD was declared %qs which implies default visibility",
+	error ("%qD声明为有默认可见性的%qs",
 	       decl, "dllexport");
     }
 
@@ -696,7 +696,7 @@ handle_always_inline_attribute (tree *node, tree name,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -717,7 +717,7 @@ handle_cold_attribute (tree *node, tree name, tree ARG_UNUSED (args),
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -736,7 +736,7 @@ handle_noinline_attribute (tree *node, tree name,
     DECL_UNINLINABLE (*node) = 1;
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -767,7 +767,7 @@ handle_weak_attribute (tree *node, tree name,
   else if (VAR_OR_FUNCTION_DECL_P (*node))
     declare_weak (*node);
   else
-    warning (OPT_Wattributes, "%qE attribute ignored", name);
+    warning (OPT_Wattributes,"%qE属性被忽略", name);
 
   return NULL_TREE;
 }
@@ -781,7 +781,7 @@ handle_target_attribute (tree *node, tree name, tree args, int flags,
   /* Ensure we have a function declaration.  */
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else if (! targetm.target_option.valid_attribute_p (*node, name, args,
@@ -824,7 +824,7 @@ handle_used_attribute (tree *pnode, tree name, tree ARG_UNUSED (args),
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -844,7 +844,7 @@ handle_alias_ifunc_attribute (bool is_alias, tree *node, tree name, tree args,
   if (TREE_CODE (decl) != FUNCTION_DECL
       && (!is_alias || !VAR_P (decl)))
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else if ((TREE_CODE (decl) == FUNCTION_DECL && DECL_INITIAL (decl))
@@ -905,7 +905,7 @@ handle_alias_ifunc_attribute (bool is_alias, tree *node, tree name, tree args,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 

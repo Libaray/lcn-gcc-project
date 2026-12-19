@@ -3514,7 +3514,7 @@ update_ssa (unsigned update_flags)
 			 "renaming: ");
 		print_generic_expr (stderr, name, TDF_SLIM);
 		fprintf (stderr, "\n");
-		internal_error ("SSA corruption");
+		internal_error ("SSA 损坏");
 	      }
 	  }
     }

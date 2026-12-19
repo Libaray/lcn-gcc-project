@@ -90,8 +90,8 @@ along with GCC; see the file COPYING3.  If not see
 #define CC1_SPEC "%(cc1_cpu) \
   %{!mkernel:%{!static:%{!mdynamic-no-pic:-fPIC}}} \
   %{g: %{!fno-eliminate-unused-debug-symbols: -feliminate-unused-debug-symbols }} \
-  %{mx32:%eDarwin is not an mx32 platform} \
-  %{mfentry*:%eDarwin does not support -mfentry or associated options}" \
+  %{mx32:%eDarwin 不是 mx32 平台} \
+  %{mfentry*:%eDarwin 不支持 -mfentry 以及相关选项}" \
   DARWIN_CC1_SPEC
 
 /* This is a workaround for a tool bug: see PR100340.  */

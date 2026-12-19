@@ -20,4 +20,4 @@
 
 munix=98
 Target RejectNegative Var(flag_pa_unix, 1998)
-Specify UNIX standard for predefines and linking.
+指定用于预定义和链接的 UNIX 标准。

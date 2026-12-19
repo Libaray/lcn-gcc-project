@@ -100,7 +100,7 @@ get_kind (int *is_iso_c)
 
   m = match_kind_param (&kind, is_iso_c);
   if (m == MATCH_NO)
-    gfc_error ("Missing kind-parameter at %C");
+    gfc_error ("%C处缺少种别参数");
 
   return (m == MATCH_YES) ? kind : -1;
 }
@@ -314,7 +314,7 @@ match_integer_constant (gfc_expr **result, int signflag)
 
   if (gfc_validate_kind (BT_INTEGER, kind, true) < 0)
     {
-      gfc_error ("Integer kind %d at %C not available", kind);
+      gfc_error ("整数种别 %d 在%C处不可用", kind);
       return MATCH_ERROR;
     }
 
@@ -423,14 +423,12 @@ match_hollerith_constant (gfc_expr **result)
 	goto cleanup;
       if (num == 0)
 	{
-	  gfc_error ("Invalid Hollerith constant: %L must contain at least "
-		     "one character", &old_loc);
+	  gfc_error ("无效的荷勒瑞斯常量：%L 必须包含至少一个字符", &old_loc);
 	  goto cleanup;
 	}
       if (e->ts.kind != gfc_default_integer_kind)
 	{
-	  gfc_error ("Invalid Hollerith constant: Integer kind at %L "
-		     "should be default", &old_loc);
+	  gfc_error ("无效的荷勒瑞斯常量：%L处的整数种别应当是默认的", &old_loc);
 	  goto cleanup;
 	}
       else
@@ -449,8 +447,7 @@ match_hollerith_constant (gfc_expr **result)
 	      gfc_char_t c = gfc_next_char_literal (INSTRING_WARN);
 	      if (! gfc_wide_fits_in_byte (c))
 		{
-		  gfc_error ("Invalid Hollerith constant at %L contains a "
-			     "wide character", &old_loc);
+		  gfc_error ("%L处无效的荷勒瑞斯常量包含一个宽字符", &old_loc);
 		  goto cleanup;
 		}
 
@@ -544,13 +541,13 @@ match_boz_constant (gfc_expr **result)
   length = match_digits (0, radix, NULL);
   if (length == -1)
     {
-      gfc_error ("Empty set of digits in BOZ constant at %C");
+      gfc_error ("%C处 BOZ 常量中的数字符集合为空");
       return MATCH_ERROR;
     }
 
   if (gfc_next_ascii_char () != delim)
     {
-      gfc_error ("Illegal character in BOZ constant at %C");
+      gfc_error ("%C处的 BOZ 常量中有非法字符");
       return MATCH_ERROR;
     }
 
@@ -715,7 +712,7 @@ match_real_constant (gfc_expr **result, int signflag)
 	default_exponent = 1;
       else
 	{
-	  gfc_error ("Missing exponent in real number at %C");
+	  gfc_error ("%C处实数缺少指数部分");
 	  return MATCH_ERROR;
 	}
     }
@@ -830,7 +827,7 @@ done:
 
       if (gfc_validate_kind (BT_REAL, kind, true) < 0)
 	{
-	  gfc_error ("Invalid real kind %d at %C", kind);
+	  gfc_error ("无效的实型种别 %d，在%C处", kind);
 	  goto cleanup;
 	}
     }
@@ -845,12 +842,12 @@ done:
     case ARITH_OK:
       break;
     case ARITH_OVERFLOW:
-      gfc_error ("Real constant overflows its kind at %C");
+      gfc_error ("%C处实常数上溢其种别");
       goto cleanup;
 
     case ARITH_UNDERFLOW:
       if (warn_underflow)
-	gfc_warning (OPT_Wunderflow, "Real constant underflows its kind at %C");
+	gfc_warning (OPT_Wunderflow, "%C处实常数下溢其种别");
       mpfr_set_ui (e->value.real, 0, GFC_RND_MODE);
       break;
 
@@ -995,7 +992,7 @@ match_substring (gfc_charlen *cl, int init, gfc_ref **result, bool deferred)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in SUBSTRING specification at %C");
+  gfc_error ("%C处 SUBSTRING 规格语法错误");
   m = MATCH_ERROR;
 
 cleanup:
@@ -1040,7 +1037,7 @@ next_string_char (gfc_char_t delimiter, int *ret)
 	gfc_current_locus = old_locus;
 
       if (!(gfc_option.allow_std & GFC_STD_GNU) && !inhibit_warnings)
-	gfc_warning (0, "Extension: backslash character at %C");
+	gfc_warning (0, "扩展：%C处的反斜杠字符");
     }
 
   if (c != delimiter)
@@ -1195,7 +1192,7 @@ match_string_constant (gfc_expr **result)
 
   if (gfc_validate_kind (BT_CHARACTER, kind, true) < 0)
     {
-      gfc_error ("Invalid kind %d for CHARACTER constant at %C", kind);
+      gfc_error ("CHARACTER 常量的种别 %d 无效，在%C处", kind);
       return MATCH_ERROR;
     }
 
@@ -1216,7 +1213,7 @@ got_delim:
       if (ret == -2)
 	{
 	  gfc_current_locus = start_locus;
-	  gfc_error ("Unterminated character constant beginning at %C");
+	  gfc_error ("开始于 %C 的未终结的字符常量");
 	  return MATCH_ERROR;
 	}
 
@@ -1384,7 +1381,7 @@ match_logical_constant (gfc_expr **result)
 
   if (gfc_validate_kind (BT_LOGICAL, kind, true) < 0)
     {
-      gfc_error ("Bad kind for logical constant at %C");
+      gfc_error ("%C处逻辑常量的种别错误");
       return MATCH_ERROR;
     }
 
@@ -1428,7 +1425,7 @@ match_sym_complex_part (gfc_expr **result)
 	}
       else
 	{
-	  gfc_error ("Expected PARAMETER symbol in complex constant at %C");
+	  gfc_error ("%C处复数常量中需要 PARAMETER 符号");
 	  m = MATCH_ERROR;
 	}
       return m;
@@ -1439,13 +1436,13 @@ match_sym_complex_part (gfc_expr **result)
 
   if (!gfc_numeric_ts (&sym->value->ts))
     {
-      gfc_error ("Numeric PARAMETER required in complex constant at %C");
+      gfc_error ("%C处数值 PARAMETER 要求复数常量");
       return MATCH_ERROR;
     }
 
   if (sym->value->rank != 0)
     {
-      gfc_error ("Scalar PARAMETER required in complex constant at %C");
+      gfc_error ("%C处标量 PARAMETER 要求复数常量");
       return MATCH_ERROR;
     }
 
@@ -1482,7 +1479,7 @@ match_sym_complex_part (gfc_expr **result)
   return MATCH_YES;
 
 error:
-  gfc_error ("Error converting PARAMETER constant in complex constant at %C");
+  gfc_error ("%C处在复数常量中转换 PARAMETER 常量时出错");
   return MATCH_ERROR;
 }
 
@@ -1614,7 +1611,7 @@ match_complex_constant (gfc_expr **result)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in COMPLEX constant at %C");
+  gfc_error ("%C处的复常量语法错误");
   m = MATCH_ERROR;
 
 cleanup:
@@ -1917,7 +1914,7 @@ match_arg_list_function (gfc_actual_arglist *result)
 	}
     }
 
-  if (!gfc_notify_std (GFC_STD_GNU, "argument list function at %C"))
+  if (!gfc_notify_std (GFC_STD_GNU, "%C 处的参数列表函数"))
     {
       m = MATCH_ERROR;
       goto cleanup;
@@ -1991,7 +1988,7 @@ gfc_match_actual_arglist (int sub_flag, gfc_actual_arglist **argp, bool pdt)
 	{
 	  m = gfc_match_st_label (&label);
 	  if (m == MATCH_NO)
-	    gfc_error ("Expected alternate return label at %C");
+	    gfc_error ("%C处需要替代的返回标号");
 	  if (m != MATCH_YES)
 	    goto cleanup;
 
@@ -2038,7 +2035,7 @@ gfc_match_actual_arglist (int sub_flag, gfc_actual_arglist **argp, bool pdt)
 	    goto cleanup;
 	  if (m == MATCH_NO)
 	    {
-	      gfc_error ("Missing keyword name in actual argument list at %C");
+	      gfc_error ("%C处的实参数列中缺少关键字名");
 	      goto cleanup;
 	    }
 
@@ -2084,7 +2081,7 @@ gfc_match_actual_arglist (int sub_flag, gfc_actual_arglist **argp, bool pdt)
   return MATCH_YES;
 
 syntax:
-  gfc_error ("Syntax error in argument list at %C");
+  gfc_error ("%C处的参数列表语法错误");
 
 cleanup:
   gfc_free_actual_arglist (head);
@@ -2509,7 +2506,7 @@ gfc_match_varspec (gfc_expr *primary, int equiv_flag, bool sub_flag,
 
       m = gfc_match_name (name);
       if (m == MATCH_NO)
-	gfc_error ("Expected structure component name at %C");
+	gfc_error ("%C处需要结构组件名");
       if (m != MATCH_YES)
 	return MATCH_ERROR;
 
@@ -2658,7 +2655,7 @@ gfc_match_varspec (gfc_expr *primary, int equiv_flag, bool sub_flag,
 		primary->value.compcall.actual = NULL;
 	      else
 		{
-		  gfc_error ("Expected argument list at %C");
+		  gfc_error ("%C处需要实参列表");
 		  return MATCH_ERROR;
 		}
 	    }
@@ -2940,7 +2937,7 @@ gfc_variable_attr (gfc_expr *expr, gfc_typespec *ts)
   if (expr->expr_type != EXPR_VARIABLE
       && expr->expr_type != EXPR_FUNCTION
       && !(expr->expr_type == EXPR_NULL && expr->ts.type != BT_UNKNOWN))
-    gfc_internal_error ("gfc_variable_attr(): Expression isn't a variable");
+    gfc_internal_error ("gfc_variable_attr()︰表达式不是一个变量");
 
   sym = expr->symtree->n.sym;
   attr = sym->attr;
@@ -3164,7 +3161,7 @@ caf_variable_attr (gfc_expr *expr, bool in_allocate, bool *refs_comp)
   gfc_component *comp;
 
   if (expr->expr_type != EXPR_VARIABLE && expr->expr_type != EXPR_FUNCTION)
-    gfc_internal_error ("gfc_caf_attr(): Expression isn't a variable");
+    gfc_internal_error ("gfc_caf_attr()︰表达式不是一个变量");
 
   sym = expr->symtree->n.sym;
   gfc_clear_attr (&attr);
@@ -3221,7 +3218,7 @@ caf_variable_attr (gfc_expr *expr, bool in_allocate, bool *refs_comp)
 	    int errors;
 	    gfc_get_errors (NULL, &errors);
 	    if (errors == 0)
-	      gfc_internal_error ("gfc_caf_attr(): Bad array reference");
+	      gfc_internal_error ("gfc_caf_attr()︰不当的数组引用");
 	  }
 
 	break;
@@ -3905,7 +3902,7 @@ gfc_match_rvalue (gfc_expr **result)
 	  && sym->attr.flavor != FL_PARAMETER
 	  && sym->attr.flavor != FL_VARIABLE)
 	{
-	  gfc_error ("Symbol at %C is not appropriate for an expression");
+	  gfc_error ("%C处的符号不适用于表达式");
 	  return MATCH_ERROR;
 	}
       goto procptr0;
@@ -4312,7 +4309,7 @@ gfc_match_rvalue (gfc_expr **result)
       break;
 
     default:
-      gfc_error ("Symbol at %C is not appropriate for an expression");
+      gfc_error ("%C处的符号不适用于表达式");
       return MATCH_ERROR;
     }
 
@@ -4435,7 +4432,7 @@ match_variable (gfc_expr **result, int equiv_flag, int host_flag)
     case FL_PARAMETER:
       if (equiv_flag)
 	{
-	  gfc_error ("Named constant at %C in an EQUIVALENCE");
+	  gfc_error ("%C处有名常量出现在 EQUIVALENCE 中");
 	  return MATCH_ERROR;
 	}
       if (gfc_in_match_data())

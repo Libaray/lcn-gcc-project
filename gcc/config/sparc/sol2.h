@@ -237,13 +237,13 @@ extern const char *host_detect_local_cpu (int argc, const char **argv);
 #undef	CC1_SPEC
 #if DEFAULT_ARCH32_P
 #define CC1_SPEC "\
-%{m64:%{m32:%emay not use both -m32 and -m64}} \
+%{m64:%{m32:%e不能同时使用 -m32 和 -m64}} \
 %{m64:-mptr64 -mstack-bias -mno-v8plus \
   %{!mcpu*:-%{!mv8plus:mcpu=v9}}} \
 " ASAN_CC1_SPEC
 #else
 #define CC1_SPEC "\
-%{m32:%{m64:%emay not use both -m32 and -m64}} \
+%{m32:%{m64:%e不能同时使用 -m32 和 -m64}} \
 %{m32:-mptr32 -mno-stack-bias \
   %{!mcpu*:%{!mv8plus:-mcpu=v9}}} \
 %{mv8plus:-m32 -mptr32 -mno-stack-bias \

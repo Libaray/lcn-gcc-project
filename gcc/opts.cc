@@ -240,9 +240,7 @@ set_struct_debug_option (struct gcc_options *opts, location_t loc,
   else if (MATCH (base_lbl, spec))
     files = DINFO_STRUCT_FILE_BASE;
   else
-    error_at (loc,
-	      "argument %qs to %<-femit-struct-debug-detailed%> "
-	      "not recognized",
+    error_at (loc,"%<-femit-struct-debug-detailed%>的参数%qs不可识别",
 	      spec);
 
   /* Effect the specification. */
@@ -276,17 +274,13 @@ set_struct_debug_option (struct gcc_options *opts, location_t loc,
       /* No more -femit-struct-debug-detailed specifications.
          Do final checks. */
       if (*spec != '\0')
-	error_at (loc,
-		  "argument %qs to %<-femit-struct-debug-detailed%> unknown",
+	error_at (loc,"%<-femit-struct-debug-detailed%>的参数%qs未知",
 		  spec);
       if (opts->x_debug_struct_ordinary[DINFO_USAGE_DIR_USE]
 		< opts->x_debug_struct_ordinary[DINFO_USAGE_IND_USE]
 	  || opts->x_debug_struct_generic[DINFO_USAGE_DIR_USE]
 		< opts->x_debug_struct_generic[DINFO_USAGE_IND_USE])
-	error_at (loc,
-		  "%<-femit-struct-debug-detailed=dir:...%> must allow "
-		  "at least as much as "
-		  "%<-femit-struct-debug-detailed=ind:...%>");
+	error_at (loc,"%<-femit-struct-debug-detailed=dir:...%>必须至少允许%<-femit-struct-debug-detailed=ind:...%>所允许的");
     }
 }
 
@@ -336,8 +330,8 @@ base_of_path (const char *path, const char **base_out)
 }
 
 /* What to print when a switch has no documentation.  */
-static const char undocumented_msg[] = N_("This option lacks documentation.");
-static const char use_diagnosed_msg[] = N_("Uses of this option are diagnosed.");
+static const char undocumented_msg[] = N_("此开关缺少文档。");
+static const char use_diagnosed_msg[] = N_("对此选项的使用将被诊断。");
 
 typedef char *char_p; /* For DEF_VEC_P.  */
 
@@ -1122,8 +1116,7 @@ finish_options (struct gcc_options *opts, struct gcc_options *opts_set,
   if (!opts->x_flag_toplevel_reorder)
     {
       if (opts->x_flag_section_anchors && opts_set->x_flag_section_anchors)
-	error_at (loc, "section anchors must be disabled when toplevel reorder"
-		  " is disabled");
+	error_at (loc,"当文件作用域重排序被禁用时也必须禁用节中锚点");
       opts->x_flag_section_anchors = 0;
     }
 
@@ -1220,7 +1213,7 @@ finish_options (struct gcc_options *opts, struct gcc_options *opts_set,
 	 errors later.  */
       opts->x_flag_whole_program = 0;
 #else
-      error_at (loc, "LTO support has not been enabled in this configuration");
+      error_at (loc,"LTO 支持在此配置下未被启用");
 #endif
       if (!opts->x_flag_fat_lto_objects
 	  && (!HAVE_LTO_PLUGIN
@@ -1443,13 +1436,9 @@ finish_options (struct gcc_options *opts, struct gcc_options *opts_set,
 	      && opts->x_flag_var_tracking_uninit == 1))
 	{
 	  if (opts->x_debug_info_level < DINFO_LEVEL_NORMAL)
-	    warning_at (UNKNOWN_LOCATION, 0,
-			"variable tracking requested, but useless unless "
-			"producing debug info");
+	    warning_at (UNKNOWN_LOCATION, 0,"要求追踪变量，但若不生成调试信息则无用");
 	  else
-	    warning_at (UNKNOWN_LOCATION, 0,
-			"variable tracking requested, but not supported "
-			"by this debug format");
+	    warning_at (UNKNOWN_LOCATION, 0,"求追踪变量，但不为这种调试格式所支持");
 	}
       opts->x_flag_var_tracking = 0;
       opts->x_flag_var_tracking_uninit = 0;
@@ -1476,8 +1465,7 @@ finish_options (struct gcc_options *opts, struct gcc_options *opts_set,
   if (opts->x_flag_var_tracking_assignments
       && (opts->x_flag_selective_scheduling
 	  || opts->x_flag_selective_scheduling2))
-    warning_at (loc, 0,
-		"var-tracking-assignments changes selective scheduling");
+    warning_at (loc, 0,"var-tracking-assignments 改变了选择性调度");
 
   if (opts->x_flag_syntax_only)
     {
@@ -1736,7 +1724,7 @@ print_filtered_help (unsigned int include_flags,
 	      /* For documented options with aliases, mention the aliased
 		 option's name for reference.  */
 	      snprintf (new_help, sizeof new_help,
-			_("%s  Same as %s."),
+			_("%s  与 %s 相同。"),
 			help, cl_options [option->alias_target].opt_text);
 	    }
 
@@ -1831,7 +1819,7 @@ print_filtered_help (unsigned int include_flags,
 		      value = e->get (flag_var);
 		      enum_value_to_arg (e->values, &arg, value, lang_mask);
 		      if (arg == NULL)
-			arg = _("[default]");
+			arg = _("[默认]");
 		      snprintf (new_help + strlen (new_help),
 				sizeof (new_help) - strlen (new_help),
 				"%s", arg);
@@ -1877,9 +1865,9 @@ print_filtered_help (unsigned int include_flags,
 		  /* Print the state for an on/off option.  */
 		  int ena = option_enabled (i, lang_mask, opts);
 		  if (ena > 0)
-		    strcat (new_help, _("[enabled]"));
+		    strcat (new_help, _("[启用]"));
 		  else if (ena == 0)
-		    strcat (new_help, _("[disabled]"));
+		    strcat (new_help, _("[禁用]"));
 		}
 	    }
 
@@ -1915,7 +1903,7 @@ print_filtered_help (unsigned int include_flags,
       unsigned int langs = include_flags & CL_LANG_ALL;
 
       if (langs == 0)
-	printf (_(" No options with the desired characteristics were found\n"));
+	printf (_(" 找不到具有指定特性的选项\n"));
       else
 	{
 	  unsigned int i;
@@ -1930,7 +1918,7 @@ print_filtered_help (unsigned int include_flags,
 
     }
   else if (! displayed)
-    printf (_(" All options with the desired characteristics have already been displayed\n"));
+    printf (_(" 所有具有指定特性的选项已被显示\n"));
 
   putchar ('\n');
 
@@ -2025,16 +2013,16 @@ print_specific_help (unsigned int include_flags,
 	  break;
 
 	case CL_TARGET:
-	  description = _("The following options are target specific");
+	  description = _("下列选项与特定目标机相关");
 	  break;
 	case CL_WARNING:
-	  description = _("The following options control compiler warning messages");
+	  description = _("下列选项控制编译器警告信息");
 	  break;
 	case CL_OPTIMIZATION:
-	  description = _("The following options control optimizations");
+	  description = _("下列选项控制优化");
 	  break;
 	case CL_COMMON:
-	  description = _("The following options are language-independent");
+	  description = _("下列选项与具体语言无关");
 	  break;
 	case CL_PARAMS:
 	  description = _("The following options control parameters");
@@ -2043,9 +2031,9 @@ print_specific_help (unsigned int include_flags,
 	  if (i >= cl_lang_count)
 	    break;
 	  if (exclude_flags & all_langs_mask)
-	    description = _("The following options are specific to just the language ");
+	    description = _("下列选项只与特定语言相关 ");
 	  else
-	    description = _("The following options are supported by the language ");
+	    description = _("下列选项被语言支持");
 	  descrip_extra = lang_names [i];
 	  break;
 	}
@@ -2056,11 +2044,11 @@ print_specific_help (unsigned int include_flags,
       if (any_flags == 0)
 	{
 	  if (include_flags & CL_UNDOCUMENTED)
-	    description = _("The following options are not documented");
+	    description = _("下列选项未列入文档");
 	  else if (include_flags & CL_SEPARATE)
-	    description = _("The following options take separate arguments");
+	    description = _("下列选项带分立的参数");
 	  else if (include_flags & CL_JOINED)
-	    description = _("The following options take joined arguments");
+	    description = _("下列选项带联合的参数");
 	  else
 	    {
 	      internal_error ("unrecognized %<include_flags 0x%x%> passed "
@@ -2072,9 +2060,9 @@ print_specific_help (unsigned int include_flags,
       else
 	{
 	  if (any_flags & all_langs_mask)
-	    description = _("The following options are language-related");
+	    description = _("下列选项与语言相关");
 	  else
-	    description = _("The following options are language-independent");
+	    description = _("下列选项与具体语言无关");
 	}
     }
 
@@ -2466,7 +2454,7 @@ parse_and_check_align_values (const char *flag,
     if (result_values[i] > MAX_CODE_ALIGN_VALUE)
       {
 	if (report_error)
-	  error_at (loc, "%<-falign-%s%> is not between 0 and %d",
+	  error_at (loc,"%<-falign-%s%> 不在 0 和 %d 之间",
 		    name, MAX_CODE_ALIGN_VALUE);
 	return false;
       }
@@ -2607,7 +2595,7 @@ print_help (struct gcc_options *opts, unsigned int lang_mask,
 	  ++a;
 	  if (*a == '\0')
 	    {
-	      error ("missing argument to %qs", "--help=^");
+	      error ("%qs缺少参数", "--help=^");
 	      break;
 	    }
 	  pflags = &exclude_flags;
@@ -3535,7 +3523,7 @@ set_debug_level (uint32_t dinfo, int extended, const char *arg,
 	    }
 
 	  if (opts->x_write_symbols == NO_DEBUG)
-	    warning_at (loc, 0, "target system does not support debug output");
+	    warning_at (loc, 0,"目标系统不支持调试输出");
 	}
       else if ((opts->x_write_symbols & CTF_DEBUG)
 	       || (opts->x_write_symbols & BTF_DEBUG)
@@ -3629,11 +3617,10 @@ setup_core_dumping (diagnostic_context *dc)
   {
     struct rlimit rlim;
     if (getrlimit (RLIMIT_CORE, &rlim) != 0)
-      fatal_error (input_location, "getting core file size maximum limit: %m");
+      fatal_error (input_location,"获取核心文件大小上限：%m");
     rlim.rlim_cur = rlim.rlim_max;
     if (setrlimit (RLIMIT_CORE, &rlim) != 0)
-      fatal_error (input_location,
-		   "setting core file size limit to maximum: %m");
+      fatal_error (input_location,"将核心文件大小上限设为最大值：%m");
   }
 #endif
   diagnostic_abort_on_error (dc);
@@ -3678,7 +3665,7 @@ decode_d_option (const char *arg, struct gcc_options *opts,
 	break;
 
       default:
-	  warning_at (loc, 0, "unrecognized gcc debugging option: %c", c);
+	  warning_at (loc, 0,"无法识别的 gcc 调试选项：%c", c);
 	break;
       }
 }

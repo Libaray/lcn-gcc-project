@@ -34,6 +34,6 @@ along with GCC; see the file COPYING3.  If not see
 /* By default (if not mips-something-else) produce code for the r3900 */
 #undef SUBTARGET_CC1_SPEC
 #define SUBTARGET_CC1_SPEC "\
-%{mhard-float:%e-mhard-float not supported} \
+%{mhard-float:%e不支持 -mhard-float} \
 %{msingle-float:%{msoft-float: \
-  %e-msingle-float and -msoft-float cannot both be specified}}"
+  %e不能同时指定 -msingle-float 和 -msoft-float}}"

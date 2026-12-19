@@ -4540,8 +4540,7 @@ keywords:
       if (f == NULL)
 	{
 	  if (a->name[0] == '%')
-	    gfc_error ("The argument list functions %%VAL, %%LOC or %%REF "
-		       "are not allowed in this context at %L", where);
+	    gfc_error ("参数列表函数 %%VAL、%%LOC 或 %%REF 在%L处该上下文中不被允许", where);
 	  else
 	    gfc_error ("Cannot find keyword named %qs in call to %qs at %L",
 		       a->name, name, where);
@@ -4580,7 +4579,7 @@ do_sort:
       a = ordered_actual_args[idx];
       if (a && a->label != NULL)
 	{
-	  gfc_error ("ALTERNATE RETURN not permitted at %L", where);
+	  gfc_error ("%L 不允许有 ALTERNATIVE RETURN", where);
 	  return false;
 	}
 
@@ -4981,8 +4980,7 @@ check_specific (gfc_intrinsic_sym *specific, gfc_expr *expr, int error_flag)
 
       for ( ; arg && arg->expr; arg = arg->next, n++)
 	if (!gfc_check_conformance (first_expr, arg->expr,
-				    _("arguments '%s' and '%s' for "
-				    "intrinsic '%s'"),
+				    _("‘%s’和‘%s’用作内建函数‘%s’的参数"),
 				    gfc_current_intrinsic_arg[0]->name,
 				    gfc_current_intrinsic_arg[n]->name,
 				    gfc_current_intrinsic))
@@ -4999,8 +4997,7 @@ check_specific (gfc_intrinsic_sym *specific, gfc_expr *expr, int error_flag)
 /* Check whether an intrinsic belongs to whatever standard the user
    has chosen, taking also into account -fall-intrinsics.  Here, no
    warning/error is emitted; but if symstd is not NULL, it is pointed to a
-   textual representation of the symbols standard status (like
-   "new in Fortran 2008", "a GNU extension" or "obsolescent in Fortran 95") that
+   textual representation of the symbols standard status (like"在 Fortran 2008 中新增", "a GNU extension" or "obsolescent in Fortran 95") that
    can be used to construct a detailed warning/error message in case of
    a false.  */
 
@@ -5026,23 +5023,23 @@ gfc_check_intrinsic_standard (const gfc_intrinsic_sym* isym,
       break;
 
     case GFC_STD_F95_DEL:
-      symstd_msg = _("deleted in Fortran 95");
+      symstd_msg = _("在 Fortran 95 中删除");
       break;
 
     case GFC_STD_F95:
-      symstd_msg = _("new in Fortran 95");
+      symstd_msg = _("在 Fortran 95 中新增");
       break;
 
     case GFC_STD_F2003:
-      symstd_msg = _("new in Fortran 2003");
+      symstd_msg = _("在 Fortran 2003 中新增");
       break;
 
     case GFC_STD_F2008:
-      symstd_msg = _("new in Fortran 2008");
+      symstd_msg = _("在 Fortran 2008 中新增");
       break;
 
     case GFC_STD_F2018:
-      symstd_msg = _("new in Fortran 2018");
+      symstd_msg = _("在 Fortran 2018 中新增");
       break;
 
     case GFC_STD_F2023:
@@ -5439,7 +5436,7 @@ gfc_convert_type_warn (gfc_expr *expr, gfc_typespec *ts, int eflag, int wflag,
     {
       const char *type_name = is_char_constant ? gfc_typename (expr)
 					       : gfc_typename (&from_ts);
-      gfc_warning_now (0, "Extension: Conversion from %s to %s at %L",
+      gfc_warning_now (0,"扩展：从 %s 到 %s，位于 %L",
 		       type_name, gfc_dummy_typename (ts),
 		       &expr->where);
     }
@@ -5483,8 +5480,7 @@ gfc_convert_type_warn (gfc_expr *expr, gfc_typespec *ts, int eflag, int wflag,
 				 gfc_typename (&from_ts), gfc_typename (ts),
 				 &expr->where);
 	      else
-		gfc_warning_now (OPT_Wconversion_extra, "Conversion from %s to %s "
-				 "at %L", gfc_typename (&from_ts),
+		gfc_warning_now (OPT_Wconversion_extra,"从 %s 转换到 %s，位于 %L", gfc_typename (&from_ts),
 				 gfc_typename (ts), &expr->where);
 	    }
 	}
@@ -5503,7 +5499,7 @@ gfc_convert_type_warn (gfc_expr *expr, gfc_typespec *ts, int eflag, int wflag,
       else if (from_ts.type == BT_HOLLERITH || ts->type == BT_HOLLERITH)
 	{
 	  /* If HOLLERITH is involved, all bets are off.  */
-	  gfc_warning_now (OPT_Wconversion, "Conversion from %s to %s at %L",
+	  gfc_warning_now (OPT_Wconversion,"从 %s 转换到 %s，位于 %L",
 			   gfc_typename (&from_ts), gfc_dummy_typename (ts),
 			   &expr->where);
 	}

@@ -1431,7 +1431,7 @@ go_finish (const char *filename)
   vec_free (queue);
 
   if (fclose (go_dump_file) != 0)
-    error ("could not close Go dump file: %m");
+    error ("无法关闭 Go 转储文件：%m");
   go_dump_file = NULL;
 }
 
@@ -1443,7 +1443,7 @@ dump_go_spec_init (const char *filename, const struct gcc_debug_hooks *hooks)
   go_dump_file = fopen (filename, "w");
   if (go_dump_file == NULL)
     {
-      error ("could not open Go dump file %qs: %m", filename);
+      error ("无法打开 Go 转储文件 %qs：%m", filename);
       return hooks;
     }
 

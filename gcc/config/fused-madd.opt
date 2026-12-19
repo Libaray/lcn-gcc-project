@@ -19,6 +19,6 @@
 ; <http://www.gnu.org/licenses/>.
 
 mfused-madd
-Target Undocumented Alias(ffp-contract=, fast, off) Warn(%<-mfused-madd%> is deprecated; use %<-ffp-contract=%> instead)
+Target Undocumented Alias(ffp-contract=, fast, off) Warn(已弃用%<-mfused-madd%>；请改用%<-ffp-contract=%>)
 
 ; This comment is to ensure we retain the blank line above.

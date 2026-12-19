@@ -139,7 +139,7 @@ extern const char *host_detect_local_cpu (int argc, const char **argv);
 
 /* -fsanitize=address is currently only supported for 32-bit.  */
 #define ASAN_REJECT_SPEC \
-  "%{!%:sanitize(thread):%e-fsanitize=address is not supported in this configuration}"
+  "%{!%:sanitize(thread):%e该配置不支持 -fsanitize=address}"
 
 #undef  ASAN_CC1_SPEC
 #if DEFAULT_ARCH32_P
@@ -153,13 +153,13 @@ extern const char *host_detect_local_cpu (int argc, const char **argv);
 #undef  CC1_SPEC
 #if DEFAULT_ARCH32_P
 #define CC1_SPEC GNU_USER_TARGET_CC1_SPEC ASAN_CC1_SPEC \
-"%{m32:%{m64:%emay not use both -m32 and -m64}} \
+"%{m32:%{m64:%e不能同时使用 -m32 和 -m64}} \
 %{m64:-mptr64 -mstack-bias -mlong-double-128 \
   %{!mcpu*:-mcpu=ultrasparc} \
   %{!mno-vis:%{!mcpu=v9:-mvis}}}"
 #else
 #define CC1_SPEC GNU_USER_TARGET_CC1_SPEC ASAN_CC1_SPEC \
-"%{m32:%{m64:%emay not use both -m32 and -m64}} \
+"%{m32:%{m64:%e不能同时使用 -m32 和 -m64}} \
 %{m32:-mptr32 -mno-stack-bias %{!mlong-double-128:-mlong-double-64} \
   %{!mcpu*:-mcpu=cypress}} \
 %{mv8plus:-m32 -mptr32 -mno-stack-bias %{!mlong-double-128:-mlong-double-64} \

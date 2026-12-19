@@ -4995,7 +4995,7 @@ optimize_bit_field_compare (location_t loc, enum tree_code code,
     {
       if (wi::lrshift (wi::to_wide (rhs), lbitsize) != 0)
 	{
-	  warning (0, "comparison is always %d due to width of bit-field",
+	  warning (0,"由于位段宽度所限，比较结果永远为 %d",
 		   code == NE_EXPR);
 	  return constant_boolean_node (code == NE_EXPR, compare_type);
 	}
@@ -5005,7 +5005,7 @@ optimize_bit_field_compare (location_t loc, enum tree_code code,
       wide_int tem = wi::arshift (wi::to_wide (rhs), lbitsize - 1);
       if (tem != 0 && tem != -1)
 	{
-	  warning (0, "comparison is always %d due to width of bit-field",
+	  warning (0,"由于位段宽度所限，比较结果永远为 %d",
 		   code == NE_EXPR);
 	  return constant_boolean_node (code == NE_EXPR, compare_type);
 	}
@@ -6263,8 +6263,7 @@ fold_range_test (location_t loc, enum tree_code code, tree type,
   tree low0, low1, low, high0, high1, high;
   bool strict_overflow_p = false;
   tree tem, lhs, rhs;
-  const char * const warnmsg = G_("assuming signed overflow does not occur "
-				  "when simplifying range test");
+  const char * const warnmsg = G_("简化范围检查时假定有符号数从不溢出");
 
   if (!INTEGRAL_TYPE_P (type))
     return 0;
@@ -9834,8 +9833,7 @@ maybe_canonicalize_comparison (location_t loc, enum tree_code code, tree type,
 {
   tree t;
   bool strict_overflow_p;
-  const char * const warnmsg = G_("assuming signed overflow does not occur "
-				  "when reducing constant in comparison");
+  const char * const warnmsg = G_("在比较中归约常量时假定有符号数从不溢出");
 
   /* Try canonicalization by simplifying arg0.  */
   strict_overflow_p = false;
@@ -10241,9 +10239,7 @@ fold_comparison (location_t loc, enum tree_code code, tree type,
       tree variable1 = TREE_OPERAND (arg0, 0);
       tree variable2 = TREE_OPERAND (arg1, 0);
       tree cst;
-      const char * const warnmsg = G_("assuming signed overflow does not "
-				      "occur when combining constants around "
-				      "a comparison");
+      const char * const warnmsg = G_("在比较周围组合变量时假定有符号数从不溢出");
 
       /* Put the constant on the side where it doesn't overflow and is
 	 of lower absolute value and of same sign than before.  */
@@ -13686,7 +13682,7 @@ print_fold_checksum (const_tree expr)
 static void
 fold_check_failed (const_tree expr ATTRIBUTE_UNUSED, const_tree ret ATTRIBUTE_UNUSED)
 {
-  internal_error ("fold check: original tree changed by fold");
+  internal_error ("折叠检查: 原始树因折叠而改变");
 }
 
 static void

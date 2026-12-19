@@ -357,7 +357,7 @@ riscv_expand_builtin_insn (enum insn_code icode, unsigned int n_ops,
 {
   if (!maybe_expand_insn (icode, n_ops, ops))
     {
-      error ("invalid argument to built-in function");
+      error ("内建函数实参无效");
       return has_target_p ? gen_reg_rtx (ops[0].mode) : const0_rtx;
     }
 

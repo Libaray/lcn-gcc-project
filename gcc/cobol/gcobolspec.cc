@@ -372,7 +372,7 @@ lang_specific_driver (struct cl_decoded_option **in_decoded_options,
 
   if( no_files_error || ((n_outfiles != 0) && (n_infiles == 0)) )
     {
-    fatal_error(input_location, "no input files");
+    fatal_error(input_location,"没有输入文件");
     }
 
   /* If there are no input files, there is no need for any libraries.  */

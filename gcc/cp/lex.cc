@@ -633,7 +633,7 @@ parse_strconst_pragma (const char* name, int opt)
   if (t == CPP_STRING)
     {
       if (pragma_lex (&x) != CPP_EOF)
-	warning (0, "junk at end of %<#pragma %s%>", name);
+	warning (0,"%<#pragma %s%>末尾有垃圾", name);
       return result;
     }
 
@@ -748,7 +748,7 @@ unqualified_name_lookup_error (tree name, location_t loc)
     loc = cp_expr_loc_or_input_loc (name);
 
   if (IDENTIFIER_ANY_OP_P (name))
-    error_at (loc, "%qD not defined", name);
+    error_at (loc,"%qD未定义", name);
   else
     {
       if (!objc_diagnose_private_ivar (name))
@@ -764,7 +764,7 @@ unqualified_name_lookup_error (tree name, location_t loc)
 			name, suggestion);
 	    }
 	  else
-	    error_at (loc, "%qD was not declared in this scope", name);
+	    error_at (loc,"%qD在此作用域中尚未声明", name);
 	}
       /* Prevent repeated error messages by creating a VAR_DECL with
 	 this NAME in the innermost block scope.  */
@@ -807,8 +807,7 @@ unqualified_fn_lookup_error (cp_expr name_expr)
 	 the manual (trouble.texi, node "Name lookup"), so they need to
 	 be kept in synch.  */
       auto_diagnostic_group d;
-      permerror (loc, "there are no arguments to %qD that depend on a template "
-		 "parameter, so a declaration of %qD must be available",
+      permerror (loc,"%qD的实参不依赖模板参数，所以%qD的声明必须可用",
 		 name, name);
 
       if (!flag_permissive)
@@ -816,9 +815,7 @@ unqualified_fn_lookup_error (cp_expr name_expr)
 	  static bool hint;
 	  if (!hint)
 	    {
-	      inform (loc, "(if you use %<-fpermissive%>, G++ will accept your "
-		      "code, but allowing the use of an undeclared name is "
-		      "deprecated)");
+	      inform (loc,"(如果您使用%<-fpermissive%>，G++ 会接受您的代码，但是允许使用未定义的名称是已弃用的风格)");
 	      hint = true;
 	    }
 	}

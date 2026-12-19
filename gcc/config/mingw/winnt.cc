@@ -60,7 +60,7 @@ ix86_handle_shared_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != VAR_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to variables",
+      warning (OPT_Wattributes,"属性%qE只能用于变量",
 	       name);
       *no_add_attrs = true;
     }
@@ -80,8 +80,7 @@ mingw_handle_selectany_attribute (tree *node, tree name, tree, int,
      until the language frontend has processed the decl.   Therefore
      we make sure that variable isn't initialized as common.  */
   if (TREE_CODE (decl) != VAR_DECL || !TREE_PUBLIC (decl))
-    error ("%qE attribute applies only to initialized variables"
-       	   " with external linkage", name);
+    error ("%qE属性只能为具有外部链接的已初始化的变量使用", name);
   else
     {
       make_decl_one_only (decl, DECL_ASSEMBLER_NAME (decl));
@@ -266,8 +265,7 @@ i386_pe_assemble_visibility (tree decl, int)
       || !lookup_attribute ("visibility", DECL_ATTRIBUTES (decl)))
     return;
   if (!DECL_ARTIFICIAL (decl))
-    warning (OPT_Wattributes, "visibility attribute not supported "
-			      "in this configuration; ignored");
+    warning (OPT_Wattributes,"可见性属性在此配置下不受支持；已忽略");
 }
 
 #if !defined (TARGET_AARCH64_MS_ABI)

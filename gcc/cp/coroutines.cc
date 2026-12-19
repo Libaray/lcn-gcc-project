@@ -836,8 +836,7 @@ coro_promise_type_found_p (tree fndecl, location_t loc)
 	    error_at (ploc, "the coroutine promise type %qT declares both"
 		      " %<return_value%> and %<return_void%>",
 		      coro_info->promise_type);
-	  inform (DECL_SOURCE_LOCATION (BASELINK_FUNCTIONS (has_ret_void)),
-		  "%<return_void%> declared here");
+	  inform (DECL_SOURCE_LOCATION (BASELINK_FUNCTIONS (has_ret_void)),"%<return_void%>在此声明");
 	  has_ret_val = BASELINK_FUNCTIONS (has_ret_val);
 	  const char *message = "%<return_value%> declared here";
 	  if (TREE_CODE (has_ret_val) == OVERLOAD)
@@ -996,7 +995,7 @@ lookup_promise_method (tree fndecl, tree member_id, location_t loc,
 		     /*protect=*/1, /*want_type=*/0, tf_warning_or_error);
   if (musthave && pm_memb == NULL_TREE)
     {
-      error_at (loc, "no member named %qE in %qT", member_id, promise);
+      error_at (loc,"在%2$qT中没有名为%1$qE的成员", member_id, promise);
       return error_mark_node;
     }
   return pm_memb;
@@ -1074,7 +1073,7 @@ lookup_awaitable_member (tree await_type, tree member_id, location_t loc)
 		     /*protect=*/1, /*want_type=*/0, tf_warning_or_error);
   if (aw_memb == NULL_TREE)
     {
-      error_at (loc, "no member named %qE in %qT", member_id, await_type);
+      error_at (loc,"在%2$qT中没有名为%1$qE的成员", member_id, await_type);
       return error_mark_node;
     }
   return aw_memb;
@@ -4725,7 +4724,7 @@ cp_coroutine_transform::wrap_original_function_body ()
 				     coro_unhandled_exception_identifier,
 				     loc, /*musthave=*/false);
 	  if (!ueh_meth || ueh_meth == error_mark_node)
-	    warning_at (loc, 0, "no member named %qE in %qT",
+	    warning_at (loc, 0,"在%2$qT中没有名为%1$qE的成员",
 			coro_unhandled_exception_identifier,
 			get_coroutine_promise_type (orig_fn_decl));
 	}

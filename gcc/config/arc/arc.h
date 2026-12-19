@@ -65,7 +65,7 @@ along with GCC; see the file COPYING3.  If not see
 %(subtarget_cpp_spec)"
 
 #undef CC1_SPEC
-#define CC1_SPEC "%{EB:%{EL:%emay not use both -EB and -EL}}	\
+#define CC1_SPEC "%{EB:%{EL:%e不能同时使用 -EB 和 -EL}}	\
 %{EB:-mbig-endian} %{EL:-mlittle-endian}			\
 %{G*}								\
 "

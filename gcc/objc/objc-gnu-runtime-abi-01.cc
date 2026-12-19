@@ -130,8 +130,7 @@ objc_gnu_runtime_abi_01_init (objc_runtime_hooks *rthooks)
   /* GNU runtime does not need the compiler to change code in order to do GC. */
   if (flag_objc_gc)
     {
-      warning_at (UNKNOWN_LOCATION, 0,
-		  "%<-fobjc-gc%> is ignored for %<-fgnu-runtime%>");
+      warning_at (UNKNOWN_LOCATION, 0,"%<-fobjc-gc%>为%<-fgnu-runtime%>所忽略");
       flag_objc_gc = 0;
     }
 
@@ -139,7 +138,7 @@ objc_gnu_runtime_abi_01_init (objc_runtime_hooks *rthooks)
      GNU runtime.  */
   if (flag_objc_sjlj_exceptions)
     {
-      inform (UNKNOWN_LOCATION, "%<-fobjc-sjlj-exceptions%> is ignored for %<-fgnu-runtime%>");
+      inform (UNKNOWN_LOCATION,"%<-fobjc-sjlj-exceptions%>为%<-fgnu-runtime%>所忽略");
       flag_objc_sjlj_exceptions = 0;
     }
 

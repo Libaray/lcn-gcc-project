@@ -799,7 +799,7 @@ fname_decl (location_t loc, unsigned int rid, tree id)
       input_location = saved_location;
     }
   if (!ix && !current_function_decl)
-    pedwarn (loc, 0, "%qD is not defined outside of function scope", decl);
+    pedwarn (loc, 0,"%qD在函数作用域外未被定义", decl);
 
   return decl;
 }
@@ -866,9 +866,7 @@ fix_string_type (tree value)
 	   separate the %d from the 'C'.  'ISO' should not be
 	   translated, but it may be moved after 'C%d' in languages
 	   where modifiers follow nouns.  */
-	pedwarn (input_location, OPT_Woverlength_strings,
-		 "string length %qd is greater than the length %qd "
-		 "ISO C%d compilers are required to support",
+	pedwarn (input_location, OPT_Woverlength_strings,"字符串长%qd比%qd(ISO C%d 被要求支持的最大长度) 还要长",
 		 nchars - 1, nchars_max, relevant_std);
     }
 
@@ -1968,7 +1966,7 @@ warn_for_collisions_1 (tree written, tree writer, struct tlist *list,
 	{
 	  warned_ids = new_tlist (warned_ids, written, NULL_TREE);
 	  warning_at (EXPR_LOC_OR_LOC (writer, input_location),
-		      OPT_Wsequence_point, "operation on %qE may be undefined",
+		      OPT_Wsequence_point,"%qE上的运算结果可能是未定义的",
 		      list->expr);
 	}
       list = list->next;
@@ -2325,7 +2323,7 @@ check_case_value (location_t loc, tree value)
     value = perform_integral_promotions (value);
   else if (value != error_mark_node)
     {
-      error_at (loc, "case label does not reduce to an integer constant");
+      error_at (loc,"case 标号不能还原为一个整常量");
       value = error_mark_node;
     }
 
@@ -2421,9 +2419,7 @@ c_common_fixed_point_type_for_size (unsigned int ibit, unsigned int fbit,
 
   if (!opt_mode.exists (&mode) || !targetm.scalar_mode_supported_p (mode))
     {
-      sorry ("GCC cannot support operators with integer types and "
-	     "fixed-point types that have too many integral and "
-	     "fractional bits together");
+      sorry ("GCC 不支持整数类型和整数及分数位太多的定点类型间的运算符");
       return NULL_TREE;
     }
 
@@ -3221,11 +3217,9 @@ shorten_compare (location_t loc, tree *op0_ptr, tree *op1_ptr,
 		(EXPR_LOCATION (primop0)))))
 	{
 	  if (val == truthvalue_false_node)
-	    warning_at (loc, OPT_Wtype_limits,
-			"comparison is always false due to limited range of data type");
+	    warning_at (loc, OPT_Wtype_limits,"由于数据类型范围限制，比较结果永远为假");
 	  if (val == truthvalue_true_node)
-	    warning_at (loc, OPT_Wtype_limits,
-			"comparison is always true due to limited range of data type");
+	    warning_at (loc, OPT_Wtype_limits,"由于数据类型范围限制，比较结果永远为真");
 	}
 
       if (val != 0)
@@ -3378,8 +3372,7 @@ pointer_int_sum (location_t loc, enum tree_code resultcode,
   if (VOID_TYPE_P (TREE_TYPE (result_type)))
     {
       if (complain && warn_pointer_arith)
-	pedwarn (loc, OPT_Wpointer_arith,
-		 "pointer of type %<void *%> used in arithmetic");
+	pedwarn (loc, OPT_Wpointer_arith,"%<void *%>型指针用在了算术表达式中");
       else if (!complain)
 	return error_mark_node;
       size_exp = integer_one_node;
@@ -3387,8 +3380,7 @@ pointer_int_sum (location_t loc, enum tree_code resultcode,
   else if (TREE_CODE (TREE_TYPE (result_type)) == FUNCTION_TYPE)
     {
       if (complain && warn_pointer_arith)
-	pedwarn (loc, OPT_Wpointer_arith,
-		 "pointer to a function used in arithmetic");
+	pedwarn (loc, OPT_Wpointer_arith,"在算术表达式中使用了函数指针");
       else if (!complain)
 	return error_mark_node;
       size_exp = integer_one_node;
@@ -3655,8 +3647,7 @@ c_common_truthvalue_conversion (location_t location, tree expr)
 	  {
 	    /* Common Ada programmer's mistake.	 */
 	    warning_at (location,
-			OPT_Waddress,
-			"the address of %qD will always evaluate as %<true%>",
+			OPT_Waddress,"%qD的地址总是等价为%<true%>",
 			inner);
 	    suppress_warning (inner, OPT_Waddress);
 	    return truthvalue_true_node;
@@ -3810,9 +3801,7 @@ c_common_truthvalue_conversion (location_t location, tree expr)
     case MODIFY_EXPR:
       if (!warning_suppressed_p (expr, OPT_Wparentheses)
 	  && warn_parentheses
-	  && warning_at (location, OPT_Wparentheses,
-			 "suggest parentheses around assignment used as "
-			 "truth value"))
+	  && warning_at (location, OPT_Wparentheses,"建议在用作真值的赋值语句前后加上括号"))
 	suppress_warning (expr, OPT_Wparentheses);
       break;
 
@@ -3898,7 +3887,7 @@ c_apply_type_quals_to_decl (int type_quals, tree decl)
       if (!type
 	  || !POINTER_TYPE_P (type)
 	  || !C_TYPE_OBJECT_OR_INCOMPLETE_P (TREE_TYPE (type)))
-	error ("invalid use of %<restrict%>");
+	error ("错误地使用了%<restrict%>");
     }
 }
 
@@ -4007,8 +3996,7 @@ c_sizeof_or_alignof_type (location_t loc,
       if (is_sizeof)
 	{
 	  if (complain && warn_pointer_arith)
-	    pedwarn (loc, OPT_Wpointer_arith,
-		     "invalid application of %<sizeof%> to a function type");
+	    pedwarn (loc, OPT_Wpointer_arith,"%<sizeof%>不能用于函数类型");
           else if (!complain)
             return error_mark_node;
 	  value = size_one_node;
@@ -4031,8 +4019,7 @@ c_sizeof_or_alignof_type (location_t loc,
     {
       if (type_code == VOID_TYPE
 	  && complain && warn_pointer_arith)
-	pedwarn (loc, OPT_Wpointer_arith,
-		 "invalid application of %qs to a void type", op_name);
+	pedwarn (loc, OPT_Wpointer_arith,"%qs不能用于 void 类型", op_name);
       else if (!complain)
         return error_mark_node;
       value = size_one_node;
@@ -4103,7 +4090,7 @@ c_alignof_expr (location_t loc, tree expr)
   else if (TREE_CODE (expr) == COMPONENT_REF
 	   && DECL_C_BIT_FIELD (TREE_OPERAND (expr, 1)))
     {
-      error_at (loc, "%<__alignof%> applied to a bit-field");
+      error_at (loc,"将%<__alignof%>用于位段");
       t = size_one_node;
     }
   else if (TREE_CODE (expr) == COMPONENT_REF
@@ -4928,7 +4915,7 @@ build_va_arg (location_t loc, tree expr, tree type)
       || canon_va_type == NULL_TREE)
     {
       if (canon_va_type == NULL_TREE)
-	error_at (loc, "first argument to %<va_arg%> not of type %<va_list%>");
+	error_at (loc,"给%<va_arg%>的第一个参数的类型不是%<va_list%>");
 
       /* Let's handle things neutrally, if expr:
 	 - has undeclared type, or
@@ -5048,7 +5035,7 @@ void
 disable_builtin_function (const char *name)
 {
   if (startswith (name, "__builtin_"))
-    error ("cannot disable built-in function %qs", name);
+    error ("无法禁用内建函数%qs", name);
   else
     {
       disabled_builtin *new_disabled_builtin = XNEW (disabled_builtin);
@@ -5240,7 +5227,7 @@ c_add_case_label (location_t loc, splay_tree cases, tree cond,
       || (high_value && TREE_TYPE (high_value)
 	  && POINTER_TYPE_P (TREE_TYPE (high_value))))
     {
-      error_at (loc, "pointers are not permitted as case values");
+      error_at (loc,"指针不能用作 case 常量");
       goto error_out;
     }
 
@@ -5248,8 +5235,7 @@ c_add_case_label (location_t loc, splay_tree cases, tree cond,
   if (high_value)
     {
       if (c_dialect_cxx ())
-	pedwarn (loc, OPT_Wpedantic,
-		 "range expressions in switch statements are non-standard");
+	pedwarn (loc, OPT_Wpedantic,"在 switch 语句中使用范围表达式不符合标准");
       else if (warn_c23_c2y_compat > 0)
 	{
 	  if (pedantic && !flag_isoc2y)
@@ -5313,7 +5299,7 @@ c_add_case_label (location_t loc, splay_tree cases, tree cond,
 	high_value = NULL_TREE;
       else if (!tree_int_cst_lt (low_value, high_value))
 	{
-	  warning_at (loc, 0, "empty range specified");
+	  warning_at (loc, 0,"指定范围为空");
 	  goto error_out;
 	}
     }
@@ -5367,20 +5353,18 @@ c_add_case_label (location_t loc, splay_tree cases, tree cond,
 
       if (high_value)
 	{
-	  error_at (loc, "duplicate (or overlapping) case value");
-	  inform (DECL_SOURCE_LOCATION (duplicate),
-		  "this is the first entry overlapping that value");
+	  error_at (loc,"重复 (或重叠) 的 case 值");
+	  inform (DECL_SOURCE_LOCATION (duplicate),"这是重叠此值的第一个条目");
 	}
       else if (low_value)
 	{
-	  error_at (loc, "duplicate case value") ;
-	  inform (DECL_SOURCE_LOCATION (duplicate), "previously used here");
+	  error_at (loc,"重复的 case 常量") ;
+	  inform (DECL_SOURCE_LOCATION (duplicate),"已在这里使用过");
 	}
       else
 	{
-	  error_at (loc, "multiple default labels in one switch");
-	  inform (DECL_SOURCE_LOCATION (duplicate),
-		  "this is the first default label");
+	  error_at (loc,"单个 switch 语句中出现了多个 default 标号");
+	  inform (DECL_SOURCE_LOCATION (duplicate),"这是第一个默认标号");
 	}
       goto error_out;
     }
@@ -5492,7 +5476,7 @@ finish_label_address_expr (tree label, location_t loc)
 {
   tree result;
 
-  pedwarn (input_location, OPT_Wpedantic, "taking the address of a label is non-standard");
+  pedwarn (input_location, OPT_Wpedantic,"取标号的地址不符合标准");
 
   if (label == error_mark_node)
     return error_mark_node;
@@ -5907,8 +5891,7 @@ check_function_sentinel (const_tree fntype, int nargs, tree *argarray)
 	 in position >= the number of fixed arguments.  */
       if ((nargs - 1 - pos) < len)
 	{
-	  warning (OPT_Wformat_,
-		   "not enough variable arguments to fit a sentinel");
+	  warning (OPT_Wformat_,"变量实参太少，不足以填满一个哨兵");
 	  return;
 	}
 
@@ -5923,7 +5906,7 @@ check_function_sentinel (const_tree fntype, int nargs, tree *argarray)
 	     users to cast the NULL they have written there.
 	     We warn with -Wstrict-null-sentinel, though.  */
 	  && (warn_strict_null_sentinel || null_node != sentinel))
-	warning (OPT_Wformat_, "missing sentinel in function call");
+	warning (OPT_Wformat_,"函数调用中缺少哨兵");
     }
 }
 
@@ -6285,10 +6268,10 @@ attribute_fallthrough_p (tree attr)
 	  if (!c_dialect_cxx () && get_attribute_namespace (t) == NULL_TREE)
 	    /* The specifications of standard attributes in C mean
 	       this is a constraint violation.  */
-	    pedwarn (input_location, OPT_Wattributes, "%qE attribute ignored",
+	    pedwarn (input_location, OPT_Wattributes,"%qE属性被忽略",
 		     get_attribute_name (t));
 	  else
-	    warning (OPT_Wattributes, "%qE attribute ignored", name);
+	    warning (OPT_Wattributes,"%qE属性被忽略", name);
 	}
     }
   return true;
@@ -6462,13 +6445,13 @@ builtin_function_validate_nargs (location_t loc, tree fndecl, int nargs,
   if (nargs < required)
     {
       if (complain)
-	error_at (loc, "too few arguments to function %qE", fndecl);
+	error_at (loc,"提供给函数%qE的实参太少", fndecl);
       return false;
     }
   else if (nargs > required)
     {
       if (complain)
-	error_at (loc, "too many arguments to function %qE", fndecl);
+	error_at (loc,"提供给函数%qE的实参太多", fndecl);
       return false;
     }
   return true;
@@ -6561,9 +6544,7 @@ check_builtin_function_arguments (location_t loc, vec<location_t> arg_loc,
 	  if (TREE_CODE (TREE_TYPE (args[0])) != REAL_TYPE)
 	    {
 	      if (complain)
-		error_at (ARG_LOCATION (0),
-			  "non-floating-point argument in "
-			  "call to function %qE",
+		error_at (ARG_LOCATION (0),"给予函数%qE的参数不是浮点数",
 			  fndecl);
 	      return false;
 	    }
@@ -6590,9 +6571,7 @@ check_builtin_function_arguments (location_t loc, vec<location_t> arg_loc,
 		    && code1 == REAL_TYPE)))
 	    {
 	      if (complain)
-		error_at (loc,
-			  "non-floating-point arguments in call to "
-			  "function %qE",
+		error_at (loc,"给予函数%qE的参数不是浮点数",
 			  fndecl);
 	      return false;
 	    }
@@ -6607,9 +6586,7 @@ check_builtin_function_arguments (location_t loc, vec<location_t> arg_loc,
 	    if (TREE_CODE (args[i]) != INTEGER_CST)
 	      {
 		if (complain)
-		  error_at (ARG_LOCATION (i),
-			    "non-const integer argument %u in "
-			    "call to function %qE",
+		  error_at (ARG_LOCATION (i),"给予函数%2$qE的参数%1$u不是整型常量",
 			    i + 1, fndecl);
 		return false;
 	      }
@@ -6617,9 +6594,7 @@ check_builtin_function_arguments (location_t loc, vec<location_t> arg_loc,
 	  if (TREE_CODE (TREE_TYPE (args[5])) != REAL_TYPE)
 	    {
 	      if (complain)
-		error_at (ARG_LOCATION (5),
-			  "non-floating-point argument in "
-			  "call to function %qE",
+		error_at (ARG_LOCATION (5),"给予函数%qE的参数不是浮点数",
 			  fndecl);
 	      return false;
 	    }
@@ -7149,19 +7124,19 @@ fold_offsetof (tree expr, tree type, enum tree_code ctx)
      break;
 
     case VAR_DECL:
-      error ("cannot apply %<offsetof%> to static data member %qD", expr);
+      error ("不能对静态数据成员%qD取%<offsetof%>", expr);
       return error_mark_node;
 
     case CALL_EXPR:
     case TARGET_EXPR:
-      error ("cannot apply %<offsetof%> when %<operator[]%> is overloaded");
+      error ("%<operator[]%>重载后便不能使用%<offsetof%>");
       return error_mark_node;
 
     case NOP_EXPR:
     case INDIRECT_REF:
       if (!TREE_CONSTANT (TREE_OPERAND (expr, 0)))
 	{
-	  error ("cannot apply %<offsetof%> to a non constant address");
+	  error ("不能为非常量地址应用%<offsetof%>");
 	  return error_mark_node;
 	}
       return convert (type, TREE_OPERAND (expr, 0));
@@ -7174,8 +7149,7 @@ fold_offsetof (tree expr, tree type, enum tree_code ctx)
       t = TREE_OPERAND (expr, 1);
       if (DECL_C_BIT_FIELD (t))
 	{
-	  error ("attempt to take address of bit-field structure "
-		 "member %qD", t);
+	  error ("试图取位段结构成员%qD的地址", t);
 	  return error_mark_node;
 	}
       off = size_binop_loc (input_location, PLUS_EXPR, DECL_FIELD_OFFSET (t),
@@ -7226,9 +7200,7 @@ fold_offsetof (tree expr, tree type, enum tree_code ctx)
 		     definition thereof.  */
 		  if (TREE_CODE (v) == ARRAY_REF
 		      || TREE_CODE (v) == COMPONENT_REF)
-		    warning (OPT_Warray_bounds_,
-			     "index %E denotes an offset "
-			     "greater than size of %qT",
+		    warning (OPT_Warray_bounds_,"索引 %E 指定了一个大于%qT大小的偏移量",
 			     t, TREE_TYPE (TREE_OPERAND (expr, 0)));
 		}
 	    }
@@ -7404,7 +7376,7 @@ complete_array_type (tree *ptype, tree initial_value, bool do_default)
       && TREE_CODE (TYPE_SIZE_UNIT (type)) == INTEGER_CST
       && (overflow_p || TREE_OVERFLOW (TYPE_SIZE_UNIT (type))))
     {
-      error ("size of array is too large");
+      error ("数组太大");
       /* If we proceed with the array type as it is, we'll eventually
 	 crash in tree_to_[su]hwi().  */
       type = error_mark_node;
@@ -7490,7 +7462,7 @@ speculation_safe_value_resolve_call (tree function, vec<tree, va_gc> *params,
   if (vec_safe_is_empty (params))
     {
       if (complain)
-	error ("too few arguments to function %qE", function);
+	error ("提供给函数%qE的实参太少", function);
       return BUILT_IN_NONE;
     }
 
@@ -7538,14 +7510,14 @@ speculation_safe_value_resolve_params (location_t loc, tree orig_function,
   if (params->length () == 0)
     {
       if (complain)
-	error_at (loc, "too few arguments to function %qE", orig_function);
+	error_at (loc,"提供给函数%qE的实参太少", orig_function);
       return false;
     }
 
   else if (params->length () > 2)
     {
       if (complain)
-	error_at (loc, "too many arguments to function %qE", orig_function);
+	error_at (loc,"提供给函数%qE的实参太多", orig_function);
       return false;
     }
 
@@ -7620,7 +7592,7 @@ sync_resolve_size (tree function, vec<tree, va_gc> *params, bool fetch,
   if (vec_safe_is_empty (params))
     {
       if (complain)
-	error ("too few arguments to function %qE", function);
+	error ("提供给函数%qE的实参太少", function);
       return 0;
     }
 
@@ -7706,7 +7678,7 @@ sync_resolve_params (location_t loc, tree orig_function, tree function,
       if (params->length () <= parmnum)
 	{
 	  if (complain)
-	    error_at (loc, "too few arguments to function %qE", orig_function);
+	    error_at (loc,"提供给函数%qE的实参太少", orig_function);
 	  return false;
 	}
 
@@ -7733,7 +7705,7 @@ sync_resolve_params (location_t loc, tree orig_function, tree function,
   if (!orig_format && params->length () != parmnum + 1)
     {
       if (complain)
-	error_at (loc, "too many arguments to function %qE", orig_function);
+	error_at (loc,"提供给函数%qE的实参太多", orig_function);
       return false;
     }
 
@@ -8375,9 +8347,9 @@ atomic_bitint_fetch_using_cas_loop (location_t loc,
   if (orig_params->length () != 3)
     {
       if (orig_params->length () < 3)
-	error_at (loc, "too few arguments to function %qE", orig_function);
+	error_at (loc,"提供给函数%qE的实参太少", orig_function);
       else
-	error_at (loc, "too many arguments to function %qE", orig_function);
+	error_at (loc,"提供给函数%qE的实参太多", orig_function);
       return error_mark_node;
     }
 
@@ -9312,7 +9284,7 @@ convert_vector_to_array_for_subscript (location_t loc,
 	if (!tree_fits_poly_uint64_p (index)
 	    || known_ge (tree_to_poly_uint64 (index),
 			  TYPE_VECTOR_SUBPARTS (type)))
-	    warning_at (loc, OPT_Warray_bounds_, "index value is out of bound");
+	    warning_at (loc, OPT_Warray_bounds_,"索引值越界");
 
       /* We are building an ARRAY_REF so mark the vector as addressable
          to not run into the gimplifiers premature setting of DECL_GIMPLE_REG_P

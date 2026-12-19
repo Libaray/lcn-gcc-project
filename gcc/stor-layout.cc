@@ -1356,12 +1356,10 @@ place_field (record_layout_info rli, tree field)
 	  if (TYPE_ALIGN (type) > desired_align)
 	    {
 	      if (STRICT_ALIGNMENT)
-		warning (OPT_Wattributes, "packed attribute causes "
-                         "inefficient alignment for %q+D", field);
+		warning (OPT_Wattributes,"packed 属性导致%q+D低效率的对齐", field);
 	      /* Don't warn if DECL_PACKED was set by the type.  */
 	      else if (!TYPE_PACKED (rli->t))
-		warning (OPT_Wattributes, "packed attribute is "
-			 "unnecessary for %q+D", field);
+		warning (OPT_Wattributes,"packed 属性对%q+D来说是不需要的", field);
 	    }
 	}
       else
@@ -1380,7 +1378,7 @@ place_field (record_layout_info rli, tree field)
       if (!targetm.ms_bitfield_layout_p (rli->t)
 	  && DECL_SOURCE_LOCATION (field) != BUILTINS_LOCATION
 	  && !TYPE_ARTIFICIAL (rli->t))
-	warning (OPT_Wpadded, "padding struct to align %q+D", field);
+	warning (OPT_Wpadded,"填补结构以对齐%q+D", field);
 
       /* If the alignment is still within offset_align, just align
 	 the bit position.  */
@@ -1848,19 +1846,16 @@ finalize_record_size (record_layout_info rli)
 		name = DECL_NAME (TYPE_NAME (rli->t));
 
 	      if (STRICT_ALIGNMENT)
-		warning (OPT_Wpacked, "packed attribute causes inefficient "
-			 "alignment for %qE", name);
+		warning (OPT_Wpacked,"packed 属性导致%qE低效率的对齐", name);
 	      else
-		warning (OPT_Wpacked,
-			 "packed attribute is unnecessary for %qE", name);
+		warning (OPT_Wpacked,"packed 属性对%qE来说是不需要的", name);
 	    }
 	  else
 	    {
 	      if (STRICT_ALIGNMENT)
-		warning (OPT_Wpacked,
-			 "packed attribute causes inefficient alignment");
+		warning (OPT_Wpacked,"packed 属性导致低效率的对齐");
 	      else
-		warning (OPT_Wpacked, "packed attribute is unnecessary");
+		warning (OPT_Wpacked,"不需要 packed 属性");
 	    }
 	}
     }
@@ -2750,8 +2745,7 @@ layout_type (tree type)
 	  {
 	    if (compare_tree_int (TYPE_SIZE_UNIT (element),
 				  TYPE_ALIGN_UNIT (element)) < 0)
-	      error ("alignment of array elements is greater than "
-		     "element size");
+	      error ("数组元素的对齐边界比元素大小还要大");
 	    else if (TYPE_ALIGN_UNIT (element) > 1
 		     && (wi::zext (wi::to_wide (TYPE_SIZE_UNIT (element)),
 				  ffs_hwi (TYPE_ALIGN_UNIT (element)) - 1)

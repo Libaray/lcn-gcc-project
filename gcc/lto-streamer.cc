@@ -126,7 +126,7 @@ lto_get_section_name (int section_type, const char *name,
       sep = ".";
     }
   else
-    internal_error ("bytecode stream: unexpected LTO section %s", name);
+    internal_error ("字节码流：非预期的 LTO 节 %s", name);
 
   /* Make the section name unique so that ld -r combining sections
      doesn't confuse the reader with merged sections.

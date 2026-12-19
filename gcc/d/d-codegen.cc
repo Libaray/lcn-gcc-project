@@ -765,9 +765,9 @@ d_mark_addressable (tree exp, bool complain)
       if (complain && DECL_REGISTER (exp))
 	{
 	  if (DECL_HARD_REGISTER (exp) || DECL_EXTERNAL (exp))
-	    error ("address of explicit register variable %qD requested", exp);
+	    error ("要求显式寄存器变量%qD的地址", exp);
 	  else
-	    error ("address of register variable %qD requested", exp);
+	    error ("要求寄存器变量 %qD 的地址", exp);
 	}
 
       /* Fall through.  */

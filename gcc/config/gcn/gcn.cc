@@ -353,7 +353,7 @@ gcn_handle_amdgpu_hsa_kernel_attribute (tree *node, tree name,
 {
   if (!FUNC_OR_METHOD_TYPE_P (*node))
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes,"%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
       return NULL_TREE;
@@ -7338,7 +7338,7 @@ print_operand (FILE *file, rtx x, int code)
     case 'A':
       if (xcode != MEM)
 	{
-	  output_operand_lossage ("invalid %%xn code");
+	  output_operand_lossage ("无效的 %%xn 代码");
 	  return;
 	}
       print_operand_address (file, x);
@@ -7347,7 +7347,7 @@ print_operand (FILE *file, rtx x, int code)
       {
 	if (xcode != MEM)
 	  {
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	if (AS_GDS_P (MEM_ADDR_SPACE (x)))
@@ -7405,7 +7405,7 @@ print_operand (FILE *file, rtx x, int code)
 	  return;
 	if (GET_CODE (x0) != PLUS)
 	  {
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	rtx val = XEXP (x0, 1);
@@ -7413,7 +7413,7 @@ print_operand (FILE *file, rtx x, int code)
 	  val = CONST_VECTOR_ELT (val, 0);
 	if (GET_CODE (val) != CONST_INT)
 	  {
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	fprintf (file, " offset:" HOST_WIDE_INT_PRINT_DEC, INTVAL (val));
@@ -7429,7 +7429,7 @@ print_operand (FILE *file, rtx x, int code)
 	bool num = false;
 	if ((xcode != EQ && xcode != NE) || !REG_P (XEXP (x, 0)))
 	  {
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	switch (REGNO (XEXP (x, 0)))
@@ -7447,7 +7447,7 @@ print_operand (FILE *file, rtx x, int code)
 	    s = "_exec";
 	    break;
 	  default:
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	fputs (s, file);
@@ -7498,7 +7498,7 @@ print_operand (FILE *file, rtx x, int code)
 	    s = "_ge_";
 	    break;
 	  default:
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	fputs (s, file);
@@ -7617,7 +7617,7 @@ print_operand (FILE *file, rtx x, int code)
 	    s = "_lg_";
 	    break;
 	  default:
-	    output_operand_lossage ("invalid %%xn code");
+	    output_operand_lossage ("无效的 %%xn 代码");
 	    return;
 	  }
 	fputs (s, file);
@@ -7730,7 +7730,7 @@ print_operand (FILE *file, rtx x, int code)
 	fputs (" glc", file);
       return;
     default:
-      output_operand_lossage ("invalid %%xn code");
+      output_operand_lossage ("无效的 %%xn 代码");
     }
   gcc_unreachable ();
 }

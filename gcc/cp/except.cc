@@ -639,8 +639,7 @@ build_throw (location_t loc, tree exp, tsubst_flags_t complain)
     }
 
   if (exp && null_node_p (exp) && (complain & tf_warning))
-    warning_at (loc, 0,
-		"throwing NULL, which has integral, not pointer type");
+    warning_at (loc, 0,"抛出 NULL，它的类型是整数而不是指针");
 
   if (exp && !is_admissible_throw_operand_or_catch_parameter (exp,
 							      /*is_throw=*/true,
@@ -744,7 +743,7 @@ build_throw (location_t loc, tree exp, tsubst_flags_t complain)
 	  if (exp == error_mark_node)
 	    {
 	      if (complain & tf_error)
-		inform (exp_loc, "  in thrown expression");
+		inform (exp_loc,"  在抛出的表达式中");
 	      return error_mark_node;
 	    }
 	}
@@ -1036,8 +1035,7 @@ check_handlers (tree handlers)
 	if (tsi_end_p (i))
 	  break;
 	if (TREE_TYPE (handler) == NULL_TREE)
-	  permerror (EXPR_LOCATION (handler), "%<...%>"
-		     " handler must be the last handler for its try block");
+	  permerror (EXPR_LOCATION (handler),"%<...%>处理者必须是其 try 块中的最后一个处理者");
 	else
 	  check_handlers_1 (handler, i);
       }

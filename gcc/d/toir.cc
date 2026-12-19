@@ -222,7 +222,7 @@ add_stmt (tree t)
       t = TREE_OPERAND (t, 0);
 
       if (TREE_CODE (TREE_TYPE (t)) != REFERENCE_TYPE)
-	warning (OPT_Wunused_value, "value computed is not used");
+	warning (OPT_Wunused_value,"计算出的值未被使用");
     }
 
   if (TREE_CODE (t) == CALL_EXPR && CALL_EXPR_FN (t) != NULL_TREE

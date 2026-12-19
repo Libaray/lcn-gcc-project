@@ -114,7 +114,7 @@ Target RejectNegative Undocumented Ignore
 
 mpowerpc64
 Target Mask(POWERPC64) Var(rs6000_isa_flags)
-Use PowerPC-64 instruction set.
+使用 PowerPC-64 指令集。
 
 mpowerpc-gpopt
 Target Mask(PPC_GPOPT) Var(rs6000_isa_flags)
@@ -149,7 +149,7 @@ Target RejectNegative Undocumented WarnRemoved
 
 maltivec
 Target Mask(ALTIVEC) Var(rs6000_isa_flags)
-Use AltiVec instructions.
+使用 AltiVec 指令。
 
 mhard-dfp
 Target Mask(DFP) Var(rs6000_isa_flags)
@@ -342,16 +342,16 @@ Max number of bytes to compare.
 
 misel
 Target Mask(ISEL) Var(rs6000_isa_flags)
-Generate isel instructions.
+生成 isel 指令。
 
 mdebug=
 Target RejectNegative Joined
--mdebug=	Enable debug output.
+-mdebug=	启用调试输出。
 
 ; Altivec ABI
 mabi=altivec
 Target RejectNegative Var(rs6000_altivec_abi) Save
-Use the AltiVec ABI extensions.
+使用 AltiVec ABI 扩展。
 
 mabi=no-altivec
 Target RejectNegative Var(rs6000_altivec_abi, 0)
@@ -369,21 +369,21 @@ Do not use the AIX Vector Extended ABI.
 ; PPC64 Linux ELF ABI
 mabi=elfv1
 Target RejectNegative Var(rs6000_elf_abi, 1) Save
-Use the ELFv1 ABI.
+使用 ELFv1 ABI。
 
 mabi=elfv2
 Target RejectNegative Var(rs6000_elf_abi, 2)
-Use the ELFv2 ABI.
+使用 ELFv2 ABI。
 
 ; These are here for testing during development only, do not document
 ; in the manual please.
 
 ; If we want Darwin's struct-by-value-in-regs ABI.
 mabi=d64
-Target RejectNegative Undocumented Warn(using darwin64 ABI) Var(rs6000_darwin64_abi) Save
+Target RejectNegative Undocumented Warn(使用 darwin64 ABI) Var(rs6000_darwin64_abi) Save
 
 mabi=d32
-Target RejectNegative Undocumented Warn(using old darwin ABI) Var(rs6000_darwin64_abi, 0)
+Target RejectNegative Undocumented Warn(使用旧式的 Darwin ABI) Var(rs6000_darwin64_abi, 0)
 
 mabi=ieeelongdouble
 Target RejectNegative Var(rs6000_ieeequad) Save
@@ -393,11 +393,11 @@ Target RejectNegative Var(rs6000_ieeequad, 0)
 
 mcpu=
 Target RejectNegative Joined Var(rs6000_cpu_index) Init(-1) Enum(rs6000_cpu_opt_value) Save
--mcpu=	Use features of and schedule code for given CPU.
+-mcpu=	使用指定 CPU 的特性和调度代码。
 
 mtune=
 Target RejectNegative Joined Var(rs6000_tune_index) Init(-1) Enum(rs6000_cpu_opt_value) Save
--mtune=	Schedule code for given CPU.
+-mtune=	为指定的 CPU 调度代码。
 
 mtraceback=
 Target RejectNegative Joined Enum(rs6000_traceback_type) Var(rs6000_traceback)
@@ -450,7 +450,7 @@ Specify alignment of structure fields default/natural.
 
 Enum
 Name(rs6000_alignment_flags) Type(unsigned char)
-Valid arguments to -malign-:
+-malign- 的有效参数为：
 
 EnumValue
 Enum(rs6000_alignment_flags) String(power) Value(MASK_ALIGN_POWER)

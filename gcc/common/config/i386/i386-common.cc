@@ -2087,7 +2087,7 @@ ix86_supports_split_stack (bool report,
 #endif
     {
       if (report)
-	error ("%<-fsplit-stack%> currently only supported on GNU/Linux");
+	error ("%<-fsplit-stack%>只在 GNU/Linux 下被支持");
       return false;
     }
 
@@ -2097,8 +2097,7 @@ ix86_supports_split_stack (bool report,
   if (!HAVE_GAS_CFI_PERSONALITY_DIRECTIVE)
     {
       if (report)
-	error ("%<-fsplit-stack%> requires "
-	       "assembler support for CFI directives");
+	error ("%<-fsplit-stack%>需要汇编器支持 CFI 伪指令");
       ret = false;
     }
 #endif

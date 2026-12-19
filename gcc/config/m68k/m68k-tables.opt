@@ -22,7 +22,7 @@
 
 Enum
 Name(target_device) Type(enum target_device)
-Known M68K CPUs (for use with the -mcpu= option):
+已知 M68K 处理器 (用于 -mcpu= 选项)：
 
 EnumValue
 Enum(target_device) String(68000) Value(m68000)
@@ -362,7 +362,7 @@ Enum(target_device) String(fidoa) Value(fidoa)
 
 Enum
 Name(uarch_type) Type(enum uarch_type)
-Known M68K microarchitectures (for use with the -mtune= option):
+已知 M68K 微架构 (用于 -mtune= 选项)：
 
 EnumValue
 Enum(uarch_type) String(68000) Value(u68000)
@@ -408,7 +408,7 @@ Enum(uarch_type) String(cfv4e) Value(ucfv4e)
 
 Enum
 Name(m68k_isa) Type(int)
-Known M68K ISAs (for use with the -march= option):
+已知 M68K ISA (用于 -march= 选项)：
 
 EnumValue
 Enum(m68k_isa) String(68000) Value(0)

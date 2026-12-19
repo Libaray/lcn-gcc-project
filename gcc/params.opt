@@ -1005,7 +1005,7 @@ Which -fsched-pressure algorithm to apply.
 
 -param=sched-spec-prob-cutoff=
 Common Joined UInteger Var(param_sched_spec_prob_cutoff) Init(40) IntegerRange(0, 100) Param Optimization
-The minimal probability of speculation success (in percents), so that speculative insn will be scheduled.
+以百分比表示的投机成功的最小概率，影响对投机指令的调度。
 
 -param=sched-state-edge-prob-cutoff=
 Common Joined UInteger Var(param_sched_state_edge_prob_cutoff) Init(10) IntegerRange(0, 100) Param Optimization

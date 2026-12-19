@@ -691,7 +691,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 
 	  cpp_pedwarning_with_line
 	    (pfile, CPP_W_PEDANTIC, virtual_location, 0,
-	     "fixed-point constants are a GCC extension");
+	     "定点常量是一个 GCC 扩展");
 	  goto syntax_ok;
 	}
       else
@@ -718,13 +718,13 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
       if (radix == 2)
 	{
 	  cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-			       "invalid prefix %<0b%> for floating constant");
+			       "浮点常量的 %<0b%> 前缀无效");
 	  return CPP_N_INVALID;
 	}
       if (zero_o_prefix)
 	{
 	  cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-			       "invalid prefix %<0o%> for floating constant");
+			       "浮点常量的 %<0o%> 前缀无效");
 	  return CPP_N_INVALID;
 	}
 
@@ -737,12 +737,10 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	{
 	  if (CPP_OPTION (pfile, cplusplus))
 	    cpp_pedwarning_with_line (pfile, CPP_W_CXX17_EXTENSIONS,
-				      virtual_location, 0, "use of C++17 "
-				      "hexadecimal floating constant");
+				      virtual_location, 0, "使用 C++17 式的 16 进制浮点常量");
 	  else
 	    cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC,
-				      virtual_location, 0, "use of C99 "
-				      "hexadecimal floating constant");
+				      virtual_location, 0, "使用 C99 式的 16 进制浮点常量");
 	}
 
       if (float_flag == AFTER_EXPON)
@@ -786,8 +784,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	  else
 	    {
 	      cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-				   "invalid suffix %<%.*s%> on floating "
-				   "constant", (int) (limit - str), str);
+				   "浮点常量的 %<%.*s%> 后缀无效", (int) (limit - str), str);
 	      return CPP_N_INVALID;
 	    }
 	}
@@ -797,7 +794,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	  && CPP_WTRADITIONAL (pfile)
 	  && ! cpp_sys_macro_p (pfile))
 	cpp_warning_with_line (pfile, CPP_W_TRADITIONAL, virtual_location, 0,
-			       "traditional C rejects the %<%.*s%> suffix",
+			       "传统 C 不接受 %<%.*s%> 后缀",
 			       (int) (limit - str), str);
 
       /* A suffix for double is a GCC extension via decimal float support.
@@ -806,27 +803,26 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
       if (result == CPP_N_MEDIUM)
 	cpp_pedwarning_with_line
 	  (pfile, CPP_W_PEDANTIC, virtual_location, 0,
-	   "suffix for double constant is a GCC extension");
+	   "双精度常量后缀是一个 GCC 扩展");
 
       /* Radix must be 10 for decimal floats.  */
       if ((result & CPP_N_DFLOAT) && radix != 10)
         {
           cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-			       "invalid suffix %<%.*s%> with hexadecimal "
-			       "floating constant", (int) (limit - str), str);
+			       "十六进制浮点常量的 %<%.*s%> 后缀无效", (int) (limit - str), str);
           return CPP_N_INVALID;
         }
 
       if (result & (CPP_N_FRACT | CPP_N_ACCUM))
 	cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC, virtual_location, 0,
-				  "fixed-point constants are a GCC extension");
+				  "定点常量是一个 GCC 扩展");
 
       if (result & CPP_N_DFLOAT)
 	{
 	  if (!CPP_OPTION (pfile, dfp_constants))
 	    cpp_pedwarning_with_line
 	      (pfile, CPP_W_PEDANTIC, virtual_location, 0,
-	       "decimal floating constants are a C23 feature");
+	       "十进制浮点常量是一个 C23 特性");
 	  else if (CPP_OPTION (pfile, cpp_warn_c11_c23_compat) > 0)
 	    cpp_warning_with_line (pfile, CPP_W_C11_C23_COMPAT,
 				   virtual_location, 0,
@@ -850,8 +846,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	  else
 	    {
 	      cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-				   "invalid suffix %<%.*s%> on integer "
-				   "constant", (int) (limit - str), str);
+				   "整数常量的 %<%.*s%> 后缀无效", (int) (limit - str), str);
 	      return CPP_N_INVALID;
 	    }
 	}
@@ -867,7 +862,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	  if (u_or_i || large)
 	    cpp_warning_with_line (pfile, large ? CPP_W_LONG_LONG : CPP_W_TRADITIONAL,
 				   virtual_location, 0,
-				   "traditional C rejects the %<%.*s%> suffix",
+				   "传统 C 不接受 %<%.*s%> 后缀",
 				   (int) (limit - str), str);
 	}
 
@@ -875,8 +870,8 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	  && CPP_OPTION (pfile, cpp_warn_long_long))
         {
           const char *message = CPP_OPTION (pfile, cplusplus)
-				? N_("use of C++11 long long integer constant")
-		                : N_("use of C99 long long integer constant");
+				? N_("使用 C++11 long long 整数常量")
+		                : N_("使用 C99 long long 整数常量");
 
 	  if (CPP_OPTION (pfile, c99))
             cpp_warning_with_line (pfile, CPP_W_LONG_LONG, virtual_location,
@@ -891,8 +886,8 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
        {
 	  const char *message
 	    = (result & CPP_N_UNSIGNED) == CPP_N_UNSIGNED
-	      ? N_("use of C++23 %<size_t%> integer constant")
-	      : N_("use of C++23 %<make_signed_t<size_t>%> integer constant");
+	      ? N_("使用 C++23 %<size_t%> 整数常量")
+	      : N_("使用 C++23 %<make_signed_t<size_t>%> 整数常量");
 	  cpp_warning_with_line (pfile, CPP_W_SIZE_T_LITERALS,
 				 virtual_location, 0, message);
        }
@@ -902,8 +897,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	{
 	  if (CPP_OPTION (pfile, cpp_warn_c11_c23_compat) > 0)
 	    {
-	      const char *message = N_("ISO C does not support literal "
-				       "%<wb%> suffixes before C23");
+	      const char *message = N_("在 C23 之前，ISO C 不支持字面量 %<wb%> 后缀");
 	      if (CPP_PEDANTIC (pfile) && !CPP_OPTION (pfile, true_false))
 		cpp_pedwarning_with_line (pfile, CPP_W_C11_C23_COMPAT,
 					  virtual_location, 0, message);
@@ -913,8 +907,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	    }
 	  else if (!CPP_OPTION (pfile, true_false))
 	    {
-	      const char *message = N_("ISO C does not support literal "
-				       "%<wb%> suffixes before C23");
+	      const char *message = N_("在 C23 之前，ISO C 不支持字面量 %<wb%> 后缀");
 	      cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC,
 					virtual_location, 0, message);
 	    }
@@ -928,7 +921,7 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
     {
       if (CPP_OPTION (pfile, cplusplus) || (result & CPP_N_FLOATING) == 0)
 	cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC, virtual_location, 0,
-				  "imaginary constants are a GCC extension");
+				  "虚数常量是一个 GCC 扩展");
       else
 	{
 	  bool warned = false;
@@ -936,12 +929,11 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	    warned
 	      = cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC,
 					  virtual_location, 0,
-					  "imaginary constants are a C2Y "
-					  "feature or GCC extension");
+					  "虚数常量是一个 C2Y 特性或 GCC 扩展");
 	  if (!warned && CPP_OPTION (pfile, cpp_warn_c23_c2y_compat) > 0)
 	    cpp_warning_with_line (pfile, CPP_W_C23_C2Y_COMPAT,
 				   virtual_location, 0,
-				   "imaginary constants are a C2Y feature");
+				   "虚数常量是一个 C2Y 特性");
 	}
     }
   if (radix == 2)
@@ -953,17 +945,17 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
 	    warned
 	      = (cpp_pedwarning_with_line
 		 (pfile, CPP_W_CXX14_EXTENSIONS, virtual_location, 0,
-		  "binary constants are a C++14 feature or GCC extension"));
+		  "二进制常量是一个 C++14 特性或 GCC 扩展"));
 	  else
 	    warned
 	      = (cpp_pedwarning_with_line
 		 (pfile, CPP_W_PEDANTIC, virtual_location, 0,
-		  "binary constants are a C23 feature or GCC extension"));
+		  "二进制常量是一个 C23 特性或 GCC 扩展"));
 	}
       if (!warned && CPP_OPTION (pfile, cpp_warn_c11_c23_compat) > 0)
 	cpp_warning_with_line (pfile, CPP_W_C11_C23_COMPAT,
 			       virtual_location, 0,
-			       "binary constants are a C23 feature");
+			       "二进制常量是一个 C23 特性");
     }
   if (zero_o_prefix)
     {
@@ -971,12 +963,11 @@ cpp_classify_number (cpp_reader *pfile, const cpp_token *token,
       if (!CPP_OPTION (pfile, octal_constants) && CPP_PEDANTIC (pfile))
 	warned
 	  = cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC, virtual_location,
-				      0, "%<0o%> prefixed constants are a C2Y "
-					 "feature or GCC extension");
+				      0, "%<0o%> 前缀常量是一个 C2Y 特性或 GCC 扩展");
       if (!warned && CPP_OPTION (pfile, cpp_warn_c23_c2y_compat) > 0)
 	cpp_warning_with_line (pfile, CPP_W_C23_C2Y_COMPAT,
 			       virtual_location, 0,
-			       "%<0o%> prefixed constants are a C2Y feature");
+			       "%<0o%> 前缀常量是一个 C2Y 特性");
     }
 
   if (radix == 10)
@@ -1074,7 +1065,7 @@ cpp_interpret_integer (cpp_reader *pfile, const cpp_token *token,
 
       if (overflow && !(type & CPP_N_USERDEF))
 	cpp_error (pfile, CPP_DL_PEDWARN,
-		   "integer constant is too large for its type");
+		   "整数常量值超出其类型");
       /* If too big to be signed, consider it unsigned.  Only warn for
 	 decimal numbers.  Traditional numbers were always signed (but
 	 we still honor an explicit U suffix); but we only have
@@ -1105,7 +1096,7 @@ cpp_interpret_integer (cpp_reader *pfile, const cpp_token *token,
 	    cpp_error (pfile, (CPP_OPTION (pfile, c99)
 			       ? CPP_DL_PEDWARN
 			       : CPP_DL_WARNING),
-		       "integer constant is so large that it is unsigned");
+		       "整数常量太大，认定为 unsigned");
 	  result.unsignedp = true;
 	}
     }
@@ -1186,7 +1177,7 @@ parse_defined (cpp_reader *pfile)
   cpp_context *initial_context = pfile->context;
 
   if (pfile->state.in_directive == 3)
-    cpp_error (pfile, CPP_DL_ERROR, "%<defined%> in %<#embed%> parameter");
+    cpp_error (pfile, CPP_DL_ERROR, "%<defined%> 在 %<#embed%> 参数中");
 
   /* Don't expand macros.  */
   pfile->state.prevent_expansion++;
@@ -1203,14 +1194,14 @@ parse_defined (cpp_reader *pfile)
       node = token->val.node.node;
       if (paren && cpp_get_token (pfile)->type != CPP_CLOSE_PAREN)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, "missing %<)%> after %<defined%>");
+	  cpp_error (pfile, CPP_DL_ERROR, "%<defined%> 后出现 %<)%>");
 	  node = 0;
 	}
     }
   else
     {
       cpp_error (pfile, CPP_DL_ERROR,
-		 "operator %<defined%> requires an identifier");
+		 "操作符 %<defined%> 需要一个标识符");
       if (token->flags & NAMED_OP)
 	{
 	  cpp_token op;
@@ -1218,7 +1209,7 @@ parse_defined (cpp_reader *pfile)
 	  op.flags = 0;
 	  op.type = token->type;
 	  cpp_error (pfile, CPP_DL_ERROR,
-		     "(%qs is an alternative token for %qs in C++)",
+		     "(在 C++ 中“%qs”会是“%qs”的替代标识符)",
 		     cpp_token_as_text (pfile, token),
 		     cpp_token_as_text (pfile, &op));
 	}
@@ -1231,7 +1222,7 @@ parse_defined (cpp_reader *pfile)
 	   || initial_context != &pfile->base_context)
 	  && CPP_OPTION (pfile, warn_expansion_to_defined))
         cpp_pedwarning (pfile, CPP_W_EXPANSION_TO_DEFINED,
-		        "this use of %<defined%> may not be portable");
+		        "使用 %<defined%> 可能不利于移植");
       is_defined = _cpp_defined_macro_p (node);
       if (!_cpp_maybe_notify_macro_use (pfile, node, token->src_loc))
 	/* It wasn't a macro after all.  */
@@ -1276,18 +1267,18 @@ eval_token (cpp_reader *pfile, const cpp_token *token,
       temp = cpp_classify_number (pfile, token, NULL, virtual_location);
       if (temp & CPP_N_USERDEF)
 	cpp_error (pfile, CPP_DL_ERROR,
-		   "user-defined literal in preprocessor expression");
+		   "预处理表达式中的用户定义字面量");
       switch (temp & CPP_N_CATEGORY)
 	{
 	case CPP_N_FLOATING:
 	  cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-			       "floating constant in preprocessor expression");
+			       "浮点常量出现在预处理表达式中");
 	  break;
 	case CPP_N_INTEGER:
 	  if (!(temp & CPP_N_IMAGINARY))
 	    return cpp_interpret_integer (pfile, token, temp);
 	  cpp_error_with_line (pfile, CPP_DL_ERROR, virtual_location, 0,
-			       "imaginary number in preprocessor expression");
+			       "预处理表达式中出现虚数");
 	  break;
 
 	case CPP_N_INVALID:
@@ -1336,7 +1327,7 @@ eval_token (cpp_reader *pfile, const cpp_token *token,
 	  result.low = 0;
 	  if (CPP_OPTION (pfile, warn_undef) && !pfile->state.skip_eval)
 	    cpp_warning_with_line (pfile, CPP_W_UNDEF, virtual_location, 0,
-				   "%qs is not defined, evaluates to %<0%>",
+				   "%qs 未定义，计算结果为 %<0%>",
 				   NODE_NAME (token->val.node.node));
 	}
       break;
@@ -1348,11 +1339,11 @@ eval_token (cpp_reader *pfile, const cpp_token *token,
 	     warning here.  */
 	  if (cpp_pedwarning_with_line (pfile, CPP_W_PEDANTIC,
 					virtual_location, 0,
-					"assertions are a GCC extension"))
+					"断言是一个 GCC 扩展"))
 	    ;
 	  else if (CPP_OPTION (pfile, cpp_warn_deprecated))
 	    cpp_warning_with_line (pfile, CPP_W_DEPRECATED, virtual_location, 0,
-				   "assertions are a deprecated extension");
+				   "断言是一个已过时的 GCC 扩展");
 	}
       _cpp_test_assertion (pfile, &temp);
       result.high = 0;
@@ -1616,7 +1607,7 @@ _cpp_parse_expr (cpp_reader *pfile, const char *dir,
   if (top != pfile->op_stack)
     {
       cpp_error_with_line (pfile, CPP_DL_ICE, top->loc, 0,
-			   "unbalanced stack in %s", dir);
+			   "%s 中堆栈不平衡", dir);
     syntax_error:
       return false;  /* Return false on syntax error.  */
     }
@@ -1630,13 +1621,13 @@ _cpp_parse_expr (cpp_reader *pfile, const char *dir,
 	  && !num_positive (top->value, CPP_OPTION (pfile, precision)))
 	{
 	  cpp_error_with_line (pfile, CPP_DL_ERROR, top->loc, 0,
-			       "negative embed parameter operand");
+			       "嵌入参数操作数为负数");
 	  return 1;
 	}
       if (top->value.high)
 	{
 	  cpp_error_with_line (pfile, CPP_DL_ERROR, top->loc, 0,
-			       "too large embed parameter operand");
+			       "嵌入参数操作数过大");
 	  return 1;
 	}
       return top->value.low;
@@ -1655,7 +1646,7 @@ reduce (cpp_reader *pfile, struct op *top, enum cpp_ttype op)
   if (top->op <= CPP_EQ || top->op > CPP_LAST_CPP_OP + 2)
     {
     bad_op:
-      cpp_error (pfile, CPP_DL_ICE, "impossible operator '%u'", top->op);
+      cpp_error (pfile, CPP_DL_ICE, "不可能的操作‘%u’", top->op);
       return 0;
     }
 
@@ -1756,7 +1747,7 @@ reduce (cpp_reader *pfile, struct op *top, enum cpp_ttype op)
 	    {
 	      cpp_error_with_line (pfile, CPP_DL_ERROR,
 				   top->token->src_loc,
-				   0, "missing %<)%> in expression");
+				   0, "表达式中缺少 %<)%>");
 	      return 0;
 	    }
 	  top--;
@@ -1785,7 +1776,7 @@ reduce (cpp_reader *pfile, struct op *top, enum cpp_ttype op)
 	  /* COMMA and COLON should not reduce a QUERY operator.  */
 	  if (op == CPP_COMMA || op == CPP_COLON)
 	    return top;
-	  cpp_error (pfile, CPP_DL_ERROR, "%<?%> without following %<:%>");
+	  cpp_error (pfile, CPP_DL_ERROR, "%<?%> 后没有 %<:%>");
 	  return 0;
 
 	default:
@@ -1795,12 +1786,12 @@ reduce (cpp_reader *pfile, struct op *top, enum cpp_ttype op)
       top--;
       if (top->value.overflow && !pfile->state.skip_eval)
 	cpp_error (pfile, CPP_DL_PEDWARN,
-		   "integer overflow in preprocessor expression");
+		   "预处理表达式中整数溢出");
     }
 
   if (op == CPP_CLOSE_PAREN)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "missing %<(%> in expression");
+      cpp_error (pfile, CPP_DL_ERROR, "表达式中缺少 %<(%>");
       return 0;
     }
 
@@ -1832,12 +1823,11 @@ check_promotion (cpp_reader *pfile, const struct op *op)
     {
       if (!num_positive (op[-1].value, CPP_OPTION (pfile, precision)))
 	cpp_error_with_line (pfile, CPP_DL_WARNING, op[-1].loc, 0,
-			     "the left operand of %qs changes sign when "
-			     "promoted", cpp_token_as_text (pfile, op->token));
+			     "%qs 的左操作数在提升时变换了符号", cpp_token_as_text (pfile, op->token));
     }
   else if (!num_positive (op->value, CPP_OPTION (pfile, precision)))
     cpp_error_with_line (pfile, CPP_DL_WARNING, op->loc, 0,
-	       "the right operand of %qs changes sign when promoted",
+	       "%qs 的右操作数在提升时变换了符号",
 	       cpp_token_as_text (pfile, op->token));
 }
 
@@ -2114,7 +2104,7 @@ num_unary_op (cpp_reader *pfile, cpp_num num, enum cpp_ttype op)
     case CPP_UPLUS:
       if (CPP_WTRADITIONAL (pfile) && !pfile->state.skip_eval)
 	cpp_warning (pfile, CPP_W_TRADITIONAL,
-		     "traditional C rejects the unary plus operator");
+		     "传统 C 不接受单目 + 运算符");
       num.overflow = false;
       break;
 
@@ -2212,7 +2202,7 @@ num_binary_op (cpp_reader *pfile, cpp_num lhs, cpp_num rhs, enum cpp_ttype op)
       if (CPP_PEDANTIC (pfile) && (!CPP_OPTION (pfile, c99)
 				   || !pfile->state.skip_eval))
 	cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-			"comma operator in operand of #%s",
+			"#%s 操作数中出现逗号",
 			pfile->state.in_directive == 3
 			? "embed" : "if");
       lhs = rhs;
@@ -2350,7 +2340,7 @@ num_div_op (cpp_reader *pfile, cpp_num lhs, cpp_num rhs, enum cpp_ttype op,
     {
       if (!pfile->state.skip_eval)
 	cpp_error_with_line (pfile, CPP_DL_ERROR, location, 0,
-			     "division by zero in #%s",
+			     "#%s 中用零做除数",
 			     pfile->state.in_directive == 3
 			     ? "embed" : "if");
       lhs.unsignedp = unsignedp;

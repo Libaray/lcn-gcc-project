@@ -60,7 +60,7 @@ dlclose (void *handle)
 static const char *
 dlerror (void)
 {
-  return _("Unable to load DLL.");
+  return _("无法加载 DLL。");
 }
 
 #endif /* !defined (HAVE_DLFCN_H) && defined (_WIN32)  */

@@ -240,7 +240,7 @@ check_eol_1 (cpp_reader *pfile, bool expand, enum cpp_warning_reason reason)
   if (! SEEN_EOL () && (expand
 			? cpp_get_token (pfile)
 			: _cpp_lex_token (pfile))->type != CPP_EOF)
-    cpp_pedwarning (pfile, reason, "extra tokens at end of %<#%s%> directive",
+    cpp_pedwarning (pfile, reason,"%<#%s%> 指示的末尾有多余的标识符",
 		    pfile->directive->name);
 }
 
@@ -282,8 +282,7 @@ check_eol_return_comments (cpp_reader *pfile)
 	  if (tok->type == CPP_EOF)
 	    break;
 	  if (tok->type != CPP_COMMENT)
-	    cpp_error (pfile, CPP_DL_PEDWARN,
-		       "extra tokens at end of #%s directive",
+	    cpp_error (pfile, CPP_DL_PEDWARN,"#%s 指示的末尾有多余的标识符",
 		       pfile->directive->name);
 	  else
 	    {
@@ -392,35 +391,30 @@ directive_diagnostics (cpp_reader *pfile, const directive *dir, int indented)
       if (dir->origin == EXTENSION
 	  && !(dir == &dtable[T_IMPORT] && CPP_OPTION (pfile, objc)))
 	warned
-	  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-			    "%<#%s%> is a GCC extension", dir->name);
+	  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"%<#%s%> 是一个 GCC 扩展", dir->name);
       if (!warned && dir == &dtable[T_WARNING])
 	{
 	  if (CPP_PEDANTIC (pfile) && !CPP_OPTION (pfile, warning_directive))
 	    {
 	      if (CPP_OPTION (pfile, cplusplus))
 		warned
-		  = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,
-				    "%<#%s%> before C++23 is a GCC extension",
+		  = cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,"%<#%s%> 在C++23以前是一个 GCC 扩展",
 				    dir->name);
 	      else
 		warned
-		  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				    "%<#%s%> before C23 is a GCC extension",
+		  = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"%<#%s%> 在C23以前是一个 GCC 扩展",
 				    dir->name);
 	    }
 
 	  if (!warned && CPP_OPTION (pfile, cpp_warn_c11_c23_compat) > 0)
-	    warned = cpp_warning (pfile, CPP_W_C11_C23_COMPAT,
-				  "%<#%s%> before C23 is a GCC extension",
+	    warned = cpp_warning (pfile, CPP_W_C11_C23_COMPAT,"%<#%s%> 在C23以前是一个 GCC 扩展",
 				  dir->name);
 	}
 
       if (((dir->flags & DEPRECATED) != 0
 	   || (dir == &dtable[T_IMPORT] && !CPP_OPTION (pfile, objc)))
 	  && !warned)
-	cpp_warning (pfile, CPP_W_DEPRECATED,
-                     "%<#%s%> is a deprecated GCC extension", dir->name);
+	cpp_warning (pfile, CPP_W_DEPRECATED,"%<#%s%> 是一个已过时的 GCC 扩展", dir->name);
     }
 
   /* Traditionally, a directive is ignored unless its # is in
@@ -432,16 +426,12 @@ directive_diagnostics (cpp_reader *pfile, const directive *dir, int indented)
   if (CPP_WTRADITIONAL (pfile))
     {
       if (dir == &dtable[T_ELIF])
-	cpp_warning (pfile, CPP_W_TRADITIONAL,
-		     "suggest not using %<#elif%> in traditional C");
+	cpp_warning (pfile, CPP_W_TRADITIONAL,"建议在传统 C 中不使用 %<#elif%>");
       else if (indented && dir->origin == KANDR)
-	cpp_warning (pfile, CPP_W_TRADITIONAL,
-		     "traditional C ignores %<#%s%> with the %<#%> indented",
+	cpp_warning (pfile, CPP_W_TRADITIONAL,"当 %<#%> 有缩进时传统 C 忽略 %<#%s%>",
 		     dir->name);
       else if (!indented && dir->origin != KANDR)
-	cpp_warning (pfile, CPP_W_TRADITIONAL,
-		     "suggest hiding %<#%s%> from traditional C with an "
-		     "indented %<#%>", dir->name);
+	cpp_warning (pfile, CPP_W_TRADITIONAL,"建议使用缩进的 %<#%> 以让 %<#%s%> 对传统 C 不可见", dir->name);
     }
 }
 
@@ -464,9 +454,7 @@ _cpp_handle_directive (cpp_reader *pfile, bool indented)
 
   if (was_parsing_args)
     {
-      cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-		      "embedding a directive within macro arguments is not "
-		      "portable");
+      cpp_pedwarning (pfile, CPP_W_PEDANTIC,"将一个指示嵌入宏参数中是不可移植的");
       pfile->state.parsing_args = 0;
       pfile->state.prevent_expansion = 0;
     }
@@ -493,8 +481,7 @@ _cpp_handle_directive (cpp_reader *pfile, bool indented)
       dir = &linemarker_dir;
       if (! CPP_OPTION (pfile, preprocessed)
 	  && ! pfile->state.skipping)
-	cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-			"style of line directive is a GCC extension");
+	cpp_pedwarning (pfile, CPP_W_PEDANTIC,"line 指示的风格是一个 GCC 扩展");
     }
 
   if (dir)
@@ -568,14 +555,11 @@ _cpp_handle_directive (cpp_reader *pfile, bool indented)
 	      source_range misspelled_token_range
 		= get_range_from_loc (pfile->line_table, dname->src_loc);
 	      richloc.add_fixit_replace (misspelled_token_range, hint);
-	      cpp_error_at (pfile, CPP_DL_ERROR, &richloc,
-			    "invalid preprocessing directive #%s;"
-			    " did you mean #%s?",
+	      cpp_error_at (pfile, CPP_DL_ERROR, &richloc,"无效的预处理指令 #%s；你是说 #%s 吗？",
 			    unrecognized, hint);
 	    }
 	  else
-	    cpp_error (pfile, CPP_DL_ERROR,
-		       "invalid preprocessing directive #%s",
+	    cpp_error (pfile, CPP_DL_ERROR,"无效的预处理指示 #%s",
 		       unrecognized);
 	}
     }
@@ -652,21 +636,18 @@ lex_macro_node (cpp_reader *pfile, bool is_def_or_undef)
 
       if (is_def_or_undef
 	  && node == pfile->spec_nodes.n_defined)
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "%qs cannot be used as a macro name",
+	cpp_error (pfile, CPP_DL_ERROR,"%qs 不能被用作宏名",
 		   NODE_NAME (node));
       else if (! (node->flags & NODE_POISONED))
 	return node;
     }
   else if (token->flags & NAMED_OP)
-    cpp_error (pfile, CPP_DL_ERROR,
-	       "%qs cannot be used as a macro name as it is an operator "
-	       "in C++", NODE_NAME (token->val.node.node));
+    cpp_error (pfile, CPP_DL_ERROR,"%qs 不能被用作宏名，因为它是 C++ 中的一个操作符", NODE_NAME (token->val.node.node));
   else if (token->type == CPP_EOF)
-    cpp_error (pfile, CPP_DL_ERROR, "no macro name given in %<#%s%> directive",
+    cpp_error (pfile, CPP_DL_ERROR,"%<#%s%> 指示中未给出宏名",
 	       pfile->directive->name);
   else
-    cpp_error (pfile, CPP_DL_ERROR, "macro names must be identifiers");
+    cpp_error (pfile, CPP_DL_ERROR,"宏名必须是标识符");
 
   return NULL;
 }
@@ -739,12 +720,10 @@ do_undef (cpp_reader *pfile)
       if (cpp_macro_p (node))
 	{
 	  if (node->flags & NODE_WARN)
-	    cpp_error (pfile, CPP_DL_WARNING,
-		       "undefining %qs", NODE_NAME (node));
+	    cpp_error (pfile, CPP_DL_WARNING,"取消对 %qs 的定义", NODE_NAME (node));
 	  else if (cpp_builtin_macro_p (node)
 		   && CPP_OPTION (pfile, warn_builtin_macro_redefined))
-	    cpp_warning (pfile, CPP_W_BUILTIN_MACRO_REDEFINED,
-			 "undefining %qs", NODE_NAME (node));
+	    cpp_warning (pfile, CPP_W_BUILTIN_MACRO_REDEFINED,"取消对 %qs 的定义", NODE_NAME (node));
 
 	  if (node->value.macro
 	      && CPP_OPTION (pfile, warn_unused_macros))
@@ -801,8 +780,7 @@ glue_header_name (cpp_reader *pfile)
 	break;
       if (token->type == CPP_EOF)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR,
-		     "missing terminating %<>%> character");
+	  cpp_error (pfile, CPP_DL_ERROR,"缺少结尾的 %<>%> 字符");
 	  break;
 	}
 
@@ -861,8 +839,7 @@ parse_include (cpp_reader *pfile, int *pangle_brackets,
 	dir = UC"pragma GCC dependency";
       else
 	dir = pfile->directive->name;
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "%<#%s%> expects %<\"FILENAME\"%> or %<<FILENAME>%>", dir);
+      cpp_error (pfile, CPP_DL_ERROR,"%<#%s%> 需要 %<\"FILENAME\"%> 或 %<<FILENAME>%>", dir);
 
       return NULL;
     }
@@ -907,8 +884,7 @@ do_include_common (cpp_reader *pfile, enum include_type type)
 
   if (!*fname)
     {
-      cpp_error_with_line (pfile, CPP_DL_ERROR, location, 0,
-			   "empty filename in #%s",
+      cpp_error_with_line (pfile, CPP_DL_ERROR, location, 0,"#%s 中文件名为空",
 			   pfile->directive->name);
       goto done;
     }
@@ -916,9 +892,7 @@ do_include_common (cpp_reader *pfile, enum include_type type)
   /* Prevent #include recursion.  */
   if (pfile->line_table->depth >= CPP_OPTION (pfile, max_include_depth))
     cpp_error (pfile,
-	       CPP_DL_ERROR,
-	       "%<#include%> nested depth %u exceeds maximum of %u"
-	       " (use %<-fmax-include-depth=DEPTH%> to increase the maximum)",
+	       CPP_DL_ERROR,"%<#include%> 嵌套深度 %u 超出了最大值 %u（使用 %<-fmax-include-depth=DEPTH%> 来增加最大值）",
 	       pfile->line_table->depth,
 	       CPP_OPTION (pfile, max_include_depth));
   else
@@ -961,8 +935,7 @@ do_include_next (cpp_reader *pfile)
      search logic.  */
   if (_cpp_in_main_source_file (pfile))
     {
-      cpp_error (pfile, CPP_DL_WARNING,
-		 "%<#include_next%> in primary source file");
+      cpp_error (pfile, CPP_DL_WARNING,"%<#include_next%> 出现在主源文件中");
       type = IT_INCLUDE;
     }
   do_include_common (pfile, type);
@@ -1034,7 +1007,7 @@ skip_balanced_token_seq (cpp_reader *pfile, cpp_ttype end,
 	    case CPP_CLOSE_BRACE: c = '{'; break;
 	    default: abort ();
 	    }
-	  cpp_error (pfile, CPP_DL_ERROR, "unbalanced '%c'", c);
+	  cpp_error (pfile, CPP_DL_ERROR,"不平衡的“%c”", c);
 	  return;
 	}
       token = cpp_get_token (pfile);
@@ -1056,13 +1029,13 @@ skip_balanced_token_seq (cpp_reader *pfile, cpp_ttype end,
 	  skip_balanced_token_seq (pfile, CPP_CLOSE_BRACE, save, true);
 	  break;
 	case CPP_CLOSE_PAREN:
-	  cpp_error (pfile, CPP_DL_ERROR, "unbalanced '%c'", ')');
+	  cpp_error (pfile, CPP_DL_ERROR,"不平衡的“%c”", ')');
 	  break;
 	case CPP_CLOSE_SQUARE:
-	  cpp_error (pfile, CPP_DL_ERROR, "unbalanced '%c'", ']');
+	  cpp_error (pfile, CPP_DL_ERROR,"不平衡的“%c”", ']');
 	  break;
 	case CPP_CLOSE_BRACE:
-	  cpp_error (pfile, CPP_DL_ERROR, "unbalanced '%c'", '}');
+	  cpp_error (pfile, CPP_DL_ERROR,"不平衡的“%c”", '}');
 	  break;
 	default:
 	  break;
@@ -1117,13 +1090,13 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	    {
 	      if (params->has_embed)
 		{
-		  cpp_error (pfile, CPP_DL_ERROR, "expected %<)%>");
+		  cpp_error (pfile, CPP_DL_ERROR,"需要 %<)%>");
 		  return false;
 		}
 	    }
 	  else if (token->type != CPP_CLOSE_PAREN || !params->has_embed)
 	    {
-	      cpp_error (pfile, CPP_DL_ERROR, "expected parameter name");
+	      cpp_error (pfile, CPP_DL_ERROR,"预期为参数名称");
 	      return false;
 	    }
 	  if (params->base64.count
@@ -1133,19 +1106,14 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	      ret = false;
 	      if (!params->has_embed)
 		cpp_error_with_line (pfile, CPP_DL_ERROR,
-				     params->base64.base_run.base->src_loc, 0,
-				     "%<gnu::base64%> parameter conflicts "
-				     "with %<limit%> or %<gnu::offset%> "
-				     "parameters");
+				     params->base64.base_run.base->src_loc, 0,"%<gnu::base64%> 参数与 %<limit%> 或 %<gnu::offset%> 参数冲突");
 	    }
 	  else if (params->base64.count == 0
 		   && CPP_OPTION (pfile, preprocessed))
 	    {
 	      ret = false;
 	      if (!params->has_embed)
-		cpp_error_with_line (pfile, CPP_DL_ERROR, params->loc, 0,
-				     "%<gnu::base64%> parameter required in "
-				     "preprocessed source");
+		cpp_error_with_line (pfile, CPP_DL_ERROR, params->loc, 0,"在预处理的源文件中需要 %<gnu::base64%> 参数");
 	    }
 	  return ret;
 	}
@@ -1165,7 +1133,7 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	  token = _cpp_get_token_no_padding (pfile);
 	  if (token->type != CPP_COLON)
 	    {
-	      cpp_error (pfile, CPP_DL_ERROR, "expected %<:%>");
+	      cpp_error (pfile, CPP_DL_ERROR,"需要 %<:%>");
 	      return false;
 	    }
 	  token = _cpp_get_token_no_padding (pfile);
@@ -1174,7 +1142,7 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	{
 	  if (token->type != CPP_NAME)
 	    {
-	      cpp_error (pfile, CPP_DL_ERROR, "expected parameter name");
+	      cpp_error (pfile, CPP_DL_ERROR,"预期为参数名称");
 	      return false;
 	    }
 	  param_prefix = param_name;
@@ -1231,8 +1199,7 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	  if ((seen & (1 << param_kind)) == 0)
 	    seen |= 1 << param_kind;
 	  else
-	    cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,
-				 "duplicate embed parameter '%.*s%s%.*s'",
+	    cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,"重复的嵌入参数“%.*s%s%.*s”",
 				 param_prefix_len,
 				 param_prefix
 				 ? (const char *) param_prefix : "",
@@ -1243,8 +1210,7 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	{
 	  ret = false;
 	  if (!params->has_embed)
-	    cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,
-				 "unknown embed parameter '%.*s%s%.*s'",
+	    cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,"未知的嵌入参数“%.*s%s%.*s”",
 				 param_prefix_len,
 				 param_prefix
 				 ? (const char *) param_prefix : "",
@@ -1252,8 +1218,7 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 				 param_name_len, param_name);
 	}
       if (param_kind != (size_t) -1 && token->type != CPP_OPEN_PAREN)
-	cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,
-			     "expected %<(%>");
+	cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,"需要 %<(%>");
       else if (param_kind == EMBED_PARAM_LIMIT
 	       || param_kind == EMBED_PARAM_GNU_OFFSET)
 	{
@@ -1265,8 +1230,7 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 	  else
 	    {
 	      if (res > INTTYPE_MAXIMUM (off_t))
-		cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,
-				     "too large %<gnu::offset%> argument");
+		cpp_error_with_line (pfile, CPP_DL_ERROR, loc, 0,"%<gnu::offset%> 参数过大");
 	      else
 		params->offset = res;
 	    }
@@ -1307,13 +1271,11 @@ _cpp_parse_embed_params (cpp_reader *pfile, struct cpp_embed_params *params)
 		}
 	      while (token->type == CPP_STRING);
 	      if (token->type != CPP_CLOSE_PAREN)
-		cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc, 0,
-				     "expected %<)%>");
+		cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc, 0,"需要 %<)%>");
 	    }
 	  else
 	    {
-	      cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc, 0,
-				   "expected character string literal");
+	      cpp_error_with_line (pfile, CPP_DL_ERROR, token->src_loc, 0,"预期为字符串字面量");
 	      if (token->type != CPP_CLOSE_PAREN)
 		token = _cpp_get_token_no_padding (pfile);
 	    }
@@ -1357,8 +1319,7 @@ do_embed (cpp_reader *pfile)
 
   if (CPP_OPTION (pfile, traditional))
     {
-      cpp_error (pfile, CPP_DL_ERROR, /* FIXME should be DL_SORRY */
-		 "%<#embed%> not supported in traditional C");
+      cpp_error (pfile, CPP_DL_ERROR, /* FIXME should be DL_SORRY */"在传统C中不支持 %<#embed%>");
       skip_rest_of_line (pfile);
       goto done;
     }
@@ -1366,17 +1327,14 @@ do_embed (cpp_reader *pfile)
   if (CPP_PEDANTIC (pfile) && !CPP_OPTION (pfile, embed))
     {
       if (CPP_OPTION (pfile, cplusplus))
-	warned = cpp_pedwarning (pfile, CPP_W_CXX26_EXTENSIONS,
-				 "%<#%s%> before C++26 is a GCC extension",
+	warned = cpp_pedwarning (pfile, CPP_W_CXX26_EXTENSIONS,"%<#%s%> 在 C++26 以前是一个 GCC 扩展",
 				 "embed");
       else
-	warned = cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				 "%<#%s%> before C23 is a GCC extension",
+	warned = cpp_pedwarning (pfile, CPP_W_PEDANTIC,"%<#%s%> 在C23以前是一个 GCC 扩展",
 				 "embed");
     }
   if (!warned && CPP_OPTION (pfile, cpp_warn_c11_c23_compat) > 0)
-    cpp_warning (pfile, CPP_W_C11_C23_COMPAT,
-		 "%<#%s%> is a C23 feature", "embed");
+    cpp_warning (pfile, CPP_W_C11_C23_COMPAT,"%<#%s%> 是一个 C23 特性", "embed");
 
   fname = parse_include (pfile, &angle_brackets, NULL, &params.loc);
   if (!fname)
@@ -1387,8 +1345,7 @@ do_embed (cpp_reader *pfile)
 
   if (!*fname)
     {
-      cpp_error_with_line (pfile, CPP_DL_ERROR, params.loc, 0,
-			   "empty filename in #%s",
+      cpp_error_with_line (pfile, CPP_DL_ERROR, params.loc, 0,"#%s 中文件名为空",
 			   pfile->directive->name);
       skip_rest_of_line (pfile);
       goto done;
@@ -1433,7 +1390,7 @@ read_flag (cpp_reader *pfile, unsigned int last)
     }
 
   if (token->type != CPP_EOF)
-    cpp_error (pfile, CPP_DL_ERROR, "invalid flag %qs in line directive",
+    cpp_error (pfile, CPP_DL_ERROR,"line 指示中有无效的标记 %qs",
 	       cpp_token_as_text (pfile, token));
   return 0;
 }
@@ -1500,20 +1457,18 @@ do_line (cpp_reader *pfile)
 		       &new_lineno, &wrapped))
     {
       if (token->type == CPP_EOF)
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "unexpected end of file after %<#line%>");
+	cpp_error (pfile, CPP_DL_ERROR,"%<#line%> 后未预期的文件结束");
       else
-	cpp_error (pfile, CPP_DL_ERROR,
-		   "%qs after %<#line%> is not a positive integer",
+	cpp_error (pfile, CPP_DL_ERROR,"%<#line%> 后的 %qs 不是一个正整数",
 		   cpp_token_as_text (pfile, token));
       return;
     }
 
   if ((new_lineno == 0 || new_lineno > cap || wrapped)
-      && cpp_pedwarning (pfile, CPP_W_PEDANTIC, "line number out of range"))
+      && cpp_pedwarning (pfile, CPP_W_PEDANTIC,"行号超出范围"))
     ;
   else if (wrapped)
-    cpp_error (pfile, CPP_DL_WARNING, "line number out of range");
+    cpp_error (pfile, CPP_DL_WARNING,"行号超出范围");
 
   token = cpp_get_token (pfile);
   if (token->type == CPP_STRING)
@@ -1526,7 +1481,7 @@ do_line (cpp_reader *pfile)
     }
   else if (token->type != CPP_EOF)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "%qs is not a valid filename",
+      cpp_error (pfile, CPP_DL_ERROR,"%qs 不是一个有效的文件名",
 		 cpp_token_as_text (pfile, token));
       return;
     }
@@ -1566,8 +1521,7 @@ do_linemarker (cpp_reader *pfile)
     {
       /* Unlike #line, there does not seem to be a way to get an EOF
 	 here.  So, it should be safe to always spell the token.  */
-      cpp_error (pfile, CPP_DL_ERROR,
-		 "%qs after %<#%> is not a positive integer",
+      cpp_error (pfile, CPP_DL_ERROR,"%<#%> 后的 %qs 不是一个正整数",
 		 cpp_token_as_text (pfile, token));
       return;
     }
@@ -1607,7 +1561,7 @@ do_linemarker (cpp_reader *pfile)
     }
   else if (token->type != CPP_EOF)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "%qs is not a valid filename",
+      cpp_error (pfile, CPP_DL_ERROR,"%qs 不是一个有效的文件名",
 		 cpp_token_as_text (pfile, token));
       return;
     }
@@ -1633,9 +1587,7 @@ do_linemarker (cpp_reader *pfile)
 
       if (!from)
 	{
-	  cpp_warning (pfile, CPP_W_NONE,
-		       "file %qs linemarker ignored due to "
-		       "incorrect nesting", new_file);
+	  cpp_warning (pfile, CPP_W_NONE,"文件 %qs 中的行标记因嵌套不正确而被忽略", new_file);
 	  return;
 	}
     }
@@ -1740,7 +1692,7 @@ do_ident (cpp_reader *pfile)
   const cpp_token *str = cpp_get_token (pfile);
 
   if (str->type != CPP_STRING)
-    cpp_error (pfile, CPP_DL_ERROR, "invalid #%s directive",
+    cpp_error (pfile, CPP_DL_ERROR,"无效的 #%s 指示",
 	       pfile->directive->name);
   else if (pfile->cb.ident)
     pfile->cb.ident (pfile, pfile->directive_line, &str->val.str);
@@ -1802,18 +1754,14 @@ register_pragma_1 (cpp_reader *pfile, const char *space, const char *name,
 	goto clash;
       else if (entry->allow_expansion != allow_name_expansion)
 	{
-	  cpp_error (pfile, CPP_DL_ICE,
-		     "registering pragmas in namespace %qs with mismatched "
-		     "name expansion", space);
+	  cpp_error (pfile, CPP_DL_ICE,"在命名空间 %qs 中注册 pragma 时名称扩展不匹配", space);
 	  return NULL;
 	}
       chain = &entry->u.space;
     }
   else if (allow_name_expansion)
     {
-      cpp_error (pfile, CPP_DL_ICE,
-		 "registering pragma %qs with name expansion "
-		 "and no namespace", name);
+      cpp_error (pfile, CPP_DL_ICE,"pragma %qs 被注册为一个命名扩展，而没有命名空间", name);
       return NULL;
     }
 
@@ -1829,14 +1777,13 @@ register_pragma_1 (cpp_reader *pfile, const char *space, const char *name,
 
   if (entry->is_nspace)
     clash:
-    cpp_error (pfile, CPP_DL_ICE,
-	       "registering %qs as both a pragma and a pragma namespace",
+    cpp_error (pfile, CPP_DL_ICE,"%qs 既被注册为一个 pragma 又被注册为一个 pragma 命名空间",
 	       NODE_NAME (node));
   else if (space)
-    cpp_error (pfile, CPP_DL_ICE, "%<#pragma %s %s%> is already registered",
+    cpp_error (pfile, CPP_DL_ICE,"%<#pragma %s %s%> 已经被注册",
 	       space, name);
   else
-    cpp_error (pfile, CPP_DL_ICE, "%<#pragma %s%> is already registered",
+    cpp_error (pfile, CPP_DL_ICE,"%<#pragma %s%> 已经被注册",
 	       name);
 
   return NULL;
@@ -1867,7 +1814,7 @@ cpp_register_pragma (cpp_reader *pfile, const char *space, const char *name,
 
   if (!handler)
     {
-      cpp_error (pfile, CPP_DL_ICE, "registering pragma with NULL handler");
+      cpp_error (pfile, CPP_DL_ICE,"pragma 注册为被 NULL 处理");
       return;
     }
 
@@ -2084,8 +2031,7 @@ static void
 do_pragma_once (cpp_reader *pfile)
 {
   if (_cpp_in_main_source_file (pfile))
-    cpp_warning (pfile, CPP_W_PRAGMA_ONCE_OUTSIDE_HEADER,
-		 "%<#pragma once%> in main file");
+    cpp_warning (pfile, CPP_W_PRAGMA_ONCE_OUTSIDE_HEADER,"%<#pragma once%> 出现在主文件中");
 
   check_eol (pfile, false);
   _cpp_mark_file_once_only (pfile, pfile->buffer->file);
@@ -2155,7 +2101,7 @@ push_pop_macro_common (cpp_reader *pfile, const char *type)
       node = nullptr;
       location_t src_loc = pfile->cur_token[-1].src_loc;
       cpp_error_with_line (pfile, CPP_DL_ERROR, src_loc, 0,
-			   "invalid %<#pragma %s_macro%> directive", type);
+			   "无效的 %<#pragma %s_macro%> 指示", type);
       skip_rest_of_line (pfile);
     }
   --pfile->keep_tokens;
@@ -2234,7 +2180,7 @@ do_pragma_poison (cpp_reader *pfile)
       if (tok->type != CPP_NAME)
 	{
 	  cpp_error (pfile, CPP_DL_ERROR,
-		     "invalid %<#pragma GCC poison%> directive");
+		     "无效的 %<#pragma GCC poison%> 指示");
 	  break;
 	}
 
@@ -2243,7 +2189,7 @@ do_pragma_poison (cpp_reader *pfile)
 	continue;
 
       if (cpp_macro_p (hp))
-	cpp_error (pfile, CPP_DL_WARNING, "poisoning existing macro %qs",
+	cpp_error (pfile, CPP_DL_WARNING, "对已存在的宏 %qs 投毒",
 		   NODE_NAME (hp));
       _cpp_free_definition (hp);
       hp->flags |= NODE_POISONED | NODE_DIAGNOSTIC;
@@ -2265,7 +2211,7 @@ do_pragma_system_header (cpp_reader *pfile)
 {
   if (_cpp_in_main_source_file (pfile))
     cpp_error (pfile, CPP_DL_WARNING,
-	       "%<#pragma system_header%> ignored outside include file");
+	       "%<#pragma system_header%> 在包含文件外被忽略");
   else
     {
       check_eol (pfile, false);
@@ -2290,11 +2236,11 @@ do_pragma_dependency (cpp_reader *pfile)
 
   ordering = _cpp_compare_file_date (pfile, fname, angle_brackets);
   if (ordering < 0)
-    cpp_error (pfile, CPP_DL_WARNING, "cannot find source file %s", fname);
+    cpp_error (pfile, CPP_DL_WARNING, "找不到源文件 %s", fname);
   else if (ordering > 0)
     {
       cpp_error (pfile, CPP_DL_WARNING,
-		 "current file is older than %s", fname);
+		 "当前文件早于 %s", fname);
       if (cpp_get_token (pfile)->type != CPP_EOF)
 	{
 	  _cpp_backup_tokens (pfile, 1);
@@ -2318,7 +2264,7 @@ do_pragma_warning_or_error (cpp_reader *pfile, bool error)
 					    CPP_STRING)
       || str.len == 0)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "invalid %<#pragma GCC %s%> directive",
+      cpp_error (pfile, CPP_DL_ERROR, "无效的 %<#pragma GCC %s%> 指示",
 		 error ? "error" : "warning");
       return;
     }
@@ -2537,8 +2483,7 @@ _cpp_do__Pragma (cpp_reader *pfile, location_t expansion_loc)
       destringize_and_run (pfile, &string->val.str, expansion_loc);
       return 1;
     }
-  cpp_error (pfile, CPP_DL_ERROR,
-	     "%<_Pragma%> takes a parenthesized string literal");
+  cpp_error (pfile, CPP_DL_ERROR,"%<_Pragma%> 需要一个括起的字符串字面常量");
   return 0;
 }
 
@@ -2621,14 +2566,13 @@ do_else (cpp_reader *pfile)
   struct if_stack *ifs = buffer->if_stack;
 
   if (ifs == NULL)
-    cpp_error (pfile, CPP_DL_ERROR, "%<#else%> without %<#if%>");
+    cpp_error (pfile, CPP_DL_ERROR,"%<#else%> 没有匹配的 %<#if%>");
   else
     {
       if (ifs->type == T_ELSE)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, "%<#else%> after %<#else%>");
-	  cpp_error_with_line (pfile, CPP_DL_ERROR, ifs->line, 0,
-			       "the conditional began here");
+	  cpp_error (pfile, CPP_DL_ERROR,"%<#else%> 出现在 %<#else%> 后");
+	  cpp_error_with_line (pfile, CPP_DL_ERROR, ifs->line, 0,"条件自此开始");
 	}
       ifs->type = T_ELSE;
 
@@ -2654,16 +2598,15 @@ do_elif (cpp_reader *pfile)
   struct if_stack *ifs = buffer->if_stack;
 
   if (ifs == NULL)
-    cpp_error (pfile, CPP_DL_ERROR, "%<#%s%> without %<#if%>",
+    cpp_error (pfile, CPP_DL_ERROR,"%<#%s%> 没有匹配的 %<#if%>",
 	       pfile->directive->name);
   else
     {
       if (ifs->type == T_ELSE)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, "%<#%s%> after %<#else%>",
+	  cpp_error (pfile, CPP_DL_ERROR,"%<#%s%> 出现在 %<#else%> 后",
 		     pfile->directive->name);
-	  cpp_error_with_line (pfile, CPP_DL_ERROR, ifs->line, 0,
-			       "the conditional began here");
+	  cpp_error_with_line (pfile, CPP_DL_ERROR, ifs->line, 0,"条件自此开始");
 	}
       ifs->type = T_ELIF;
 
@@ -2682,12 +2625,10 @@ do_elif (cpp_reader *pfile)
 	      && !pfile->state.skipping)
 	    {
 	      if (CPP_OPTION (pfile, cplusplus))
-		cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,
-				"%<#%s%> before C++23 is a GCC extension",
+		cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,"%<#%s%> 在C++23以前是一个 GCC 扩展",
 				pfile->directive->name);
 	      else
-		cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-				"%<#%s%> before C23 is a GCC extension",
+		cpp_pedwarning (pfile, CPP_W_PEDANTIC,"%<#%s%> 在C23以前是一个 GCC 扩展",
 				pfile->directive->name);
 	    }
 	  pfile->state.skipping = 1;
@@ -2721,14 +2662,10 @@ do_elif (cpp_reader *pfile)
 		      && pfile->state.skipping != skip)
 		    {
 		      if (CPP_OPTION (pfile, cplusplus))
-			cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,
-					"%<#%s%> before C++23 is a GCC "
-					"extension",
+			cpp_pedwarning (pfile, CPP_W_CXX23_EXTENSIONS,"%<#%s%> 在C++23以前是一个 GCC 扩展",
 					pfile->directive->name);
 		      else
-			cpp_pedwarning (pfile, CPP_W_PEDANTIC,
-					"%<#%s%> before C23 is a GCC "
-					"extension",
+			cpp_pedwarning (pfile, CPP_W_PEDANTIC,"%<#%s%> 在C23以前是一个 GCC 扩展",
 					pfile->directive->name);
 		    }
 		  pfile->state.skipping = skip;
@@ -2764,7 +2701,7 @@ do_endif (cpp_reader *pfile)
   struct if_stack *ifs = buffer->if_stack;
 
   if (ifs == NULL)
-    cpp_error (pfile, CPP_DL_ERROR, "%<#endif%> without %<#if%>");
+    cpp_error (pfile, CPP_DL_ERROR,"%<#endif%> 没有匹配的 %<#if%>");
   else
     {
       /* Only check EOL if was not originally skipping.  */
@@ -2848,8 +2785,7 @@ parse_answer (cpp_reader *pfile, int type, location_t pred_loc,
       if (type == T_UNASSERT && paren->type == CPP_EOF)
 	return true;
 
-      cpp_error_with_line (pfile, CPP_DL_ERROR, pred_loc, 0,
-			   "missing %<(%> after predicate");
+      cpp_error_with_line (pfile, CPP_DL_ERROR, pred_loc, 0,"谓词后缺少 %<(%>");
       return false;
     }
 
@@ -2867,7 +2803,7 @@ parse_answer (cpp_reader *pfile, int type, location_t pred_loc,
 
       if (token->type == CPP_EOF)
 	{
-	  cpp_error (pfile, CPP_DL_ERROR, "missing %<)%> to complete answer");
+	  cpp_error (pfile, CPP_DL_ERROR,"完整的答案缺少 %<)%>");
 	  return false;
 	}
 
@@ -2879,7 +2815,7 @@ parse_answer (cpp_reader *pfile, int type, location_t pred_loc,
 
   if (!count)
     {
-      cpp_error (pfile, CPP_DL_ERROR, "predicate%'s answer is empty");
+      cpp_error (pfile, CPP_DL_ERROR,"谓词的答案为空");
       return false;
     }
 
@@ -2909,10 +2845,9 @@ parse_assertion (cpp_reader *pfile, int type, cpp_macro **answer_ptr)
 
   const cpp_token *predicate = cpp_get_token (pfile);
   if (predicate->type == CPP_EOF)
-    cpp_error (pfile, CPP_DL_ERROR, "assertion without predicate");
+    cpp_error (pfile, CPP_DL_ERROR,"断言后没有谓词");
   else if (predicate->type != CPP_NAME)
-    cpp_error_with_line (pfile, CPP_DL_ERROR, predicate->src_loc, 0,
-			 "predicate must be an identifier");
+    cpp_error_with_line (pfile, CPP_DL_ERROR, predicate->src_loc, 0,"谓词必须是一个标识符");
   else if (parse_answer (pfile, type, predicate->src_loc, answer_ptr))
     {
       unsigned int len = NODE_LEN (predicate->val.node.node);
@@ -2994,7 +2929,7 @@ do_assert (cpp_reader *pfile)
          is not a duplicate.  */
       if (*find_answer (node, answer))
 	{
-	  cpp_error (pfile, CPP_DL_WARNING, "%qs re-asserted",
+	  cpp_error (pfile, CPP_DL_WARNING,"重断言 %qs",
 		     NODE_NAME (node) + 1);
 	  return;
 	}
@@ -3301,8 +3236,7 @@ _cpp_pop_buffer (cpp_reader *pfile)
   /* Walk back up the conditional stack till we reach its level at
      entry to this file, issuing error messages.  */
   for (ifs = buffer->if_stack; ifs; ifs = ifs->next)
-    cpp_error_with_line (pfile, CPP_DL_ERROR, ifs->line, 0,
-			 "unterminated #%s", dtable[ifs->type].name);
+    cpp_error_with_line (pfile, CPP_DL_ERROR, ifs->line, 0,"未终止的 #%s", dtable[ifs->type].name);
 
   /* In case of a missing #endif.  */
   pfile->state.skipping = 0;

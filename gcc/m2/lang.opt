@@ -36,7 +36,7 @@ turns on case statement label compile time checking when using an expression of 
 
 Wpedantic-param-names
 Modula-2
-compiler checks to force definition module procedure parameter names with their implementation module counterpart
+编译器检查以确保定义模块过程参数名称与其实现模块对应部分相匹配
 
 Wpedantic-cast
 Modula-2
@@ -112,7 +112,7 @@ turns on runtime checking to check whether a floating point number will exceed r
 
 fgen-module-list=
 Modula-2 Joined
-create a topologically sorted module list from all dependent modules used in the application
+从应用程序中使用的所有依赖模块创建一个拓扑排序的模块列表
 
 findex
 Modula-2
@@ -192,7 +192,7 @@ experimental flag to turn on the new strict type checker
 
 fm2-whole-program
 Modula-2
-compile all implementation modules and program module at once
+一次性编译所有实现模块和程序模块
 
 fmod=
 Modula-2 Joined
@@ -256,7 +256,7 @@ generate a C++ source scaffold for the current module being compiled
 
 fscaffold-main
 Modula-2
-generate the main function
+生成 main 函数
 
 fscaffold-static
 Modula-2
@@ -276,7 +276,7 @@ display the location of module source files as they are compiled
 
 fswig
 Modula-2
-create a swig interface file for the module
+为模块创建一个 swig 接口文件
 
 funbounded-by-reference
 Modula-2
@@ -445,11 +445,11 @@ Modula-2 Alias(save-temps)
 
 save-temps
 Modula-2
-save temporary preprocessed files
+保存临时预处理过的文件
 
 save-temps=
 Modula-2 Joined
-save temporary preprocessed files
+保存临时预处理过的文件
 
 traditional-cpp
 Modula-2

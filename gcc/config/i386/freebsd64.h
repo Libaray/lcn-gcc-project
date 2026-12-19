@@ -32,7 +32,7 @@ along with GCC; see the file COPYING3.  If not see
 #undef	LINK_SPEC
 #define LINK_SPEC "\
   %{m32:-m elf_i386_fbsd}%{!m32:-m elf_x86_64_fbsd} \
-  %{p:%nconsider using '-pg' instead of '-p' with gprof(1)} \
+  %{p:%n与 gprof(1) 一起使用时请考虑使用‘-pg’以代替‘-p’} \
   " FBSD_LINK_PG_NOTE " \
   %{v:-V} \
   %{assert*} %{R*} %{rpath*} %{defsym*} \

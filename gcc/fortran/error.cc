@@ -325,7 +325,7 @@ notify_std_msg(int std)
   else if (std & GFC_STD_F2023)
     return _("Fortran 2023:");
   else if (std & GFC_STD_F2018_DEL)
-    return _("Fortran 2018 deleted feature:");
+    return _("Fortran 2018 删除的特性：");
   else if (std & GFC_STD_F2018_OBS)
     return _("Fortran 2018 obsolescent feature:");
   else if (std & GFC_STD_F2018)
@@ -337,13 +337,13 @@ notify_std_msg(int std)
   else if (std & GFC_STD_F2003)
     return "Fortran 2003:";
   else if (std & GFC_STD_GNU)
-    return _("GNU Extension:");
+    return _("GNU 扩展：");
   else if (std & GFC_STD_LEGACY)
     return _("Legacy Extension:");
   else if (std & GFC_STD_F95_OBS)
     return _("Obsolescent feature:");
   else if (std & GFC_STD_F95_DEL)
-    return _("Deleted feature:");
+    return _("删除的特性：");
   else if (std & GFC_STD_UNSIGNED)
     return _("Unsigned:");
   else

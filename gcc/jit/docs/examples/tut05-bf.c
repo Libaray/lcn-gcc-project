@@ -307,7 +307,7 @@ bf_compile (const char *filename)
   bfc.filename = filename;
   f_in = fopen (filename, "r");
   if (!f_in)
-    fatal_error (&bfc, "unable to open file");
+    fatal_error (&bfc,"无法打开文件");
   bfc.line = 1;
 
   bfc.ctxt = gcc_jit_context_acquire ();

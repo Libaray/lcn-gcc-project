@@ -36,7 +36,7 @@ Target the FT32B architecture.
 
 mcompress
 Target Mask(COMPRESS)
-Enable FT32B code compression.
+启用 FT32B 代码压缩。
 
 mnopm
 Target Mask(NOPM)

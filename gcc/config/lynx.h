@@ -66,7 +66,7 @@ along with GCC; see the file COPYING3.  If not see
 # define CPP_OS_LYNX_SPEC \
 "%{mthreads: \
    %{mlegacy-threads: \
-     %ecannot use mthreads and mlegacy-threads together}} \
+     %e不能同时使用 mthreads 和 mlegacy-threads}} \
  %{mthreads: -D_MULTITHREADED} \
  %{mlegacy-threads: -D_THREADS_POSIX4ad4} \
  -Asystem=lynx -Asystem=unix -D__Lynx__ -D__unix__"
@@ -91,7 +91,7 @@ along with GCC; see the file COPYING3.  If not see
 #ifndef LINK_OS_LYNX_SPEC
 # define LINK_OS_LYNX_SPEC \
 "%{shared} %{static} \
- %{mshared: %{static: %ecannot use mshared and static together}} \
+ %{mshared: %{static: %e不能同时使用 mshared 和 static}} \
  %{!mshared: %{!shared: %{!static: -static}}} \
  %{L*} \
  %{mthreads: \

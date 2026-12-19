@@ -304,7 +304,7 @@ warn_uninit (opt_code opt, tree t, tree var, gimple *context,
   if (var)
     {
       if ((opt == OPT_Wuninitialized
-	   && !warning_at (location, opt, "%qD is used uninitialized", var))
+	   && !warning_at (location, opt, "%qD未经初始化被使用", var))
 	  || (opt == OPT_Wmaybe_uninitialized
 	      && !warning_at (location, opt, "%qD may be used uninitialized",
 			      var)))
@@ -313,7 +313,7 @@ warn_uninit (opt_code opt, tree t, tree var, gimple *context,
   else if (var_name_str)
     {
       if ((opt == OPT_Wuninitialized
-	   && !warning_at (location, opt, "%qs is used uninitialized",
+	   && !warning_at (location, opt, "%qs未经初始化被使用",
 			   var_name_str))
 	  || (opt == OPT_Wmaybe_uninitialized
 	      && !warning_at (location, opt, "%qs may be used uninitialized",
@@ -335,9 +335,9 @@ warn_uninit (opt_code opt, tree t, tree var, gimple *context,
     return;
 
   if (var)
-    inform (var_loc, "%qD was declared here", var);
+    inform (var_loc, "%qD在此声明", var);
   else if (var_name_str)
-    inform (var_loc, "%qs was declared here", var_name_str);
+    inform (var_loc, "%qs在此声明", var_name_str);
 }
 
 struct check_defs_data
@@ -746,7 +746,7 @@ maybe_warn_operand (ao_ref &ref, gimple *stmt, tree lhs, tree rhs,
   if (wlims.always_executed)
     {
       if (warning_at (location, OPT_Wuninitialized,
-		      "%qE is used uninitialized", rhs))
+		      "%qE未经初始化被使用", rhs))
 	{
 	  /* ???  This is only effective for decls as in
 	     gcc.dg/uninit-B-O0.c.  Avoid doing this for maybe-uninit
@@ -921,7 +921,7 @@ maybe_warn_pass_by_reference (gcall *stmt, wlimits &wlims)
       if (DECL_P (argbase))
 	{
 	  location_t loc = DECL_SOURCE_LOCATION (argbase);
-	  inform (loc, "%qD declared here", argbase);
+	  inform (loc, "%qD在此声明", argbase);
 	}
     }
 
@@ -1120,7 +1120,7 @@ warn_uninitialized_vars (bool wmaybe_uninit)
 	      if (DECL_P (var))
 		{
 		  location_t loc = DECL_SOURCE_LOCATION (var);
-		  inform (loc, "%qD declared here", var);
+		  inform (loc, "%qD在此声明", var);
 		}
 	    }
 	}

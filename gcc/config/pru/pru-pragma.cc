@@ -60,12 +60,11 @@ pru_pragma_ctable_entry (cpp_reader *)
 	  else if (i >= ARRAY_SIZE (pru_ctable))
 	    error ("%<CTABLE_ENTRY%> index %wd is not valid", i);
 	  else if (pru_ctable[i].valid && pru_ctable[i].base != base)
-	    error ("redefinition of %<CTABLE_ENTRY %wd%>", i);
+	    error ("%<CTABLE_ENTRY %wd%> 的重定义", i);
 	  else
 	    {
 	      if (base & 0xff)
-		warning (0, "%<CTABLE_ENTRY%> base address is not "
-			    "a multiple of 256");
+		warning (0,"%<CTABLE_ENTRY%> 基地址不是 256 的倍数");
 	      pru_ctable[i].base = base;
 	      pru_ctable[i].valid = true;
 	    }

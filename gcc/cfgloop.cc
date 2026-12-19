@@ -1460,7 +1460,7 @@ verify_loop_structure (void)
       n = get_loop_body_with_size (loop, bbs, n_basic_blocks_for_fn (cfun));
       if (loop->num_nodes != n)
 	{
-	  error ("size of loop %d should be %d, not %d",
+	  error ("循环 %d 的大小应该为 %d，而不是%d",
 		 loop->num, n, loop->num_nodes);
 	  err = 1;
 	}
@@ -1596,13 +1596,13 @@ verify_loop_structure (void)
 	  if ((bb->flags & BB_IRREDUCIBLE_LOOP)
 	      && !(bb->flags & saved_bb_irr))
 	    {
-	      error ("basic block %d should be marked irreducible", bb->index);
+	      error ("基本块 %d 应被标记为不可归约的", bb->index);
 	      err = 1;
 	    }
 	  else if (!(bb->flags & BB_IRREDUCIBLE_LOOP)
 		   && (bb->flags & saved_bb_irr))
 	    {
-	      error ("basic block %d should not be marked irreducible", bb->index);
+	      error ("基本块 %d 不应被标记为不可归约的", bb->index);
 	      err = 1;
 	    }
 	  bb->flags &= ~saved_bb_irr;
@@ -1611,14 +1611,14 @@ verify_loop_structure (void)
 	      if ((e->flags & EDGE_IRREDUCIBLE_LOOP)
 		  && !(e->flags & saved_edge_irr))
 		{
-		  error ("edge from %d to %d should be marked irreducible",
+		  error ("从 %d 到 %d 的边应被标记为不可归约的",
 			 e->src->index, e->dest->index);
 		  err = 1;
 		}
 	      else if (!(e->flags & EDGE_IRREDUCIBLE_LOOP)
 		       && (e->flags & saved_edge_irr))
 		{
-		  error ("edge from %d to %d should not be marked irreducible",
+		  error ("从 %d 到 %d 的边不应被标记为不可归约的",
 			 e->src->index, e->dest->index);
 		  err = 1;
 		}
@@ -1632,7 +1632,7 @@ verify_loop_structure (void)
     {
       if (!loop->exits || loop->exits->e != NULL)
 	{
-	  error ("corrupted head of the exits list of loop %d",
+	  error ("循环 %d 的退出列表头已损坏",
 		 loop->num);
 	  err = 1;
 	}
@@ -1650,7 +1650,7 @@ verify_loop_structure (void)
 
 	  if (exit != loop->exits)
 	    {
-	      error ("corrupted exits list of loop %d", loop->num);
+	      error ("循环 %d 的出口列表已损坏", loop->num);
 	      err = 1;
 	    }
 	}
@@ -1659,7 +1659,7 @@ verify_loop_structure (void)
 	{
 	  if (loop->exits->next != loop->exits)
 	    {
-	      error ("nonempty exits list of loop %d, but exits are not recorded",
+	      error ("循环 %d 退出列表非空，但是退出未被记录",
 		     loop->num);
 	      err = 1;
 	    }
@@ -1686,7 +1686,7 @@ verify_loop_structure (void)
 	      exit = get_exit_descriptions (e);
 	      if (!exit)
 		{
-		  error ("exit %d->%d not recorded",
+		  error ("退出 %d->%d 未被记录",
 			 e->src->index, e->dest->index);
 		  err = 1;
 		}
@@ -1729,7 +1729,7 @@ verify_loop_structure (void)
 	    eloops++;
 	  if (eloops != sizes[loop->num])
 	    {
-	      error ("%d exits recorded for loop %d (having %d exits)",
+	      error ("循环 %2$d 记录了 %1$d 个退出(有 %3$d 个退出)",
 		     eloops, loop->num, sizes[loop->num]);
 	      err = 1;
 	    }

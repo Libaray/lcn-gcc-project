@@ -180,7 +180,7 @@ Expression::unused_value_error()
       this->set_is_error();
     }
   else
-    this->report_error(_("value computed is not used"));
+    this->report_error(_("计算出的值未被使用"));
 }
 
 // Note that this expression is an error.  This is called by children
@@ -3774,7 +3774,7 @@ Const_expression::do_determine_type(Gogo* gogo, const Type_context* context)
   if (this->seen_)
     {
       if (!saw_errors())
-	go_error_at(this->location(), "constant refers to itself");
+	go_error_at(this->location(),"常数指向自身");
       this->set_is_error();
       this->type_ = Type::make_error_type();
       return;
@@ -3791,7 +3791,7 @@ Const_expression::do_determine_type(Gogo* gogo, const Type_context* context)
 
   if (ctype == NULL)
     {
-      go_error_at(nc->expr()->location(), "constant refers to itself");
+      go_error_at(nc->expr()->location(),"常数指向自身");
       this->set_is_error();
       this->type_ = Type::make_error_type();
     }
@@ -3837,7 +3837,7 @@ Const_expression::check_for_init_loop()
 
   if (this->seen_)
     {
-      this->report_error(_("constant refers to itself"));
+      this->report_error(_("常数指向自身"));
       this->type_ = Type::make_error_type();
       return;
     }
@@ -3853,7 +3853,7 @@ Const_expression::check_for_init_loop()
     {
       if (this->type_ == NULL || !this->type_->is_error())
 	{
-	  this->report_error(_("constant refers to itself"));
+	  this->report_error(_("常数指向自身"));
 	  this->type_ = Type::make_error_type();
 	}
       return;
@@ -5059,7 +5059,7 @@ Unary_expression::do_lower(Gogo* gogo, Named_object*, Statement_inserter*)
   // therefore disappear at lowering time, without any error message.
   if (op == OPERATOR_MULT && expr->type()->points_to() == NULL)
     {
-      this->report_error(_("expected pointer"));
+      this->report_error(_("需要指针"));
       return Expression::make_error(this->location());
     }
 
@@ -5480,7 +5480,7 @@ Unary_expression::do_type()
 	    Type* points_to = subtype->points_to();
 	    if (points_to == NULL)
 	      {
-		this->report_error(_("expected pointer"));
+		this->report_error(_("需要指针"));
 		this->type_ = Type::make_error_type();
 		return this->type_;
 	      }
@@ -5597,17 +5597,17 @@ Unary_expression::do_check_types(Gogo*)
       if (type->integer_type() == NULL
 	  && type->float_type() == NULL
 	  && type->complex_type() == NULL)
-	this->report_error(_("expected numeric type"));
+	this->report_error(_("需要数字类型"));
       break;
 
     case OPERATOR_NOT:
       if (!type->is_boolean_type())
-	this->report_error(_("expected boolean type"));
+	this->report_error(_("需要布尔类型"));
       break;
 
     case OPERATOR_XOR:
       if (type->integer_type() == NULL)
-	this->report_error(_("expected integer"));
+	this->report_error(_("需要整数"));
       break;
 
     case OPERATOR_AND:
@@ -5639,7 +5639,7 @@ Unary_expression::do_check_types(Gogo*)
 
       // Indirecting through a pointer.
       if (type->points_to() == NULL)
-	this->report_error(_("expected pointer"));
+	this->report_error(_("需要指针"));
       if (type->points_to()->is_error())
 	this->set_is_error();
       break;
@@ -7496,7 +7496,7 @@ Binary_expression::check_operator_type(Operator op, Type* type, Type* otype,
       if (!type->is_boolean_type()
           || !otype->is_boolean_type())
 	{
-	  go_error_at(location, "expected boolean type");
+	  go_error_at(location,"需要布尔类型");
 	  return false;
 	}
       break;
@@ -7673,7 +7673,7 @@ Binary_expression::do_check_types(Gogo*)
 		{
 		  if (mpz_sgn(val) < 0)
 		    {
-		      this->report_error(_("negative shift count"));
+		      this->report_error(_("移位次数为负"));
 		      Location rloc = this->right_->location();
 		      this->right_ = Expression::make_integer_ul(0, right_type,
 								 rloc);
@@ -8584,7 +8584,7 @@ Bound_method_expression::do_check_types(Gogo*)
   Named_object* fn = this->function();
   if (!fn->is_function() && !fn->is_function_declaration())
     {
-      this->report_error(_("object is not a method"));
+      this->report_error(_("对象不是一个方法"));
       return;
     }
 
@@ -8601,7 +8601,7 @@ Bound_method_expression::do_check_types(Gogo*)
 		 : this->expr_->type());
   etype = etype->deref();
   if (!Type::are_identical(rtype, etype, Type::COMPARE_TAGS, NULL))
-    this->report_error(_("method type does not match object type"));
+    this->report_error(_("方法类型不匹配对象类型"));
 }
 
 // If a bound method expression is not simply called, then it is
@@ -11157,12 +11157,12 @@ Builtin_call_expression::do_determine_type(Gogo* gogo,
 	const Expression_list* args = this->args();
 	if (args == NULL || args->size() < 1)
 	  {
-	    this->report_error(_("not enough arguments"));
+	    this->report_error(_("实参太少"));
 	    return;
 	  }
 	else if (args->size() > 1)
 	  {
-	    this->report_error(_("too many arguments"));
+	    this->report_error(_("实参太多"));
 	    return;
 	  }
 
@@ -11205,12 +11205,12 @@ Builtin_call_expression::do_determine_type(Gogo* gogo,
 	const Expression_list* args = this->args();
 	if (args == NULL || args->size() < 2)
 	  {
-	    this->report_error(_("not enough arguments"));
+	    this->report_error(_("实参太少"));
 	    return;
 	  }
 	else if (args->size() > 2)
 	  {
-	    this->report_error(_("too many arguments"));
+	    this->report_error(_("实参太多"));
 	    return;
 	  }
 
@@ -11375,12 +11375,12 @@ Builtin_call_expression::check_one_arg()
   const Expression_list* args = this->args();
   if (args == NULL || args->size() < 1)
     {
-      this->report_error(_("not enough arguments"));
+      this->report_error(_("实参太少"));
       return false;
     }
   else if (args->size() > 1)
     {
-      this->report_error(_("too many arguments"));
+      this->report_error(_("实参太多"));
       return false;
     }
   if (args->front()->is_error_expression()
@@ -11430,7 +11430,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	const Expression_list* args = this->args();
 	if (args == NULL || args->size() < 1)
 	  {
-	    this->report_error(_("not enough arguments"));
+	    this->report_error(_("实参太少"));
 	    return;
 	  }
 
@@ -11501,9 +11501,9 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
       {
 	const Expression_list* args = this->args();
 	if (args == NULL || args->size() < 2)
-	  this->report_error(_("not enough arguments"));
+	  this->report_error(_("实参太少"));
 	else if (args->size() > 2)
-	  this->report_error(_("too many arguments"));
+	  this->report_error(_("实参太多"));
 	else if (args->front()->type()->map_type() == NULL)
 	  this->report_error(_("argument 1 must be a map"));
 	else
@@ -11609,7 +11609,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
       if (this->check_one_arg())
 	{
 	  if (this->one_arg()->type()->channel_type() == NULL)
-	    this->report_error(_("argument must be channel"));
+	    this->report_error(_("实参必须是通道"));
 	  else if (!this->one_arg()->type()->channel_type()->may_send())
 	    this->report_error(_("cannot close receive-only channel"));
 	}
@@ -11630,7 +11630,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
       if (this->args() != NULL
 	  && !this->args()->empty()
 	  && !this->recover_arg_is_set_)
-	this->report_error(_("too many arguments"));
+	this->report_error(_("实参太多"));
       break;
 
     case BUILTIN_OFFSETOF:
@@ -11660,12 +11660,12 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	const Expression_list* args = this->args();
 	if (args == NULL || args->size() < 2)
 	  {
-	    this->report_error(_("not enough arguments"));
+	    this->report_error(_("实参太少"));
 	    break;
 	  }
 	else if (args->size() > 2)
 	  {
-	    this->report_error(_("too many arguments"));
+	    this->report_error(_("实参太多"));
 	    break;
 	  }
 	Type* arg1_type = args->front()->type();
@@ -11681,7 +11681,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	  e1 = arg1_type->array_type()->element_type();
 	else
 	  {
-	    this->report_error(_("left argument must be a slice"));
+	    this->report_error(_("左实参必须是一个切片"));
 	    break;
 	  }
 
@@ -11689,7 +11689,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	  {
 	    Type* e2 = arg2_type->array_type()->element_type();
 	    if (!Type::are_identical(e1, e2, Type::COMPARE_TAGS, NULL))
-	      this->report_error(_("element types must be the same"));
+	      this->report_error(_("元素类型必须一样"));
 	  }
 	else if (arg2_type->is_string_type())
 	  {
@@ -11706,7 +11706,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	const Expression_list* args = this->args();
 	if (args == NULL || args->empty())
 	  {
-	    this->report_error(_("not enough arguments"));
+	    this->report_error(_("实参太少"));
 	    break;
 	  }
 
@@ -11741,12 +11741,12 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 
 	    if (args->size() < 2)
 	      {
-		this->report_error(_("not enough arguments"));
+		this->report_error(_("实参太少"));
 		break;
 	      }
 	    if (args->size() > 2)
 	      {
-		this->report_error(_("too many arguments"));
+		this->report_error(_("实参太多"));
 		break;
 	      }
 
@@ -11809,7 +11809,7 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
       if (this->check_one_arg())
 	{
 	  if (this->one_arg()->type()->complex_type() == NULL)
-	    this->report_error(_("argument must have complex type"));
+	    this->report_error(_("实参必须具有复数类型"));
 	}
       break;
 
@@ -11825,10 +11825,9 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	else if (!Type::are_identical(args->front()->type(),
 				      args->back()->type(),
 				      Type::COMPARE_TAGS, NULL))
-	  this->report_error(_("complex arguments must have identical types"));
+	  this->report_error(_("复数实参必须具有相同的类型"));
 	else if (args->front()->type()->float_type() == NULL)
-	  this->report_error(_("complex arguments must have "
-			       "floating-point type"));
+	  this->report_error(_("复数实参必须具有浮点类型"));
       }
       break;
 
@@ -11839,9 +11838,9 @@ Builtin_call_expression::do_check_types(Gogo* gogo)
 	unsigned long v;
 	const Expression_list* args = this->args();
 	if (args == NULL || args->size() < 2)
-	  this->report_error(_("not enough arguments"));
+	  this->report_error(_("实参太少"));
 	else if (args->size() > 2)
-	  this->report_error(_("too many arguments"));
+	  this->report_error(_("实参太多"));
 	else if (args->front()->is_error_expression()
 		 || args->front()->type()->is_error()
 		 || args->back()->is_error_expression()
@@ -13784,7 +13783,7 @@ Call_expression::do_determine_type(Gogo* gogo, const Type_context* context)
       // We report the error here so that we can reasonably return an
       // error type in do_type.
       if (!this->fn_->type()->is_error())
-	this->report_error(_("expected function"));
+	this->report_error(_("需要函数"));
       else
 	this->set_is_error();
       if (this->args_ != NULL)
@@ -13982,7 +13981,7 @@ Call_expression::rewrite_varargs()
   if (arg_count < param_count - 1)
     {
       if (!this->is_error_expression())
-	this->report_error(_("not enough arguments"));
+	this->report_error(_("实参太少"));
       return false;
     }
 
@@ -14017,7 +14016,7 @@ Call_expression::rewrite_varargs()
 	  if (!this->is_error_expression())
 	    {
 	      if ((*pa)->type()->is_slice_type())
-		this->report_error(_("too many arguments"));
+		this->report_error(_("实参太多"));
 	      else
 		{
 		  go_error_at(this->location(),
@@ -14126,11 +14125,10 @@ Call_expression::do_check_types(Gogo*)
 				&reason))
 	{
 	  if (reason.empty())
-	    this->report_error(_("incompatible type for receiver"));
+	    this->report_error(_("接收器类型不兼容"));
 	  else
 	    {
-	      go_error_at(this->location(),
-                          "incompatible type for receiver (%s)",
+	      go_error_at(this->location(),"接收器类型不兼容 (%s)",
                           reason.c_str());
 	      this->set_is_error();
 	    }
@@ -14141,12 +14139,12 @@ Call_expression::do_check_types(Gogo*)
   if (this->args_ == NULL || this->args_->empty())
     {
       if (parameters != NULL && !parameters->empty())
-	this->report_error(_("not enough arguments"));
+	this->report_error(_("实参太少"));
     }
   else if (parameters == NULL)
     {
       if (!is_method || this->args_->size() > 1)
-	this->report_error(_("too many arguments"));
+	this->report_error(_("实参太多"));
     }
   else if (this->args_->size() == 1
 	   && this->args_->front()->call_expression() != NULL
@@ -14158,9 +14156,9 @@ Call_expression::do_check_types(Gogo*)
       // is a mismatch.
       if (this->args_->front()->call_expression()->result_count()
 	  < parameters->size())
-	this->report_error(_("not enough arguments"));
+	this->report_error(_("实参太少"));
       else
-	this->report_error(_("too many arguments"));
+	this->report_error(_("实参太多"));
     }
   else
     {
@@ -14174,14 +14172,14 @@ Call_expression::do_check_types(Gogo*)
 	{
 	  if (pa == this->args_->end())
 	    {
-	      this->report_error(_("not enough arguments"));
+	      this->report_error(_("实参太少"));
 	      return;
 	    }
 	  this->check_argument_type(i + 1, pt->type(), (*pa)->type(),
 				    (*pa)->location());
 	}
       if (pa != this->args_->end())
-	this->report_error(_("too many arguments"));
+	this->report_error(_("实参太多"));
     }
 }
 
@@ -14523,7 +14521,7 @@ Call_result_expression::do_type()
       if (ce->issue_error())
 	{
 	  if (!ce->fn()->type()->is_error())
-	    this->report_error(_("expected function"));
+	    this->report_error(_("需要函数"));
 	}
       this->set_is_error();
       return Type::make_error_type();
@@ -14532,8 +14530,7 @@ Call_result_expression::do_type()
   if (results == NULL || results->size() < 2)
     {
       if (ce->issue_error())
-	this->report_error(_("number of results does not match "
-			     "number of values"));
+	this->report_error(_("返回值的数量不匹配值的数量"));
       return Type::make_error_type();
     }
   Typed_identifier_list::const_iterator pr = results->begin();
@@ -14546,8 +14543,7 @@ Call_result_expression::do_type()
   if (pr == results->end())
     {
       if (ce->issue_error())
-	this->report_error(_("number of results does not match "
-			     "number of values"));
+	this->report_error(_("返回值的数量不匹配值的数量"));
       return Type::make_error_type();
     }
   return pr->type();
@@ -14782,11 +14778,10 @@ Index_expression::do_check_types(Gogo*)
 				    &reason))
 	    {
 	      if (reason.empty())
-		this->report_error(_("incompatible type for map index"));
+		this->report_error(_("映射索引类型不兼容"));
 	      else
 		{
-		  go_error_at(this->location(),
-			      "incompatible type for map index (%s)",
+		  go_error_at(this->location(),"映射索引类型不兼容 (%s)",
 			      reason.c_str());
 		  this->set_is_error();
 		}
@@ -15973,7 +15968,7 @@ Map_index_expression::do_check_types(Gogo*)
   Map_type* mt = this->map_->type()->map_type();
   go_assert(mt != NULL);
   if (!Type::are_assignable(mt->key_type(), this->index_->type(), NULL))
-    this->report_error(_("incompatible type for map index"));
+    this->report_error(_("映射索引类型不兼容"));
 }
 
 // We need to pass in a pointer to the key, so flatten the index into a
@@ -19483,7 +19478,7 @@ Receive_expression::do_type()
   Channel_type* channel_type = this->channel_->type()->channel_type();
   if (channel_type == NULL)
     {
-      this->report_error(_("expected channel"));
+      this->report_error(_("需要通道"));
       return Type::make_error_type();
     }
   return channel_type->element_type();
@@ -19503,7 +19498,7 @@ Receive_expression::do_check_types(Gogo*)
     }
   if (type->channel_type() == NULL)
     {
-      this->report_error(_("expected channel"));
+      this->report_error(_("需要通道"));
       return;
     }
   if (!type->channel_type()->may_receive())

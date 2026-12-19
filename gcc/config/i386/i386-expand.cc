@@ -10590,7 +10590,7 @@ ix86_expand_multi_arg_builtin (enum insn_code icode, tree exp, rtx target,
 		case CODE_FOR_xop_vpermil2v4sf3:
 		case CODE_FOR_xop_vpermil2v4df3:
 		case CODE_FOR_xop_vpermil2v8sf3:
-		  error ("the last argument must be a 2-bit immediate");
+		  error ("最后一个实参必须是一个 2 位立即数");
 		  return gen_reg_rtx (tmode);
 		case CODE_FOR_xop_rotlv2di3:
 		  new_icode = CODE_FOR_rotlv2di3;
@@ -12185,7 +12185,7 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 	      {
 	      case CODE_FOR_avx_vinsertf128v4di:
 	      case CODE_FOR_avx_vextractf128v4di:
-		error ("the last argument must be an 1-bit immediate");
+		error ("最后一个实参必须是一个 1 位立即数");
 		return const0_rtx;
 
 	      case CODE_FOR_avx512f_cmpv8di3_mask:
@@ -12200,7 +12200,7 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 	      case CODE_FOR_avx512vl_cmpv4si3_mask:
 	      case CODE_FOR_avx512vl_ucmpv2di3_mask:
 	      case CODE_FOR_avx512vl_ucmpv4si3_mask:
-		error ("the last argument must be a 3-bit immediate");
+		error ("最后一个实参必须是一个 3 位立即数");
 		return const0_rtx;
 
 	      case CODE_FOR_sse4_1_roundsd:
@@ -12235,7 +12235,7 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 	      case CODE_FOR_avx512dq_rangepv2df_mask:
 	      case CODE_FOR_avx512dq_rangepv4sf_mask:
 	      case CODE_FOR_avx_shufpd256_mask:
-		error ("the last argument must be a 4-bit immediate");
+		error ("最后一个实参必须是一个 4 位立即数");
 		return const0_rtx;
 
 	      case CODE_FOR_sha1rnds4:
@@ -12256,7 +12256,7 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 	      case CODE_FOR_avx512dq_shuf_i64x2_mask:
 	      case CODE_FOR_avx512vl_shuf_i32x4_mask:
 	      case CODE_FOR_avx512vl_shuf_f32x4_mask:
-		error ("the last argument must be a 2-bit immediate");
+		error ("最后一个实参必须是一个 2 位立即数");
 		return const0_rtx;
 
 	      case CODE_FOR_avx_vextractf128v4df:
@@ -12275,7 +12275,7 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 	      case CODE_FOR_avx512vl_vinsertv4di:
 	      case CODE_FOR_avx512vl_vinsertv8sf:
 	      case CODE_FOR_avx512vl_vinsertv8si:
-		error ("the last argument must be a 1-bit immediate");
+		error ("最后一个实参必须是一个 1 位立即数");
 		return const0_rtx;
 
 	      case CODE_FOR_avx_vmcmpv2df3:
@@ -12297,7 +12297,7 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 	      case CODE_FOR_avx512bw_cmpv32hf3_mask:
 	      case CODE_FOR_avx512vl_cmpv16hf3_mask:
 	      case CODE_FOR_avx512fp16_cmpv8hf3_mask:
-		error ("the last argument must be a 5-bit immediate");
+		error ("最后一个实参必须是一个 5 位立即数");
 		return const0_rtx;
 
 	      default:
@@ -12307,12 +12307,12 @@ ix86_expand_args_builtin (const struct builtin_description *d,
 		    if ((mask_pos && (nargs - i - mask_pos) == nargs_constant) ||
 			(!mask_pos && (nargs - i) == nargs_constant))
 		      {
-			error ("the next to last argument must be an 8-bit immediate");
+			error ("倒数第二个实参必须是一个 8 位立即数");
 			break;
 		      }
 		    /* FALLTHRU */
 		  case 1:
-		    error ("the last argument must be an 8-bit immediate");
+		    error ("最后一个实参必须是一个 8 位立即数");
 		    break;
 		  default:
 		    gcc_unreachable ();
@@ -12456,7 +12456,7 @@ ix86_expand_sse_comi_round (const struct builtin_description *d,
     }
   if (INTVAL (op2) < 0 || INTVAL (op2) >= 32)
     {
-      error ("incorrect comparison mode");
+      error ("不正确的比较模式");
       return const0_rtx;
     }
 
@@ -13683,11 +13683,11 @@ ix86_expand_builtin (tree exp, rtx target, rtx subtarget,
 				       PVW_NONE, PVW_NONE,
 				       false, add_abi_p);
       if (!opts)
-	error ("%qE needs unknown isa option", fndecl);
+	error ("%qE需要未知的 ISA 选项", fndecl);
       else
 	{
 	  gcc_assert (opts != NULL);
-	  error ("%qE needs isa option %s", fndecl, opts);
+	  error ("%qE需要 ISA 选项 %s", fndecl, opts);
 	  free (opts);
 	}
       return expand_call (exp, target, ignore);
@@ -14806,7 +14806,7 @@ ix86_expand_builtin (tree exp, rtx target, rtx subtarget,
 
       if (!CONST_INT_P (op2))
 	{
-	  error ("the last argument must be a 32-bit immediate");
+	  error ("最后一个参数必须是一个 32 位立即数");
 	  return const0_rtx;
 	}
 
@@ -14839,7 +14839,7 @@ ix86_expand_builtin (tree exp, rtx target, rtx subtarget,
 
       if (!CONST_INT_P (op1))
 	{
-	  error ("last argument must be an immediate");
+	  error ("最后一个实参必须是一个立即数");
 	  return const0_rtx;
 	}
       else

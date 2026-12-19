@@ -417,8 +417,7 @@ get_tinfo_decl (tree type)
 {
   if (variably_modified_type_p (type, /*fn=*/NULL_TREE))
     {
-      error ("cannot create type information for type %qT because "
-	     "it involves types of variable size",
+      error ("无法为类型%qT创建类型信息，因为它的大小是可变的",
 	     type);
       return error_mark_node;
     }
@@ -586,18 +585,18 @@ build_dynamic_cast_1 (location_t loc, tree type, tree expr,
     case REFERENCE_TYPE:
       if (! MAYBE_CLASS_TYPE_P (TREE_TYPE (type)))
 	{
-	  errstr = _("target is not pointer or reference to class");
+	  errstr = _("目标不是指向类的指针或引用");
 	  goto fail;
 	}
       if (!COMPLETE_TYPE_P (complete_type (TREE_TYPE (type))))
 	{
-	  errstr = _("target is not pointer or reference to complete type");
+	  errstr = _("目标不是指向完整类型的指针或引用");
 	  goto fail;
 	}
       break;
 
     default:
-      errstr = _("target is not pointer or reference");
+      errstr = _("目标不是一个指针或引用");
       goto fail;
     }
 
@@ -613,17 +612,17 @@ build_dynamic_cast_1 (location_t loc, tree type, tree expr,
 
       if (!TYPE_PTR_P (exprtype))
 	{
-	  errstr = _("source is not a pointer");
+	  errstr = _("源不是一个指针");
 	  goto fail;
 	}
       if (! MAYBE_CLASS_TYPE_P (TREE_TYPE (exprtype)))
 	{
-	  errstr = _("source is not a pointer to class");
+	  errstr = _("源不是一个指向类的指针");
 	  goto fail;
 	}
       if (!COMPLETE_TYPE_P (complete_type (TREE_TYPE (exprtype))))
 	{
-	  errstr = _("source is a pointer to incomplete type");
+	  errstr = _("源是一个指向不完全类型的指针");
 	  goto fail;
 	}
     }
@@ -636,12 +635,12 @@ build_dynamic_cast_1 (location_t loc, tree type, tree expr,
 	 type, and the result is an lvalue of the type referred to by T.  */
       if (! MAYBE_CLASS_TYPE_P (exprtype))
 	{
-	  errstr = _("source is not of class type");
+	  errstr = _("源不具有类类型");
 	  goto fail;
 	}
       if (!COMPLETE_TYPE_P (complete_type (exprtype)))
 	{
-	  errstr = _("source is of incomplete class type");
+	  errstr = _("源有不完全的类类型");
 	  goto fail;
 	}
 
@@ -652,7 +651,7 @@ build_dynamic_cast_1 (location_t loc, tree type, tree expr,
   if (!at_least_as_qualified_p (TREE_TYPE (type),
 				TREE_TYPE (exprtype)))
     {
-      errstr = _("conversion casts away constness");
+      errstr = _("转换丢失了常量属性");
       goto fail;
     }
 
@@ -814,7 +813,7 @@ build_dynamic_cast_1 (location_t loc, tree type, tree expr,
 	}
     }
   else
-    errstr = _("source type is not polymorphic");
+    errstr = _("源类型不是多态的");
 
  fail:
   if (complain & tf_error)

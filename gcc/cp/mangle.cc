@@ -3937,7 +3937,7 @@ write_expression (tree expr)
 	      break;
 
 	    default:
-	      sorry ("mangling %C", code);
+	      sorry ("修饰 %C", code);
 	      break;
 	    }
 	  return;
@@ -4011,8 +4011,7 @@ write_expression (tree expr)
 		 expression without extending the C++ ABI.  */
 	      if (code == COND_EXPR && i == 1 && !operand)
 		{
-		  error ("omitted middle operand to %<?:%> operand "
-			 "cannot be mangled");
+		  error ("省略的%<?:%>中操作数不能被修饰");
 		  continue;
 		}
 	      else if (FOLD_EXPR_P (expr))

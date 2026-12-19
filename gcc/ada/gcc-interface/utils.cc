@@ -4426,7 +4426,7 @@ build_vector_type_for_size (tree inner_type, tree size, tree attribute)
   if (!type_for_vector_element_p (inner_type))
     {
       if (attribute)
-	error ("invalid element type for attribute %qs",
+	error ("属性%qs的元素类型无效",
 	       IDENTIFIER_POINTER (attribute));
       return NULL_TREE;
     }
@@ -4435,14 +4435,14 @@ build_vector_type_for_size (tree inner_type, tree size, tree attribute)
   if (size_int % inner_size_int)
     {
       if (attribute)
-	error ("vector size not an integral multiple of component size");
+	error ("向量大小不是组件大小的整数倍");
       return NULL_TREE;
     }
 
   if (size_int == 0)
     {
       if (attribute)
-	error ("zero vector size");
+	error ("向量大小为 0");
       return NULL_TREE;
     }
 
@@ -6750,7 +6750,7 @@ handle_pure_attribute (tree *node, tree name, tree ARG_UNUSED (args),
   /* TODO: support types.  */
   else
     {
-      warning (OPT_Wattributes, "%qs attribute ignored",
+      warning (OPT_Wattributes,"忽略%qs属性",
 	       IDENTIFIER_POINTER (name));
       *no_add_attrs = true;
     }
@@ -6871,8 +6871,7 @@ handle_sentinel_attribute (tree *node, tree name, tree args,
 {
   if (!prototype_p (*node))
     {
-      warning (OPT_Wattributes,
-	       "%qs attribute requires prototypes with named arguments",
+      warning (OPT_Wattributes,"%qs属性需要带有名参数的原型",
 	       IDENTIFIER_POINTER (name));
       *no_add_attrs = true;
     }
@@ -6880,8 +6879,7 @@ handle_sentinel_attribute (tree *node, tree name, tree args,
     {
       if (!stdarg_p (*node))
         {
-	  warning (OPT_Wattributes,
-		   "%qs attribute only applies to variadic functions",
+	  warning (OPT_Wattributes,"%qs属性只能用于带可变参数函数",
 		   IDENTIFIER_POINTER (name));
 	  *no_add_attrs = true;
 	}
@@ -6893,14 +6891,14 @@ handle_sentinel_attribute (tree *node, tree name, tree args,
 
       if (TREE_CODE (position) != INTEGER_CST)
         {
-	  warning (0, "requested position is not an integer constant");
+	  warning (0,"要求的位置不是一个整数常量");
 	  *no_add_attrs = true;
 	}
       else
         {
 	  if (tree_int_cst_lt (position, integer_zero_node))
 	    {
-	      warning (0, "requested position is less than zero");
+	      warning (0,"要求的位置小于 0");
 	      *no_add_attrs = true;
 	    }
 	}
@@ -6928,7 +6926,7 @@ handle_noreturn_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 	(change_qualified_type (TREE_TYPE (type), TYPE_QUAL_VOLATILE));
   else
     {
-      warning (OPT_Wattributes, "%qs attribute ignored",
+      warning (OPT_Wattributes,"忽略%qs属性",
 	       IDENTIFIER_POINTER (name));
       *no_add_attrs = true;
     }
@@ -6945,7 +6943,7 @@ handle_stack_protect_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -6961,7 +6959,7 @@ handle_no_stack_protector_attribute (tree *node, tree name, tree, int,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7058,7 +7056,7 @@ handle_noinline_attribute (tree *node, tree name,
     DECL_UNINLINABLE (*node) = 1;
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7075,7 +7073,7 @@ handle_noclone_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7092,7 +7090,7 @@ handle_noicf_attribute (tree *node, tree name,
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7107,7 +7105,7 @@ handle_noipa_attribute (tree *node, tree name, tree, int, bool *no_add_attrs)
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7123,7 +7121,7 @@ handle_leaf_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 {
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   if (!TREE_PUBLIC (*node))
@@ -7149,7 +7147,7 @@ handle_always_inline_attribute (tree *node, tree name, tree ARG_UNUSED (args),
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7168,7 +7166,7 @@ handle_malloc_attribute (tree *node, tree name, tree ARG_UNUSED (args),
     DECL_IS_MALLOC (*node) = 1;
   else
     {
-      warning (OPT_Wattributes, "%qs attribute ignored",
+      warning (OPT_Wattributes,"忽略%qs属性",
 	       IDENTIFIER_POINTER (name));
       *no_add_attrs = true;
     }
@@ -7218,7 +7216,7 @@ handle_flatten_attribute (tree *node, tree name,
     ;
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7245,7 +7243,7 @@ handle_used_attribute (tree *pnode, tree name, tree ARG_UNUSED (args),
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7290,7 +7288,7 @@ handle_cold_attribute (tree *node, tree name, tree ARG_UNUSED (args),
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7311,7 +7309,7 @@ handle_hot_attribute (tree *node, tree name, tree ARG_UNUSED (args),
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7359,7 +7357,7 @@ handle_simd_attribute (tree *node, tree name, tree args, int, bool *no_add_attrs
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
 
@@ -7375,7 +7373,7 @@ handle_target_attribute (tree *node, tree name, tree args, int flags,
   /* Ensure we have a function type.  */
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   else if (!targetm.target_option.valid_attribute_p (*node, name, args, flags))
@@ -7409,7 +7407,7 @@ handle_target_clones_attribute (tree *node, tree name, tree ARG_UNUSED (args),
     DECL_UNINLINABLE (*node) = 1;
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   return NULL_TREE;
@@ -7463,7 +7461,7 @@ handle_vector_type_attribute (tree *node, tree name, tree ARG_UNUSED (args),
 
   if (TREE_CODE (type) != ARRAY_TYPE)
     {
-      error ("attribute %qs applies to array types only",
+      error ("%qs属性只能为数组类型使用",
 	     IDENTIFIER_POINTER (name));
       return NULL_TREE;
     }
@@ -7491,8 +7489,7 @@ handle_zero_call_used_regs_attribute (tree *node, tree name, tree args,
 
   if (TREE_CODE (decl) != FUNCTION_DECL)
     {
-      error_at (DECL_SOURCE_LOCATION (decl),
-		"%qE attribute applies only to functions", name);
+      error_at (DECL_SOURCE_LOCATION (decl),"%qE属性只能用于函数", name);
       *no_add_attrs = true;
       return NULL_TREE;
     }

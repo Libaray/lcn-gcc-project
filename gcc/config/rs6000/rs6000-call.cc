@@ -496,9 +496,7 @@ rs6000_return_in_memory (const_tree type, const_tree fntype ATTRIBUTE_UNUSED)
       static bool warned_for_return_big_vectors = false;
       if (!warned_for_return_big_vectors)
 	{
-	  warning (OPT_Wpsabi, "GCC vector returned by reference: "
-		   "non-standard ABI extension with no compatibility "
-		   "guarantee");
+	  warning (OPT_Wpsabi,"GCC 返回向量引用：非标准的 ABI 扩展，不保证兼容性");
 	  warned_for_return_big_vectors = true;
 	}
       return true;
@@ -2025,9 +2023,7 @@ rs6000_pass_by_reference (cumulative_args_t, const function_arg_info &arg)
 	fprintf (stderr, "function_arg_pass_by_reference: synthetic vector\n");
       if (!warned_for_pass_big_vectors)
 	{
-	  warning (OPT_Wpsabi, "GCC vector passed by reference: "
-		   "non-standard ABI extension with no compatibility "
-		   "guarantee");
+	  warning (OPT_Wpsabi,"GCC 传递向量引用：非标准的 ABI 扩展，不保证兼容性");
 	  warned_for_pass_big_vectors = true;
 	}
       return 1;

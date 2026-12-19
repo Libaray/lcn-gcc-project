@@ -40,7 +40,7 @@ along with GCC; see the file COPYING3.  If not see
 #define ASM_SPEC "-EL"
 
 #undef CC1_SPEC
-#define CC1_SPEC "-mel %{meb:%ethis target is little-endian}"
+#define CC1_SPEC "-mel %{meb:%e该目标为小端序}"
 
 #undef CC1PLUS_SPEC
 #define CC1PLUS_SPEC CC1_SPEC

@@ -275,7 +275,7 @@ Gogo::read_embedcfg(const char *filename)
 
   if (val.classification() != Json_value::JSON_VALUE_MAP)
     {
-      r.error("invalid embedcfg: not a JSON object");
+      r.error("无效的 embedcfg：不是 JSON 对象");
       return;
     }
 
@@ -294,7 +294,7 @@ Gogo::read_embedcfg(const char *filename)
   Json_value* files = val.lookup_map_entry("Files");
   if (files == NULL)
     {
-      r.error("invalid embedcfg: missing Files");
+      r.error("无效的 embedcfg：缺失文件");
       return;
     }
   if (files->classification() != Json_value::JSON_VALUE_MAP)
@@ -368,7 +368,7 @@ Embedcfg_reader::read_object(Json_value* val)
     return false;
   if (*this->p_ != '{')
     {
-      this->error("expected %<{%>");
+      this->error("需要%<{%>");
       return false;
     }
   ++this->p_;
@@ -401,7 +401,7 @@ Embedcfg_reader::read_object(Json_value* val)
 	return false;
       if (*this->p_ != ':')
 	{
-	  this->error("expected %<:%>");
+	  this->error("需要 %<:%>");
 	  return false;
 	}
       ++this->p_;
@@ -421,7 +421,7 @@ Embedcfg_reader::read_object(Json_value* val)
 	}
       if (*this->p_ != ',')
 	{
-	  this->error("expected %<,%> or %<}%>");
+	  this->error("需要%<,%>或%<}%>");
 	  return false;
 	}
       ++this->p_;
@@ -437,7 +437,7 @@ Embedcfg_reader::read_array(Json_value* val)
     return false;
   if (*this->p_ != '[')
     {
-      this->error("expected %<[%>");
+      this->error("需要%<[%>");
       return false;
     }
   ++this->p_;
@@ -472,7 +472,7 @@ Embedcfg_reader::read_array(Json_value* val)
 	}
       if (*this->p_ != ',')
 	{
-	  this->error("expected %<,%> or %<]%>");
+	  this->error("需要 %<,%> 或 %<]%>");
 	  return false;
 	}
       ++this->p_;
@@ -504,7 +504,7 @@ Embedcfg_reader::read_value(Json_value* val)
       return this->read_array(val);
 
     default:
-      this->error("invalid JSON syntax");
+      this->error("无效的 JSON 语法");
       return false;
     }
 }
@@ -518,7 +518,7 @@ Embedcfg_reader::read_string(std::string* str)
     return false;
   if (*this->p_ != '"')
     {
-      this->error("expected %<\"%>");
+      this->error("需要%<\"%>");
       return false;
     }
   ++this->p_;
@@ -579,7 +579,7 @@ Embedcfg_reader::read_string(std::string* str)
 	      {
 		if (this->p_ >= this->pend_)
 		  {
-		    this->error("unterminated string");
+		    this->error("未终止的字符串");
 		    return false;
 		  }
 		unsigned char c = *this->p_;
@@ -593,7 +593,7 @@ Embedcfg_reader::read_string(std::string* str)
 		  rune += c - 'a' + 10;
 		else
 		  {
-		    this->error("invalid hex digit");
+		    this->error("无效的16进制数");
 		    return false;
 		  }
 	      }
@@ -602,7 +602,7 @@ Embedcfg_reader::read_string(std::string* str)
 	  break;
 
 	default:
-	  this->error("unrecognized string escape");
+	  this->error("无法识别的字符串转义");
 	  return false;
 	}
     }
@@ -643,7 +643,7 @@ Embedcfg_reader::skip_whitespace(bool eof_ok)
 	}
     }
   if (!eof_ok)
-    this->error("unexpected EOF");
+    this->error("非预期的文件结束");
   return false;
 }
 

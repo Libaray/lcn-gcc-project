@@ -1463,7 +1463,7 @@ expression_convertible_p (tree expr, tree type, subst_info info)
       if (info.complain & tf_error)
         {
           location_t loc = EXPR_LOC_OR_LOC (expr, input_location);
-          error_at (loc, "cannot convert %qE to %qT", expr, type);
+          error_at (loc,"不能将%qE转换为%qT", expr, type);
         }
       return false;
     }
@@ -1532,12 +1532,12 @@ tsubst_compound_requirement (tree t, tree args, sat_info info)
 	    {
 	      if (diagnosing_failed_constraint::replay_errors_p ())
 		{
-		  inform (loc, "cannot convert %qE to %qT because", t0, type);
+		  inform (loc,"不能将%qE转换为%qT，因为", t0, type);
 		  /* Further explain the reason for the error.  */
 		  expression_convertible_p (expr, type, info);
 		}
 	      else
-		inform (loc, "cannot convert %qE to %qT", t0, type);
+		inform (loc,"不能将%qE转换为%qT", t0, type);
 	    }
 	  return error_mark_node;
 	}
@@ -3050,13 +3050,13 @@ diagnose_trait_expr (tree expr, tree args)
   switch (TRAIT_EXPR_KIND (expr))
     {
     case CPTK_HAS_NOTHROW_ASSIGN:
-      inform (loc, "  %qT is not nothrow copy assignable", t1);
+      inform (loc,"  %qT 无法进行nothrow复制赋值", t1);
       break;
     case CPTK_HAS_NOTHROW_CONSTRUCTOR:
-      inform (loc, "  %qT is not nothrow default constructible", t1);
+      inform (loc,"  %qT 无法进行nothrow默认构造", t1);
       break;
     case CPTK_HAS_NOTHROW_COPY:
-      inform (loc, "  %qT is not nothrow copy constructible", t1);
+      inform (loc,"  %qT 无法进行nothrow复制构造", t1);
       break;
     case CPTK_HAS_TRIVIAL_ASSIGN:
       inform (loc, "  %qT is not trivially copy assignable", t1);
@@ -3071,55 +3071,55 @@ diagnose_trait_expr (tree expr, tree args)
       inform (loc, "  %qT is not trivially destructible", t1);
       break;
     case CPTK_HAS_UNIQUE_OBJ_REPRESENTATIONS:
-      inform (loc, "  %qT does not have unique object representations", t1);
+      inform (loc,"  %qT 没有唯一的对象表示", t1);
       break;
     case CPTK_HAS_VIRTUAL_DESTRUCTOR:
-      inform (loc, "  %qT does not have a virtual destructor", t1);
+      inform (loc,"  %qT 没有一个虚析构函数", t1);
       break;
     case CPTK_IS_ABSTRACT:
-      inform (loc, "  %qT is not an abstract class", t1);
+      inform (loc,"  %qT 不是一个抽象类", t1);
       break;
     case CPTK_IS_AGGREGATE:
-      inform (loc, "  %qT is not an aggregate", t1);
+      inform (loc,"  %qT 不是一个聚合体", t1);
       break;
     case CPTK_IS_ARRAY:
-      inform (loc, "  %qT is not an array", t1);
+      inform (loc,"  %qT 不是一个数组", t1);
       break;
     case CPTK_IS_ASSIGNABLE:
-      inform (loc, "  %qT is not assignable from %qT", t1, t2);
+      inform (loc,"  %qT 不能从 %qT 赋值", t1, t2);
       break;
     case CPTK_IS_BASE_OF:
-      inform (loc, "  %qT is not a base of %qT", t1, t2);
+      inform (loc,"  %qT不是%qT的基类", t1, t2);
       break;
     case CPTK_IS_BOUNDED_ARRAY:
-      inform (loc, "  %qT is not a bounded array", t1);
+      inform (loc,"  %qT 不是一个绑定的数组", t1);
       break;
     case CPTK_IS_CLASS:
-      inform (loc, "  %qT is not a class", t1);
+      inform (loc,"  %qT 不是一个类", t1);
       break;
     case CPTK_IS_CONST:
       inform (loc, "  %qT is not a const type", t1);
       break;
     case CPTK_IS_CONSTRUCTIBLE:
       if (!t2)
-	inform (loc, "  %qT is not default constructible", t1);
+	inform (loc,"  %qT 无法默认构造", t1);
       else
-	inform (loc, "  %qT is not constructible from %qE", t1, t2);
+	inform (loc,"  %qT 不能从 %qE 构造", t1, t2);
       break;
     case CPTK_IS_CONVERTIBLE:
-      inform (loc, "  %qT is not convertible from %qE", t2, t1);
+      inform (loc,"  %qT 不能从 %qE 转换", t2, t1);
       break;
     case CPTK_IS_EMPTY:
-      inform (loc, "  %qT is not an empty class", t1);
+      inform (loc,"  %qT 不是一个空类", t1);
       break;
     case CPTK_IS_ENUM:
-      inform (loc, "  %qT is not an enum", t1);
+      inform (loc,"  %qT 不是一个枚举", t1);
       break;
     case CPTK_IS_FINAL:
-      inform (loc, "  %qT is not a final class", t1);
+      inform (loc,"  %qT 不是一个最终类", t1);
       break;
     case CPTK_IS_FUNCTION:
-      inform (loc, "  %qT is not a function", t1);
+      inform (loc,"  %qT 不是一个函数", t1);
       break;
     case CPTK_IS_INVOCABLE:
       if (!t2)
@@ -3128,31 +3128,31 @@ diagnose_trait_expr (tree expr, tree args)
 	inform (loc, "  %qT is not invocable by %qE", t1, t2);
       break;
     case CPTK_IS_LAYOUT_COMPATIBLE:
-      inform (loc, "  %qT is not layout compatible with %qT", t1, t2);
+      inform (loc,"  %qT 与 %qT 的内存布局不兼容", t1, t2);
       break;
     case CPTK_IS_LITERAL_TYPE:
-      inform (loc, "  %qT is not a literal type", t1);
+      inform (loc,"  %qT 不是一个字面类型", t1);
       break;
     case CPTK_IS_MEMBER_FUNCTION_POINTER:
-      inform (loc, "  %qT is not a member function pointer", t1);
+      inform (loc,"  %qT 不是一个成员函数指针", t1);
       break;
     case CPTK_IS_MEMBER_OBJECT_POINTER:
-      inform (loc, "  %qT is not a member object pointer", t1);
+      inform (loc,"  %qT 不是一个成员对象指针", t1);
       break;
     case CPTK_IS_MEMBER_POINTER:
-      inform (loc, "  %qT is not a member pointer", t1);
+      inform (loc,"  %qT 不是一个成员指针", t1);
       break;
     case CPTK_IS_NOTHROW_ASSIGNABLE:
-      inform (loc, "  %qT is not nothrow assignable from %qT", t1, t2);
+      inform (loc,"  %qT 无法从 %qT 进行nothrow赋值", t1, t2);
       break;
     case CPTK_IS_NOTHROW_CONSTRUCTIBLE:
       if (!t2)
-	inform (loc, "  %qT is not nothrow default constructible", t1);
+	inform (loc,"  %qT 无法进行nothrow默认构造", t1);
       else
-	inform (loc, "  %qT is not nothrow constructible from %qE", t1, t2);
+	inform (loc,"  %qT 无法从 %qE 进行nothrow构造", t1, t2);
       break;
     case CPTK_IS_NOTHROW_CONVERTIBLE:
-      inform (loc, "  %qT is not nothrow convertible from %qE", t2, t1);
+      inform (loc,"  %qT 无法从 %qE 进行nothrow转换", t2, t1);
       break;
     case CPTK_IS_NOTHROW_INVOCABLE:
       if (!t2)
@@ -3161,35 +3161,35 @@ diagnose_trait_expr (tree expr, tree args)
 	inform (loc, "  %qT is not nothrow invocable by %qE", t1, t2);
       break;
     case CPTK_IS_OBJECT:
-      inform (loc, "  %qT is not an object type", t1);
+      inform (loc," %qT 不是一个对象类型", t1);
       break;
     case CPTK_IS_POINTER_INTERCONVERTIBLE_BASE_OF:
       inform (loc, "  %qT is not pointer-interconvertible base of %qT",
 	      t1, t2);
       break;
     case CPTK_IS_POD:
-      inform (loc, "  %qT is not a POD type", t1);
+      inform (loc,"  %qT 不是一个POD类型", t1);
       break;
     case CPTK_IS_POINTER:
       inform (loc, "  %qT is not a pointer", t1);
       break;
     case CPTK_IS_POLYMORPHIC:
-      inform (loc, "  %qT is not a polymorphic type", t1);
+      inform (loc,"  %qT 不是一个多态类型", t1);
       break;
     case CPTK_IS_REFERENCE:
-      inform (loc, "  %qT is not a reference", t1);
+      inform (loc,"  %qT 不是一个引用", t1);
       break;
     case CPTK_IS_SAME:
-      inform (loc, "  %qT is not the same as %qT", t1, t2);
+      inform (loc,"  %qT 与 %qT 不相同", t1, t2);
       break;
     case CPTK_IS_SCOPED_ENUM:
-      inform (loc, "  %qT is not a scoped enum", t1);
+      inform (loc,"  %qT 不是一个带作用域的枚举", t1);
       break;
     case CPTK_IS_STD_LAYOUT:
-      inform (loc, "  %qT is not an standard layout type", t1);
+      inform (loc,"  %qT 不是一个标准布局类型", t1);
       break;
     case CPTK_IS_TRIVIAL:
-      inform (loc, "  %qT is not a trivial type", t1);
+      inform (loc,"  %qT 不是一个平凡类型", t1);
       break;
     case CPTK_IS_TRIVIALLY_ASSIGNABLE:
       inform (loc, "  %qT is not trivially assignable from %qT", t1, t2);
@@ -3207,7 +3207,7 @@ diagnose_trait_expr (tree expr, tree args)
       inform (loc, "  %qT is not an unbounded array", t1);
       break;
     case CPTK_IS_UNION:
-      inform (loc, "  %qT is not a union", t1);
+      inform (loc,"  %qT 不是一个联合体", t1);
       break;
     case CPTK_IS_VIRTUAL_BASE_OF:
       inform (loc, "  %qT is not a virtual base of %qT", t1, t2);
@@ -3227,7 +3227,7 @@ diagnose_trait_expr (tree expr, tree args)
 	      "object of type %qT (copy-initialization)", t1, t2);
       break;
     case CPTK_IS_DEDUCIBLE:
-      inform (loc, "  %qD is not deducible from %qT", t1, t2);
+      inform (loc,"  %qD 无法从 %qT 推导", t1, t2);
       break;
 #define DEFTRAIT_TYPE(CODE, NAME, ARITY) \
     case CPTK_##CODE:

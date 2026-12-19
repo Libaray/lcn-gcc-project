@@ -939,7 +939,7 @@ s390_expand_builtin (tree exp, rtx target, rtx subtarget ATTRIBUTE_UNUSED,
       return const0_rtx;
     }
   else
-    internal_error ("bad builtin fcode");
+    internal_error ("错误的内建 fcode");
 
   if (icode == 0)
     internal_error ("bad builtin icode");
@@ -1154,7 +1154,7 @@ s390_handle_hotpatch_attribute (tree *node, tree name, tree args,
 
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes, "%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -1244,7 +1244,7 @@ s390_handle_string_attribute (tree *node, tree name ATTRIBUTE_UNUSED,
 
   if (TREE_CODE (*node) != FUNCTION_DECL)
     {
-      warning (OPT_Wattributes, "%qE attribute only applies to functions",
+      warning (OPT_Wattributes, "%qE属性只能用于函数",
 	       name);
       *no_add_attrs = true;
     }
@@ -1254,7 +1254,7 @@ s390_handle_string_attribute (tree *node, tree name ATTRIBUTE_UNUSED,
   if (TREE_CODE (cst) != STRING_CST)
     {
       warning (OPT_Wattributes,
-	       "%qE attribute requires a string constant argument",
+	       "%qE属性需要一个字符串常量作为实参",
 	       name);
       *no_add_attrs = true;
     }
@@ -8600,7 +8600,7 @@ print_operand_address (FILE *file, rtx addr)
   if (!s390_decompose_address (addr, &ad)
       || (ad.base && !REGNO_OK_FOR_BASE_P (REGNO (ad.base)))
       || (ad.indx && !REGNO_OK_FOR_INDEX_P (REGNO (ad.indx))))
-    output_operand_lossage ("cannot decompose address");
+    output_operand_lossage ("无法分解地址");
 
   if (ad.disp)
     output_addr_const (file, ad.disp);
@@ -10811,8 +10811,7 @@ s390_frame_info (void)
 
   cfun_frame_layout.frame_size = get_frame_size ();
   if (!TARGET_64BIT && cfun_frame_layout.frame_size > 0x7fff0000)
-    fatal_error (input_location,
-		 "total size of local variables exceeds architecture limit");
+    fatal_error (input_location,"局部变量大小总和超过架构极限");
 
   if (!TARGET_PACKED_STACK)
     {
@@ -12260,7 +12259,7 @@ s390_emit_prologue (void)
 		 current_function_name (), cfun_frame_layout.frame_size);
 
       if (s390_warn_dynamicstack_p && cfun->calls_alloca)
-	warning (0, "%qs uses dynamic stack allocation", current_function_name ());
+	warning (0,"%qs使用动态栈分配", current_function_name ());
 
       /* Save the location where we could backup the incoming stack
 	 pointer.  */
@@ -16320,7 +16319,7 @@ s390_option_override_internal (struct gcc_options *opts,
       || opts->x_s390_tune == PROCESSOR_NATIVE)
     gcc_unreachable ();
   if (TARGET_64BIT && !TARGET_ZARCH_P (opts->x_target_flags))
-    error ("64-bit ABI not supported in ESA/390 mode");
+    error ("64-bit ABI 在 ESA/390 模式下不受支持");
 
   if (opts->x_s390_indirect_branch == indirect_branch_thunk_inline
       || opts->x_s390_indirect_branch_call == indirect_branch_thunk_inline
@@ -16425,9 +16424,9 @@ s390_option_override_internal (struct gcc_options *opts,
   if (opts->x_s390_stack_size)
     {
       if (opts->x_s390_stack_guard >= opts->x_s390_stack_size)
-	error ("stack size must be greater than the stack guard value");
+	error ("栈大小必须大于栈防护值");
       else if (opts->x_s390_stack_size > 1 << 16)
-	error ("stack size must not be greater than 64k");
+	error ("栈大小不能大于 64K");
     }
   else if (opts->x_s390_stack_guard)
     error ("%<-mstack-guard%> implies use of %<-mstack-size%>");

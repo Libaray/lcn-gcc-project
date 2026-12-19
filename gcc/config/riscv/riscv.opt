@@ -100,7 +100,7 @@ Target Undocumented RejectNegative Alias(march=help)
 
 mtune=
 Target RejectNegative Joined Var(riscv_tune_string) Save
--mtune=PROCESSOR	Optimize the output for PROCESSOR.
+-mtune=处理器	为指定的处理器优化输出。
 
 mcpu=
 Target RejectNegative Joined Var(riscv_cpu_string) Save
@@ -138,7 +138,7 @@ Do not create element-misaligned vector memory accesses.
 
 Enum
 Name(code_model) Type(enum riscv_code_model)
-Known code models (for use with the -mcmodel= option):
+已知编码模型 (用于 -mcmodel= 选项)：
 
 EnumValue
 Enum(code_model) String(medlow) Value(CM_MEDLOW)
@@ -628,7 +628,7 @@ Target Undocumented Uinteger Var(riscv_two_source_permutes) Init(0)
 
 Enum
 Name(stringop_strategy) Type(enum stringop_strategy_enum)
-Valid arguments to -mstringop-strategy=:
+-mstringop-strategy= 的有效参数为：
 
 EnumValue
 Enum(stringop_strategy) String(auto) Value(STRATEGY_AUTO)
@@ -672,7 +672,7 @@ Enum(tls_type) String(desc) Value(TLS_DESCRIPTORS)
 
 mtls-dialect=
 Target RejectNegative Joined Enum(tls_type) Var(riscv_tls_dialect) Init(TLS_TRADITIONAL) Save
-Specify TLS dialect.
+指定 TLS 方言。
 
 mfence-tso
 Target Var(TARGET_FENCE_TSO) Init(1)

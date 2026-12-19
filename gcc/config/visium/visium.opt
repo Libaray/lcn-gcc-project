@@ -34,11 +34,11 @@ Use hardware FP (default).
 
 mhard-float
 Target RejectNegative Mask(FPU) MaskExists
-Use hardware FP.
+使用硬件浮点单元。
 
 msoft-float
 Target RejectNegative InverseMask(FPU)
-Do not use hardware FP.
+不使用硬件浮点单元。
 
 mcpu=
 Target RejectNegative Joined Var(visium_cpu_and_features) Enum(visium_processor_type) Init(PROCESSOR_GR5)
@@ -70,7 +70,7 @@ Generate code for the user mode.
 
 menable-trampolines
 Target RejectNegative
-Only retained for backward compatibility.
+不起作用，仅为向前兼容保留。
 
 Mask(MCM)
 ; Generate code for the MCM

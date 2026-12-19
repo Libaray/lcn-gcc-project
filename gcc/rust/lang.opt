@@ -44,11 +44,11 @@ Rust Var(warn_unused_variable) Warning
 
 Wunused-const-variable
 Rust Warning Alias(Wunused-const-variable=, 2, 0)
-Warn when a const variable is unused.
+有未使用的常变量时警告。
 
 Wunused-const-variable=
 Rust Joined RejectNegative UInteger Var(warn_unused_const_variable) Warning LangEnabledBy(Rust,Wunused-variable, 1, 0) IntegerRange(0, 2)
-Warn when a const variable is unused.
+有未使用的常变量时警告。
 
 Wunused-result
 Rust Var(warn_unused_result) Warning
@@ -56,7 +56,7 @@ Warn if a caller of a function, marked with attribute warn_unused_result, does n
 
 Winfinite-recursion
 Rust Var(warn_infinite_recursion) Warning
-Warn for infinitely recursive calls.
+为无限递归调用给出警告。
 
 frust-crate=
 Rust Joined RejectNegative

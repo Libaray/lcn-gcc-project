@@ -6058,7 +6058,7 @@ loongarch_print_int_branch_condition (FILE *file, enum rtx_code code,
       break;
 
     default:
-      output_operand_lossage ("'%%%c' is not a valid operand prefix", letter);
+      output_operand_lossage ("‘%%%c’不是一个有效的操作数前缀", letter);
       break;
     }
 }
@@ -6080,7 +6080,7 @@ loongarch_print_float_branch_condition (FILE *file, enum rtx_code code,
       break;
 
     default:
-      output_operand_lossage ("'%%%c' is not a valid operand prefix", letter);
+      output_operand_lossage ("‘%%%c’不是一个有效的操作数前缀", letter);
       break;
     }
 }
@@ -6312,7 +6312,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (op));
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
 
@@ -6332,7 +6332,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (op));
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'O':
@@ -6382,14 +6382,14 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, HOST_WIDE_INT_PRINT_UNSIGNED, val8);
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'm':
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_DEC, INTVAL (op) - 1);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'M':
@@ -6399,7 +6399,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, "%d,%d", floor_log2 (mask), ctz_hwi (mask));
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'N':
@@ -6453,7 +6453,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 		}
 	    }
 	}
-      output_operand_lossage ("invalid use of '%%%c'", letter);
+      output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'W':
@@ -6465,14 +6465,14 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_HEX, INTVAL (op) & 0xffff);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'X':
       if (CONST_INT_P (op))
 	fprintf (file, HOST_WIDE_INT_PRINT_HEX, INTVAL (op));
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'y':
@@ -6482,10 +6482,10 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  if (val != -1)
 	    fprintf (file, "%d", val);
 	  else
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	}
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'Y':
@@ -6493,7 +6493,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  && UINTVAL (op) < ARRAY_SIZE (loongarch_fp_conditions))
 	fputs (loongarch_fp_conditions[UINTVAL (op)], file);
       else
-	output_operand_lossage ("'%%%c' is not a valid operand prefix",
+	output_operand_lossage ("‘%%%c’不是一个有效的操作数前缀",
 				letter);
       break;
 
@@ -6506,14 +6506,14 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
       if (code == REG && LSX_REG_P (REGNO (op)))
 	fprintf (file, "$vr%s", &reg_names[REGNO (op)][2]);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'u':
       if (code == REG && LASX_REG_P (REGNO (op)))
 	fprintf (file, "$xr%s", &reg_names[REGNO (op)][2]);
       else
-	output_operand_lossage ("invalid use of '%%%c'", letter);
+	output_operand_lossage ("对‘%%%c’的使用无效", letter);
       break;
 
     case 'v':
@@ -6542,7 +6542,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  fprintf (file, "d");
 	  break;
 	default:
-	  output_operand_lossage ("invalid use of '%%%c'", letter);
+	  output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	}
       break;
 
@@ -6553,7 +6553,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  {
 	    unsigned int regno = REGNO (op);
 	    if (letter && letter != 'z')
-	      output_operand_lossage ("invalid use of '%%%c'", letter);
+	      output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	    fprintf (file, "%s", reg_names[regno]);
 	  }
 	  break;
@@ -6568,7 +6568,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	      loongarch_print_operand (file, XEXP (op, 0), 0);
 	    }
 	  else if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  else
 	    output_address (GET_MODE (op), XEXP (op, 0));
 	  break;
@@ -6577,7 +6577,7 @@ loongarch_print_operand (FILE *file, rtx op, int letter)
 	  if (letter == 'z' && op == CONST0_RTX (GET_MODE (op)))
 	    fputs (reg_names[GP_REG_FIRST], file);
 	  else if (letter && letter != 'z')
-	    output_operand_lossage ("invalid use of '%%%c'", letter);
+	    output_operand_lossage ("对‘%%%c’的使用无效", letter);
 	  else
 	    output_addr_const (file, loongarch_strip_unspec_address (op));
 	  break;
@@ -8199,9 +8199,7 @@ loongarch_handle_model_attribute (tree *node, tree name, tree arg, int,
 	  && TREE_CODE (DECL_CONTEXT (decl)) == FUNCTION_DECL
 	  && !TREE_STATIC (decl))
 	{
-	  error_at (DECL_SOURCE_LOCATION (decl),
-		    "%qE attribute cannot be specified for local "
-		    "variables", name);
+	  error_at (DECL_SOURCE_LOCATION (decl),"不能为局部变量指定%qE属性", name);
 	  *no_add_attrs = true;
 	  return NULL_TREE;
 	}
@@ -8217,8 +8215,7 @@ loongarch_handle_model_attribute (tree *node, tree name, tree arg, int,
       arg = TREE_VALUE (arg);
       if (TREE_CODE (arg) != STRING_CST)
 	{
-	  error_at (DECL_SOURCE_LOCATION (decl),
-		    "invalid argument of %qE attribute", name);
+	  error_at (DECL_SOURCE_LOCATION (decl),"属性%qE的参数无效", name);
 	  *no_add_attrs = true;
 	  return NULL_TREE;
 	}
@@ -8227,8 +8224,7 @@ loongarch_handle_model_attribute (tree *node, tree name, tree arg, int,
       if (strcmp (model, "normal") != 0
 	  && strcmp (model, "extreme") != 0)
 	{
-	  error_at (DECL_SOURCE_LOCATION (decl),
-		    "invalid argument of %qE attribute", name);
+	  error_at (DECL_SOURCE_LOCATION (decl),"属性%qE的参数无效", name);
 	  *no_add_attrs = true;
 	  return NULL_TREE;
 	}
@@ -8243,7 +8239,7 @@ loongarch_handle_model_attribute (tree *node, tree name, tree arg, int,
     }
   else
     {
-      warning (OPT_Wattributes, "%qE attribute ignored", name);
+      warning (OPT_Wattributes,"%qE属性被忽略", name);
       *no_add_attrs = true;
     }
   return NULL_TREE;

@@ -613,13 +613,13 @@ pru_option_override (void)
 
   /* Check for unsupported options.  */
   if (flag_pic == 1)
-    warning (OPT_fpic, "%<-fpic%> is not supported");
+    warning (OPT_fpic,"不支持 %<-fpic%>");
   if (flag_pic == 2)
-    warning (OPT_fPIC, "%<-fPIC%> is not supported");
+    warning (OPT_fPIC,"不支持 %<-fPIC%>");
   if (flag_pie == 1)
-    warning (OPT_fpie, "%<-fpie%> is not supported");
+    warning (OPT_fpie,"不支持 %<-fpie%>");
   if (flag_pie == 2)
-    warning (OPT_fPIE, "%<-fPIE%> is not supported");
+    warning (OPT_fPIE,"不支持 %<-fPIE%>");
 
   /* QBxx conditional branching cannot cope with block reordering.  */
   if (flag_reorder_blocks_and_partition)
@@ -3115,7 +3115,7 @@ pru_expand_builtin (tree exp, rtx target, rtx, machine_mode mode, int)
 	}
       break;
     default:
-      internal_error ("bad builtin code");
+      internal_error ("错误的内建代码");
     }
 
   return NULL_RTX;

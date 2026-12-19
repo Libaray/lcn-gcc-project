@@ -37,11 +37,11 @@ unsigned int bfin_workarounds = 0
 
 msim
 Target RejectNegative
-Use simulator runtime.
+使用仿真器运行时。
 
 mcpu=
 Target RejectNegative Joined
-Specify the name of the target CPU.
+指定目标 CPU 的名称。
 
 momit-leaf-frame-pointer
 Target Mask(OMIT_LEAF_FRAME_POINTER)
@@ -49,7 +49,7 @@ Omit frame pointer for leaf functions.
 
 mlow64k
 Target Mask(LOW_64K)
-Program is entirely located in low 64k of memory.
+程序完全位于内存的低 64K。
 
 mcsync-anomaly
 Target Var(bfin_csync_anomaly) Init(-1)
@@ -58,7 +58,7 @@ CSYNC or SSYNC instruction.
 
 mspecld-anomaly
 Target Var(bfin_specld_anomaly) Init(-1)
-Avoid speculative loads to work around a hardware anomaly.
+禁用投机载入以避免一个硬件异常。
 
 mid-shared-library
 Target Mask(ID_SHARED_LIBRARY)
@@ -83,7 +83,7 @@ Avoid generating pc-relative calls; use indirection.
 
 mfast-fp
 Target Mask(FAST_FP)
-Link with the fast floating-point library.
+与快速浮点库链接。
 
 mfdpic
 Target Mask(FDPIC)
@@ -99,7 +99,7 @@ Do stack checking using bounds in L1 scratch memory.
 
 mmulticore
 Target Mask(MULTICORE)
-Enable multicore support.
+启用多核支持。
 
 mcorea
 Target Mask(COREA)
@@ -115,4 +115,4 @@ Build for SDRAM.
 
 micplb
 Target Mask(ICPLB)
-Assume ICPLBs are enabled at runtime.
+假定在运行时 ICPLB 是被启用的。

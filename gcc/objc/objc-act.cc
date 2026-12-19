@@ -423,7 +423,7 @@ objc_write_global_declarations (void)
   /* A missing @end might not be detected by the parser.  */
   if (objc_implementation_context)
     {
-      warning (0, "%<@end%> missing in implementation context");
+      warning (0,"实现上下文中缺少%<@end%>");
       finish_class (objc_implementation_context);
       objc_ivar_chain = NULL_TREE;
       objc_implementation_context = NULL_TREE;
@@ -459,7 +459,7 @@ objc_write_global_declarations (void)
 	  char * const dumpname = concat (dump_base_name, ".decl", NULL);
 	  gen_declaration_file = fopen (dumpname, "w");
 	  if (gen_declaration_file == 0)
-	    fatal_error (input_location, "cannot open %s: %m", dumpname);
+	    fatal_error (input_location,"无法打开 %s：%m", dumpname);
 	  free (dumpname);
 	}
 
@@ -694,7 +694,7 @@ objc_finish_implementation (void)
       objc_implementation_context = NULL_TREE;
     }
   else
-    warning (0, "%<@end%> must appear in an @implementation context");
+    warning (0,"%<@end%>必须出现在 @implementation 上下文中");
 }
 
 void
@@ -965,8 +965,7 @@ objc_add_property_declaration (location_t location, tree decl,
      to readwrite as well.  */
   if (property_readonly && property_setter_ident)
     {
-      error_at (attrs[OBJC_PROPATTR_GROUP_READWRITE]->prop_loc, "%<readonly%>"
-		" attribute conflicts with %<setter%> attribute");
+      error_at (attrs[OBJC_PROPATTR_GROUP_READWRITE]->prop_loc,"%<readonly%>属性与%<setter%>属性冲突");
       gcc_checking_assert (attrs[OBJC_PROPATTR_GROUP_SETTER]);
       inform (attrs[OBJC_PROPATTR_GROUP_SETTER]->prop_loc, "%<setter%>"
 	      " specified here");
@@ -1125,10 +1124,10 @@ objc_add_property_declaration (location_t location, tree decl,
 	    {
 	      location_t original_location = DECL_SOURCE_LOCATION (x);
 
-	      error_at (location, "redeclaration of property %qD", decl);
+	      error_at (location,"属性 %qD 重声明", decl);
 
 	      if (original_location != UNKNOWN_LOCATION)
-		inform (original_location, "originally specified here");
+		inform (original_location,"原先在这里定义");
 	      return;
 	    }
 	}
@@ -1194,7 +1193,7 @@ objc_add_property_declaration (location_t location, tree decl,
 		      "previous declaration", decl);
 
 	  if (original_location != UNKNOWN_LOCATION)
-	    inform (original_location, "originally specified here");
+	    inform (original_location,"原先在这里定义");
 	  return;
 	}
 
@@ -1205,7 +1204,7 @@ objc_add_property_declaration (location_t location, tree decl,
 		      "previous declaration", decl);
 
 	  if (original_location != UNKNOWN_LOCATION)
-	    inform (original_location, "originally specified here");
+	    inform (original_location,"原先在这里定义");
 	  return;
 	}
 
@@ -1219,7 +1218,7 @@ objc_add_property_declaration (location_t location, tree decl,
 			  "previous declaration", decl);
 
 	      if (original_location != UNKNOWN_LOCATION)
-		inform (original_location, "originally specified here");
+		inform (original_location,"原先在这里定义");
 	      return;
 	    }
 	}
@@ -1230,7 +1229,7 @@ objc_add_property_declaration (location_t location, tree decl,
 		      "assign semantics attributes of property %qD conflict with previous declaration", decl);
 
 	  if (original_location != UNKNOWN_LOCATION)
-	    inform (original_location, "originally specified here");
+	    inform (original_location,"原先在这里定义");
 	  return;
 	}
 
@@ -1242,7 +1241,7 @@ objc_add_property_declaration (location_t location, tree decl,
 		      "previous declaration", decl);
 
 	  if (original_location != UNKNOWN_LOCATION)
-	    inform (original_location, "originally specified here");
+	    inform (original_location,"原先在这里定义");
 	  return;
 	}
 
@@ -1279,7 +1278,7 @@ objc_add_property_declaration (location_t location, tree decl,
 	  warning_at (location, 0,
 		      "type of property %qD conflicts with previous declaration", decl);
 	  if (original_location != UNKNOWN_LOCATION)
-	    inform (original_location, "originally specified here");
+	    inform (original_location,"原先在这里定义");
 	  return;
 	}
 
@@ -1778,7 +1777,7 @@ objc_build_class_component_ref (tree class_name, tree property_ident)
   tree object, rtype;
 
   if (flag_objc1_only)
-    error_at (input_location, "the dot syntax is not available in Objective-C 1.0");
+    error_at (input_location,"点语法在 Objective-C 1.0 中不可用");
 
   if (class_name == NULL_TREE || class_name == error_mark_node
       || TREE_CODE (class_name) != IDENTIFIER_NODE)
@@ -1794,7 +1793,7 @@ objc_build_class_component_ref (tree class_name, tree property_ident)
       /* We know that 'class_name' is an Objective-C class name as the
 	 parser won't call this function if it is not.  This is only a
 	 double-check for safety.  */
-      error_at (input_location, "could not find class %qE", class_name);
+      error_at (input_location,"找不到类%qE", class_name);
       return error_mark_node;
     }
 
@@ -1802,15 +1801,15 @@ objc_build_class_component_ref (tree class_name, tree property_ident)
   if (!rtype)
     {
       /* Again, this should never happen, but we do check.  */
-      error_at (input_location, "could not find interface for class %qE", class_name);
+      error_at (input_location,"找不到类%qE的接口", class_name);
       return error_mark_node;
     }
   else
     {
       if (TREE_UNAVAILABLE (rtype))
-	error ("class %qE is unavailable", class_name);
+	error ("类 %qE 不可用", class_name);
       else if (TREE_DEPRECATED (rtype))
-	warning (OPT_Wdeprecated_declarations, "class %qE is deprecated", class_name);
+	warning (OPT_Wdeprecated_declarations,"已弃用类 %qE", class_name);
     }
 
   x = maybe_make_artificial_property_decl (rtype, NULL_TREE, NULL_TREE,
@@ -1839,7 +1838,7 @@ objc_build_class_component_ref (tree class_name, tree property_ident)
     }
   else
     {
-      error_at (input_location, "could not find setter/getter for %qE in class %qE",
+      error_at (input_location,"类 %2$qE 中找不到 %1$qE 的存取器",
 		property_ident,	class_name);
       return error_mark_node;
     }
@@ -2156,8 +2155,7 @@ objc_add_method_declaration (bool is_class_method, tree decl, tree attributes)
 	 impossible to get here.  But it's good to have the check in
 	 case the parser changes.
       */
-      fatal_error (input_location,
-		   "method declaration not in @interface context");
+      fatal_error (input_location,"方法声明不在@interface 上下文中");
     }
 
   if (flag_objc1_only && attributes)
@@ -2181,7 +2179,7 @@ objc_start_method_definition (bool is_class_method, tree decl, tree attributes,
 {
   if (!objc_implementation_context)
     {
-      error ("method definition not in @implementation context");
+      error ("方法定义不在 @implementation 上下文中");
       return false;
     }
 
@@ -2424,10 +2422,10 @@ objc_lookup_protocol (tree proto, tree cls, tree typ, bool warn)
 	 "implementing" a given protocol, since they do not have an
 	 implementation.  */
       if (class_type)
-	warning (0, "class %qs does not implement the %qE protocol",
+	warning (0,"类%qs没有实现%qE协议",
 		 identifier_to_locale (errbuf), PROTOCOL_NAME (proto));
       else
-	warning (0, "type %qs does not conform to the %qE protocol",
+	warning (0,"类型%qs没有完全遵循%qE协议",
 		 identifier_to_locale (errbuf), PROTOCOL_NAME (proto));
     }
 
@@ -2722,24 +2720,23 @@ objc_compare_types (tree ltyp, tree rtyp, int argno, tree callee)
 	  return false;
 
 	case -3:
-	  warning (0, "comparison of distinct Objective-C types lacks a cast");
+	  warning (0,"比较独一无二的 Objective-C 类型时缺少转换");
 	  break;
 
 	case -2:
-	  warning (0, "initialization from distinct Objective-C type");
+	  warning (0,"从独一无二的 Objective-C 类型初始化");
 	  break;
 
 	case -1:
-	  warning (0, "assignment from distinct Objective-C type");
+	  warning (0,"从独一无二的 Objective-C 类型赋值");
 	  break;
 
 	case 0:
-	  warning (0, "distinct Objective-C type in return");
+	  warning (0,"返回独一无二的 Objective-C 类型");
 	  break;
 
 	default:
-	  warning (0, "passing argument %d of %qE from distinct "
-		   "Objective-C type", argno, callee);
+	  warning (0,"从不同的 Objective-C 类型传递%2$qE的第 %1$d 个参数", argno, callee);
 	  break;
 	}
     }
@@ -2881,7 +2878,7 @@ objc_check_decl (tree decl)
   if (TREE_CODE (type) != RECORD_TYPE)
     return;
   if (OBJC_TYPE_NAME (type) && (type = objc_is_class_name (OBJC_TYPE_NAME (type))))
-    error ("statically allocated instance of Objective-C class %qE",
+    error ("静态分配的 Objective-C 类%qE的实例",
 	   type);
 }
 
@@ -2996,7 +2993,7 @@ check_protocol_recursively (tree proto, tree list)
 			      /* definition_required */ false);
 
       if (pp == proto)
-	fatal_error (input_location, "protocol %qE has circular dependency",
+	fatal_error (input_location,"协议%qE存在循环依赖",
 		     PROTOCOL_NAME (pp));
       if (pp)
 	check_protocol_recursively (proto, PROTOCOL_LIST (pp));
@@ -3029,7 +3026,7 @@ lookup_and_install_protocols (tree protocols, bool definition_required)
 	return_value = chainon (return_value,
 				build_tree_list (NULL_TREE, p));
       else if (ident != error_mark_node)
-	error ("cannot find protocol declaration for %qE",
+	error ("找不到%qE的协议声明",
 	       ident);
     }
 
@@ -3339,16 +3336,16 @@ objc_build_string_object (tree string)
       if (!constant_string_class
 	  || !(constant_string_type
 	       = CLASS_STATIC_TEMPLATE (constant_string_class)))
-	error ("cannot find interface declaration for %qE",
+	error ("找不到%qE的接口声明",
 	       constant_string_id);
       /* The NSConstantString/NXConstantString ivar layout is now known.  */
       else if (!check_string_class_template ())
-	error ("interface %qE does not have valid constant string layout",
+	error ("接口%qE常量字符串布局无效",
 	       constant_string_id);
       /* If the runtime can generate a literal reference to the string class,
 	 don't need to run a constructor.  */
       else if (!(*runtime.setup_const_string_class_decl)())
-	error ("cannot find reference tag for class %qE", constant_string_id);
+	error ("找不到类%qE的引用标记", constant_string_id);
       else
 	{
 	  string_layout_checked = 1;  /* Success!  */
@@ -3493,7 +3490,7 @@ objc_get_class_reference (tree ident)
 
   if (local_scope || !(ident = objc_is_class_name (ident)))
     {
-      error ("%qE is not an Objective-C class name or alias",
+      error ("%qE不是一个 Objective-C 类名或别名",
 	     orig_ident);
       return error_mark_node;
     }
@@ -3508,14 +3505,14 @@ objc_declare_alias (tree alias_ident, tree class_ident)
 
 #ifdef OBJCPLUS
   if (current_namespace != global_namespace) {
-    error ("Objective-C declarations may only appear in global scope");
+    error ("Objective-C 声明只能出现在全局作用域中");
   }
 #endif /* OBJCPLUS */
 
   if (!(underlying_class = objc_is_class_name (class_ident)))
-    warning (0, "cannot find class %qE", class_ident);
+    warning (0,"找不到类%qE", class_ident);
   else if (objc_is_class_name (alias_ident))
-    warning (0, "class %qE already exists", alias_ident);
+    warning (0,"类%qE已存在", alias_ident);
   else
     {
       /* Implement @compatibility_alias as a typedef.  */
@@ -3539,7 +3536,7 @@ objc_declare_class (tree identifier)
 {
 #ifdef OBJCPLUS
   if (current_namespace != global_namespace) {
-    error ("Objective-C declarations may only appear in global scope");
+    error ("Objective-C 声明只能出现在全局作用域中");
   }
 #endif /* OBJCPLUS */
 
@@ -3557,9 +3554,9 @@ objc_declare_class (tree identifier)
 	  if (!TYPE_HAS_OBJC_INFO (type)
 	      || !TYPE_OBJC_INTERFACE (type))
 	    {
-	      error ("%qE redeclared as different kind of symbol",
+	      error ("%qE被重新声明为不同意义的符号",
 		     identifier);
-	      error ("previous declaration of %q+D",
+	      error ("%q+D的前一个声明",
 		     record);
 	    }
 	}
@@ -3848,7 +3845,7 @@ objc_generate_write_barrier (tree lhs, enum tree_code modifycode, tree rhs)
         goto invalid_pointer_arithmetic;
 
       if (warn_assign_intercept)
-	warning (0, "strong-cast assignment has been intercepted");
+	warning (0,"强转换的赋值被打断");
 
       result = objc_build_strong_cast_assignment (lhs, rhs);
 
@@ -3890,7 +3887,7 @@ objc_generate_write_barrier (tree lhs, enum tree_code modifycode, tree rhs)
 	  if (modifycode == NOP_EXPR)
 	    {
 	      if (warn_assign_intercept)
-		warning (0, "strong-cast may possibly be needed");
+		warning (0,"可能需要强类型转换");
 	    }
 
 	  goto exit_point;
@@ -3900,7 +3897,7 @@ objc_generate_write_barrier (tree lhs, enum tree_code modifycode, tree rhs)
         goto invalid_pointer_arithmetic;
 
       if (warn_assign_intercept)
-	warning (0, "instance variable assignment has been intercepted");
+	warning (0,"实例变量的赋值被打断");
 
       result = objc_build_ivar_assignment (outer, lhs, rhs);
 
@@ -3919,13 +3916,13 @@ objc_generate_write_barrier (tree lhs, enum tree_code modifycode, tree rhs)
 	{
 	 invalid_pointer_arithmetic:
 	  if (outer_gc_p)
-	    warning (0, "pointer arithmetic for garbage-collected objects not allowed");
+	    warning (0,"不允许在被垃圾收集的对象上进行指针算术运算");
 
 	  goto exit_point;
 	}
 
       if (warn_assign_intercept)
-	warning (0, "global/static variable assignment has been intercepted");
+	warning (0,"全局/静态变量赋值已被打断");
 
       result = objc_build_global_assignment (lhs, rhs);
     }
@@ -3994,7 +3991,7 @@ objc_get_class_ivars (tree class_name)
   if (interface)
     return get_class_ivars (interface, true);
 
-  error ("cannot find interface declaration for %qE",
+  error ("找不到%qE的接口声明",
 	 class_name);
 
   return error_mark_node;
@@ -4144,8 +4141,7 @@ objc_detect_field_duplicates (bool check_superclasses_only)
 			    error_at (DECL_SOURCE_LOCATION (ivar),
 				      "duplicate instance variable %q+D",
 				      ivar);
-			    inform (DECL_SOURCE_LOCATION (duplicate_ivar),
-				    "previous declaration of %q+D",
+			    inform (DECL_SOURCE_LOCATION (duplicate_ivar),"%q+D的前一个声明",
 				    duplicate_ivar);
 			    /* FIXME: Do we need the following ?  */
 			    /* DECL_NAME (ivar) = NULL_TREE; */
@@ -4172,8 +4168,7 @@ objc_detect_field_duplicates (bool check_superclasses_only)
 			    error_at (DECL_SOURCE_LOCATION (ivar),
 				      "duplicate instance variable %q+D",
 				      ivar);
-			    inform (DECL_SOURCE_LOCATION (duplicate_ivar),
-				    "previous declaration of %q+D",
+			    inform (DECL_SOURCE_LOCATION (duplicate_ivar),"%q+D的前一个声明",
 				    duplicate_ivar);
 			    /* FIXME: Do we need the following ?  */
 			    /* DECL_NAME (ivar) = NULL_TREE; */
@@ -4227,8 +4222,7 @@ objc_detect_field_duplicates (bool check_superclasses_only)
 		    error_at (DECL_SOURCE_LOCATION (ivar_being_checked),
 			      "duplicate instance variable %q+D",
 			      ivar_being_checked);
-		    inform (DECL_SOURCE_LOCATION (decl),
-			    "previous declaration of %q+D",
+		    inform (DECL_SOURCE_LOCATION (decl),"%q+D的前一个声明",
 			    decl);
 		    /* FIXME: Do we need the following ?  */
 		    /* DECL_NAME (ivar_being_checked) = NULL_TREE; */
@@ -4420,9 +4414,9 @@ objc_begin_catch_clause (tree decl)
 		continue;
 	      if (!t || DERIVED_FROM_P (TREE_TYPE (t), TREE_TYPE (type)))
 		{
-		  warning (0, "exception of type %<%T%> will be caught",
+		  warning (0,"类型为%<%T%>的异常将会",
 			   TREE_TYPE (type));
-		  warning_at  (EXPR_LOCATION (stmt), 0, "   by earlier handler for %<%T%>",
+		  warning_at  (EXPR_LOCATION (stmt), 0,"为%<%T%>更早的处理者所捕获",
 			       TREE_TYPE (t ? t : objc_object_type));
 		  break;
 		}
@@ -4469,7 +4463,7 @@ objc_finish_try_stmt (void)
   tree stmt;
 
   if (c->catch_list == NULL && c->finally_body == NULL)
-    error ("%<@try%> without %<@catch%> or %<@finally%>");
+    error ("%<@try%>缺少对应的%<@catch%>或%<@finally%>");
 
   stmt = (*runtime.finish_try_stmt) (&cur_try_context);
   add_stmt (stmt);
@@ -4511,7 +4505,7 @@ objc_build_throw_stmt (location_t loc, tree throw_expr)
     {
       if (!objc_type_valid_for_messaging (TREE_TYPE (throw_expr), true))
 	{
-	  error_at (loc, "%<@throw%> argument is not an object");
+	  error_at (loc,"%<@throw%> 参数不是一个对象");
 	  return error_mark_node;
 	}
     }
@@ -4532,7 +4526,7 @@ objc_build_synchronized (location_t start_locus, tree object_expr, tree body)
     {
       if (!objc_type_valid_for_messaging (TREE_TYPE (object_expr), true))
 	{
-	  error_at (start_locus, "%<@synchronized%> argument is not an object");
+	  error_at (start_locus,"%<@synchronized%> 参数不是一个对象");
 	  object_expr = error_mark_node;
 	}
     }
@@ -4765,7 +4759,7 @@ check_ivars (tree inter, tree imp)
 	break;
       if (intdecls == 0 || impdecls == 0)
 	{
-	  error ("inconsistent instance variable specification");
+	  error ("不一致的实例变量指定");
 	  break;
 	}
 
@@ -4785,12 +4779,12 @@ check_ivars (tree inter, tree imp)
 	    {
 	      error_with_ivar ("conflicting instance variable type",
 			       impdecls);
-	      error_with_ivar ("previous declaration of",
+	      error_with_ivar ("上一个声明 of",
 			       intdecls);
 	    }
 	  else			/* both the type and the name don't match */
 	    {
-	      error ("inconsistent instance variable specification");
+	      error ("不一致的实例变量指定");
 	      break;
 	    }
 	}
@@ -4799,7 +4793,7 @@ check_ivars (tree inter, tree imp)
 	{
 	  error_with_ivar ("conflicting instance variable name",
 			   impdecls);
-	  error_with_ivar ("previous declaration of",
+	  error_with_ivar ("上一个声明 of",
 			   intdecls);
 	}
 
@@ -5131,7 +5125,7 @@ objc_decl_method_attributes (tree *node, tree attributes, int flags)
 					     new_attribute);
 	    }
 	  else
-	    warning (OPT_Wattributes, "%qE attribute directive ignored", name);
+	    warning (OPT_Wattributes,"%qE属性指定被忽略", name);
 	}
     }
 
@@ -5263,11 +5257,10 @@ check_duplicates (tree method, int methods, int is_class)
     {
       bool type = TREE_CODE (first_method) == INSTANCE_METHOD_DECL;
 
-      warning_at (input_location, 0,
-		  "multiple methods named %<%c%E%> found",
+      warning_at (input_location, 0,"多个名为%<%c%E%>的方法",
 		  (is_class ? '+' : '-'),
 		  METHOD_SEL_NAME (first_method));
-      inform (DECL_SOURCE_LOCATION (first_method), "using %<%c%s%>",
+      inform (DECL_SOURCE_LOCATION (first_method),"使用%<%c%s%>",
 	      (type ? '-' : '+'),
 	      identifier_to_locale (gen_method_decl (first_method)));
     }
@@ -5275,11 +5268,10 @@ check_duplicates (tree method, int methods, int is_class)
     {
       bool type = TREE_CODE (first_method) == INSTANCE_METHOD_DECL;
 
-      warning_at (input_location, 0,
-		  "multiple selectors named %<%c%E%> found",
+      warning_at (input_location, 0,"多个名为%<%c%E%>的选择子",
 		  (is_class ? '+' : '-'),
 		  METHOD_SEL_NAME (first_method));
-      inform (DECL_SOURCE_LOCATION (first_method), "found %<%c%s%>",
+      inform (DECL_SOURCE_LOCATION (first_method),"找到了%<%c%s%>",
 	      (type ? '-' : '+'),
 	      identifier_to_locale (gen_method_decl (first_method)));
     }
@@ -5288,7 +5280,7 @@ check_duplicates (tree method, int methods, int is_class)
     {
       bool type = TREE_CODE (TREE_VEC_ELT (method, i)) == INSTANCE_METHOD_DECL;
 
-      inform (DECL_SOURCE_LOCATION (TREE_VEC_ELT (method, i)), "also found %<%c%s%>",
+      inform (DECL_SOURCE_LOCATION (TREE_VEC_ELT (method, i)),"也找到了%<%c%s%>",
 	      (type ? '-' : '+'),
 	      identifier_to_locale (gen_method_decl (TREE_VEC_ELT (method, i))));
     }
@@ -5585,7 +5577,7 @@ objc_finish_message_expr (tree receiver, tree sel_name, tree method_params,
 	{
 	  if (!CLASS_SUPER_NAME (implementation_template))
 	    {
-	      error ("no super class declared in @interface for %qE",
+	      error ("没有为%qE在 @interface 中声明超类",
 		     CLASS_NAME (implementation_template));
 	      return error_mark_node;
 	    }
@@ -5636,7 +5628,7 @@ objc_finish_message_expr (tree receiver, tree sel_name, tree method_params,
 		= lookup_method_in_protocol_list (rprotos, sel_name, 0);
 
 	      if (method_prototype)
-		warning (0, "found %<-%E%> instead of %<+%E%> in protocol(s)",
+		warning (0,"在协议中找到%<-%E%>而非%<+%E%>",
 			 sel_name, sel_name);
 	    }
 	}
@@ -5748,7 +5740,7 @@ objc_finish_message_expr (tree receiver, tree sel_name, tree method_params,
       else
 	{
 	  /* We have a type, but it's not an Objective-C type (!).  */
-	  warning (0, "invalid receiver type %qs",
+	  warning (0,"无效的接收者类型%qs",
 		   identifier_to_locale (gen_type_name (orig_rtype)));
 	  /* After issuing the "invalid receiver" warning, perform method
 	     lookup as if we were messaging 'id'.  */
@@ -5765,7 +5757,7 @@ objc_finish_message_expr (tree receiver, tree sel_name, tree method_params,
   if (!method_prototype)
     {
       if (rprotos)
-	warning (0, "%<%c%E%> not found in protocol(s)",
+	warning (0,"在协议中找不到%<%c%E%>",
 		 (class_tree ? '+' : '-'),
 		 sel_name);
 
@@ -5779,7 +5771,7 @@ objc_finish_message_expr (tree receiver, tree sel_name, tree method_params,
       static bool warn_missing_methods = false;
 
       if (rtype)
-	warning (0, "%qE may not respond to %<%c%E%>",
+	warning (0,"%qE可能不能响应%<%c%E%>",
 		 OBJC_TYPE_NAME (rtype),
 		 (class_tree ? '+' : '-'),
 		 sel_name);
@@ -5787,7 +5779,7 @@ objc_finish_message_expr (tree receiver, tree sel_name, tree method_params,
 	 then we have failed to find _any_ instance or class method,
 	 respectively.  */
       else
-	warning (0, "no %<%c%E%> method found",
+	warning (0,"找不到方法%<%c%E%>",
 		 (class_tree ? '+' : '-'),
 		 sel_name);
 
@@ -5863,7 +5855,7 @@ objc_build_protocol_expr (tree protoname)
 
   if (!p)
     {
-      error ("cannot find protocol declaration for %qE", protoname);
+      error ("找不到%qE的协议声明", protoname);
       return error_mark_node;
     }
 
@@ -5912,7 +5904,7 @@ objc_build_selector_expr (location_t loc, tree selnamelist)
 
 	  /* If still not found, print out a warning.  */
 	  if (method == OBJC_MAP_NOT_FOUND)
-	    warning (0, "undeclared selector %qE", selname);
+	    warning (0,"未声明的选择子%qE", selname);
 	}
     }
 
@@ -5936,7 +5928,7 @@ build_ivar_reference (tree id)
 	 to an instance variable.  It's better to catch the cases
 	 where this is done unknowingly than to support the above
 	 paradigm.  */
-      warning (0, "instance variable %qE accessed in class method",
+      warning (0,"实例变量%qE在类方法中被访问",
 	       id);
       self_decl = convert (objc_instance_type, self_decl); /* cast */
     }
@@ -6253,8 +6245,7 @@ objc_add_method (tree klass, tree method, int is_class, bool is_optional)
 	  error ("duplicate declaration of method %<%c%E%> with conflicting types",
 		 (is_class ? '+' : '-'),
 		 METHOD_SEL_NAME (existing_method));
-	  inform (DECL_SOURCE_LOCATION (existing_method),
-		  "previous declaration of %<%c%E%>",
+	  inform (DECL_SOURCE_LOCATION (existing_method),"上一个声明 of %<%c%E%>",
 		  (is_class ? '+' : '-'),
 		  METHOD_SEL_NAME (existing_method));
 	}
@@ -6291,7 +6282,7 @@ add_category (tree klass, tree category)
 
   if (cat)
     {
-      warning (0, "duplicate interface declaration for category %<%E(%E)%>",
+      warning (0,"类别%<%E(%E)%>有重复的接口声明",
 	       CLASS_NAME (klass),
 	       CLASS_SUPER_NAME (category));
     }
@@ -6362,7 +6353,7 @@ printable_ivar_name (tree field_decl)
   if (DECL_NAME (field_decl))
     return identifier_to_locale (IDENTIFIER_POINTER (DECL_NAME (field_decl)));
   else
-    return _("<unnamed>");
+    return _("<无名>");
 }
 
 /* Called after parsing each instance variable declaration. Necessary to
@@ -6379,7 +6370,7 @@ add_instance_variable (tree klass, objc_ivar_visibility_kind visibility,
 #ifdef OBJCPLUS
   if (TREE_CODE (field_type) == REFERENCE_TYPE)
     {
-      error ("illegal reference type specified for instance variable %qs",
+      error ("为实例变量%qs指定了无效的引用类型",
 	     printable_ivar_name (field_decl));
       /* Return class as is without adding this ivar.  */
       return klass;
@@ -6390,7 +6381,7 @@ add_instance_variable (tree klass, objc_ivar_visibility_kind visibility,
       || TYPE_SIZE (field_type) == error_mark_node)
       /* 'type[0]' is allowed, but 'type[]' is not! */
     {
-      error ("instance variable %qs has unknown size",
+      error ("实例变量%qs大小未知",
 	     printable_ivar_name (field_decl));
       /* Return class as is without adding this ivar.  */
       return klass;
@@ -6438,13 +6429,13 @@ add_instance_variable (tree klass, objc_ivar_visibility_kind visibility,
 	  if (TYPE_NEEDS_CONSTRUCTING (field_type)
 	      && !TYPE_HAS_DEFAULT_CONSTRUCTOR (field_type))
 	    {
-	      warning (0, "type %qE has no default constructor to call",
+	      warning (0,"类型%qE没有可以调用的默认构造函数",
 		       type_name);
 
 	      /* If we cannot call a constructor, we should also avoid
 		 calling the destructor, for symmetry.  */
 	      if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (field_type))
-		warning (0, "destructor for %qE shall not be run either",
+		warning (0,"%qE的析构函数也不能被调用",
 			 type_name);
 	    }
         }
@@ -6456,9 +6447,8 @@ add_instance_variable (tree klass, objc_ivar_visibility_kind visibility,
 	    {
 	      /* Vtable pointers are Real Bad(tm), since Obj-C cannot
 		 initialize them.  */
-	      error ("type %qE has virtual member functions", type_name);
-	      error ("illegal aggregate type %qE specified "
-		     "for instance variable %qs",
+	      error ("类型%qE有虚成员函数", type_name);
+	      error ("非法的聚合类型%qE指定给实例变量%qs",
 		     type_name, printable_ivar_name (field_decl));
 	      /* Return class as is without adding this ivar.  */
 	      return klass;
@@ -6467,14 +6457,13 @@ add_instance_variable (tree klass, objc_ivar_visibility_kind visibility,
 	  /* User-defined constructors and destructors are not known to Obj-C
 	     and hence will not be called.  This may or may not be a problem. */
 	  if (TYPE_NEEDS_CONSTRUCTING (field_type))
-	    warning (0, "type %qE has a user-defined constructor", type_name);
+	    warning (0,"类型%qE有一个用户定义的构造函数", type_name);
 	  if (TYPE_HAS_NONTRIVIAL_DESTRUCTOR (field_type))
-	    warning (0, "type %qE has a user-defined destructor", type_name);
+	    warning (0,"类型%qE有一个用户定义的析构函数", type_name);
 
 	  if (!warn_cxx_ivars)
 	    {
-	      warning (0, "C++ constructors and destructors will not "
-		       "be invoked for Objective-C fields");
+	      warning (0,"不会为 Objective-C 字段调用 C++ 构造和析构函数");
 	      warn_cxx_ivars = true;
 	    }
 	}
@@ -6575,7 +6564,7 @@ objc_is_public (tree expr, tree identifier)
 
 	  if (!klass)
 	    {
-	      error ("cannot find interface declaration for %qE",
+	      error ("找不到%qE的接口声明",
 		     OBJC_TYPE_NAME (basetype));
 	      return 0;
 	    }
@@ -6604,7 +6593,7 @@ objc_is_public (tree expr, tree identifier)
 		      int priv = is_private (decl);
 
 		      if (priv)
-			error ("instance variable %qE is declared private",
+			error ("实例变量%qE被声明为私有的",
 			       DECL_NAME (decl));
 
 		      return !priv;
@@ -6615,14 +6604,13 @@ objc_is_public (tree expr, tree identifier)
 		 non-@public ivars.  We will let this slide for now...  */
 	      if (!objc_method_context)
 	      {
-		warning (0, "instance variable %qE is %s; "
-			 "this will be a hard error in the future",
+		warning (0,"实例变量%qE是 %s；这在将来会是一个严重的错误",
 			 identifier,
 			 TREE_PRIVATE (decl) ? "@private" : "@protected");
 		return 1;
 	      }
 
-	      error ("instance variable %qE is declared %s",
+	      error ("实例变量%qE被声明为 %s",
 		     identifier,
 		     TREE_PRIVATE (decl) ? "private" : "protected");
 	      return 0;
@@ -6733,11 +6721,11 @@ check_methods (tree chain, tree implementation, int mtype)
 	      switch (TREE_CODE (implementation))
 		{
 		case CLASS_IMPLEMENTATION_TYPE:
-		  warning (0, "incomplete implementation of class %qE",
+		  warning (0,"类%qE的实现不完全",
 			   CLASS_NAME (implementation));
 		  break;
 		case CATEGORY_IMPLEMENTATION_TYPE:
-		  warning (0, "incomplete implementation of category %qE",
+		  warning (0,"类别%qE的实现不完全",
 			   CLASS_SUPER_NAME (implementation));
 		  break;
 		default:
@@ -6746,7 +6734,7 @@ check_methods (tree chain, tree implementation, int mtype)
 	      first = 0;
 	    }
 
-	  warning (0, "method definition for %<%c%E%> not found",
+	  warning (0,"找不到%<%c%E%>的方法定义",
 		   mtype, METHOD_SEL_NAME (chain));
 	}
 
@@ -6848,11 +6836,11 @@ check_methods_accessible (tree chain, tree context, int mtype)
 	      switch (TREE_CODE (objc_implementation_context))
 		{
 		case CLASS_IMPLEMENTATION_TYPE:
-		  warning (0, "incomplete implementation of class %qE",
+		  warning (0,"类%qE的实现不完全",
 			   CLASS_NAME (objc_implementation_context));
 		  break;
 		case CATEGORY_IMPLEMENTATION_TYPE:
-		  warning (0, "incomplete implementation of category %qE",
+		  warning (0,"类别%qE的实现不完全",
 			   CLASS_SUPER_NAME (objc_implementation_context));
 		  break;
 		default:
@@ -6860,7 +6848,7 @@ check_methods_accessible (tree chain, tree context, int mtype)
 		}
 	      first = 0;
 	    }
-	  warning (0, "method definition for %<%c%E%> not found",
+	  warning (0,"找不到%<%c%E%>的方法定义",
 		   mtype, METHOD_SEL_NAME (chain));
 	}
 
@@ -6901,7 +6889,7 @@ check_protocol (tree p, const char *type, tree name)
 	}
 
       if (!f1 || !f2)
-	warning (0, "%s %qE does not fully implement the %qE protocol",
+	warning (0,"%s%qE没有完全实现%qE协议",
 		 type, name, PROTOCOL_NAME (p));
     }
 
@@ -6956,13 +6944,13 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 #ifdef OBJCPLUS
   if (current_namespace != global_namespace)
     {
-      error ("Objective-C declarations may only appear in global scope");
+      error ("Objective-C 声明只能出现在全局作用域中");
     }
 #endif /* OBJCPLUS */
 
   if (objc_implementation_context)
     {
-      warning (0, "%<@end%> missing in implementation context");
+      warning (0,"实现上下文中缺少%<@end%>");
       finish_class (objc_implementation_context);
       objc_ivar_chain = NULL_TREE;
       objc_implementation_context = NULL_TREE;
@@ -6991,7 +6979,7 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 
       if (!super_interface)
 	{
-	  error ("cannot find interface declaration for %qE, superclass of %qE",
+	  error ("找不到%2$qE超类%1$qE的接口声明",
 		 super ? super : super_name,
 		 class_name);
 	  super_name = NULL_TREE;
@@ -6999,9 +6987,9 @@ start_class (enum tree_code code, tree class_name, tree super_name,
       else
 	{
 	  if (TREE_UNAVAILABLE (super_interface))
-	    error ("class %qE is not available", super);
+	    error ("类 %qE 不可用", super);
 	  else if (TREE_DEPRECATED (super_interface))
-	    warning (OPT_Wdeprecated_declarations, "class %qE is deprecated",
+	    warning (OPT_Wdeprecated_declarations,"已弃用类 %qE",
 		     super);
 	  super_name = super;
 	}
@@ -7017,9 +7005,9 @@ start_class (enum tree_code code, tree class_name, tree super_name,
   if (! objc_is_class_name (class_name)
       && (decl = lookup_name (class_name)))
     {
-      error ("%qE redeclared as different kind of symbol",
+      error ("%qE被重新声明为不同意义的符号",
 	     class_name);
-      error ("previous declaration of %q+D",
+      error ("%q+D的前一个声明",
 	     decl);
     }
 
@@ -7032,7 +7020,7 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 	for (chain = implemented_classes; chain; chain = TREE_CHAIN (chain))
 	  if (TREE_VALUE (chain) == class_name)
 	    {
-	      error ("reimplementation of class %qE",
+	      error ("类 %qE 的重新实现",
 		     class_name);
 	      /* TODO: error message saying where it was previously
 		 implemented.  */
@@ -7052,7 +7040,7 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 
       if (!(implementation_template = lookup_interface (class_name)))
         {
-	  warning (0, "cannot find interface declaration for %qE",
+	  warning (0,"找不到%qE的接口声明",
 		   class_name);
 	  add_interface (implementation_template = objc_implementation_context,
 			 class_name);
@@ -7065,12 +7053,12 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 	  && (super_name != CLASS_SUPER_NAME (implementation_template)))
 	{
 	  tree previous_name = CLASS_SUPER_NAME (implementation_template);
-	  error ("conflicting super class name %qE",
+	  error ("冲突的超类名%qE",
 		 super_name);
 	  if (previous_name)
-	    error ("previous declaration of %qE", previous_name);
+	    error ("%qE的上一个声明", previous_name);
 	  else
-	    error ("previous declaration");
+	    error ("上一个声明");
 	}
 
       else if (! super_name)
@@ -7089,9 +7077,9 @@ start_class (enum tree_code code, tree class_name, tree super_name,
     case CLASS_INTERFACE_TYPE:
       if (lookup_interface (class_name))
 #ifdef OBJCPLUS
-	error ("duplicate interface declaration for class %qE", class_name);
+	error ("类%qE的接口声明重复", class_name);
 #else
-        warning (0, "duplicate interface declaration for class %qE", class_name);
+        warning (0,"类%qE的接口声明重复", class_name);
 #endif
       else
 	add_interface (klass, class_name);
@@ -7122,7 +7110,7 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 		;
 	      else
 		/* Warn about and ignore all others for now, but store them.  */
-		warning (OPT_Wattributes, "%qE attribute directive ignored", name);
+		warning (OPT_Wattributes,"%qE属性指定被忽略", name);
 	    }
 	  TYPE_ATTRIBUTES (klass) = attributes;
 	}
@@ -7137,16 +7125,16 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 	   find the interface so that can derive the objects template.  */
 	if (!(class_category_is_assoc_with = lookup_interface (class_name)))
 	  {
-	    error ("cannot find interface declaration for %qE",
+	    error ("找不到%qE的接口声明",
 		   class_name);
 	    exit (FATAL_EXIT_CODE);
 	  }
 	else
 	  {
 	    if (TREE_UNAVAILABLE (class_category_is_assoc_with))
-	      error ("class %qE is unavailable", class_name);
+	      error ("类 %qE 不可用", class_name);
 	    else if (TREE_DEPRECATED (class_category_is_assoc_with))
-	      warning (OPT_Wdeprecated_declarations, "class %qE is deprecated",
+	      warning (OPT_Wdeprecated_declarations,"已弃用类 %qE",
 		       class_name);
 
 	    if (super_name == NULL_TREE)
@@ -7192,7 +7180,7 @@ start_class (enum tree_code code, tree class_name, tree super_name,
 
       if (!(implementation_template = lookup_interface (class_name)))
         {
-	  error ("cannot find interface declaration for %qE",
+	  error ("找不到%qE的接口声明",
 		 class_name);
 	  exit (FATAL_EXIT_CODE);
         }
@@ -7749,7 +7737,7 @@ objc_add_synthesize_declaration_for_property (location_t location, tree interfac
 		    IDENTIFIER_POINTER (property_name));
 
 	if (original_location != UNKNOWN_LOCATION)
-	  inform (original_location, "originally specified here");
+	  inform (original_location,"原先在这里定义");
 	return;
       }
 
@@ -7812,7 +7800,7 @@ objc_add_synthesize_declaration_for_property (location_t location, tree interfac
 		  IDENTIFIER_POINTER (ivar_name));
 
 	if (original_location != UNKNOWN_LOCATION)
-	  inform (original_location, "originally specified here");
+	  inform (original_location,"原先在这里定义");
       }
 
     /* If the instance variable is a bitfield, the property must be
@@ -7835,7 +7823,7 @@ objc_add_synthesize_declaration_for_property (location_t location, tree interfac
 		      IDENTIFIER_POINTER (ivar_name));
 
 	    if (original_location != UNKNOWN_LOCATION)
-	      inform (original_location, "originally specified here");
+	      inform (original_location,"原先在这里定义");
 	    return;
 	  }
 
@@ -7849,7 +7837,7 @@ objc_add_synthesize_declaration_for_property (location_t location, tree interfac
 		      IDENTIFIER_POINTER (ivar_name));
 
 	    if (original_location != UNKNOWN_LOCATION)
-	      inform (original_location, "originally specified here");
+	      inform (original_location,"原先在这里定义");
 	    return;
 	  }
       }
@@ -7867,7 +7855,7 @@ objc_add_synthesize_declaration_for_property (location_t location, tree interfac
 		  IDENTIFIER_POINTER (PROPERTY_NAME (x)));
 
 	if (original_location != UNKNOWN_LOCATION)
-	  inform (original_location, "originally specified here");
+	  inform (original_location,"原先在这里定义");
 
 	/* We keep going on.  This won't cause the compiler to fail;
 	   the failure would most likely be at runtime.  */
@@ -7903,7 +7891,7 @@ objc_add_synthesize_declaration (location_t location, tree property_and_ivar_lis
   tree interface, chain;
 
   if (flag_objc1_only)
-    error_at (input_location, "%<@synthesize%> is not available in Objective-C 1.0");
+    error_at (input_location,"%<@synthesize%> 在 Objective-C 1.0 里不可用");
 
   if (property_and_ivar_list == error_mark_node)
     return;
@@ -7914,7 +7902,7 @@ objc_add_synthesize_declaration (location_t location, tree property_and_ivar_lis
 	 detects the problem while parsing, outputs the error
 	 "misplaced '@synthesize' Objective-C++ construct" and skips
 	 the declaration.  */
-      error_at (location, "%<@synthesize%> not in @implementation context");
+      error_at (location,"%<@synthesize%> 不在 @implementation 上下文中");
       return;
     }
 
@@ -7928,8 +7916,7 @@ objc_add_synthesize_declaration (location_t location, tree property_and_ivar_lis
   if (!interface)
     {
       /* I can't see how this could happen, but it is good as a safety check.  */
-      error_at (location,
-		"%<@synthesize%> requires the @interface of the class to be available");
+      error_at (location,"%<@synthesize%> 需要类的 @interface 的可用");
       return;
     }
 
@@ -7966,7 +7953,7 @@ objc_add_dynamic_declaration_for_property (location_t location, tree interface,
 		    IDENTIFIER_POINTER (property_name));
 
 	if (original_location != UNKNOWN_LOCATION)
-	  inform (original_location, "originally specified here");
+	  inform (original_location,"原先在这里定义");
 	return;
       }
 
@@ -8012,7 +7999,7 @@ objc_add_dynamic_declaration (location_t location, tree property_list)
   tree interface, chain;
 
   if (flag_objc1_only)
-    error_at (input_location, "%<@dynamic%> is not available in Objective-C 1.0");
+    error_at (input_location,"%<@dynamic%> 在 Objective-C 1.0 里不可用");
 
   if (property_list == error_mark_node)
     return;
@@ -8023,7 +8010,7 @@ objc_add_dynamic_declaration (location_t location, tree property_list)
 	 detects the problem while parsing, outputs the error
 	 "misplaced '@dynamic' Objective-C++ construct" and skips the
 	 declaration.  */
-      error_at (location, "%<@dynamic%> not in @implementation context");
+      error_at (location,"@implemention 上下文中缺少 %<@dynamic%>");
       return;
     }
 
@@ -8245,7 +8232,7 @@ static void
 check_that_protocol_is_defined (tree protocol)
 {
   if (!PROTOCOL_DEFINED (protocol))
-    warning (0, "definition of protocol %qE not found",
+    warning (0,"找不到协议%qE的方法定义",
 	     PROTOCOL_NAME (protocol));
 
   /* If the protocol itself conforms to other protocols, check them
@@ -8272,13 +8259,13 @@ lookup_protocol (tree ident, bool warn_if_deprecated, bool definition_required)
     if (ident == PROTOCOL_NAME (chain))
       {
 	if (TREE_UNAVAILABLE (chain))
-	  error ("protocol %qE is unavailable", PROTOCOL_NAME (chain));
+	  error ("协议 %qE 不可用", PROTOCOL_NAME (chain));
 	else if (warn_if_deprecated && TREE_DEPRECATED (chain))
 	  {
 	    /* It would be nice to use warn_deprecated_use() here, but
 	       we are using TREE_CHAIN (which is supposed to be the
 	       TYPE_STUB_DECL for a TYPE) for something different.  */
-	    warning (OPT_Wdeprecated_declarations, "protocol %qE is deprecated",
+	    warning (OPT_Wdeprecated_declarations,"已弃用协议%qE",
 		     PROTOCOL_NAME (chain));
 	  }
 
@@ -8302,7 +8289,7 @@ objc_declare_protocol (tree name, tree attributes)
 
 #ifdef OBJCPLUS
   if (current_namespace != global_namespace) {
-    error ("Objective-C declarations may only appear in global scope");
+    error ("Objective-C 声明只能出现在全局作用域中");
   }
 #endif /* OBJCPLUS */
 
@@ -8320,7 +8307,7 @@ objc_declare_protocol (tree name, tree attributes)
 	  else if (is_attribute_p  ("unavailable", name))
 	    unavailable = true;
 	  else
-	    warning (OPT_Wattributes, "%qE attribute directive ignored", name);
+	    warning (OPT_Wattributes,"%qE属性指定被忽略", name);
 	}
     }
 
@@ -8358,7 +8345,7 @@ start_protocol (enum tree_code code, tree name, tree list, tree attributes)
 
 #ifdef OBJCPLUS
   if (current_namespace != global_namespace) {
-    error ("Objective-C declarations may only appear in global scope");
+    error ("Objective-C 声明只能出现在全局作用域中");
   }
 #endif /* OBJCPLUS */
 
@@ -8376,7 +8363,7 @@ start_protocol (enum tree_code code, tree name, tree list, tree attributes)
 	  else if (is_attribute_p  ("unavailable", name))
 	    unavailable = true;
 	  else
-	    warning (OPT_Wattributes, "%qE attribute directive ignored", name);
+	    warning (OPT_Wattributes,"%qE属性指定被忽略", name);
 	}
     }
 
@@ -8405,7 +8392,7 @@ start_protocol (enum tree_code code, tree name, tree list, tree attributes)
     }
   else
     {
-      warning (0, "duplicate declaration for protocol %qE",
+      warning (0,"重复声明协议%qE",
 	       name);
     }
 
@@ -8928,12 +8915,10 @@ really_start_method (tree method,
 	    {
 	      bool type = TREE_CODE (method) == INSTANCE_METHOD_DECL;
 
-	      warning_at (DECL_SOURCE_LOCATION (method), 0,
-			  "conflicting types for %<%c%s%>",
+	      warning_at (DECL_SOURCE_LOCATION (method), 0,"%<%c%s%>类型冲突",
 			  (type ? '-' : '+'),
 			  identifier_to_locale (gen_method_decl (method)));
-	      inform (DECL_SOURCE_LOCATION (proto),
-		      "previous declaration of %<%c%s%>",
+	      inform (DECL_SOURCE_LOCATION (proto),"%<%c%s%>的上一个声明",
 		      (type ? '-' : '+'),
 		      identifier_to_locale (gen_method_decl (proto)));
 	    }
@@ -9035,7 +9020,7 @@ get_super_receiver (void)
 	  /* Barf if super used in a category of a root object.  */
 	  if (!super_name)
 	    {
-	      error ("no super class declared in interface for %qE",
+	      error ("没有在%qE的接口中声明超类",
 		     CLASS_NAME (imp_list->imp_template));
 	      return error_mark_node;
 	    }
@@ -9102,7 +9087,7 @@ objc_finish_method_definition (tree fndecl)
   objc_method_context = NULL_TREE;
 
   if (should_call_super_dealloc)
-    warning (0, "method possibly missing a [super dealloc] call");
+    warning (0,"方法可能缺少一个 [super dealloc] 调用");
 }
 
 /* Given a tree DECL node, produce a printable description of it in the given
@@ -9622,8 +9607,7 @@ objc_lookup_ivar (tree other, tree id)
 #endif
     {
       if (warn_shadow_ivar == 1 || (warn_shadow && warn_shadow_ivar != 0)) {
-          warning (warn_shadow_ivar ? OPT_Wshadow_ivar : OPT_Wshadow,
-                   "local declaration of %qE hides instance variable", id);
+          warning (warn_shadow_ivar ? OPT_Wshadow_ivar : OPT_Wshadow,"%qE的局部声明隐藏了实例变量", id);
       }
 
       return other;
@@ -9667,7 +9651,7 @@ objc_gimplify_property_ref (tree *expr_p)
       /* This can happen if DECL_ARTIFICIAL (*expr_p), but
 	 should be impossible for real properties, which always
 	 have a getter.  */
-      error_at (EXPR_LOCATION (*expr_p), "no %qs getter found",
+      error_at (EXPR_LOCATION (*expr_p),"找不到 %qs 的取值器",
 		IDENTIFIER_POINTER (PROPERTY_NAME (property_decl)));
       /* Try to recover from the error to prevent an ICE.  We take
 	 zero and cast it to the type of the property.  */
@@ -9914,7 +9898,7 @@ objc_finish_foreach_loop (location_t location, tree object_expression, tree coll
   int i;
 
   if (flag_objc1_only)
-    error_at (location, "fast enumeration is not available in Objective-C 1.0");
+    error_at (location,"快速枚举在 Objective-C 1.0 里不可用");
 
   if (object_expression == error_mark_node)
     return;
@@ -9924,7 +9908,7 @@ objc_finish_foreach_loop (location_t location, tree object_expression, tree coll
 
   if (!objc_type_valid_for_messaging (TREE_TYPE (object_expression), true))
     {
-      error_at (location, "iterating variable in fast enumeration is not an object");
+      error_at (location,"快速枚举中的迭代变量不是对象");
       return;
     }
 

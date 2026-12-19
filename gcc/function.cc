@@ -1013,7 +1013,7 @@ assign_temp (tree type_or_decl, int memory_required,
 	  && !known_size_p (size)
 	  && TREE_CODE (TYPE_SIZE_UNIT (type)) == INTEGER_CST)
 	{
-	  error ("size of variable %q+D is too large", decl);
+	  error ("变量%q+D的大小太大", decl);
 	  size = 1;
 	}
 
@@ -1786,7 +1786,7 @@ instantiate_virtual_regs_in_insn (rtx_insn *insn)
     {
       if (!check_asm_operands (PATTERN (insn)))
 	{
-	  error_for_asm (insn, "impossible constraint in %<asm%>");
+	  error_for_asm (insn,"%<asm%>中不可能的约束");
 	  /* For asm goto, instead of fixing up all the edges
 	     just clear the template and clear input and output operands
 	     and strip away clobbers.  */
@@ -4290,8 +4290,7 @@ setjmp_vars_warning (bitmap setjmp_crosses, tree block)
 	  && DECL_RTL_SET_P (decl)
 	  && REG_P (DECL_RTL (decl))
 	  && regno_clobbered_at_setjmp (setjmp_crosses, REGNO (DECL_RTL (decl))))
-	warning (OPT_Wclobbered, "variable %q+D might be clobbered by"
-                 " %<longjmp%> or %<vfork%>", decl);
+	warning (OPT_Wclobbered,"变量%q+D能为%<longjmp%>或%<vfork%>所篡改", decl);
     }
 
   for (sub = BLOCK_SUBBLOCKS (block); sub; sub = BLOCK_CHAIN (sub))
@@ -4310,8 +4309,7 @@ setjmp_args_warning (bitmap setjmp_crosses)
     if (DECL_RTL (decl) != 0
 	&& REG_P (DECL_RTL (decl))
 	&& regno_clobbered_at_setjmp (setjmp_crosses, REGNO (DECL_RTL (decl))))
-      warning (OPT_Wclobbered,
-               "argument %q+D might be clobbered by %<longjmp%> or %<vfork%>",
+      warning (OPT_Wclobbered,"实参%q+D可能为%<longjmp%>或%<vfork%>所篡改",
 	       decl);
 }
 
@@ -5032,7 +5030,7 @@ init_function_start (tree subr)
      regardless of which calling convention we are using for it.  */
   if (AGGREGATE_TYPE_P (TREE_TYPE (DECL_RESULT (subr))))
     warning_at (DECL_SOURCE_LOCATION (DECL_RESULT (subr)),
-		OPT_Waggregate_return, "function returns an aggregate");
+		OPT_Waggregate_return,"函数返回一个聚合");
 }
 
 /* Expand code to verify the stack_protect_guard.  This is invoked at
